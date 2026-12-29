@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "organization": "science-buddy-audits",
   "site_url": "https://science-buddy-audits.github.io",
-  "generated_at_utc": "2026-12-29T03:53:57Z",
+  "generated_at_utc": "2026-12-29T03:58:15Z",
   "summary": {
     "cluster_count": 3,
     "total_studies": 32,
@@ -83,20 +83,7 @@
       "title": "Poore et al. (2020) TCGA Microbiome Reproducibility Audits",
       "short_label": "Poore et al. (2020)",
       "subtitle": "Independent computational reproducibility audits of the retracted Poore et al. (2020) Nature seed dataset, nine downstream studies reusing its TCGA microbiome matrices, and two non-TCGA control studies.",
-      "doc_links": [
-        {
-          "label": "Methodology",
-          "url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/METHODOLOGY.md"
-        },
-        {
-          "label": "Registration",
-          "url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/PREREGISTRATION.md"
-        },
-        {
-          "label": "Revisions",
-          "url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/REVISION_HISTORY.md"
-        }
-      ],
+      "doc_links": [],
       "study_count": 12,
       "verdict_counts": {
         "holds": 0,

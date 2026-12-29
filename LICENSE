@@ -1,0 +1,37 @@
+Science Buddy Audits Hub License
+================================
+
+1. Code (MIT License)
+   Applies to HTML templates, CSS, JavaScript (`app.js`, `styles.css`, `*.html`),
+   and any helper scripts in this repository.
+
+   Copyright (c) 2026 Science Buddy Audits
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+2. Documentation & Registry Metadata (CC BY 4.0)
+   Applies to `README.md`, written methodology/corrections prose, and
+   `data/registry.json` produced by Science Buddy Audits, licensed under the
+   Creative Commons Attribution 4.0 International License:
+   https://creativecommons.org/licenses/by/4.0/
+
+3. Third-Party Materials
+   These licenses do NOT apply to third-party scientific manuscripts, author
+   repositories, or upstream datasets linked from this hub, which remain subject
+   to their respective original licenses and terms.

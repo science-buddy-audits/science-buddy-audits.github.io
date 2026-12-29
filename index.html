@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Science Buddy Audits — Independent Computational Reproducibility Audits</title>
-  <meta name="description" content="Independent, offline-reproducible computational audits of published scientific studies, with standardized verdicts, negative-control calibration, and open verification scripts.">
+  <meta name="description" content="Independent, offline-reproducible computational audits of published scientific studies, with standardized verdicts, calibration outcomes, and open verification scripts.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,56 +24,59 @@
     <section class="intro">
       <h1>Independent Computational Reproducibility Audits</h1>
       <p class="lead">
-        Science Buddy Audits publishes deterministic, offline-reproducible audits of published biomedical and machine-learning studies. Every dossier is built exclusively from public manuscripts, public code, and SHA-256-verified public datasets so anyone can re-run the analysis locally and verify every number.
+        Science Buddy Audits publishes deterministic, independently executable computational audits of published biomedical and machine-learning studies. Across 32 listed studies (29 completed dossiers and 3 documented abstentions), each completed dossier includes a replay script, SHA-256 data manifest, and 3-layer brief so anyone can rerun the documented checks after downloading verified inputs.
       </p>
       <p class="meta-note">
-        We test whether headline quantitative claims hold up under basic methodological hygiene and publish both failures and <a href="methodology.html#calibration">negative-control calibration studies</a>. Computational fragility is not an allegation of misconduct; see our <a href="methodology.html">Methodology</a> and <a href="corrections.html">Right of Reply</a> policy.
+        We test whether selected headline quantitative claims hold up under basic methodological hygiene and publish both failures and <a href="methodology.html#calibration">calibration outcomes on expected-robust studies</a>. Computational fragility is not an allegation of misconduct; see our <a href="methodology.html">Methodology</a> and <a href="corrections.html">Right of Reply</a> policy.
       </p>
     </section>
 
-    <section class="scorecard" aria-label="Summary counts">
-      <div class="stat-card">
-        <span class="stat-value" id="stat-total">&mdash;</span>
-        <span class="stat-label">Studies Checked</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-value stat-holds" id="stat-holds">&mdash;</span>
-        <span class="stat-label">Holds</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-value stat-fragile" id="stat-fragile">&mdash;</span>
-        <span class="stat-label">Fragile</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-value stat-invalidated" id="stat-invalidated">&mdash;</span>
-        <span class="stat-label">Invalidated</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-value stat-abstained" id="stat-abstained">&mdash;</span>
-        <span class="stat-label">Abstained</span>
+    <section class="scorecard-wrap" aria-label="All-studies summary counts">
+      <p class="scorecard-caption">All listed studies across published clusters (29 completed dossiers, 3 documented abstentions)</p>
+      <div class="scorecard">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">&mdash;</span>
+          <span class="stat-label">Studies Listed</span>
+          <span class="stat-sub" id="stat-total-sub">29 dossiers &middot; 3 abstained</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value stat-holds" id="stat-holds">&mdash;</span>
+          <span class="stat-label">Holds</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value stat-fragile" id="stat-fragile">&mdash;</span>
+          <span class="stat-label">Fragile</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value stat-invalidated" id="stat-invalidated">&mdash;</span>
+          <span class="stat-label">Invalidated</span>
+          <span class="stat-sub" id="stat-invalidated-sub">Includes 1 mixed-evidence case</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value stat-abstained" id="stat-abstained">&mdash;</span>
+          <span class="stat-label">Abstained</span>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <h2>Audit Clusters</h2>
-      <p class="section-sub">Each cluster is published as a standalone GitHub repository with pinned dependencies, a deterministic data fetcher, and 3-layer audit briefs.</p>
-      <div id="clusters-list" class="cluster-grid">
-        <p class="muted">Loading clusters&hellip;</p>
-      </div>
+      <p class="section-sub">Each cluster is published as a standalone GitHub repository with pinned dependencies, a deterministic data fetcher, and 3-layer audit briefs. Selecting &ldquo;Filter table&rdquo; selects that cluster while resetting other filters.</p>
+      <div id="clusters-list" class="cluster-grid"></div>
     </section>
 
     <section class="section" id="registry">
       <div class="section-header">
         <div>
           <h2>Study Registry</h2>
-          <p class="section-sub" id="registry-count">Loading studies&hellip;</p>
+          <p class="section-sub" id="registry-count" role="status" aria-live="polite"></p>
         </div>
       </div>
 
       <div class="controls" role="search">
-        <label class="control">
-          <span>Search</span>
-          <input type="search" id="filter-search" placeholder="Author, title, journal, DOI, or finding&hellip;" autocomplete="off">
+        <label class="control control-search">
+          <span>Search (author, title, DOI, or finding)</span>
+          <input type="search" id="filter-search" placeholder="e.g. Kong, 10.1038/..., leakage&hellip;" autocomplete="off">
         </label>
         <label class="control">
           <span>Cluster</span>
@@ -91,30 +94,39 @@
             <option value="abstained">Abstained</option>
           </select>
         </label>
+        <label class="control">
+          <span>Sort</span>
+          <select id="filter-sort">
+            <option value="published">Published order</option>
+            <option value="author">Author (A&ndash;Z)</option>
+            <option value="year_desc">Year (newest)</option>
+            <option value="year_asc">Year (oldest)</option>
+          </select>
+        </label>
+        <button type="button" id="filter-clear" class="btn-secondary">Clear filters</button>
       </div>
 
-      <div class="table-wrap">
+      <p class="scroll-hint" id="table-scroll-hint">Tip: Scroll horizontally on narrow screens if columns extend beyond the viewport.</p>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Study registry table">
         <table class="registry-table">
+          <caption class="sr-only">Published computational reproducibility audits and documented abstentions across Science Buddy Audits clusters</caption>
           <thead>
             <tr>
-              <th class="col-study">Study</th>
-              <th class="col-cluster">Cluster</th>
-              <th class="col-verdict">Verdict</th>
-              <th class="col-finding">Key Finding</th>
-              <th class="col-links">Dossier</th>
+              <th scope="col" class="col-study">Study</th>
+              <th scope="col" class="col-cluster">Cluster</th>
+              <th scope="col" class="col-verdict">Verdict</th>
+              <th scope="col" class="col-finding">Key Finding</th>
+              <th scope="col" class="col-links">Dossier</th>
             </tr>
           </thead>
-          <tbody id="registry-body">
-            <tr>
-              <td colspan="5" class="muted">Loading registry&hellip;</td>
-            </tr>
-          </tbody>
+          <tbody id="registry-body"></tbody>
         </table>
       </div>
 
       <noscript>
         <p class="notice">
-          JavaScript is disabled. You can browse the raw registry in <a href="data/registry.json">data/registry.json</a> or view all published cluster repositories directly on <a href="https://github.com/science-buddy-audits">GitHub</a>.
+          JavaScript is disabled. Browse the raw registry in <a href="data/registry.json">data/registry.json</a> or view all published cluster repositories on <a href="https://github.com/science-buddy-audits">GitHub</a>.
         </p>
       </noscript>
     </section>
@@ -122,11 +134,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Science Buddy Audits &middot; <span id="footer-updated">Public Registry</span></span>
+      <span>Science Buddy Audits &middot; <span id="footer-updated">Public Registry</span> &middot; <a href="https://github.com/science-buddy-audits/science-buddy-audits.github.io/commits/main" target="_blank" rel="noopener">History</a></span>
       <span>
         <a href="methodology.html">Methodology</a> &middot;
-        <a href="corrections.html">Corrections &amp; Right of Reply</a> &middot;
-        <a href="data/registry.json">registry.json</a>
+        <a href="corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="data/registry.json">registry.json</a> &middot;
+        <a href="https://github.com/science-buddy-audits/science-buddy-audits.github.io/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
       </span>
     </div>
   </footer>

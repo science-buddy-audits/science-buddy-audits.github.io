@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verify &amp; Corrections — Science Buddy Audits</title>
-  <meta name="description" content="How to reproduce any Science Buddy Audits dossier locally and how authors, editors, or readers can submit corrections or right-of-reply responses.">
+  <title>Verify, Cite &amp; Corrections — Science Buddy Audits</title>
+  <meta name="description" content="How to reproduce Science Buddy Audits dossiers locally, cite a release, and submit corrections or right-of-reply responses.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,46 +21,63 @@
   </header>
 
   <main class="container prose">
-    <h1>Verify Locally &amp; Right of Reply</h1>
+    <h1>Verify Locally, Cite &amp; Right of Reply</h1>
     <p class="lead">
-      Every published audit is designed to be verified independently on a standard laptop. If you find an error in our code, interpretation, or data provenance&mdash;or if newly released public data resolves an abstention&mdash;we want to hear from you and update the record transparently.
+      Every completed audit dossier is designed to be rerun independently on a standard laptop. If you find an error in our code, interpretation, or data provenance&mdash;or if newly released public data resolves an abstention&mdash;we welcome corrections and log every update transparently.
     </p>
 
-    <h2 id="verify">1. How to Reproduce Any Dossier Locally</h2>
+    <h2 id="verify">1. Runnable Verification Example</h2>
     <p>
-      Each cluster repository under <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">github.com/science-buddy-audits</a> is self-contained and uses <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a> for locked Python environments. To reproduce a case from scratch:
+      Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11. Environment installation and dataset retrieval require internet access; once downloaded, checks run offline. The example below verifies static publication artifacts first and then downloads verified inputs to replay one case in an isolated temporary copy (leaving your checkout clean):
     </p>
-    <pre><code># 1. Clone a cluster repository
-git clone https://github.com/science-buddy-audits/&lt;cluster-repo&gt;.git
-cd &lt;cluster-repo&gt;
-
-# 2. Install the exact locked environment
+    <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
 uv sync --frozen
-
-# 3. Download public source datasets and verify SHA-256 checksums
-uv run python download_data.py
-
-# 4. Run a case's deterministic reproduction script
-uv run python &lt;case_dir&gt;/reproduce_audit.py</code></pre>
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_04 --with-data</code></pre>
     <p>
-      The script writes updated metrics that you can compare directly against the repository&rsquo;s committed <code>audit_metrics.json</code> (and, in clusters that include it, run <code>uv run python verify_publication.py --with-data</code> to check all artifacts end-to-end). Integer cohort and event counts must match exactly; floating-point metrics are checked within documented numerical tolerances across CPU/BLAS platforms.
+      In <code>clinical-ml-biomarker-audits</code> (and traceable clusters shipping <code>verify_publication.py</code>), integer cohort and event counts require exact equality, while floating-point metrics are checked within <code>1e-6</code> in the reference environment and <code>1e-4</code> across CPU/BLAS platforms.
     </p>
+    <p>
+      For other clusters, follow each repository&rsquo;s quickstart:
+      <a href="https://github.com/science-buddy-audits/calibration-negative-controls#quickstart-verify--reproduce-with-uv" target="_blank" rel="noopener">Negative Controls quickstart</a> and
+      <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits#quickstart-verify--reproduce-with-uv" target="_blank" rel="noopener">Poore et al. (2020) quickstart</a> (note: full Poore raw data downloads are ~3.3&nbsp;GB; after running <code>uv run python case_00_seed/reproduce_audit.py</code> in a fresh checkout, compare outputs with <code>git diff -- case_00_seed/audit_metrics.json</code>). Running <code>uv run python download_data.py --verify-only</code> verifies cached files without re-downloading.
+    </p>
+    <div class="callout">
+      <strong>Checksum mismatch?</strong> Never replace an expected SHA-256 digest in <code>data_manifest.json</code> to make a check pass. Instead, open an issue reporting the cluster, case ID, filename, upstream URL, and observed SHA-256 hash so we can verify whether the upstream source changed.
+    </div>
 
-    <h2 id="corrections">2. Author Right of Reply &amp; Corrections Policy</h2>
+    <h2 id="citation">2. How to Cite &amp; Licensing</h2>
+    <p>
+      To keep citations stable as repositories evolve, cite the specific cluster repository commit hash (shown on each cluster card and in <a href="data/registry.json"><code>data/registry.json</code></a>):
+    </p>
+    <pre><code>Science Buddy Audits. (2026). &lt;Case ID&gt; Audit Dossier in &lt;Cluster Name&gt;
+  (commit &lt;short-sha&gt;). GitHub. https://github.com/science-buddy-audits/&lt;repo&gt;/tree/&lt;sha&gt;/&lt;case_slug&gt;
+  (Auditing DOI: &lt;original-paper-doi&gt;; accessed YYYY-MM-DD).</code></pre>
+    <ul>
+      <li><strong>Hub site &amp; registry JSON:</strong> Code (<code>app.js</code>, <code>styles.css</code>, HTML templates) is licensed under MIT; hub prose and <code>data/registry.json</code> are licensed under CC&nbsp;BY&nbsp;4.0 (see <a href="https://github.com/science-buddy-audits/science-buddy-audits.github.io/blob/main/LICENSE" target="_blank" rel="noopener">hub LICENSE</a>).</li>
+      <li><strong>Cluster repositories:</strong> Each cluster repository carries its own <code>LICENSE</code> (MIT for audit code; CC&nbsp;BY&nbsp;4.0 for written briefs and figures).</li>
+      <li><strong>Third-party data:</strong> Licenses above do not extend to third-party manuscripts, author code, or upstream scientific datasets fetched by <code>download_data.py</code>, which remain governed by their original licenses and terms.</li>
+    </ul>
+
+    <h2 id="corrections">3. Author Right of Reply &amp; Corrections Policy</h2>
     <p>
       Scientific auditing only works if the audits themselves are open to scrutiny. We welcome responses from study authors, journal editors, and independent researchers, including:
     </p>
     <ul>
       <li><strong>Technical corrections:</strong> Bugs in our reproduction script, misread manuscript tables, or misapplied statistical tests.</li>
       <li><strong>Alternative specifications:</strong> Additional sensitivity analyses or modeling choices that clarify or temper a finding.</li>
-      <li><strong>New public artifacts:</strong> Newly deposited datasets, code, or metadata that resolve a previously abstained case.</li>
-      <li><strong>Author statements:</strong> Substantive right-of-reply responses that we can link or append directly to the relevant dossier.</li>
+      <li><strong>New public artifacts:</strong> Newly deposited datasets, code, or metadata that resolve an abstention.</li>
+      <li><strong>Author statements:</strong> Substantive right-of-reply responses that we can link or append to the relevant dossier.</li>
     </ul>
     <p>
-      All verified revisions are tracked transparently in Git commit history and, where applicable, in each cluster&rsquo;s <code>REVISION_HISTORY.md</code>. We do not silently rewrite prior verdicts.
+      <strong>How corrections are handled:</strong> Maintainers of Science Buddy Audits review every submission, verify reproducible changes against pinned inputs, and publish updates with linked commit history and entries in each cluster&rsquo;s <code>REVISION_HISTORY.md</code> (preserving prior versions rather than silently rewriting verdicts). Private email replies are never published verbatim without explicit author consent.
     </p>
+    <div class="callout">
+      <strong>Privacy reminder:</strong> Do <strong>not</strong> upload or paste patient-level, protected health, or controlled-access data into GitHub Issues or emails. Share only public links, aggregate summaries, or code.
+    </div>
 
-    <h2 id="contact">3. How to Reach Us</h2>
+    <h2 id="contact">4. Contact</h2>
     <ul>
       <li>
         <strong>GitHub Issues (preferred for public technical discussion):</strong>
@@ -68,11 +85,11 @@ uv run python &lt;case_dir&gt;/reproduce_audit.py</code></pre>
       </li>
       <li>
         <strong>Direct Email:</strong>
-        <a href="mailto:matt.toronto97@gmail.com">matt.toronto97@gmail.com</a> (useful for private author correspondence, journal editorial inquiries, or pre-publication questions).
+        <a href="mailto:matt.toronto97@gmail.com">matt.toronto97@gmail.com</a> (for private author correspondence or journal editorial inquiries).
       </li>
     </ul>
     <p class="muted">
-      When reporting a discrepancy, please include the cluster name, case ID (e.g., <code>case_04</code>), and any relevant script lines, commit hashes, or public data links.
+      When reporting a discrepancy, please include the cluster name, case ID (e.g., <code>case_04</code>), commit hash, and any relevant script lines or public data links.
     </p>
   </main>
 

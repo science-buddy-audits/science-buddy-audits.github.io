@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Science Buddy Audits — Independent Computational Reproducibility Audits</title>
+  <meta name="description" content="Independent, offline-reproducible computational audits of published scientific studies, with standardized verdicts, negative-control calibration, and open verification scripts.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Registry</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h1>Independent Computational Reproducibility Audits</h1>
+      <p class="lead">
+        Science Buddy Audits publishes deterministic, offline-reproducible audits of published biomedical and machine-learning studies. Every dossier is built exclusively from public manuscripts, public code, and SHA-256-verified public datasets so anyone can re-run the analysis locally and verify every number.
+      </p>
+      <p class="meta-note">
+        We test whether headline quantitative claims hold up under basic methodological hygiene and publish both failures and <a href="methodology.html#calibration">negative-control calibration studies</a>. Computational fragility is not an allegation of misconduct; see our <a href="methodology.html">Methodology</a> and <a href="corrections.html">Right of Reply</a> policy.
+      </p>
+    </section>
+
+    <section class="scorecard" aria-label="Summary counts">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-total">&mdash;</span>
+        <span class="stat-label">Studies Checked</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value stat-holds" id="stat-holds">&mdash;</span>
+        <span class="stat-label">Holds</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value stat-fragile" id="stat-fragile">&mdash;</span>
+        <span class="stat-label">Fragile</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value stat-invalidated" id="stat-invalidated">&mdash;</span>
+        <span class="stat-label">Invalidated</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value stat-abstained" id="stat-abstained">&mdash;</span>
+        <span class="stat-label">Abstained</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Audit Clusters</h2>
+      <p class="section-sub">Each cluster is published as a standalone GitHub repository with pinned dependencies, a deterministic data fetcher, and 3-layer audit briefs.</p>
+      <div id="clusters-list" class="cluster-grid">
+        <p class="muted">Loading clusters&hellip;</p>
+      </div>
+    </section>
+
+    <section class="section" id="registry">
+      <div class="section-header">
+        <div>
+          <h2>Study Registry</h2>
+          <p class="section-sub" id="registry-count">Loading studies&hellip;</p>
+        </div>
+      </div>
+
+      <div class="controls" role="search">
+        <label class="control">
+          <span>Search</span>
+          <input type="search" id="filter-search" placeholder="Author, title, journal, DOI, or finding&hellip;" autocomplete="off">
+        </label>
+        <label class="control">
+          <span>Cluster</span>
+          <select id="filter-cluster">
+            <option value="all">All clusters</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Verdict</span>
+          <select id="filter-verdict">
+            <option value="all">All verdicts</option>
+            <option value="holds">Holds</option>
+            <option value="fragile">Fragile</option>
+            <option value="invalidated">Invalidated</option>
+            <option value="abstained">Abstained</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="registry-table">
+          <thead>
+            <tr>
+              <th class="col-study">Study</th>
+              <th class="col-cluster">Cluster</th>
+              <th class="col-verdict">Verdict</th>
+              <th class="col-finding">Key Finding</th>
+              <th class="col-links">Dossier</th>
+            </tr>
+          </thead>
+          <tbody id="registry-body">
+            <tr>
+              <td colspan="5" class="muted">Loading registry&hellip;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <noscript>
+        <p class="notice">
+          JavaScript is disabled. You can browse the raw registry in <a href="data/registry.json">data/registry.json</a> or view all published cluster repositories directly on <a href="https://github.com/science-buddy-audits">GitHub</a>.
+        </p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; <span id="footer-updated">Public Registry</span></span>
+      <span>
+        <a href="methodology.html">Methodology</a> &middot;
+        <a href="corrections.html">Corrections &amp; Right of Reply</a> &middot;
+        <a href="data/registry.json">registry.json</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

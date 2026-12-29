@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify &amp; Corrections — Science Buddy Audits</title>
+  <meta name="description" content="How to reproduce any Science Buddy Audits dossier locally and how authors, editors, or readers can submit corrections or right-of-reply responses.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Registry</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="corrections.html" aria-current="page">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>Verify Locally &amp; Right of Reply</h1>
+    <p class="lead">
+      Every published audit is designed to be verified independently on a standard laptop. If you find an error in our code, interpretation, or data provenance&mdash;or if newly released public data resolves an abstention&mdash;we want to hear from you and update the record transparently.
+    </p>
+
+    <h2 id="verify">1. How to Reproduce Any Dossier Locally</h2>
+    <p>
+      Each cluster repository under <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">github.com/science-buddy-audits</a> is self-contained and uses <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a> for locked Python environments. To reproduce a case from scratch:
+    </p>
+    <pre><code># 1. Clone a cluster repository
+git clone https://github.com/science-buddy-audits/&lt;cluster-repo&gt;.git
+cd &lt;cluster-repo&gt;
+
+# 2. Install the exact locked environment
+uv sync --frozen
+
+# 3. Download public source datasets and verify SHA-256 checksums
+uv run python download_data.py
+
+# 4. Run a case's deterministic reproduction script
+uv run python &lt;case_dir&gt;/reproduce_audit.py</code></pre>
+    <p>
+      The script writes updated metrics that you can compare directly against the repository&rsquo;s committed <code>audit_metrics.json</code> (and, in clusters that include it, run <code>uv run python verify_publication.py --with-data</code> to check all artifacts end-to-end). Integer cohort and event counts must match exactly; floating-point metrics are checked within documented numerical tolerances across CPU/BLAS platforms.
+    </p>
+
+    <h2 id="corrections">2. Author Right of Reply &amp; Corrections Policy</h2>
+    <p>
+      Scientific auditing only works if the audits themselves are open to scrutiny. We welcome responses from study authors, journal editors, and independent researchers, including:
+    </p>
+    <ul>
+      <li><strong>Technical corrections:</strong> Bugs in our reproduction script, misread manuscript tables, or misapplied statistical tests.</li>
+      <li><strong>Alternative specifications:</strong> Additional sensitivity analyses or modeling choices that clarify or temper a finding.</li>
+      <li><strong>New public artifacts:</strong> Newly deposited datasets, code, or metadata that resolve a previously abstained case.</li>
+      <li><strong>Author statements:</strong> Substantive right-of-reply responses that we can link or append directly to the relevant dossier.</li>
+    </ul>
+    <p>
+      All verified revisions are tracked transparently in Git commit history and, where applicable, in each cluster&rsquo;s <code>REVISION_HISTORY.md</code>. We do not silently rewrite prior verdicts.
+    </p>
+
+    <h2 id="contact">3. How to Reach Us</h2>
+    <ul>
+      <li>
+        <strong>GitHub Issues (preferred for public technical discussion):</strong>
+        Open an issue in the relevant cluster repository under <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">science-buddy-audits</a>, or in the <a href="https://github.com/science-buddy-audits/science-buddy-audits.github.io/issues" target="_blank" rel="noopener">hub repository</a>.
+      </li>
+      <li>
+        <strong>Direct Email:</strong>
+        <a href="mailto:matt.toronto97@gmail.com">matt.toronto97@gmail.com</a> (useful for private author correspondence, journal editorial inquiries, or pre-publication questions).
+      </li>
+    </ul>
+    <p class="muted">
+      When reporting a discrepancy, please include the cluster name, case ID (e.g., <code>case_04</code>), and any relevant script lines, commit hashes, or public data links.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits</span>
+      <span>
+        <a href="index.html">Registry</a> &middot;
+        <a href="methodology.html">Methodology</a> &middot;
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

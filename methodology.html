@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology — Science Buddy Audits</title>
+  <meta name="description" content="How Science Buddy Audits selects studies, defines verdicts, calibrates specificity with negative controls, and structures independently reproducible dossiers.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Registry</a>
+        <a href="methodology.html" aria-current="page">Methodology</a>
+        <a href="corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>Methodology &amp; Verification Standard</h1>
+    <p class="lead">
+      Our goal is simple: test whether the headline quantitative claims of published scientific studies hold up when independently re-executed from their public data and code, and publish the results in a form anyone can verify offline.
+    </p>
+
+    <h2 id="scope">1. What We Audit (and What We Do Not Claim)</h2>
+    <p>
+      Each audit evaluates <strong>computational and statistical reproducibility</strong> using publicly available manuscripts, author code, and deposited datasets. Typical checks include:
+    </p>
+    <ul>
+      <li><strong>Data &amp; split hygiene:</strong> Detecting train/test data leakage, pre-cross-validation normalization or oversampling, or feature selection performed on held-out test outcomes.</li>
+      <li><strong>Confounding &amp; batch structure:</strong> Testing whether diagnostic or prognostic accuracy survives leave-one-center-out validation, batch removal, or adjustment for basic clinical covariates.</li>
+      <li><strong>Provenance &amp; arithmetic verification:</strong> Checking whether reported performance metrics, contingency tables, and statistical tests match the deposited prediction tables and analysis scripts.</li>
+      <li><strong>Null &amp; sensitivity controls:</strong> Measuring baseline optimism on synthetic or permuted controls and checking whether comparative claims hold under standard statistical tests.</li>
+    </ul>
+    <div class="callout">
+      <strong>Important boundary:</strong> An audit finding of <em>Fragile</em> or <em>Invalidated</em> identifies a verifiable computational or methodological issue in the publicly staged artifacts. It is <strong>not</strong> an allegation of fraud, fabrication, or scientific misconduct, and it does not evaluate wet-lab experiments or private controlled-access cohorts that are not publicly deposited.
+    </div>
+
+    <h2 id="verdicts">2. Verdict Categories</h2>
+    <p>
+      Every study on an audited slate receives one of four standardized classifications:
+    </p>
+    <dl class="verdict-list">
+      <dt><span class="badge badge-holds">Holds</span></dt>
+      <dd>
+        Primary empirical claims reproduce from the staged public artifacts, and material sensitivity checks preserve the headline directional conclusion within documented scope boundaries.
+      </dd>
+
+      <dt><span class="badge badge-fragile">Fragile</span></dt>
+      <dd>
+        Headline numbers often reproduce under the authors&rsquo; exact script or saved table, but the substantive clinical or comparative claim attenuates materially or loses statistical support under basic methodological hygiene (such as removing cross-cohort leakage, adjusting for key covariates, or applying paired comparative tests).
+      </dd>
+
+      <dt><span class="badge badge-invalidated">Invalidated</span></dt>
+      <dd>
+        A primary or co-equal headline validation claim is directly refuted by a verified methodological failure (for example, selecting model features directly on held-out test labels, or relying on batch/spike-in artifacts that collapse to chance under leak-free validation). When a study has two co-equal pillars with divergent outcomes, the dossier carries an explicit <em>Mixed Evidence</em> qualification and preserves all supporting findings alongside the failed pillar.
+      </dd>
+
+      <dt><span class="badge badge-abstained">Abstained</span></dt>
+      <dd>
+        No substantive verdict is issued because required primary data matrices, outcome labels, or unambiguous comparator bindings are missing or inaccessible in the public record. Every abstention is logged publicly with the exact reason and the minimum public evidence required to reopen evaluation.
+      </dd>
+    </dl>
+
+    <h2 id="calibration">3. Calibration &amp; Negative Controls</h2>
+    <p>
+      An audit process that only reports failures cannot tell a reader whether it is finding real defects or over-flagging healthy science. To measure specificity and guard against false positives, we organize work into declared clusters that include:
+    </p>
+    <ul>
+      <li><strong>Negative-control calibration batches:</strong> Preregistered slates of high-rigor, expected-robust studies evaluated under the exact same rules without relaxing thresholds.</li>
+      <li><strong>Prospective sweeps of unretracted literature:</strong> Slates locked by explicit search queries and citation cutoffs before execution, with every pre-flight exclusion logged transparently.</li>
+      <li><strong>Full-slate reporting:</strong> Every candidate on a preregistered slate is accounted for in the cluster scorecard, including studies that hold up and cases where we abstain.</li>
+    </ul>
+
+    <h2 id="standard">4. The 3-Layer Dossier Standard</h2>
+    <p>
+      Each completed audit is published in its cluster repository with a uniform, self-contained layout:
+    </p>
+    <ul>
+      <li><strong>Layer 1 &mdash; Plain-English Summary:</strong> Written for clinicians, editors, and journalists (~200&ndash;250 words) with key figures and bottom-line takeaways.</li>
+      <li><strong>Layer 2 &mdash; Methodological Findings:</strong> Structured summary of primary claims, sensitivity challenges, and retained counterevidence.</li>
+      <li><strong>Layer 3 &mdash; Technical Evidence &amp; Code:</strong> Exact numeric comparisons, deterministic <code>reproduce_audit.py</code>, expected <code>audit_metrics.json</code>, interactive notebooks, and 300-DPI figures.</li>
+      <li><strong>Verified data provenance:</strong> Raw third-party datasets are never redistributed in Git. Instead, each cluster ships a <code>download_data.py</code> script and <code>data_manifest.json</code> with upstream URLs and SHA-256 checksums, plus a locked Python environment (<code>pyproject.toml</code> + <code>uv.lock</code>).</li>
+    </ul>
+
+    <h2 id="transparency">5. What Is Public vs. Private</h2>
+    <p>
+      Every piece of evidence supporting a published verdict&mdash;the verification code, pinned environment, data checksums, intermediate metrics, figures, and written brief&mdash;is public and independently executable. Our internal discovery tooling, automation infrastructure, and workflow orchestration remain private.
+    </p>
+    <p>
+      By design, readers never need to trust our internal discovery process: every published claim stands or falls strictly on the standalone reproduction script you can inspect and run yourself.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits</span>
+      <span>
+        <a href="index.html">Registry</a> &middot;
+        <a href="corrections.html">Corrections &amp; Right of Reply</a> &middot;
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

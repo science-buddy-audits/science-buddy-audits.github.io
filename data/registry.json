@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "organization": "science-buddy-audits",
   "site_url": "https://science-buddy-audits.github.io",
-  "generated_at_utc": "2026-12-29T02:42:42Z",
+  "generated_at_utc": "2026-12-29T03:53:57Z",
   "summary": {
     "cluster_count": 3,
     "total_studies": 32,
@@ -49,11 +49,24 @@
       "cluster_id": "negative_controls_v1",
       "repo_name": "calibration-negative-controls",
       "repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
-      "source_commit": "f2d0f356803be98425fb9f1492b90cd5c46ad179",
+      "source_commit": "0534fa83331c3e090b177952473a3846b5a4d62e",
       "title": "Negative-Control Calibration Audits (Expected-Robust Studies)",
       "short_label": "Negative Controls",
       "subtitle": "Calibration batch of 10 expected-robust, open-access, open-code/open-data biomedical and statistical studies evaluated under the standardized audit protocol to document calibration outcomes.",
-      "doc_links": [],
+      "doc_links": [
+        {
+          "label": "Methodology",
+          "url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/METHODOLOGY.md"
+        },
+        {
+          "label": "Registration",
+          "url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/PREREGISTRATION.md"
+        },
+        {
+          "label": "Revisions",
+          "url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/REVISION_HISTORY.md"
+        }
+      ],
       "study_count": 10,
       "verdict_counts": {
         "holds": 5,
@@ -70,7 +83,20 @@
       "title": "Poore et al. (2020) TCGA Microbiome Reproducibility Audits",
       "short_label": "Poore et al. (2020)",
       "subtitle": "Independent computational reproducibility audits of the retracted Poore et al. (2020) Nature seed dataset, nine downstream studies reusing its TCGA microbiome matrices, and two non-TCGA control studies.",
-      "doc_links": [],
+      "doc_links": [
+        {
+          "label": "Methodology",
+          "url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/METHODOLOGY.md"
+        },
+        {
+          "label": "Registration",
+          "url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/PREREGISTRATION.md"
+        },
+        {
+          "label": "Revisions",
+          "url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/REVISION_HISTORY.md"
+        }
+      ],
       "study_count": 12,
       "verdict_counts": {
         "holds": 0,
@@ -370,7 +396,7 @@
       "doi": "10.1038/s41467-022-28034-z",
       "verdict_category": "holds",
       "verdict_qualifier": "",
-      "key_finding": "Across 38 datasets, methods differed markedly. Filtering increased agreement across more than 12 tools from 17.3% to 38.6%. For filtered edgeR, the mean percentage of significant features under permutation was 10.35%.",
+      "key_finding": "Core thesis holds across 38 datasets (9,405 samples; limma 40.5% vs. ANCOM-II 0.83%; >12-tool overlap 17.3%→38.6%; ALDEx2 1.353x consistency), with C4 qualified as Fragile: Fig. 4 measures mean % ASVs significant rather than formal complete-null empirical FDR (filtered ANCOM-II 0.0292% vs. 25.125%, 201/800 runs; ALDEx2 0.0040% vs. 0.750%, 6/800; edgeR 10.35% vs. 98.625%, 789/800)",
       "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_07",
       "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/case_07_audit_brief.pdf"
     },
@@ -406,7 +432,7 @@
       "doi": "10.1186/s13059-022-02648-4",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Balanced TCGA shuffles yielded zero mean Wilcoxon false positives. The analysis identified 401 donor pairs and four code or specification flags, including a NOISeq option discrepancy. Results depended on the simulated null.",
+      "key_finding": "Wilcoxon controls FDR under balanced TCGA shuffles (0.0 FP) and exchangeable NB nulls (0.0% family FDR), but 1 confirmed TCGA NOISeq -s=l discrepancy, 100% unmodeled donor pairing (401 pairs), unstaged GSE91061/GTEx, and 73.1%–100.0% equal-mean estimand sensitivity make broad comparative conclusions fragile",
       "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_09",
       "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/case_09_audit_brief.pdf"
     },

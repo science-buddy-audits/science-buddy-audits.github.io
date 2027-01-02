@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abel, Kirkup et al., npj Precision Oncology (2024) (case_26) — Science Buddy Audits</title>
-  <meta name="description" content="Downstream reanalysis of 1,704 cancer slides reproduces all headline estimates, yet hospital-site stratification eliminates the uncalibrated breast-cancer fibroblast survival link (restored only by an internal lymphocyte-size ratio), while prostate genome-doubling prediction is d">
-  <meta property="og:title" content="Abel, Kirkup et al., npj Precision Oncology (2024) (case_26) — Science Buddy Audits">
-  <meta property="og:description" content="Downstream reanalysis of 1,704 cancer slides reproduces all headline estimates, yet hospital-site stratification eliminates the uncalibrated breast-cancer fibroblast survival link (restored only by an internal lymphocyte-size ratio), while prostate genome-doubling prediction is d">
+  <title>Abel et al., npj Precision Oncology (2024) (case_26) — Science Buddy Audits</title>
+  <meta name="description" content="Downstream reanalysis of 1,704 TCGA slides closely reproduces the principal published estimates and confirms strong BRCA WGD/PAM50 morphometry, while showing sensitivity of continuous BRCA fibroblast survival to tissue-source-site stratification (median-split PFS remains signific">
+  <meta property="og:title" content="Abel et al., npj Precision Oncology (2024) (case_26) — Science Buddy Audits">
+  <meta property="og:description" content="Downstream reanalysis of 1,704 TCGA slides closely reproduces the principal published estimates and confirms strong BRCA WGD/PAM50 morphometry, while showing sensitivity of continuous BRCA fibroblast survival to tissue-source-site stratification (median-split PFS remains signific">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_26/index.html">
   <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/figures/fig1_brca_survival_batch_calibration.png">
@@ -32,11 +32,16 @@
       <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">case_26</span>
+      
+        <span class="muted" style="margin-left: 0.5rem; font-size: 0.85em;" title="Published peer-reviewed studies audited to calibrate the verification pipeline; inclusion in this collection is not an allegation of error.">(Calibration collection &mdash; inclusion does not imply error)</span>
+      
     </nav>
 
     <header class="case-header">
       <div class="case-badges">
         <span class="badge badge-fragile">Fragile</span>
+        
+          <span class="case-qualifier">Verdict: Fragile (Sensitivity-Dependent)</span>
         
         
         
@@ -45,7 +50,7 @@
       <h1 class="case-title">AI powered quantification of nuclear morphology in cancers enables prediction of genome instability and prognosis</h1>
 
       <div class="case-meta">
-        <span class="case-citation">Abel, Kirkup et al., npj Precision Oncology (2024)</span>
+        <span class="case-citation">Abel et al., npj Precision Oncology (2024)</span>
         
           <span aria-hidden="true">&middot;</span>
           <a href="https://doi.org/10.1038/s41698-024-00623-9" target="_blank" rel="noopener">doi:10.1038/s41698-024-00623-9 &#8599;</a>
@@ -62,43 +67,46 @@
           <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/case_26_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
         
         
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/analysis.ipynb" target="_blank" rel="noopener">Executed Analysis Notebook &#8599;</a>
+        
+        
           <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_26" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
         
         <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_26 Audit Dossier in Negative Controls. https://science-buddy-audits.github.io/cases/negative_controls_v1/case_26/index.html. Auditing DOI: 10.1038/s41698-024-00623-9.">Copy Citation</button>
-        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_26%5D%20Feedback%20/%20Right%20of%20Reply%20%28Abel%2C%20Kirkup%20et%20al.%2C%20npj%20Precision%20Oncology%20%282024%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_26%5D%20Feedback%20/%20Right%20of%20Reply%20%28Abel%20et%20al.%2C%20npj%20Precision%20Oncology%20%282024%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
       </div>
     </header>
 
     
       <section class="case-summary-panel" aria-label="Audit summary">
         
-          <p class="case-verdict-subtitle">Published numbers replicate on the public feature tables, but key survival and classification claims shift sharply under hospital-site and stain controls.</p>
+          <p class="case-verdict-subtitle">Fragile — selected downstream associations are sensitive to analytical choices and cohort composition.</p>
         
 
         
           <div class="kpi-grid">
             
               <div class="kpi-card kpi-warn">
-                <div class="kpi-label">Hospital-site check</div>
-                <div class="kpi-value">1.81 to 1.09</div>
+                <div class="kpi-label">Site sensitivity</div>
+                <div class="kpi-value">HR 1.25 → 1.09</div>
                 
-                  <div class="kpi-sub">Accounting for which hospital prepared each breast-cancer slide reduced the published survival risk link to no clear difference.</div>
+                  <div class="kpi-sub">Continuous BRCA PFS weakened under TSS stratification; median-split PFS stayed significant (HR 1.49, p=0.031).</div>
                 
               </div>
             
               <div class="kpi-card kpi-good">
-                <div class="kpi-label">Size-ratio fix</div>
-                <div class="kpi-value">1.27 restored</div>
+                <div class="kpi-label">Exploratory size ratio</div>
+                <div class="kpi-value">HR 1.27</div>
                 
-                  <div class="kpi-sub">Comparing support-cell size against immune cells on the same slide recovered a clear survival link within hospitals.</div>
+                  <div class="kpi-sub">The fibroblast-to-lymphocyte nuclear area ratio retained a PFS association within tissue-source sites.</div>
                 
               </div>
             
               <div class="kpi-card kpi-warn">
-                <div class="kpi-label">Prostate doubling</div>
-                <div class="kpi-value">71% stain, 56% shape</div>
+                <div class="kpi-label">PRAD WGD features</div>
+                <div class="kpi-value">AUROC 0.683 vs 0.567</div>
                 
-                  <div class="kpi-sub">Predicting doubled DNA in prostate cancer relied mostly on slide color and staining rather than cell shape.</div>
+                  <div class="kpi-sub">Separate PRAD WGD models (29 WGD+): color/intensity (0.683) vs size/shape (0.567); BRCA held at 0.782.</div>
                 
               </div>
             
@@ -108,7 +116,8 @@
         
           <div class="exec-summary-box">
             <h2>What did we find?</h2>
-            <div class="brief-prose"><p>All headline numbers reported in this digital-pathology study replicated closely on the publicly released cell-measurement tables across 1,704 patients with breast, lung, or prostate cancer. However, several central claims proved sensitive to hospital-to-hospital slide differences, extreme-value outliers, and staining color—leaving the overall evidence fragile, even though genuine biological signals remain in breast cancer once slide-scale differences are controlled.</p></div>
+            <div class="brief-prose"><p>We closely reproduced the principal downstream results examined using the authors&#x27; publicly released feature tables and code across 1,704 TCGA patients with breast (BRCA), lung (LUAD), or prostate (PRAD) cancer. Several findings remained robust under additional sensitivity analyses—including breast-cancer whole-genome doubling (WGD) under site-grouped validation, breast-cancer PAM50 subtype discrimination, residual pan-cancer genomic-instability associations, and the TSS-stratified median-split breast-cancer progression-free survival (PFS) association (HR 1.49, p = 0.031)—while other downstream claims warrant qualification under tissue-source-site, dispersion-feature, and feature-family sensitivity checks.</p>
+<p><em>Audit scope:</em> This audit evaluated the publicly released downstream slide-level feature matrices and clinical metadata; it did not independently re-run raw whole-slide image processing, nucleus segmentation training, proprietary upstream model weights, external segmentation test sets, or bulk RNA-seq gene-set enrichment analyses.</p></div>
           </div>
         
       </section>
@@ -124,7 +133,7 @@
         
         
           <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
-            Verified Metrics (159)
+            Verified Metrics (172)
           </button>
         
         <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
@@ -143,15 +152,15 @@
                 Layer 0: Plain English
               </button>
             
-              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the balanced implications for clinicians, editors, and domain researchers.">
                 Layer 1: Executive
               </button>
             
-              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, feature ablations, and hospital-site tests.">
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the replications, site-stratification checks, and matched feature ablations.">
                 Layer 2: Methods
               </button>
             
-              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the claim crosswalk, specification tables, and offline reproduction commands.">
                 Layer 3: Technical
               </button>
             
@@ -165,12 +174,12 @@
 
               
                 <div class="brief-prose"><h4>What the study is trying to do</h4>
-<p>When a patient has a biopsy or tumor removed, pathologists stain a thin slice of tissue pink and purple and examine it under a microscope. The center of each cell—called the <strong>nucleus</strong>—holds the cell&#x27;s DNA. For decades, doctors have known that larger, more irregular cell nuclei often signal more aggressive cancers, but measuring tens of thousands of nuclei by eye is impossible.</p>
-<p>This study built an artificial-intelligence system to automatically outline and measure the nuclei of three cell types on routine microscope slides: <strong>cancer cells</strong>, <strong>support cells</strong> (called fibroblasts), and <strong>immune cells</strong> (called lymphocytes). The authors asked whether these automated measurements could tell cancer types apart, detect major DNA damage inside tumors, identify breast-cancer subtypes, and predict how long breast-cancer patients live without their cancer returning.</p>
+<p>When a patient has a biopsy or tumor removed, pathologists stain a thin slice of tissue pink and purple and examine it under a microscope. The center of each cell—called the <strong>nucleus</strong>—holds the cell&#x27;s DNA. Pathologists have long observed that larger, more irregular nuclei often accompany more aggressive cancers, but measuring tens of thousands of nuclei by eye on every slide is impractical.</p>
+<p>Abel et al. developed an artificial-intelligence pipeline to automatically outline and measure the nuclei of three cell types on routine microscope slides: <strong>cancer cells</strong>, <strong>support cells</strong> (fibroblasts), and <strong>immune cells</strong> (lymphocytes). They released their slide-level measurement tables and analysis code to test whether these measurements can tell cancer types apart, track chromosome damage and genome doubling inside tumors, identify breast-cancer subtypes, and relate to patient survival in breast cancer.</p>
 <h4>What was measured and how</h4>
-<p>The authors released the final slide-level measurement tables for <strong>1,704 cancer patients</strong> from a large public cancer archive across three tumor types:</p>
-<ul><li><strong>886 breast cancer patients</strong> (of whom 869 had complete stage, age, and follow-up records for survival analysis; 161 had disease progression and 119 died during follow-up),</li><li><strong>426 lung cancer patients</strong>, and</li><li><strong>392 prostate cancer patients</strong>.</li></ul>
-<p>For every patient&#x27;s microscope slide, the system summarized <strong>30 features per cell type</strong>: 14 measurements of physical <strong>shape and size</strong> (such as average area, spread in area, roundness, and smoothness) and 16 measurements of <strong>color and staining intensity</strong> (how dark or brightly stained the pink-and-purple tissue appeared). Because the company&#x27;s underlying image-recognition software was kept private, our audit tested everything from these released measurement tables onward—the exact data used for all statistical claims in the paper.</p>
+<p>The publicly released tables cover <strong>1,704 cancer patients</strong> from The Cancer Genome Atlas (TCGA) across three tumor types:</p>
+<ul><li><strong>886 breast cancer patients</strong> (869 with complete stage, age, and follow-up records for survival analysis; 161 had disease progression or recurrence and 119 died during follow-up),</li><li><strong>426 lung adenocarcinoma patients</strong>, and</li><li><strong>392 prostate adenocarcinoma patients</strong>.</li></ul>
+<p>For each slide, the authors summarized <strong>30 features per cell type</strong>: 14 <strong>size and shape features</strong> (average and spread of nuclear area, roundness, elongation, perimeter, and contour smoothness) and 16 <strong>color and staining-intensity features</strong> (average and spread of darkness and pink/purple hue). Because the underlying image-segmentation software is proprietary and bulk gene-expression tables were not included in the feature release, our audit tested the released measurement tables directly—checking both the authors&#x27; original downstream calculations and additional sensitivity analyses.</p>
 <h4>Key concepts and numbers, explained</h4>
 <p>A few everyday ideas make the findings easy to follow:</p></div>
               
@@ -194,47 +203,47 @@
                           
                             <td><strong>Cell nucleus &amp; support cells</strong></td>
                           
-                            <td>The nucleus is the DNA-containing center of a cell. Fibroblasts are structural support cells surrounding a tumor; lymphocytes are immune cells that normally have a fairly steady, compact size.</td>
+                            <td>The nucleus is the DNA-containing center of a cell. Fibroblasts are structural support cells surrounding a tumor; lymphocytes are immune cells whose nuclei are normally small and compact.</td>
                           
                         </tr>
                       
                         <tr>
                           
-                            <td><strong>Hospital-site differences</strong></td>
+                            <td><strong>Tissue-source site (TSS)</strong></td>
                           
-                            <td>Slides collected at different hospitals are sliced, stained, and scanned on slightly different machines. Those lab differences can make every nucleus on a slide look slightly larger, darker, or more irregular—even when the underlying cancer is no different.</td>
-                          
-                        </tr>
-                      
-                        <tr>
-                          
-                            <td><strong>Internal ruler (size ratio)</strong></td>
-                          
-                            <td>Because immune cells on the same slide experience the exact same lab processing as support cells, dividing support-cell size by immune-cell size on the same slide cancels out slide-wide stretching or shrinking.</td>
+                            <td>A code identifying which contributing hospital or center submitted a TCGA slide. Differences across sites can reflect patient case mix, clinical care, or slide preparation and scanning.</td>
                           
                         </tr>
                       
                         <tr>
                           
-                            <td><strong>Survival risk ratio</strong></td>
+                            <td><strong>Exploratory size ratio</strong></td>
                           
-                            <td>Compares how quickly cancer returns or patients die in one group versus another. A value of 1.0 means no difference; 1.8 means roughly 80% higher risk over time.</td>
-                          
-                        </tr>
-                      
-                        <tr>
-                          
-                            <td><strong>Ranking score (0% to 100%)</strong></td>
-                          
-                            <td>How often a computer model scores a true positive case above a negative case. 50% is no better than flipping a coin; 100% is perfect separation.</td>
+                            <td>Dividing fibroblast nuclear area by lymphocyte nuclear area on the same slide. This exploratory measure may reduce shared slide-scale variation, though lymphocyte size can also vary biologically.</td>
                           
                         </tr>
                       
                         <tr>
                           
-                            <td><strong>DNA damage &amp; genome doubling</strong></td>
+                            <td><strong>Hazard ratio (HR)</strong></td>
                           
-                            <td>Some tumors accumulate severe chromosome errors or copy their entire set of chromosomes twice (whole-genome doubling), which is often linked to aggressive disease.</td>
+                            <td>Compares the instantaneous rate of disease progression or death between groups under a survival model. An HR of 1.0 means no difference; an HR of 1.81 means an 81% higher relative event rate at a given time (not an 81% higher total probability).</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>AUROC (0.50 to 1.00)</strong></td>
+                          
+                            <td>A ranking discrimination score measuring how often a model ranks a positive case above a negative case. 0.50 is chance (coin flip); 1.00 is perfect ranking. It is not the same as percent accuracy.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Whole-genome doubling (WGD)</strong></td>
+                          
+                            <td>An event in which a tumor cell duplicates its entire chromosome complement (resulting in a doubled genome), often associated with chromosomal instability and aggressive disease.</td>
                           
                         </tr>
                       
@@ -249,8 +258,8 @@
 
               
                 <div class="brief-prose"><h4>What our audit found</h4>
-<p>We independently rebuilt every statistical and machine-learning test from the released measurement tables and uncovered a nuanced split between <strong>what genuinely held up</strong> and <strong>what depended on lab or measurement artifacts</strong>:</p>
-<ol><li><strong>All published headline numbers reproduced closely.</strong> Using the authors&#x27; original setup, breast-cancer patients with larger support-cell nuclei had an <strong>81% higher risk</strong> of cancer returning and a <strong>77% higher risk</strong> of death—matching the paper&#x27;s published figures almost identically. Predictions of breast-cancer DNA doubling (<strong>79%</strong> ranking score) and aggressive basal-like breast cancer (<strong>85%</strong> ranking score) also matched the paper.</li><li><strong>The published breast-cancer survival measure was heavily affected by which hospital made the slide—but a simple same-slide calibration rescued a real signal.</strong> Support-cell size moved closely in lockstep with immune-cell size on the same slide, and more than a quarter of its variation came simply from which hospital contributed the slide. Once we compared patients only within the same hospital, the paper&#x27;s uncalibrated continuous support-cell size measure dropped to <strong>no clear survival difference</strong> (risk ratio <strong>1.09</strong>), and almost all of the 30 support-cell features lost statistical support. However, when we divided support-cell size by immune-cell size on the same slide (using immune cells as an internal ruler), a clear within-hospital survival link came back (<strong>27% higher risk</strong> per step, concentrated in the aggressive basal-like subtype).</li><li><strong>Telling cancer types apart relied heavily on hospital separation and extreme-value outliers.</strong> None of the hospitals overlapped between the breast, lung, and prostate cohorts, making it impossible to separate true tissue biology from hospital scanning habits. When we removed spread-based outlier features from immune-cell shapes, accuracy separating breast from prostate immune cells dropped sharply from <strong>97% down to 71%</strong>.</li><li><strong>Prostate DNA-doubling prediction was driven by slide color, not cell shape.</strong> In prostate cancer (where only 29 of 366 patients had doubled DNA), pure cell-shape features scored only <strong>56%</strong>—barely above a coin flip—whereas slide staining and color alone scored <strong>71%</strong> (and even staining on immune cells scored <strong>63%</strong>). By contrast, breast-cancer DNA doubling genuinely relied on cell shape (<strong>78%</strong> from shape alone).</li><li><strong>Lung-cancer DNA damage links disappeared after adjusting for average cell size.</strong> Across all three cancers pooled together, variation in cancer-cell size remained modestly linked to DNA damage even after strict controls. Inside lung cancer alone (400 patients), however, that spread measure added nothing once average cancer-cell size was already accounted for.</li></ol></div>
+<p>We independently re-ran the downstream statistical and machine-learning analyses on the authors&#x27; released tables and ran targeted sensitivity checks. Overall, the picture is balanced: <strong>several core results held up well</strong>, while <strong>selected downstream associations were sensitive to how site differences, feature families, and covariates were handled</strong>:</p>
+<ol><li><strong>The principal downstream estimates reproduced closely, and several breast-cancer findings were notably robust.</strong> Using the authors&#x27; setup, breast-cancer patients above the median fibroblast nuclear area had a progression-free survival hazard ratio of <strong>1.81</strong> and an overall survival hazard ratio of <strong>1.77</strong>, closely matching the published Figure 7 estimates. Breast-cancer whole-genome doubling models achieved strong ranking discrimination (<strong>AUROC 0.786</strong> overall, <strong>0.790</strong> when tested across held-out contributing sites, and <strong>0.782</strong> using size and shape features alone), and breast-cancer molecular subtype prediction reached <strong>AUROC 0.840</strong> for Basal-like tumors.</li><li><strong>Breast-cancer fibroblast survival was sensitive to tissue-source-site stratification, with an important split between models.</strong> About <strong>27%</strong> of variation in fibroblast nuclear area was associated with tissue-source-site membership, and fibroblast nuclear area tracked closely with lymphocyte nuclear area on the same slide. When patients were compared strictly within the same contributing site (33 sites total), the continuous per-unit fibroblast area measure attenuated from <strong>HR 1.25 to 1.09</strong> (no longer statistically significant, p = 0.326). By contrast, the authors&#x27; published binary median-split progression-free survival association attenuated more modestly from <strong>HR 1.81 to 1.49</strong> and <strong>remained statistically significant (p = 0.031)</strong>, while overall survival became non-significant. An exploratory <strong>fibroblast-to-lymphocyte nuclear area ratio</strong> also retained a within-site association (<strong>HR 1.27</strong>, p = 0.0029), as did a jointly adjusted model (<strong>HR 1.47</strong>, p = 0.0051).</li><li><strong>Separating breast from prostate immune cells depended substantially on spread (dispersion) features and non-overlapping sites.</strong> None of the contributing sites overlapped across the breast, lung, and prostate cohorts, so cancer type and site membership cannot be fully separated in these datasets. On resolution-matched slides (1,272 patients), removing a single spread feature (<code>STD_SOLIDITY</code>) nudged lymphocyte ranking discrimination from <strong>0.973 to 0.941</strong>, whereas removing all 7 spread features reduced it to <strong>0.713</strong>.</li><li><strong>In prostate cancer, color and intensity features carried most of the available whole-genome doubling signal.</strong> The authors defined nuclear morphology broadly to include color and staining intensity alongside size and shape, and noted that prostate cancer had few WGD-positive cases (<strong>29 of 366</strong> patients). In separately trained models, prostate WGD discrimination reached <strong>AUROC 0.683</strong> with color/intensity features versus <strong>0.567</strong> with size/shape features alone—leaving open whether biological chromatin appearance, technical staining variation, or both drive this small-sample result.</li><li><strong>Pooled genomic-instability links held after strict adjustment, whereas lung-cancer variability attenuated.</strong> Across all three cancers pooled (1,536 patients), the link between cancer nuclear area spread and chromosome instability weakened after adjusting for cancer type, site, and average nuclear area, but remained clearly detectable (<strong>partial r = 0.154</strong> for aneuploidy, <strong>0.237</strong> for HRD). Within lung cancer alone (400 patients), however, no statistically significant residual association was detected once average cancer nuclear area was accounted for.</li></ol></div>
               
 
               
@@ -258,8 +267,8 @@
                   
                     <div class="callout-title">What should I take away?</div>
                   
-                  <div class="brief-prose"><p>This study&#x27;s calculations are reproducible and point to real biology in breast cancer—especially for predicting whole-genome doubling, breast-cancer subtypes, and a calibrated support-cell-to-immune-cell size ratio linked to survival. At the same time, several headline claims break down once hospital-site differences, outlier features, and slide-staining shortcuts are tested.</p>
-<p>Our verdict is <strong>Fragile</strong>. The raw numbers replicate, but clinical or diagnostic use would require hospital-site calibration and validation on independent cohorts rather than uncalibrated raw slide measurements.</p></div>
+                  <div class="brief-prose"><p>Abel et al. released clean, reproducible downstream tables and code, and several breast-cancer findings—especially WGD morphometry under site-grouped validation, PAM50 subtype prediction, and the within-site median-split PFS and exploratory size-ratio associations—hold up constructively.</p>
+<p>Our verdict is <strong>Fragile</strong> because selected downstream associations (continuous uncalibrated fibroblast survival, inter-cancer lymphocyte separation, small-sample prostate WGD morphometry, and LUAD area-spread instability) are sensitive to site stratification, feature-family choices, and mean-area adjustment. As the authors themselves note in their Discussion, broader independent validation cohorts will be important before clinical deployment.</p></div>
                 </div>
               
             </article>
@@ -268,7 +277,7 @@
               <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
 
               
-                <div class="brief-prose"><p>This audit independently evaluates <em>Abel, Kirkup et al.</em> (<em>npj Precision Oncology</em>, 2024, PMC11187064), which quantifies cell-type-specific nuclear morphology across TCGA breast (BRCA, N = 886), lung adenocarcinoma (LUAD, N = 426), and prostate adenocarcinoma (PRAD, N = 392) cohorts. <em>Scope disclosure:</em> upstream proprietary PathAI whole-slide segmentation weights and the bulk RNA-seq dataset used for breast-cancer gene-set enrichment are not publicly released; this audit evaluates the complete downstream extracted nuclear-feature tables and clinical metadata (N = 1,704 patients) used for all classification, genomic-instability, and survival claims.</p></div>
+                <div class="brief-prose"><p>This audit independently evaluates <em>Abel et al.</em> (<em>npj Precision Oncology</em>, 2024, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11187064/" target="_blank">PMC11187064</a>), which quantifies cell-type-specific nuclear features across TCGA breast (BRCA, N = 886), lung adenocarcinoma (LUAD, N = 426), and prostate adenocarcinoma (PRAD, N = 392) cohorts. <strong>Scope disclosure:</strong> this audit evaluates the publicly released downstream feature matrices and clinical metadata (N = 1,704 patients) in <code>Path-AI/nuclear-features</code>; it did not independently reproduce raw whole-slide image processing, nucleus detection/segmentation training, proprietary upstream model weights, external segmentation test datasets, or bulk RNA-seq gene-set enrichment analyses.</p></div>
               
 
               
@@ -279,13 +288,13 @@
                 
                   <figure class="brief-figure">
                     
-                      <div class="brief-figure-title">Figure 1 · Breast Cancer Fibroblast Nuclear Area Survival Under Hospital-Site Control and Lymphocyte Calibration</div>
+                      <div class="brief-figure-title">Figure 1 · Breast Cancer Fibroblast Nuclear Area Survival Under Tissue-Source-Site Stratification and Exploratory Ratio Adjustment</div>
                     
-                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/figures/fig1_brca_survival_batch_calibration.png" data-zoom-title="Figure 1 · Breast Cancer Fibroblast Nuclear Area Survival Under Hospital-Site Control and Lymphocyte Calibration" data-zoom-caption="Multivariable Cox proportional hazards ratios (with 95% confidence intervals) in TCGA breast cancer (N = 869 patients; 161 progression-free survival [PFS] events, 119 overall survival [OS] events). Circles show exact replications of the published unstratified models; red squares show attenuation to non-significance when stratified by TCGA Tissue Source Site (TSS); green diamonds show recovery of a significant TSS-stratified association after calibrating fibroblast area against internal slide lymphocyte nuclear area or adjusting jointly for lymphocyte area, PAM50 subtype, resolution, and stain PCs." aria-label="Enlarge figure: Figure 1 · Breast Cancer Fibroblast Nuclear Area Survival Under Hospital-Site Control and Lymphocyte Calibration">
-                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/figures/fig1_brca_survival_batch_calibration.png" alt="Figure 1 · Breast Cancer Fibroblast Nuclear Area Survival Under Hospital-Site Control and Lymphocyte Calibration" loading="lazy">
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/figures/fig1_brca_survival_batch_calibration.png" data-zoom-title="Figure 1 · Breast Cancer Fibroblast Nuclear Area Survival Under Tissue-Source-Site Stratification and Exploratory Ratio Adjustment" data-zoom-caption="Multivariable Cox proportional hazards ratios (with 95% confidence intervals) in TCGA breast cancer (N = 869 patients across 33 tissue-source sites; 161 progression-free survival [PFS] events across 20 sites, 119 overall survival [OS] events across 18 sites). Top two rows (above divider) report binary median-split HRs (above vs. below median fibroblast nuclear area); bottom four rows report continuous HRs per 1 robust-z unit (IQR-scaled). Binary and continuous HRs are on different scales and should only be compared within scale. Under TSS stratification, median-split PFS remains nominally significant (HR 1.49, p = 0.031) while continuous PFS (HR 1.09, p = 0.326) and both OS models are non-significant; both an exploratory fibroblast-to-lymphocyte nuclear area ratio and a jointly adjusted multivariable model retain significant TSS-stratified associations." aria-label="Enlarge figure: Figure 1 · Breast Cancer Fibroblast Nuclear Area Survival Under Tissue-Source-Site Stratification and Exploratory Ratio Adjustment">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/figures/fig1_brca_survival_batch_calibration.png" alt="Figure 1 · Breast Cancer Fibroblast Nuclear Area Survival Under Tissue-Source-Site Stratification and Exploratory Ratio Adjustment" loading="lazy">
                     </button>
                     
-                      <figcaption>Multivariable Cox proportional hazards ratios (with 95% confidence intervals) in TCGA breast cancer (N = 869 patients; 161 progression-free survival [PFS] events, 119 overall survival [OS] events). Circles show exact replications of the published unstratified models; red squares show attenuation to non-significance when stratified by TCGA Tissue Source Site (TSS); green diamonds show recovery of a significant TSS-stratified association after calibrating fibroblast area against internal slide lymphocyte nuclear area or adjusting jointly for lymphocyte area, PAM50 subtype, resolution, and stain PCs.</figcaption>
+                      <figcaption>Multivariable Cox proportional hazards ratios (with 95% confidence intervals) in TCGA breast cancer (N = 869 patients across 33 tissue-source sites; 161 progression-free survival [PFS] events across 20 sites, 119 overall survival [OS] events across 18 sites). Top two rows (above divider) report binary median-split HRs (above vs. below median fibroblast nuclear area); bottom four rows report continuous HRs per 1 robust-z unit (IQR-scaled). Binary and continuous HRs are on different scales and should only be compared within scale. Under TSS stratification, median-split PFS remains nominally significant (HR 1.49, p = 0.031) while continuous PFS (HR 1.09, p = 0.326) and both OS models are non-significant; both an exploratory fibroblast-to-lymphocyte nuclear area ratio and a jointly adjusted multivariable model retain significant TSS-stratified associations.</figcaption>
                     
                   </figure>
                 
@@ -293,15 +302,15 @@
 
               
                 <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
-<p>Routine H&amp;E pathology slides contain rich morphologic information about tumor cells and the surrounding tumor microenvironment, but manual morphometry does not scale. Abel, Kirkup et al. extracted 30 interpretable nuclear human-interpretable features (nuHIFs: 14 morphometric shape/size features and 16 color/staining features) per cell type (cancer, fibroblast, lymphocyte) and asked whether these features distinguish cancer types, correlate with chromosomal instability (aneuploidy and homologous recombination deficiency [HRD]), predict whole-genome doubling (WGD) and breast-cancer PAM50 subtypes, and prognosticate breast-cancer survival.</p>
-<h4>2. What held up</h4>
-<ul><li><strong>Exact downstream survival and classification replication:</strong> Re-running the authors&#x27; age- and ordinal-stage-adjusted Cox models on median-split mean fibroblast nuclear area in BRCA (N = 869; 161 PFS events, 119 OS events) reproduces the published Figure 7 estimates closely: PFS HR = 1.81 (95% CI 1.32–2.48, p = 0.00024 vs. reported 1.81, p = 0.0002) and OS HR = 1.77 (95% CI 1.23–2.56, p = 0.0023 vs. reported 1.77, p = 0.002). Continuous robust z-scored fibroblast area likewise yields PFS HR = 1.25 (p = 0.0026) and OS HR = 1.26 (p = 0.0051) (see Figure 1).</li><li><strong>Robust breast-cancer WGD and PAM50 signals:</strong> In BRCA (N = 770; 335 WGD+), 5-fold cross-validated Random Forest WGD prediction achieves AUROC = 0.792 overall, remains virtually unchanged under hospital-site-grouped cross-validation (AUROC = 0.790), and relies on genuine morphometry (pure shape/size AUROC = 0.778 vs. stain-only AUROC = 0.577). BRCA PAM50 subtype classification reproduces at AUROC = 0.847 for Basal-like and 0.793 for Luminal A (N = 789).</li><li><strong>Pan-cancer adjusted instability and calibrated BRCA survival:</strong> Pooled pan-cancer correlations between cancer nuclear area standard deviation (STD) and genomic instability reproduce at Spearman r = 0.462 (aneuploidy) and r = 0.420 (HRD, N = 1,536), and remain statistically significant—though attenuated—after joint adjustment for cancer type, hospital site, mean cancer nuclear area, and lymphocyte nuclear area (partial r = 0.154 and r = 0.237). Crucially, normalizing BRCA fibroblast nuclear area by internal slide lymphocyte nuclear area recovers a statistically significant within-hospital survival association (TSS-stratified PFS HR = 1.27, p = 0.0029; OS HR = 1.27, p = 0.012; concentrated in Basal-like BRCA, PFS HR = 1.65, p = 0.0068).</li></ul>
-<h4>3. What weakens the headline claims</h4>
-<ul><li><strong>Hospital-site (TSS) confounding of uncalibrated BRCA fibroblast survival:</strong> Mean fibroblast nuclear area correlates strongly with slide-level lymphocyte nuclear area (r = 0.707) and varies substantially across TCGA tissue-source sites (TSS ANOVA R² = 0.270), while ordinal tumor stage violates proportional hazards (p = 0.0013). Stratifying the Cox model by TSS attenuates the continuous uncalibrated fibroblast area biomarker to non-significance for both PFS (HR = 1.09, p = 0.326) and OS (HR = 1.09, p = 0.376), and reduces Benjamini–Hochberg FDR &lt; 0.05 survivors across all 30 fibroblast features from 10/30 to 1/30 (PFS) and 5/30 to 2/30 (OS) (see Figure 1).</li><li><strong>Zero cross-cohort site overlap and outlier-driven inter-cancer separation:</strong> BRCA, LUAD, and PRAD share zero TCGA tissue-source sites, so cross-cohort classification cannot disentangle tissue biology from institutional batch effects. Moreover, BRCA vs. PRAD lymphocyte classification drops from AUROC = 0.971 to 0.715 (-0.256) when STD tail features—specifically a PRAD-elevated <code>STD_SOLIDITY</code> outlier tail—are removed.</li><li><strong>Stain-driven PRAD WGD and null LUAD STD instability:</strong> In PRAD (N = 366; only 29 WGD+ cases), WGD prediction under 5×5 repeated CV drops to AUROC = 0.556 with pure morphometry, whereas stain/color features alone reach 0.708 (and lymphocyte stain features reach 0.630). In LUAD (N = 400), controlling for mean cancer nuclear area eliminates the STD area correlation with both aneuploidy (partial r = 0.031, p = 0.542) and HRD (partial r = 0.079, p = 0.113).</li><li><strong>Minor cohort hygiene discrepancies:</strong> Four patients from Table 1 segmentation training/validation patches also appear in the deployment cohorts, and the Results text cites BRCA N = 892 whereas Methods, Table 3, and the released feature table contain N = 886.</li></ul>
+<p>Abel et al. extracted 30 human-interpretable nuclear features (nuHIFs)—explicitly defined by the authors to encompass both 14 size/shape descriptors (<code>Morph14</code>) and 16 color/intensity/texture descriptors (<code>Stain16</code>)—per cell class (cancer, fibroblast, lymphocyte) across TCGA WSIs, and tested their utility for inter-cancer classification, genomic-instability correlation (aneuploidy and HRD), whole-genome doubling (WGD) and BRCA PAM50 prediction, and BRCA survival prognosis.</p>
+<h4>2. What held up (replications and surviving associations)</h4>
+<ul><li><strong>Close downstream replication and open code/data release:</strong> Re-running the authors&#x27; age- and ordinal-stage-adjusted Cox models on median-split mean fibroblast nuclear area in BRCA (N = 869; 161 PFS events, 119 OS events) closely reproduces Figure 7: PFS HR = 1.811 (95% CI 1.319–2.484, p = 0.00024 vs. published 1.81, p = 0.0002) and OS HR = 1.773 (95% CI 1.227–2.562, p = 0.0023 vs. published 1.77, p = 0.002). Continuous robust-z fibroblast area yields PFS HR = 1.250 (p = 0.0026) and OS HR = 1.258 (p = 0.0051) (see Figure 1).</li><li><strong>Retained median-split PFS and multivariable survival associations under TSS stratification:</strong> Stratifying by TCGA Tissue Source Site (33 sites; 20 with PFS events, 18 with OS events) attenuates the binary median-split PFS HR from 1.811 to <strong>1.487</strong> (95% CI 1.037–2.133), which <strong>remains nominally statistically significant (p = 0.0311)</strong>. Furthermore, both an exploratory fibroblast-to-lymphocyte nuclear area ratio (TSS-stratified PFS HR = 1.270, p = 0.0029; OS HR = 1.273, p = 0.0116) and a jointly adjusted multivariable model controlling for TSS strata, lymphocyte area, MPP, stain PCs, and PAM50 subtype (PFS HR = 1.472, p = 0.0051; OS HR = 1.675, p = 0.0025) retain statistically significant associations.</li><li><strong>Strong, site-robust BRCA WGD and PAM50 discrimination:</strong> In BRCA (N = 770; 335 WGD+), 5-fold CV Random Forest WGD prediction achieves AUROC = <strong>0.786</strong> overall (<code>All30</code>), remains stable under TSS-grouped CV (<strong>0.790</strong>), and is retained by size/shape features alone (<code>Morph14</code> = <strong>0.782</strong> vs. <code>Stain16</code> = <strong>0.577</strong>). BRCA PAM50 subtype classification reproduces at AUROC = <strong>0.840</strong> for Basal-like and <strong>0.793</strong> for Luminal A (N = 789; 6-feature lymphocyte shape subset alone reaches <strong>0.777</strong> for Basal-like).</li><li><strong>Significant residual pan-cancer genomic-instability associations:</strong> Pooled pan-cancer correlations between cancer nuclear area STD and genomic instability reproduce at Spearman r = <strong>0.462</strong> (aneuploidy) and <strong>0.420</strong> (HRD, N = 1,536), and remain statistically significant after adjusting for cancer type, TSS, mean cancer nuclear area, and mean lymphocyte nuclear area (partial r = <strong>0.154</strong>, p = 3.69e-09; HRD partial r = <strong>0.237</strong>, p = 5.34e-20; effective-rank df = 1,446).</li></ul>
+<h4>3. What warrants qualification under sensitivity analyses</h4>
+<ul><li><strong>Sensitivity of continuous BRCA fibroblast survival to TSS stratification:</strong> Mean fibroblast nuclear area correlates strongly with slide-level lymphocyte nuclear area (r = 0.707), and approximately 27% of its variance is associated with TSS membership (ANOVA R² = 0.270), while ordinal stage violates proportional hazards in the unstratified model (p = 0.0013). Under TSS stratification, continuous robust-z fibroblast area attenuates from HR = 1.250 to <strong>1.091</strong> (PFS p = 0.326) and from 1.258 to <strong>1.095</strong> (OS p = 0.376), median-split OS attenuates from 1.773 to <strong>1.326</strong> (p = 0.194), and Benjamini–Hochberg FDR &lt; 0.05 survivors across all 30 fibroblast features drop from 10/30 to 1/30 (PFS) and 5/30 to 2/30 (OS) (see Figure 1). Loss of significance within strata can reflect both site-associated variation (case mix, clinical management, or preparation) and reduced within-stratum information.</li><li><strong>Non-overlapping sites and dispersion-feature dependence in inter-cancer classification:</strong> BRCA, LUAD, and PRAD share zero TCGA TSS codes, so cancer type and contributing site cannot be independently distinguished in these cohorts—a pre-analytic batch-effect caveat the authors themselves flag in their Discussion. On identical MPP-matched slides (N = 1,272), BRCA vs. PRAD lymphocyte AUROC is <strong>0.973</strong> (<code>Morph14</code>), drops modestly to <strong>0.941</strong> (-0.032) when removing <code>STD_SOLIDITY</code> alone, and drops to <strong>0.713</strong> (-0.260) when removing all 7 dispersion (<code>STD</code>) features (<code>MEAN7</code>).</li><li><strong>Feature-family dependence in small-sample PRAD WGD:</strong> The authors reported that PRAD WGD prediction relied on a mix of color and shape features and noted expected variability given the small number of WGD-positive prostate cases (29 of 366 patients, 7.9%). Our separately trained feature-family models further show AUROC = <strong>0.644</strong> (<code>All30</code>), <strong>0.683</strong> (<code>Stain16</code> color/intensity), <strong>0.567</strong> (<code>Morph14</code> size/shape), and <strong>0.604</strong> (lymphocyte <code>Stain16</code>; paired patient-level OOF difference <code>Stain16 - Morph14</code> = +0.144, 95% CI +0.019 to +0.280). Whether this reflects biological chromatin staining, technical staining variation, or both remains unresolved.</li><li><strong>Attenuation of LUAD area-STD instability after mean-area adjustment:</strong> Within LUAD (N = 400, df = 397), adjusting for mean cancer nuclear area attenuates cancer nuclear area STD correlations to non-significance for both aneuploidy (partial r = <strong>0.031</strong>, p = 0.542) and HRD (partial r = <strong>0.079</strong>, p = 0.113), though mean nuclear area itself may carry relevant biological signal.</li><li><strong>Minor cohort accounting notes:</strong> Results prose cites BRCA N = 892 whereas Methods, Table 3, and the released feature workbook contain N = 886; 4 patients represented in Table 1 segmentation training/validation patches also appear in the deployment tables (2 BRCA, 1 LUAD, 1 PRAD), which documents identifier overlap without establishing downstream outcome leakage.</li></ul>
 <h4>4. Clinical and editorial implications</h4>
-<p>For pathology AI developers and clinical editors, this audit highlights a practical, fixable lesson: absolute raw nuclear-area features on multi-center H&amp;E slides absorb substantial site-level scale and staining variation. While breast-cancer WGD morphometry and an internally calibrated fibroblast-to-lymphocyte nuclear size ratio appear biologically meaningful, uncalibrated raw fibroblast area and stain-confounded prostate WGD models should not be deployed without site-stratified external validation.</p>
+<p>For pathology AI researchers and editors, Abel et al. demonstrate that interpretable nuclear features capture reproducible morphometric structure in breast cancer—most convincingly for WGD and PAM50 subtypes—while highlighting why site-stratified evaluation and feature-family sensitivity checks are essential when interpreting multi-center TCGA cohorts. Exploratory relative-size features (such as the fibroblast-to-lymphocyte nuclear area ratio) and jointly adjusted models offer promising hypotheses, but require prospective external validation.</p>
 <h4>5. What evidence would resolve uncertainty</h4>
-<p>External multi-institutional validation cohorts with standardized slide calibration (testing the internal fibroblast-to-lymphocyte nuclear area ratio prospectively across BRCA subtypes), stain-normalized or pure-morphometry WGD evaluation in larger PRAD cohorts, and release of the BRCA RNA-seq GSEA tables would resolve the remaining uncertainties.</p></div>
+<p>As the authors already note in their Discussion regarding academically curated cohorts, external multi-institutional validation cohorts—specifically testing site-stratified survival (both absolute and exploratory ratio-normalized fibroblast nuclear area), larger PRAD WGD cohorts evaluating stain-normalized size/shape versus chromatin intensity features, and public release of the BRCA RNA-seq GSEA tables—would resolve the remaining uncertainties.</p></div>
               
 
               
@@ -309,7 +318,7 @@
                   
                     <div class="callout-title">Why the Verdict Is 'Fragile'</div>
                   
-                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> (<code>reproduced_fragile</code>) because the published calculations replicate accurately on the released feature tables and genuine BRCA morphometric signals persist, yet the published uncalibrated BRCA fibroblast survival biomarker fails hospital-site stratification, inter-cancer lymphocyte separation is inflated by STD solidity outliers with zero shared sites, LUAD STD instability vanishes after mean-area adjustment, and PRAD WGD discrimination relies on staining rather than shape.</p></div>
+                  <div class="brief-prose"><p>We retain the calibration classification <strong>Fragile</strong> (<code>reproduced_fragile</code>) because, while the principal downstream estimates reproduce closely and BRCA WGD/PAM50 plus TSS-stratified median-split PFS hold, several headline downstream associations—continuous BRCA fibroblast survival, inter-cancer lymphocyte discrimination, LUAD area-STD instability, and small-sample PRAD WGD morphometry—are sensitive to site stratification, dispersion-feature ablation, and covariate adjustment.</p></div>
                 </div>
               
             </article>
@@ -318,7 +327,7 @@
               <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
 
               
-                <div class="brief-prose"><p>All computed metrics below are reproduced deterministically offline by <code>reproduce_audit.py</code> (<code>audit_metrics.json</code>) directly from the public <code>Path-AI/nuclear-features</code> feature and metadata workbooks (see Figure 2).</p></div>
+                <div class="brief-prose"><p>All computed metrics below are reproduced deterministically offline by <code>reproduce_audit.py</code> (<code>audit_metrics.json</code>) directly from the public <code>Path-AI/nuclear-features</code> feature and metadata workbooks (see Figure 2). Claim IDs follow the canonical crosswalk in Table 3.1 (<code>C1</code>–<code>C5</code>).</p></div>
               
 
               
@@ -344,55 +353,55 @@
                       
                         <tr>
                           
-                            <td><strong>C5 · BRCA Fibroblast Area Survival</strong></td>
+                            <td><strong>C1 · BRCA Fibroblast Area Survival</strong> (<code>c5_*</code>)</td>
                           
-                            <td>BRCA N = 869 (161 PFS, 119 OS events)</td>
+                            <td>BRCA N = 869 across 33 TSS (161 PFS / 119 OS events)</td>
                           
-                            <td>Median split PFS HR = <strong>1.81</strong> (p = 0.00024); OS HR = <strong>1.77</strong> (p = 0.0023); Cont. z PFS HR = <strong>1.25</strong> (p = 0.0026)</td>
+                            <td>Median split: PFS HR = <strong>1.811</strong> (p = 0.00024), OS HR = <strong>1.773</strong> (p = 0.0023); Cont. z: PFS <strong>1.250</strong> (p = 0.0026), OS <strong>1.258</strong> (p = 0.0051)</td>
                           
-                            <td>TSS-stratified cont. z: PFS HR = <strong>1.09</strong> (p = 0.326), OS HR = <strong>1.09</strong> (p = 0.376); 30-feature FDR &lt; 0.05 drops 10→1 (PFS), 5→2 (OS). <strong>Calibrated fib/lymph ratio (TSS-strat):</strong> PFS HR = <strong>1.27</strong> (p = 0.0029), OS HR = <strong>1.27</strong> (p = 0.012)</td>
+                            <td>TSS-strat. median split: PFS HR = <strong>1.487</strong> (p = 0.0311), OS <strong>1.326</strong> (p = 0.194). TSS-strat. cont. z: PFS <strong>1.091</strong> (p = 0.326), OS <strong>1.095</strong> (p = 0.376). Exploratory fib/lymph ratio: PFS <strong>1.270</strong> (p = 0.0029). Jointly adj.: PFS <strong>1.472</strong> (p = 0.0051)</td>
                           
-                            <td>Fragile (rescuable via ratio)</td>
-                          
-                        </tr>
-                      
-                        <tr>
-                          
-                            <td><strong>C1 · Inter-Cancer Classification</strong></td>
-                          
-                            <td>MPP-matched 40× BRCA vs. PRAD (N = 1,272); full N = 1,278</td>
-                          
-                            <td>Lymphocyte Morph14 5-fold CV AUROC = <strong>0.971</strong> (Fibroblast = <strong>1.000</strong>; univariate <code>STD_SOLIDITY</code> = <strong>0.863</strong>)</td>
-                          
-                            <td>Zero shared TSS across cohorts (<code>0</code>); removing STD tail features (<code>MEAN7</code>) drops BRCA–PRAD lymphocyte AUROC <strong>0.971 → 0.715</strong> (-0.256)</td>
-                          
-                            <td>Fragile (tail &amp; site artifacts)</td>
+                            <td>Sensitive to TSS &amp; parameterization</td>
                           
                         </tr>
                       
                         <tr>
                           
-                            <td><strong>C2 · Cancer Area STD vs. Instability</strong></td>
+                            <td><strong>C2 · Inter-Cancer Classification</strong> (<code>c1_*</code>)</td>
                           
-                            <td>Pan-cancer N = 1,536; LUAD N = 400; BRCA N = 769</td>
+                            <td>MPP-matched 40× BRCA vs. PRAD (N = 1,272; identical folds)</td>
+                          
+                            <td>Lymphocyte <code>Morph14</code> 5-fold CV AUROC = <strong>0.973</strong> (Fibroblast = <strong>1.000</strong>; univariate <code>STD_SOLIDITY</code> = <strong>0.863</strong>)</td>
+                          
+                            <td>0 shared TSS across cohorts; matched <code>Morph14</code> ex. <code>STD_SOLIDITY</code> = <strong>0.941</strong> (-0.032); matched <code>MEAN7</code> = <strong>0.713</strong> (-0.260); unrestricted <code>MEAN7</code> (N = 1,278) = <strong>0.711</strong></td>
+                          
+                            <td>Sensitive to dispersion &amp; site separation</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C3 · Cancer Area STD vs. Instability</strong> (<code>c2_*</code>)</td>
+                          
+                            <td>Pan-cancer N = 1,536 (df = 1,446); LUAD N = 400 (df = 397)</td>
                           
                             <td>Pan-cancer pooled Spearman: Aneuploidy r = <strong>0.462</strong> (p = 6.2e-82), HRD r = <strong>0.420</strong> (p = 1.2e-66)</td>
                           
-                            <td>Full adj. (cancer + TSS + mean area + lymph): pan-cancer r = <strong>0.154</strong> / <strong>0.237</strong> (p &lt; 1e-8). <strong>LUAD mean-area adj.:</strong> Aneuploidy r = <strong>0.031</strong> (p = 0.542), HRD r = <strong>0.079</strong> (p = 0.113)</td>
+                            <td>Full adj. (cancer + TSS + mean area + lymph): pan-cancer r = <strong>0.154</strong> (p = 3.7e-09) / <strong>0.237</strong> (p = 5.3e-20). LUAD mean-area adj.: Aneuploidy r = <strong>0.031</strong> (p = 0.542), HRD r = <strong>0.079</strong> (p = 0.113)</td>
                           
-                            <td>Mixed (pan-cancer holds; LUAD null)</td>
+                            <td>Mixed (pan-cancer holds; LUAD attenuated)</td>
                           
                         </tr>
                       
                         <tr>
                           
-                            <td><strong>C3a · BRCA WGD Prediction</strong></td>
+                            <td><strong>C4 · BRCA WGD &amp; PAM50 Subtypes</strong> (<code>c3_*</code>, <code>c4_*</code>)</td>
                           
-                            <td>BRCA N = 770 (335 WGD+, 43.5%)</td>
+                            <td>BRCA WGD N = 770 (335 WGD+); PAM50 N = 789</td>
                           
-                            <td>5-fold CV RF <code>All30</code> AUROC = <strong>0.792</strong></td>
+                            <td>WGD <code>All30</code> 5-fold CV AUROC = <strong>0.786</strong>; PAM50 Basal = <strong>0.840</strong>, LumA = <strong>0.793</strong></td>
                           
-                            <td>TSS-grouped CV = <strong>0.790</strong>; pure <code>Morph14</code> = <strong>0.778</strong>; <code>Stain16</code> = <strong>0.577</strong></td>
+                            <td>WGD TSS-grouped CV = <strong>0.790</strong>; pure <code>Morph14</code> = <strong>0.782</strong>; <code>Stain16</code> = <strong>0.577</strong>; Basal 6-feature lymph shape = <strong>0.777</strong></td>
                           
                             <td>Robust</td>
                           
@@ -400,29 +409,15 @@
                       
                         <tr>
                           
-                            <td><strong>C3b · PRAD WGD Prediction</strong></td>
+                            <td><strong>C5 · PRAD WGD Feature Families</strong> (<code>c3_prad_*</code>)</td>
                           
                             <td>PRAD N = 366 (29 WGD+, 7.9%)</td>
                           
-                            <td>5×5 repeated CV RF <code>All30</code> AUROC = <strong>0.655</strong></td>
+                            <td>5×5 repeated CV RF <code>All30</code> AUROC = <strong>0.644</strong></td>
                           
-                            <td>Pure <code>Morph14</code> = <strong>0.556</strong>; cancer <code>Stain16</code> = <strong>0.708</strong>; lymphocyte <code>Stain16</code> = <strong>0.630</strong></td>
+                            <td>Separate models: cancer <code>Stain16</code> = <strong>0.683</strong>, <code>Morph14</code> = <strong>0.567</strong>, lymphocyte <code>Stain16</code> = <strong>0.604</strong> (paired OOF diff +0.144, 95% CI +0.019 to +0.280)</td>
                           
-                            <td>Fragile (stain-driven)</td>
-                          
-                        </tr>
-                      
-                        <tr>
-                          
-                            <td><strong>C4 · BRCA PAM50 Subtypes</strong></td>
-                          
-                            <td>BRCA N = 789 (text sum = 874)</td>
-                          
-                            <td>All 3 cell types 5-fold CV RF: Basal AUROC = <strong>0.847</strong>, LumA = <strong>0.793</strong></td>
-                          
-                            <td>6-feature lymphocyte shape subset alone achieves Basal AUROC = <strong>0.775</strong></td>
-                          
-                            <td>Robust</td>
+                            <td>Sensitive to feature family (small WGD+ N)</td>
                           
                         </tr>
                       
@@ -437,33 +432,33 @@
                 
                   <figure class="brief-figure">
                     
-                      <div class="brief-figure-title">Figure 2 · Feature-Tail, Stain, and Mean-Area Sensitivity Ablations Across Cancer Cohorts</div>
+                      <div class="brief-figure-title">Figure 2 · Matched-Sample Feature-Family Ablations and Genomic Instability Partial Correlations</div>
                     
-                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/figures/fig2_ablations_and_confounding.png" data-zoom-title="Figure 2 · Feature-Tail, Stain, and Mean-Area Sensitivity Ablations Across Cancer Cohorts" data-zoom-caption="Panel A: Cross-validated AUROC (0 to 1 scale; dashed line = 0.50 chance; hatched bars = ablated sensitivity tests; dotted bar = stain-only features) comparing inter-cancer BRCA vs. PRAD lymphocyte classification with vs. without STD tail features (N = 1,272 MPP-matched / N = 1,278 full), BRCA WGD (N = 770, 335 WGD+), and PRAD WGD (N = 366, 29 WGD+, 5x5 repeated CV). Panel B: Spearman and partial Spearman correlations between cancer nuclear area STD and genomic instability scores (aneuploidy solid, HRD hatched), showing attenuation to non-significance (ns, p >= 0.05) in LUAD once mean cancer nuclear area is controlled." aria-label="Enlarge figure: Figure 2 · Feature-Tail, Stain, and Mean-Area Sensitivity Ablations Across Cancer Cohorts">
-                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/figures/fig2_ablations_and_confounding.png" alt="Figure 2 · Feature-Tail, Stain, and Mean-Area Sensitivity Ablations Across Cancer Cohorts" loading="lazy">
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/figures/fig2_ablations_and_confounding.png" data-zoom-title="Figure 2 · Matched-Sample Feature-Family Ablations and Genomic Instability Partial Correlations" data-zoom-caption="Panel A: Cross-validated AUROC (0 to 1 scale; dashed line = 0.50 chance; hatched bars = sensitivity ablations; dotted bar = color/intensity features). Inter-cancer BRCA vs. PRAD lymphocyte ablations evaluate identical MPP-matched slides (0.245–0.255 MPP, N = 1,272) and identical 5-fold CV splits: Morph14 (0.973), Morph14 excluding STD_SOLIDITY alone (0.941), and MEAN7 excluding all 7 dispersion features (0.713). BRCA WGD (N = 770, 335 WGD+) remains strong with pure size/shape features (0.782 vs. All30 0.786), whereas separately trained PRAD WGD models (N = 366, 29 WGD+, 5x5 repeated CV) achieve 0.683 with Stain16 color/intensity features versus 0.567 with Morph14 size/shape features. Panel B: Pooled Spearman and covariate-adjusted partial Spearman correlations (effective-rank df t-test) between cancer nuclear area STD and aneuploidy (solid) or HRD (hatched); ns denotes p >= 0.05." aria-label="Enlarge figure: Figure 2 · Matched-Sample Feature-Family Ablations and Genomic Instability Partial Correlations">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/figures/fig2_ablations_and_confounding.png" alt="Figure 2 · Matched-Sample Feature-Family Ablations and Genomic Instability Partial Correlations" loading="lazy">
                     </button>
                     
-                      <figcaption>Panel A: Cross-validated AUROC (0 to 1 scale; dashed line = 0.50 chance; hatched bars = ablated sensitivity tests; dotted bar = stain-only features) comparing inter-cancer BRCA vs. PRAD lymphocyte classification with vs. without STD tail features (N = 1,272 MPP-matched / N = 1,278 full), BRCA WGD (N = 770, 335 WGD+), and PRAD WGD (N = 366, 29 WGD+, 5x5 repeated CV). Panel B: Spearman and partial Spearman correlations between cancer nuclear area STD and genomic instability scores (aneuploidy solid, HRD hatched), showing attenuation to non-significance (ns, p >= 0.05) in LUAD once mean cancer nuclear area is controlled.</figcaption>
+                      <figcaption>Panel A: Cross-validated AUROC (0 to 1 scale; dashed line = 0.50 chance; hatched bars = sensitivity ablations; dotted bar = color/intensity features). Inter-cancer BRCA vs. PRAD lymphocyte ablations evaluate identical MPP-matched slides (0.245–0.255 MPP, N = 1,272) and identical 5-fold CV splits: Morph14 (0.973), Morph14 excluding STD_SOLIDITY alone (0.941), and MEAN7 excluding all 7 dispersion features (0.713). BRCA WGD (N = 770, 335 WGD+) remains strong with pure size/shape features (0.782 vs. All30 0.786), whereas separately trained PRAD WGD models (N = 366, 29 WGD+, 5x5 repeated CV) achieve 0.683 with Stain16 color/intensity features versus 0.567 with Morph14 size/shape features. Panel B: Pooled Spearman and covariate-adjusted partial Spearman correlations (effective-rank df t-test) between cancer nuclear area STD and aneuploidy (solid) or HRD (hatched); ns denotes p >= 0.05.</figcaption>
                     
                   </figure>
                 
               
 
               
-                <div class="brief-prose"><h4>1. BRCA Fibroblast Survival: Hospital-Site Batch Confounding vs. Internal Calibration</h4>
-<p><strong>Question:</strong> Does larger mean fibroblast nuclear area independently predict worse breast-cancer survival, or is the published association driven by slide-level scale differences across TCGA contributing hospitals?</p>
-<p><strong>What we tested and found:</strong> First, we reproduced the authors&#x27; exact Cox proportional hazards models adjusted for age and ordinal AJCC stage (N = 869 complete cases; 161 PFS, 119 OS events), recovering median-split PFS HR = 1.811 (95% CI 1.319–2.484, p = 0.000236) and OS HR = 1.773 (95% CI 1.227–2.562, p = 0.00229), as well as continuous robust z-scored PFS HR = 1.250 (p = 0.00258) and OS HR = 1.258 (p = 0.00506). Next, we checked for slide-level scale confounding: mean fibroblast nuclear area correlates strongly with mean lymphocyte nuclear area on the same slide (Pearson r = 0.707) and shows substantial institutional clustering across TCGA Tissue Source Sites (TSS ANOVA R² = 0.270). Additionally, ordinal stage violates the proportional hazards assumption in the unstratified model (rank-time test p = 0.00131).</p>
-<p>When we stratified the Cox baseline hazard by TSS so patients are compared only within the same contributing institution, the continuous uncalibrated fibroblast area biomarker attenuated to non-significance for both PFS (HR = 1.091, 95% CI 0.917–1.297, p = 0.326) and OS (HR = 1.095, 95% CI 0.896–1.339, p = 0.376). Across all 30 fibroblast features, Benjamini–Hochberg FDR &lt; 0.05 survivors dropped from 10/30 to 1/30 for PFS and from 5/30 to 2/30 for OS.</p>
-<p><strong>Internal lymphocyte-ruler calibration (recalibrated proxy test):</strong> Because lymphocytes on the same slide undergo identical fixation, sectioning, and scanning, dividing mean fibroblast area by mean lymphocyte area cancels shared slide-level scale shifts. Under TSS stratification, this calibrated ratio restored statistically significant prognostic associations for both PFS (HR = 1.270, 95% CI 1.085–1.486, p = 0.00287; TSS-clustered SE p = 0.000178) and OS (HR = 1.273, 95% CI 1.056–1.536, p = 0.0116; TSS-clustered SE p = 7.90e-05). Jointly adjusting uncalibrated fibroblast area for TSS strata, lymphocyte area, slide resolution (MPP), stain PCs 1–3, and PAM50 subtype similarly yielded PFS HR = 1.472 (p = 0.00509) and OS HR = 1.675 (p = 0.00248). Subtype-stratified models show this calibrated signal is concentrated in Basal-like BRCA (PFS HR = 1.65, p = 0.0068; OS HR = 1.73, p = 0.0347) and near null in Luminal A (PFS HR = 1.08, p = 0.601).</p>
-<h4>2. Inter-Cancer Classification: Zero Shared Sites and <code>STD_SOLIDITY</code> Tail Artifacts</h4>
-<p><strong>Question:</strong> Does near-perfect separation of breast, lung, and prostate lymphocytes and fibroblasts reflect true tissue-of-origin biology or institutional and tail-feature artifacts?</p>
-<p><strong>What we tested and found:</strong> Across all 1,704 patients, there are <strong>zero shared TCGA Tissue Source Sites</strong> between BRCA, LUAD, and PRAD, meaning cross-cohort classification cannot separate institutional scanning protocols from biology. Even when restricted to MPP-matched 40× slides (N = 1,272), 14 pure morphology features (<code>Morph14</code>) achieved BRCA vs. PRAD AUROC = 0.971 in lymphocytes and 1.000 in fibroblasts, with univariate <code>STD_SOLIDITY</code> alone reaching 0.863. Inspecting the underlying distributions revealed that median lymphocyte solidity is virtually identical across all three cohorts (BRCA 0.9673, LUAD 0.9671, PRAD 0.9667), whereas <code>STD_SOLIDITY</code> is selectively elevated in PRAD (0.0233 vs. 0.0186 and 0.0183)—consistent with a PRAD-specific low-solidity outlier tail. Removing STD features (<code>MEAN7</code>) dropped BRCA–PRAD lymphocyte AUROC by -0.256 (0.971 → 0.715, N = 1,278) and BRCA–LUAD cancer AUROC from 0.737 to 0.604, while BRCA–LUAD fibroblast separation remained high (0.942) (see Figure 2A).</p>
-<h4>3. Genomic Instability (Aneuploidy &amp; HRD) and Mean-Area Adjustment</h4>
-<p><strong>Question:</strong> Does cancer nuclear area variability (<code>STD</code>) carry independent information about genomic instability beyond average nuclear size (<code>MEAN</code>), cancer type, and hospital site?</p>
-<p><strong>What we tested and found:</strong> Pooled pan-cancer Spearman correlations reproduced at r = 0.462 (aneuploidy, p = 6.21e-82) and r = 0.420 (HRD, p = 1.19e-66, N = 1,536). Jointly adjusting via partial Spearman correlation for cancer type, TSS, mean cancer nuclear area, and mean lymphocyte nuclear area attenuated the associations substantially, though both remained statistically significant (aneuploidy partial r = 0.154, p = 1.24e-09; HRD partial r = 0.237, p = 4.05e-21). Within LUAD alone (N = 400), however, controlling solely for mean cancer nuclear area reduced cancer-area STD correlations to non-significance for both aneuploidy (partial r = 0.031, p = 0.542) and HRD (partial r = 0.079, p = 0.113) (see Figure 2B). In BRCA (N = 769), adjusting for PAM50 subtype attenuated HRD partial r to 0.150 (p = 3.09e-05).</p>
-<h4>4. Whole-Genome Doubling (WGD) Stain Ablation and BRCA PAM50 Subtypes</h4>
-<p><strong>Question:</strong> Do WGD classifiers learn true nuclear enlargement/pleomorphism or exploit slide staining shortcuts?</p>
-<p><strong>What we tested and found:</strong> We contrasted <code>All30</code>, pure morphometry (<code>Morph14</code>), and pure stain/color (<code>Stain16</code>) Random Forest models. In BRCA (N = 770; 335 WGD+ [43.5%]), WGD prediction is genuinely morphometric and site-robust: <code>All30</code> = 0.792, TSS-grouped CV = 0.790, <code>Morph14</code> = 0.778, vs. <code>Stain16</code> = 0.577. In PRAD (N = 366; only 29 WGD+ [7.9%]), however, 5×5 repeated CV yielded <code>All30</code> = 0.655, pure <code>Morph14</code> = 0.556, cancer <code>Stain16</code> = 0.708, and even non-tumor lymphocyte <code>Stain16</code> = 0.630—demonstrating that PRAD WGD discrimination is primarily stain-driven (see Figure 2A). Finally, BRCA PAM50 subtype classification (N = 789) reproduced cleanly at AUROC = 0.847 (Basal-like) and 0.793 (Luminal A).</p></div>
+                <div class="brief-prose"><h4>1. BRCA Fibroblast Survival (C1): TSS Stratification, Parameterization, and Exploratory Adjustment</h4>
+<p><strong>Question:</strong> How sensitive is the published breast-cancer fibroblast nuclear area survival association to tissue-source-site (TSS) stratification, continuous versus binary parameterization, and slide-level covariate adjustment?</p>
+<p><strong>What we tested and found:</strong> First, we reproduced the authors&#x27; age- and ordinal-stage-adjusted Cox models (N = 869 complete cases across 33 contributing sites; 161 PFS events across 20 sites, 119 OS events across 18 sites), obtaining median-split PFS HR = <strong>1.811</strong> (95% CI 1.319–2.484, p = 0.000236) and OS HR = <strong>1.773</strong> (95% CI 1.227–2.562, p = 0.00229), alongside continuous robust-z PFS HR = <strong>1.250</strong> (p = 0.00258) and OS HR = <strong>1.258</strong> (p = 0.00506). Mean fibroblast nuclear area correlates strongly with mean lymphocyte nuclear area on the same slide (Pearson r = <strong>0.707</strong>), approximately <strong>27.0%</strong> of its variance is associated with TSS membership (ANOVA R² = 0.270), and ordinal stage violates proportional hazards in the unstratified model (rank-time test p = 0.00131).</p>
+<p>Stratifying the Cox baseline hazard by TSS compares patients strictly within the same contributing institution (which also reduces effective risk-set information when strata have few events). Crucially, the two parameterizations behave differently under TSS stratification: <strong>median-split PFS attenuates from 1.811 to 1.487 (95% CI 1.037–2.133) but remains nominally significant (p = 0.0311)</strong>, whereas <strong>median-split OS attenuates from 1.773 to 1.326 (p = 0.194)</strong>, and <strong>continuous robust-z fibroblast area attenuates from 1.250 to 1.091 (PFS p = 0.326) and from 1.258 to 1.095 (OS p = 0.376)</strong>. Across all 30 fibroblast features, Benjamini–Hochberg FDR &lt; 0.05 survivors drop from 10/30 to 1/30 (PFS) and from 5/30 to 2/30 (OS).</p>
+<p><strong>Exploratory ratio and jointly adjusted models:</strong> As an exploratory extension, dividing fibroblast nuclear area by same-slide lymphocyte nuclear area may reduce shared multiplicative scale variation (though lymphocyte nuclear area can also vary biologically with immune composition and activation, and cell-type-dependent segmentation effects may remain). Under TSS stratification, this unvalidated exploratory ratio retained associations with PFS (HR = <strong>1.270</strong>, 95% CI 1.085–1.486, p = 0.00287; TSS-clustered SE p = 0.000178) and OS (HR = <strong>1.273</strong>, 95% CI 1.056–1.536, p = 0.0116; clustered SE p = 7.90e-05). Importantly, the ratio is not the only specification that retains an association: jointly adjusting uncalibrated fibroblast area for TSS strata, lymphocyte area, slide resolution (MPP), stain PCs 1–3, and PAM50 subtype likewise retained PFS HR = <strong>1.472</strong> (p = 0.00509) and OS HR = <strong>1.675</strong> (p = 0.00248). In exploratory subtype-stratified models without a formal interaction test, the ratio point estimate was larger in Basal-like BRCA (PFS HR = 1.65, p = 0.0068; OS HR = 1.73, p = 0.0347) than in Luminal A (PFS HR = 1.08, p = 0.601).</p>
+<h4>2. Inter-Cancer Classification (C2): Matched-Sample Dispersion Ablation and Site Overlap</h4>
+<p><strong>Question:</strong> How strongly does inter-cancer lymphocyte classification depend on dispersion (<code>STD</code>) features and non-overlapping contributing sites?</p>
+<p><strong>What we tested and found:</strong> Across all 1,704 patients, BRCA, LUAD, and PRAD share <strong>zero TCGA TSS codes</strong>, so cancer type and contributing site cannot be independently distinguished in these cohorts. To avoid changing both predictors and sample composition simultaneously, we evaluated all primary BRCA vs. PRAD lymphocyte ablations on <strong>identical MPP-matched 40× slides</strong> (<code>0.245 &lt;= mpp &lt;= 0.255</code>, N = 1,272) with identical labels, row ordering, 5-fold CV splits, and classifier settings: <code>Morph14</code> achieved AUROC = <strong>0.973</strong> (fibroblast <code>Morph14</code> = 1.000; univariate <code>STD_SOLIDITY</code> = 0.863); <strong>removing <code>STD_SOLIDITY</code> alone</strong> reduced AUROC modestly to <strong>0.941</strong> (-0.032), showing substantial remaining discrimination from other dispersion features; <strong>removing all 7 <code>STD</code> dispersion features (<code>MEAN7</code>)</strong> reduced matched AUROC to <strong>0.713</strong> (-0.260; secondary unrestricted N = 1,278 <code>MEAN7</code> = <strong>0.711</strong>). Median lymphocyte solidity is nearly identical across cohorts (BRCA 0.9673, LUAD 0.9671, PRAD 0.9667), while mean <code>STD_SOLIDITY</code> is higher in PRAD (0.0233 vs. 0.0186 and 0.0183)—consistent with a possible contribution from unusual nuclear shapes or segmentation effects, though aggregate slide-level statistics cannot establish the underlying mechanism or disprove biological differences between cancer types (see Figure 2A).</p>
+<h4>3. Genomic Instability (C3): Partial Spearman Correlation with Effective-Rank Degrees of Freedom</h4>
+<p><strong>Question:</strong> Does cancer nuclear area dispersion (<code>STD</code>) remain associated with aneuploidy and HRD after accounting for cancer type, TSS, and mean nuclear area?</p>
+<p><strong>What we tested and found:</strong> Pooled pan-cancer Spearman correlations reproduced at r = <strong>0.462</strong> (aneuploidy, p = 6.21e-82) and r = <strong>0.420</strong> (HRD, p = 1.19e-66, N = 1,536). Partial Spearman correlations residualize rank-transformed endpoints on original-scale covariates (cancer type, TSS indicators, mean cancer nuclear area, mean lymphocyte nuclear area) with two-sided Student&#x27;s t p-values using exact effective-rank degrees of freedom (<code>df = n - matrix_rank([1, Z]) - 1</code>, handling collinear cohort/TSS dummies). Under full adjustment (df = 1,446), pan-cancer correlations attenuate substantially yet remain clearly significant (aneuploidy partial r = <strong>0.154</strong>, p = 3.69e-09; HRD partial r = <strong>0.237</strong>, p = 5.34e-20). Within LUAD alone (N = 400, df = 397), adjusting for mean cancer nuclear area—which may itself carry biological information—substantially attenuated both associations so no statistically significant residual correlation was detected (aneuploidy partial r = <strong>0.031</strong>, p = 0.542; HRD partial r = <strong>0.079</strong>, p = 0.113) (see Figure 2B). Within BRCA (N = 769, df = 763), adjusting for PAM50 subtype retained HRD partial r = <strong>0.150</strong> (p = 3.24e-05).</p>
+<h4>4. Whole-Genome Doubling (C4–C5) and BRCA PAM50 Subtypes</h4>
+<p><strong>Question:</strong> How do separately trained size/shape (<code>Morph14</code>) and color/intensity (<code>Stain16</code>) classifiers perform for WGD prediction in BRCA versus PRAD?</p>
+<p><strong>What we tested and found:</strong> In BRCA (N = 770; 335 WGD+ [43.5%]), WGD discrimination is strong, site-robust, and retained by size/shape features: <code>All30</code> = <strong>0.786</strong>, TSS-grouped CV = <strong>0.790</strong>, <code>Morph14</code> = <strong>0.782</strong>, vs. <code>Stain16</code> = <strong>0.577</strong>. BRCA PAM50 subtype classification (N = 789) reproduces at AUROC = <strong>0.840</strong> (Basal-like; 6-feature lymphocyte shape subset = <strong>0.777</strong>) and <strong>0.793</strong> (Luminal A). In PRAD (N = 366; <strong>29 WGD+</strong> [7.9%]), where the authors already noted both color/shape contributions and greater expected variability due to low WGD prevalence, 5×5 repeated CV yielded <code>All30</code> = <strong>0.644</strong>, <code>Stain16</code> = <strong>0.683</strong>, <code>Morph14</code> = <strong>0.567</strong>, and non-tumor lymphocyte <code>Stain16</code> = <strong>0.604</strong> (patient-level mean OOF paired bootstrap difference <code>Stain16 - Morph14</code> = <strong>+0.144</strong>, 95% CI +0.019 to +0.280). Because these are separately trained models and hematoxylin intensity can reflect either biological chromatin organization or technical staining/scanner differences, these ablations highlight feature-family dependence without proving technical confounding (see Figure 2A).</p></div>
               
 
               
@@ -473,7 +468,7 @@
               <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
 
               
-                <div class="brief-prose"><p>Every metric in this dossier is deterministically generated offline by <code>reproduce_audit.py</code> and serialized to <code>audit_metrics.json</code>. Upstream WSI segmentation/classification weights (PathAI proprietary) and the BRCA bulk RNA-seq GSEA matrix are outside the public repository; all downstream nuclear-feature tables (<code>brca_nuhifs.xlsx</code>, <code>luad_nuhifs.xlsx</code>, <code>prad_nuhifs.xlsx</code>), clinical metadata (<code>*_metadata.xlsx</code>), and author notebooks in <code>Path-AI/nuclear-features</code> were verified directly.</p></div>
+                <div class="brief-prose"><p>Every metric in this dossier is deterministically generated offline by <code>reproduce_audit.py</code> (172 flat metrics in <code>audit_metrics.json</code>, 7 sensitivity checks in <code>intermediate_results.json</code>) from the public <code>Path-AI/nuclear-features</code> workbooks. Upstream WSI segmentation weights and BRCA bulk RNA-seq GSEA matrices are outside the public release.</p></div>
               
 
               
@@ -486,13 +481,15 @@
                       <thead>
                         <tr>
                           
-                            <th scope="col">Artifact / Check</th>
+                            <th scope="col">Claim ID (Metric Prefix)</th>
                           
-                            <th scope="col">Observed in Public Data</th>
+                            <th scope="col">Paper Location</th>
                           
-                            <th scope="col">Manuscript Reported</th>
+                            <th scope="col">Audit Function &amp; Notebook Section</th>
                           
-                            <th scope="col">Audit Note</th>
+                            <th scope="col">Primary Metric Key(s) &amp; Cohort</th>
+                          
+                            <th scope="col">Type</th>
                           
                         </tr>
                       </thead>
@@ -500,73 +497,71 @@
                         
                           <tr>
                             
-                              <td><code>brca_nuhifs.xlsx</code> + <code>brca_metadata.xlsx</code></td>
+                              <td><code>C1_BRCA_FIBROBLAST_SURVIVAL</code> (<code>c5_*</code>)</td>
                             
-                              <td>N = 886 (1:1 join on <code>H &amp; E_ID</code>); 869 survival complete</td>
+                              <td>Results / Fig. 7; Suppl. Tables 5–6</td>
                             
-                              <td>Results prose: 892; Methods &amp; Table 3: 886</td>
+                              <td><code>audit_cohort_and_brca_survival</code> (Sec. 1)</td>
                             
-                              <td>6-patient prose vs. Table 3 discrepancy; survival N = 869 (161 PFS, 119 OS events)</td>
+                              <td><code>c5_author_median_split_pfs_hr</code>, <code>c5_tss_strata_median_split_pfs_hr</code>, <code>c5_tss_strata_cont_rz_pfs_hr</code> (N = 869)</td>
                             
-                          </tr>
-                        
-                          <tr>
-                            
-                              <td><code>luad_nuhifs.xlsx</code> + <code>luad_metadata.xlsx</code></td>
-                            
-                              <td>N = 426 (400 complete for instability)</td>
-                            
-                              <td>N = 426</td>
-                            
-                              <td>Exact match</td>
+                              <td>Replication + TSS/ratio extension</td>
                             
                           </tr>
                         
                           <tr>
                             
-                              <td><code>prad_nuhifs.xlsx</code> + <code>prad_metadata.xlsx</code></td>
+                              <td><code>C2_INTERCANCER_CLASSIFICATION</code> (<code>c1_*</code>)</td>
                             
-                              <td>N = 392 (366 complete for WGD; 29 WGD+)</td>
+                              <td>Results / Fig. 4d</td>
                             
-                              <td>N = 392</td>
+                              <td><code>audit_intercancer_classification</code> (Sec. 2)</td>
                             
-                              <td>Exact match; 7.9% WGD prevalence</td>
+                              <td><code>c1_bp_lymph_morph14_auc</code>, <code>c1_bp_lymph_morph14_no_std_sol_matched_auc</code>, <code>c1_bp_lymph_mean7_matched_auc</code> (N = 1,272)</td>
                             
-                          </tr>
-                        
-                          <tr>
-                            
-                              <td>Table 1 training/val vs. deployment overlap</td>
-                            
-                              <td>4 overlapping patient identifiers</td>
-                            
-                              <td>Not flagged as overlapping</td>
-                            
-                              <td>2 in BRCA, 1 in LUAD, and 1 in PRAD (patient-level barcodes omitted for privacy hygiene)</td>
+                              <td>Replication + matched ablation</td>
                             
                           </tr>
                         
                           <tr>
                             
-                              <td>Cross-cohort TCGA TSS overlap</td>
+                              <td><code>C3_GENOMIC_INSTABILITY</code> (<code>c2_*</code>)</td>
                             
-                              <td>0 shared TSS across BRCA/LUAD/PRAD</td>
+                              <td>Results / Fig. 5a–b</td>
                             
-                              <td>Not adjusted in inter-cancer CV</td>
+                              <td><code>audit_genomic_instability</code> (Sec. 2)</td>
                             
-                              <td>Institutional confounding inseparable from cancer type</td>
+                              <td><code>c2_pan_aneu_r</code>, <code>c2_pan_aneu_adj_r</code>, <code>c2_luad_aneu_meanadj_r</code> (N = 1,536 / 400)</td>
+                            
+                              <td>Replication + partial Spearman</td>
                             
                           </tr>
                         
                           <tr>
                             
-                              <td>BRCA PAM50 complete subset</td>
+                              <td><code>C4_BRCA_WGD_AND_PAM50</code> (<code>c3_brca_*</code>, <code>c4_*</code>)</td>
                             
-                              <td>N = 789 complete across 3 cell types</td>
+                              <td>Results / Figs. 5c &amp; 6</td>
                             
-                              <td>Subtype counts sum to 874 in prose</td>
+                              <td><code>audit_wgd_and_pam50</code> (Sec. 2)</td>
                             
-                              <td>Missing subtype or cell-type features account for 85 rows</td>
+                              <td><code>c3_brca_wgd_all30_auc</code>, <code>c3_brca_wgd_tss_auc</code>, <code>c3_brca_wgd_morph14_auc</code>, <code>c4_pam50_basal_all3_auc</code> (N = 770 / 789)</td>
+                            
+                              <td>Replication + TSS/feature check</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>C5_PRAD_WGD_STAIN_ABLATION</code> (<code>c3_prad_*</code>)</td>
+                            
+                              <td>Results / Fig. 5c; Suppl. Table 4</td>
+                            
+                              <td><code>audit_wgd_and_pam50</code> (Sec. 2)</td>
+                            
+                              <td><code>c3_prad_wgd_all30_auc</code>, <code>c3_prad_wgd_stain16_auc</code>, <code>c3_prad_wgd_morph14_auc</code> (N = 366; 29 WGD+)</td>
+                            
+                              <td>Feature-family ablation</td>
                             
                           </tr>
                         
@@ -580,11 +575,11 @@
                       <thead>
                         <tr>
                           
-                            <th scope="col">Model Specification</th>
+                            <th scope="col">Model / Cohort Check</th>
                           
-                            <th scope="col">Endpoint</th>
+                            <th scope="col">Endpoint / Unit</th>
                           
-                            <th scope="col">HR (95% CI)</th>
+                            <th scope="col">Estimate (95% CI)</th>
                           
                             <th scope="col">p-value</th>
                           
@@ -596,15 +591,29 @@
                         
                           <tr>
                             
-                              <td>Author median split (age + ordinal stage)</td>
+                              <td>Author median split (age + stage)</td>
                             
-                              <td>PFS / OS</td>
+                              <td>PFS / OS (binary)</td>
                             
                               <td>1.811 (1.319–2.484) / 1.773 (1.227–2.562)</td>
                             
                               <td>0.000236 / 0.00229</td>
                             
-                              <td>Exact match to Fig. 7 (1.81 / 1.77)</td>
+                              <td>Closely matches Fig. 7 (1.81 / 1.77)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TSS-stratified median split (33 sites)</td>
+                            
+                              <td>PFS / OS (binary)</td>
+                            
+                              <td>1.487 (1.037–2.133) / 1.326 (0.866–2.032)</td>
+                            
+                              <td>0.0311 / 0.194</td>
+                            
+                              <td>PFS remains nominally significant; OS ns</td>
                             
                           </tr>
                         
@@ -612,7 +621,7 @@
                             
                               <td>Author continuous robust-z (age + stage)</td>
                             
-                              <td>PFS / OS</td>
+                              <td>PFS / OS (per z)</td>
                             
                               <td>1.250 (1.081–1.446) / 1.258 (1.071–1.477)</td>
                             
@@ -626,35 +635,21 @@
                             
                               <td>TSS-stratified continuous robust-z</td>
                             
-                              <td>PFS / OS</td>
+                              <td>PFS / OS (per z)</td>
                             
                               <td>1.091 (0.917–1.297) / 1.095 (0.896–1.339)</td>
                             
                               <td>0.326 / 0.376</td>
                             
-                              <td>Attenuated to null; 30-feature FDR &lt; 0.05 drops 10→1 / 5→2</td>
+                              <td>30-feature FDR &lt; 0.05 drops 10→1 / 5→2</td>
                             
                           </tr>
                         
                           <tr>
                             
-                              <td>TSS-stratified median split</td>
+                              <td>Exploratory fib/lymph ratio (TSS-strat.)</td>
                             
-                              <td>PFS / OS</td>
-                            
-                              <td>1.487 (1.037–2.133) / 1.326 (0.866–2.032)</td>
-                            
-                              <td>0.0311 / 0.194</td>
-                            
-                              <td>OS non-significant under TSS strata</td>
-                            
-                          </tr>
-                        
-                          <tr>
-                            
-                              <td>TSS-stratified fib/lymph area ratio (robust-z)</td>
-                            
-                              <td>PFS / OS</td>
+                              <td>PFS / OS (per z)</td>
                             
                               <td>1.270 (1.085–1.486) / 1.273 (1.056–1.536)</td>
                             
@@ -666,15 +661,29 @@
                         
                           <tr>
                             
-                              <td>TSS + lymph + MPP + stain PCs 1–3 + PAM50</td>
+                              <td>Joint adj. (TSS + lymph + MPP + stain + PAM50)</td>
                             
-                              <td>PFS / OS</td>
+                              <td>PFS / OS (per z)</td>
                             
                               <td>1.472 (1.123–1.930) / 1.675 (1.199–2.340)</td>
                             
                               <td>0.00509 / 0.00248</td>
                             
-                              <td>Joint multivariable adjustment</td>
+                              <td>Retained without ratio parameterization</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Cohort counts &amp; provenance checks</td>
+                            
+                              <td>BRCA / LUAD / PRAD</td>
+                            
+                              <td>886 / 426 / 392 (total 1,704; 0 shared TSS)</td>
+                            
+                              <td>—</td>
+                            
+                              <td>Results prose lists BRCA 892 vs Table 3 886; 4 Table 1 IDs appear in deployment (2 BRCA, 1 LUAD, 1 PRAD; no outcome leakage shown)</td>
                             
                           </tr>
                         
@@ -688,10 +697,11 @@
 
               
                 <div class="brief-prose"><h4>Modeling &amp; Statistical Specifications</h4>
-<ul><li><strong>Feature partitions:</strong> <code>Morph14</code> comprises <code>MEAN</code> and <code>STD</code> of <code>AREA</code>, <code>CIRCULARITY</code>, <code>ECCENTRICITY</code>, <code>MAJOR_AXIS_LENGTH</code>, <code>MINOR_AXIS_LENGTH</code>, <code>PERIMETER</code>, and <code>SOLIDITY</code>. <code>Stain16</code> comprises <code>MEAN</code> and <code>STD</code> of grayscale gray, HSV saturation, and LAB A/B channels. <code>All30 = Morph14 + Stain16</code>; <code>MEAN7</code> retains only <code>MEAN</code> morphometry.</li><li><strong>Normalization &amp; Cox estimation:</strong> Continuous nuclear features use IQR-based robust z-scoring <code>(x - median) / (IQR / 1.3489795)</code> matching <code>code/analysis/cox.py</code>, fitted via <code>lifelines.CoxPHFitter</code> with fallback penalizer ladder <code>(0.0, 0.01, 0.1)</code> and optional <code>strata=[&#x27;tss&#x27;]</code> or <code>cluster_col=&#x27;tss_cl&#x27;</code>.</li><li><strong>Cross-validation:</strong> Random Forest classifiers (<code>n_estimators=100</code>, <code>class_weight=&#x27;balanced&#x27;</code>, <code>random_state=42</code>) evaluated under 5-fold <code>StratifiedKFold</code>, 5-fold <code>GroupKFold(groups=tss)</code>, and 5×5 repeated <code>StratifiedKFold</code> (<code>seeds=(0,1,2,3,4)</code>) for rare-event PRAD WGD (29/366 positives).</li></ul>
-<h4>Reproducible Commands</h4>
-<pre><code>DATA_DIR=data/case_26 python3 reproduce_audit.py
-python3 make_figures.py</code></pre></div>
+<ul><li><strong>Feature partitions:</strong> <code>Morph14</code> = <code>MEAN</code> + <code>STD</code> of 7 size/shape descriptors (<code>AREA</code>, <code>CIRCULARITY</code>, <code>ECCENTRICITY</code>, <code>MAJOR_AXIS_LENGTH</code>, <code>MINOR_AXIS_LENGTH</code>, <code>PERIMETER</code>, <code>SOLIDITY</code>). <code>Stain16</code> = <code>MEAN</code> + <code>STD</code> of 8 color/intensity descriptors (grayscale, HSV saturation, LAB A/B). <code>All30 = Morph14 + Stain16</code>; <code>MEAN7</code> = <code>MEAN</code> size/shape only.</li><li><strong>Cox &amp; partial Spearman:</strong> Continuous features use IQR robust z-scoring <code>(x - median) / (IQR / 1.3489795)</code> with <code>lifelines.CoxPHFitter</code> (penalizer ladder <code>0.0/0.01/0.1</code>). Partial Spearman residualizes ranked endpoints on original-scale covariates using effective-rank <code>df = n - matrix_rank([1, Z]) - 1</code>.</li><li><strong>Cross-validation &amp; uncertainty:</strong> <code>RandomForestClassifier(n_estimators=100, class_weight=&#x27;balanced&#x27;, random_state=42)</code> under 5-fold <code>StratifiedKFold</code>, 5-fold <code>GroupKFold(groups=tss)</code>, and 5×5 repeated <code>StratifiedKFold</code> (<code>seeds=0..4</code>) for PRAD WGD, with 2,000-resample patient-level stratified bootstrap CI on mean OOF probabilities.</li></ul>
+<h4>Reproducible Commands (from cluster repo root)</h4>
+<pre><code>uv run --frozen python download_data.py --case case_26
+uv run --frozen python case_26/reproduce_audit.py
+uv run --frozen python case_26/make_figures.py</code></pre></div>
               
 
               
@@ -717,7 +727,7 @@ python3 make_figures.py</code></pre></div>
             <iframe
               id="pdf-iframe"
               class="pdf-frame"
-              title="Audit Brief PDF for Abel, Kirkup et al., npj Precision Oncology (2024)"
+              title="Audit Brief PDF for Abel et al., npj Precision Oncology (2024)"
               data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_26/case_26_audit_brief.pdf#view=FitH"
             ></iframe>
           </div>
@@ -733,20 +743,27 @@ python3 make_figures.py</code></pre></div>
               <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
             </label>
             <div class="metrics-actions">
-              <span class="muted" id="metrics-count">159 verified metrics</span>
+              <span class="muted" id="metrics-count">172 verified metrics</span>
               <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
             </div>
           </div>
           <script type="application/json" id="metrics-json-data">{
   "brca_os_events": 119,
   "brca_pfs_events": 161,
+  "brca_survival_n_tss": 33,
+  "brca_survival_n_tss_os_events": 18,
+  "brca_survival_n_tss_pfs_events": 20,
   "c1_bl_cancer_mean7_auc": 0.603354,
   "c1_bl_cancer_morph14_auc": 0.737885,
   "c1_bl_fib_mean7_auc": 0.939522,
   "c1_bp_fib_morph14_auc": 0.999612,
   "c1_bp_lymph_drop": 0.262262,
+  "c1_bp_lymph_matched_drop": 0.26035,
   "c1_bp_lymph_mean7_auc": 0.711003,
+  "c1_bp_lymph_mean7_matched_auc": 0.712915,
   "c1_bp_lymph_morph14_auc": 0.973265,
+  "c1_bp_lymph_morph14_no_std_sol_matched_auc": 0.940807,
+  "c1_bp_lymph_no_std_sol_matched_drop": 0.032458,
   "c1_bp_lymph_std_solidity_auc": 0.862735,
   "c1_lymph_median_solidity_brca": 0.9673,
   "c1_lymph_median_solidity_luad": 0.9671,
@@ -757,20 +774,23 @@ python3 make_figures.py</code></pre></div>
   "c1_n_bl_all": 1311,
   "c1_n_bp_all": 1278,
   "c1_n_bp_matched": 1272,
-  "c2_brca_hrd_pam50_adj_p": 3.088830753955091e-05,
+  "c2_brca_hrd_pam50_adj_p": 3.2396718709867695e-05,
   "c2_brca_hrd_pam50_adj_r": 0.149656,
-  "c2_luad_aneu_meanadj_p": 0.5416793617821695,
+  "c2_brca_pam50_adj_df": 763,
+  "c2_luad_aneu_meanadj_p": 0.5421882234921463,
   "c2_luad_aneu_meanadj_r": 0.030602,
-  "c2_luad_hrd_meanadj_p": 0.11285861586987234,
+  "c2_luad_hrd_meanadj_p": 0.11331239261171422,
   "c2_luad_hrd_meanadj_r": 0.079397,
+  "c2_luad_meanadj_df": 397,
   "c2_n_brca_pam50": 769,
   "c2_n_luad": 400,
   "c2_n_pancancer": 1536,
-  "c2_pan_aneu_adj_p": 1.2444973758601944e-09,
+  "c2_pan_adj_df": 1446,
+  "c2_pan_aneu_adj_p": 3.689643974391022e-09,
   "c2_pan_aneu_adj_r": 0.154189,
   "c2_pan_aneu_p": 6.213862636140509e-82,
   "c2_pan_aneu_r": 0.46168,
-  "c2_pan_hrd_adj_p": 4.045024406559739e-21,
+  "c2_pan_hrd_adj_p": 5.344447860571187e-20,
   "c2_pan_hrd_adj_r": 0.237393,
   "c2_pan_hrd_p": 1.1920327267768798e-66,
   "c2_pan_hrd_r": 0.41989,
@@ -786,6 +806,9 @@ python3 make_figures.py</code></pre></div>
   "c3_prad_wgd_morph14_auc": 0.567203,
   "c3_prad_wgd_pos": 29,
   "c3_prad_wgd_stain16_auc": 0.682503,
+  "c3_prad_wgd_stain_minus_morph_ci_hi": 0.279606,
+  "c3_prad_wgd_stain_minus_morph_ci_lo": 0.019168,
+  "c3_prad_wgd_stain_minus_morph_oof_diff": 0.144173,
   "c4_n_brca_pam50": 789,
   "c4_pam50_basal_all3_auc": 0.840207,
   "c4_pam50_basal_lymph_shape6_auc": 0.777387,
@@ -918,6 +941,21 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>161</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="brca_survival_n_tss 33">
+                    <td><code>brca_survival_n_tss</code></td>
+                    <td class="metric-val"><code>33</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_survival_n_tss_os_events 18">
+                    <td><code>brca_survival_n_tss_os_events</code></td>
+                    <td class="metric-val"><code>18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_survival_n_tss_pfs_events 20">
+                    <td><code>brca_survival_n_tss_pfs_events</code></td>
+                    <td class="metric-val"><code>20</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="c1_bl_cancer_mean7_auc 0.603354">
                     <td><code>c1_bl_cancer_mean7_auc</code></td>
                     <td class="metric-val"><code>0.603354</code></td>
@@ -943,14 +981,34 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.262262</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="c1_bp_lymph_matched_drop 0.26035">
+                    <td><code>c1_bp_lymph_matched_drop</code></td>
+                    <td class="metric-val"><code>0.26035</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="c1_bp_lymph_mean7_auc 0.711003">
                     <td><code>c1_bp_lymph_mean7_auc</code></td>
                     <td class="metric-val"><code>0.711003</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="c1_bp_lymph_mean7_matched_auc 0.712915">
+                    <td><code>c1_bp_lymph_mean7_matched_auc</code></td>
+                    <td class="metric-val"><code>0.712915</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="c1_bp_lymph_morph14_auc 0.973265">
                     <td><code>c1_bp_lymph_morph14_auc</code></td>
                     <td class="metric-val"><code>0.973265</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c1_bp_lymph_morph14_no_std_sol_matched_auc 0.940807">
+                    <td><code>c1_bp_lymph_morph14_no_std_sol_matched_auc</code></td>
+                    <td class="metric-val"><code>0.940807</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c1_bp_lymph_no_std_sol_matched_drop 0.032458">
+                    <td><code>c1_bp_lymph_no_std_sol_matched_drop</code></td>
+                    <td class="metric-val"><code>0.032458</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="c1_bp_lymph_std_solidity_auc 0.862735">
@@ -1003,9 +1061,9 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>1272</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_brca_hrd_pam50_adj_p 3.08883e-05">
+                  <tr data-metric-haystack="c2_brca_hrd_pam50_adj_p 3.23967e-05">
                     <td><code>c2_brca_hrd_pam50_adj_p</code></td>
-                    <td class="metric-val"><code>3.08883e-05</code></td>
+                    <td class="metric-val"><code>3.23967e-05</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="c2_brca_hrd_pam50_adj_r 0.149656">
@@ -1013,9 +1071,14 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.149656</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_luad_aneu_meanadj_p 0.541679">
+                  <tr data-metric-haystack="c2_brca_pam50_adj_df 763">
+                    <td><code>c2_brca_pam50_adj_df</code></td>
+                    <td class="metric-val"><code>763</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_luad_aneu_meanadj_p 0.542188">
                     <td><code>c2_luad_aneu_meanadj_p</code></td>
-                    <td class="metric-val"><code>0.541679</code></td>
+                    <td class="metric-val"><code>0.542188</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="c2_luad_aneu_meanadj_r 0.030602">
@@ -1023,14 +1086,19 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.030602</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_luad_hrd_meanadj_p 0.112859">
+                  <tr data-metric-haystack="c2_luad_hrd_meanadj_p 0.113312">
                     <td><code>c2_luad_hrd_meanadj_p</code></td>
-                    <td class="metric-val"><code>0.112859</code></td>
+                    <td class="metric-val"><code>0.113312</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="c2_luad_hrd_meanadj_r 0.079397">
                     <td><code>c2_luad_hrd_meanadj_r</code></td>
                     <td class="metric-val"><code>0.079397</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_luad_meanadj_df 397">
+                    <td><code>c2_luad_meanadj_df</code></td>
+                    <td class="metric-val"><code>397</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="c2_n_brca_pam50 769">
@@ -1048,9 +1116,14 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>1536</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_pan_aneu_adj_p 1.2445e-09">
+                  <tr data-metric-haystack="c2_pan_adj_df 1446">
+                    <td><code>c2_pan_adj_df</code></td>
+                    <td class="metric-val"><code>1446</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_pan_aneu_adj_p 3.68964e-09">
                     <td><code>c2_pan_aneu_adj_p</code></td>
-                    <td class="metric-val"><code>1.2445e-09</code></td>
+                    <td class="metric-val"><code>3.68964e-09</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="c2_pan_aneu_adj_r 0.154189">
@@ -1068,9 +1141,9 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.46168</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_pan_hrd_adj_p 4.04502e-21">
+                  <tr data-metric-haystack="c2_pan_hrd_adj_p 5.34445e-20">
                     <td><code>c2_pan_hrd_adj_p</code></td>
-                    <td class="metric-val"><code>4.04502e-21</code></td>
+                    <td class="metric-val"><code>5.34445e-20</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="c2_pan_hrd_adj_r 0.237393">
@@ -1146,6 +1219,21 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="c3_prad_wgd_stain16_auc 0.682503">
                     <td><code>c3_prad_wgd_stain16_auc</code></td>
                     <td class="metric-val"><code>0.682503</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c3_prad_wgd_stain_minus_morph_ci_hi 0.279606">
+                    <td><code>c3_prad_wgd_stain_minus_morph_ci_hi</code></td>
+                    <td class="metric-val"><code>0.279606</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c3_prad_wgd_stain_minus_morph_ci_lo 0.019168">
+                    <td><code>c3_prad_wgd_stain_minus_morph_ci_lo</code></td>
+                    <td class="metric-val"><code>0.019168</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c3_prad_wgd_stain_minus_morph_oof_diff 0.144173">
+                    <td><code>c3_prad_wgd_stain_minus_morph_oof_diff</code></td>
+                    <td class="metric-val"><code>0.144173</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="c4_n_brca_pam50 789">
@@ -1736,8 +1824,8 @@ uv run --frozen python verify_publication.py --case case_26 --with-data</code></
           <ul class="artifact-links">
             
               <li>
-                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/README.md" target="_blank" rel="noopener"><code>case_26/README.md</code> &#8599;</a>
-                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/analysis.ipynb" target="_blank" rel="noopener"><code>case_26/analysis.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Executed analysis notebook (code, inline tables, and live verification)</span>
               </li>
             
               <li>
@@ -1746,18 +1834,38 @@ uv run --frozen python verify_publication.py --case case_26 --with-data</code></
               </li>
             
               <li>
-                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/make_figures.py" target="_blank" rel="noopener"><code>case_26/make_figures.py</code> &#8599;</a>
-                <span class="muted">&mdash; 300-DPI figure generator</span>
-              </li>
-            
-              <li>
                 <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/audit_metrics.json" target="_blank" rel="noopener"><code>case_26/audit_metrics.json</code> &#8599;</a>
                 <span class="muted">&mdash; Expected verified numeric metrics</span>
               </li>
             
               <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/evidence.json" target="_blank" rel="noopener"><code>case_26/evidence.json</code> &#8599;</a>
+                <span class="muted">&mdash; Structured claims, tolerances, challenges, and counterevidence</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/intermediate_results.json" target="_blank" rel="noopener"><code>case_26/intermediate_results.json</code> &#8599;</a>
+                <span class="muted">&mdash; Aggregate-only cohort accounting and sensitivity checks</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/claims_metadata.json" target="_blank" rel="noopener"><code>case_26/claims_metadata.json</code> &#8599;</a>
+                <span class="muted">&mdash; Claim-level provenance metadata</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/make_figures.py" target="_blank" rel="noopener"><code>case_26/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/README.md" target="_blank" rel="noopener"><code>case_26/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
                 <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_26/explore.ipynb" target="_blank" rel="noopener"><code>case_26/explore.ipynb</code> &#8599;</a>
-                <span class="muted">&mdash; Interactive exploration notebook</span>
+                <span class="muted">&mdash; Exploratory starter notebook (distinct from executed analysis.ipynb)</span>
               </li>
             
               <li>

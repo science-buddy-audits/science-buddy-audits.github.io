@@ -2,15 +2,15 @@
   "schema_version": "1.1",
   "organization": "science-buddy-audits",
   "site_url": "https://science-buddy-audits.github.io",
-  "generated_at_utc": "2026-12-30T04:15:00Z",
+  "generated_at_utc": "2027-01-02T02:59:11Z",
   "summary": {
     "cluster_count": 4,
-    "total_studies": 37,
-    "completed_dossiers": 34,
+    "total_studies": 49,
+    "completed_dossiers": 46,
     "verdict_counts": {
-      "holds": 7,
-      "fragile": 15,
-      "invalidated": 12,
+      "holds": 10,
+      "fragile": 23,
+      "invalidated": 13,
       "abstained": 3
     }
   },
@@ -19,7 +19,7 @@
       "cluster_id": "clinical_ml_biomarkers_v1",
       "repo_name": "clinical-ml-biomarker-audits",
       "repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
-      "source_commit": "9dc74d84415d39eec48ae0a09eae0b9e99f9c11a",
+      "source_commit": "3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8",
       "title": "Prospective Clinical Oncology ML Biomarker Audits (Unretracted Literature)",
       "short_label": "Clinical ML Biomarkers",
       "subtitle": "Prospective computational reproducibility audit of 10 high-impact, unretracted clinical oncology machine-learning biomarker studies (2021–2024) with open-access full text and public code/data artifacts (Rev. 2 — post-independent adversarial review).",
@@ -49,7 +49,7 @@
       "cluster_id": "community_requests_v1",
       "repo_name": "community-requested-audits",
       "repo_url": "https://github.com/science-buddy-audits/community-requested-audits",
-      "source_commit": "33eb53d9e5bf68e9f85e6392600c469ae9d8bbeb",
+      "source_commit": "65d92accf4c593076bec140b286fa3ea40e5d754",
       "title": "Community-Requested Computational Reproducibility Audits",
       "short_label": "Community Requests",
       "subtitle": "Independent computational reproducibility audits of open-access scientific studies nominated through the public science-buddy-audits/audit-requests queue, spanning clinical proteomics, transcriptomics, randomized behavioral trials, veterinary diagnostics, and meta-science negative controls.",
@@ -66,10 +66,10 @@
       "cluster_id": "negative_controls_v1",
       "repo_name": "calibration-negative-controls",
       "repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
-      "source_commit": "0534fa83331c3e090b177952473a3846b5a4d62e",
+      "source_commit": "6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124",
       "title": "Negative-Control Calibration Audits (Expected-Robust Studies)",
       "short_label": "Negative Controls",
-      "subtitle": "Calibration batch of 10 expected-robust, open-access, open-code/open-data biomedical and statistical studies evaluated under the standardized audit protocol to document calibration outcomes.",
+      "subtitle": "Calibration batch of 25 preregistered expected-robust, open-access, open-code/open-data biomedical, clinical, epidemiological, and methodological studies (Wave 1: 10; Wave 2: 15) evaluated under the standardized blind audit protocol.",
       "doc_links": [
         {
           "label": "Methodology",
@@ -84,11 +84,11 @@
           "url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/REVISION_HISTORY.md"
         }
       ],
-      "study_count": 10,
+      "study_count": 22,
       "verdict_counts": {
-        "holds": 5,
-        "fragile": 2,
-        "invalidated": 0,
+        "holds": 8,
+        "fragile": 9,
+        "invalidated": 2,
         "abstained": 3
       }
     },
@@ -96,7 +96,7 @@
       "cluster_id": "poore_2020",
       "repo_name": "poore-2020-tcga-microbiome-audits",
       "repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
-      "source_commit": "0b20bd1a9b07b3a4eb6cbec289697d3b57382e1f",
+      "source_commit": "85fd547986ecb57e625c625199f12da6bce6aa6f",
       "title": "Poore et al. (2020) TCGA Microbiome Reproducibility Audits",
       "short_label": "Poore et al. (2020)",
       "subtitle": "Independent computational reproducibility audits of the retracted Poore et al. (2020) Nature seed dataset, nine downstream studies reusing its TCGA microbiome matrices, and two non-TCGA control studies.",
@@ -104,8 +104,8 @@
       "study_count": 12,
       "verdict_counts": {
         "holds": 0,
-        "fragile": 3,
-        "invalidated": 9,
+        "fragile": 4,
+        "invalidated": 8,
         "abstained": 0
       }
     }
@@ -117,6 +117,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_01",
       "export_slug": "case_01",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_01/index.html",
       "citation": "Kong et al., Nature Communications (2022)",
       "title": "Network-based machine learning approach to predict immunotherapy response in cancer patients",
       "journal": "Nature Communications",
@@ -124,9 +125,10 @@
       "doi": "10.1038/s41467-022-31535-6",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Kim PD1-NetBio reproduces (outer-fold tuned AUC 0.806; fixed C=0.1 AUC 0.818 beats random pathways, 80-draw empirical p=0.012), but Nadeau–Bengio CV correction cuts Monte Carlo wins 76.4% → 29.2% (13.9% FDR) & overlaps T_exhaust_Pos (fixed C=0.1, p=0.778)",
+      "key_finding": "The rebuilt 45-patient gastric cancer model reproduces cleanly and beats 80 random pathway draws, but correcting overlapping splits and multiple comparisons cuts claimed wins from 55/72 (76.4%) to 21/72 (29.2%) and 10/72 (13.9%), with no clear evidence of superiority or equivalence over an existing exhaustion signature.",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_01",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_01/case_01_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_01/case_01_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/case_01_audit_brief.pdf"
     },
     {
       "cluster_id": "clinical_ml_biomarkers_v1",
@@ -134,6 +136,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_02",
       "export_slug": "case_02",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_02/index.html",
       "citation": "Drexler et al., Nature Medicine (2024)",
       "title": "A prognostic neural epigenetic signature in high-grade glioma",
       "journal": "Nature Medicine",
@@ -141,9 +144,10 @@
       "doi": "10.1038/s41591-024-02969-w",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Published TCGA survival validation is insufficient evidence without full censoring (N=187 paper vs 121 staged / 84 deceased / 76 adj); deceased-only cont. HR 1.00 (95% CI 0.70–1.43), quad IDH-WT p=0.018, 0/11 mutations sig, proteomics overlaps RTKI/II (OR 42)",
+      "key_finding": "The public glioblastoma repository omits the 363-patient discovery cohort and follow-up times for 36 living validation patients (plus 1 row missing vital status and duration), shows wide uncertainty around a flat continuous linear survival estimate in 84 deceased cases, detects 0/11 adjusted mutation differences, shows strong RTKI/II overlap across 22 proteomics samples with MEblue failing 19-module FDR across 27 WGCNA samples, and exhibits 4.9-fold reference sensitivity on 1 example tumor profile.",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_02",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_02/case_02_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_02/case_02_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/case_02_audit_brief.pdf"
     },
     {
       "cluster_id": "clinical_ml_biomarkers_v1",
@@ -151,6 +155,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_03",
       "export_slug": "case_03",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_03/index.html",
       "citation": "Doebley et al., Nature Communications (2022)",
       "title": "A framework for clinical cancer subtyping from nucleosome profiling of cell-free DNA",
       "journal": "Nature Communications",
@@ -158,9 +163,10 @@
       "doi": "10.1038/s41467-022-35076-w",
       "verdict_category": "holds",
       "verdict_qualifier": "Qualified (TF ≥ 0.05; CRPC untested; S14/S8 saved predictions)",
-      "key_finding": "Qualified HOLDS: Griffin GC fix improves 93.1% of 377 TFs (RMSE) / 96.8% (MAD), leak-free MBC ER CV (0.901) & balanced ext. val (TF≥0.05, n=22: 0.917; TF<0.05 n=35: 0.394), & DELFI/LUCAS (0.941/0.856) hold (CRPC untested)",
+      "key_finding": "Griffin's GC-bias correction across 377 transcription-factor profiles, in-fold scaled breast-cancer ER subtyping, balanced external validation above the 5% tumor-fraction cutoff, and low-coverage cancer detection all hold across adversarial checks, with prostate subtyping unstaged.",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_03",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_03/case_03_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_03/case_03_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/case_03_audit_brief.pdf"
     },
     {
       "cluster_id": "clinical_ml_biomarkers_v1",
@@ -168,6 +174,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_04",
       "export_slug": "case_04",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_04/index.html",
       "citation": "Chen et al., Nature Communications (2024)",
       "title": "Metabolomic machine learning predictor for diagnosis and prognosis of gastric cancer",
       "journal": "Nature Communications",
@@ -175,9 +182,10 @@
       "doi": "10.1038/s41467-024-46043-y",
       "verdict_category": "invalidated",
       "verdict_qualifier": "Mixed evidence — Diagnostic discrimination reproduced; prognostic validation invalidated.",
-      "key_finding": "External 10-DM diagnostic discrimination reproduces (AUROC 0.920; fixed-panel no-B1 0.912–0.925), but co-equal 28-PM prognostic validation is invalidated by test-outcome permutation selection in RSF_final.ipynb (matched FastRSF paired gain +0.102 in 18/20 splits; Gaussian null 0.692 vs 0.487)",
+      "key_finding": "External 10-metabolite gastric cancer diagnosis reproduces on 95 external patients (AUROC 0.920), whereas the reported 28-metabolite survival validation is invalidated because test-patient outcomes were used to select markers; true survival performance in new patients remains unknown.",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_04",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_04/case_04_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_04/case_04_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/case_04_audit_brief.pdf"
     },
     {
       "cluster_id": "clinical_ml_biomarkers_v1",
@@ -185,6 +193,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_05",
       "export_slug": "case_05",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_05/index.html",
       "citation": "Cheong et al., Nature Communications (2022)",
       "title": "Development and validation of a prognostic and predictive 32-gene signature for gastric cancer",
       "journal": "Nature Communications",
@@ -192,9 +201,10 @@
       "doi": "10.1038/s41467-022-28437-y",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "32-gene prognostic score (N=955, p=2.2e-7) & full adj G3 5-FU+Pt (HR 0.275, p=0.043; int p=0.014) reproduce, but Table 1 MSI Pearson χ² (N=177/567) is p=0.0014 vs printed 0.36, ACRG conditional SVM31 p=0.942, & Stage II-III G3 p=0.087",
+      "key_finding": "The 32-gene gastric cancer prognostic gradient reproduces across 955 external validation patients (425 deaths), but Table 1 misreports microsatellite-instability enrichment (28.6% vs 2.7%, OR = 14.6), the remaining 31 genes add no clear survival association beyond ACTA2 in one 300-patient cohort, and Group 3 chemotherapy benefit fails unadjusted and Stage II–III sensitivity checks.",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_05",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_05/case_05_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_05/case_05_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/case_05_audit_brief.pdf"
     },
     {
       "cluster_id": "clinical_ml_biomarkers_v1",
@@ -202,6 +212,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_06",
       "export_slug": "case_06",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_06/index.html",
       "citation": "Denkert et al., Cell Reports Medicine (2024)",
       "title": "Molecular adaptation to neoadjuvant immunotherapy in triple-negative breast cancer",
       "journal": "Cell Reports Medicine",
@@ -209,9 +220,10 @@
       "doi": "10.1016/j.xcrm.2024.101825",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Exploratory GeparNuevo counts, GSEA/immune pathways & adj. MEDI4736 stromal OR (0.472, p=0.030) hold, while 0/2,543 genes pass DDFS BH-FDR, 76.2% durva genes have HR<1, & gene-level compartment proxy residualization yields Stromal p=0.407",
+      "key_finding": "Immune-pathway survival (91 events/326 patients) and external immunotherapy response groupings (11/15 vs. 2/15) reproduce cleanly, but 0/2,543 genes pass BH-FDR for durvalumab survival (0/2,523 for arm interaction), 76.2% (1,932/2,535) shift below HR 1.0 (vs. 2,537 valid placebo genes, median 1.13), and stromal changes fade after spatial-compartment proxy adjustment.",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_06",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_06/case_06_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_06/case_06_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/case_06_audit_brief.pdf"
     },
     {
       "cluster_id": "clinical_ml_biomarkers_v1",
@@ -219,6 +231,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_07",
       "export_slug": "case_07",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_07/index.html",
       "citation": "Lehmann et al., Nature Communications (2021)",
       "title": "Multi-omics analysis identifies therapeutic vulnerabilities in triple-negative breast cancer subtypes",
       "journal": "Nature Communications",
@@ -226,9 +239,10 @@
       "doi": "10.1038/s41467-021-26502-6",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Mesenchymal TNBC immune-cold phenotype (90.7%, p=4e-10) & cell-line PRC2 HLA-B induction (9/9) hold, but DepMap CRISPR (2,245 < 3,236 null; 0 FDR<0.10) & PDTX (0 FDR<0.05) fail multiplicity, CPTAC MHC-I collapses after leukocyte adjustment, & Cox script duplicates 356 rows",
+      "key_finding": "Mesenchymal TNBC immune-cold biology (49/54 vs 55/129; 183 tumors) and cell-line PRC2-inhibitor HLA-B induction (9/9 contrasts, mean log2FC +3.5703) hold cleanly, but DepMap/PDTX vulnerability screens yield 0 BH-FDR < 0.05 hits (with CRISPR below its 50-shuffle null mean), bulk CPTAC MHC-I associations attenuate and lose significance after 9-gene leukocyte-proxy adjustment, and three repository code/data defects affect survival and genomics files.",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_07",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_07/case_07_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_07/case_07_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/case_07_audit_brief.pdf"
     },
     {
       "cluster_id": "clinical_ml_biomarkers_v1",
@@ -236,6 +250,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_08",
       "export_slug": "case_08",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_08/index.html",
       "citation": "Phillips et al., Nature Communications (2021)",
       "title": "Immune cell topography predicts response to PD-1 blockade in cutaneous T cell lymphoma",
       "journal": "Nature Communications",
@@ -243,9 +258,10 @@
       "doi": "10.1038/s41467-021-26974-6",
       "verdict_category": "holds",
       "verdict_qualifier": "Qualified (reopened via PMC Open Data; N=14 TMA)",
-      "key_finding": "Qualified HOLDS (reopened via PMC Open Data MOESM5-7): Vectra pre-treatment patient AUROC=0.9388 (MWU p=0.0041; median/log-mean 0.9592; 14/14 LOPO p<0.05) & CODEX all-CD4+ AUROC=0.9167 (CD8+ control null p=0.234), with N=14 serial-section TMA and LOO-CV cutoff (11/14 vs 13/14) caveats",
+      "key_finding": "Pre-treatment CD4+ SpatialScore holds at the patient level across Vectra mIHC (AUROC 0.939, median/log-mean 0.959, 14/14 leave-one-out significance checks) and CODEX on the same cohort (AUROC 0.917; CD8+ control non-significant without direct contrast testing), qualified by the 14-patient serial-section TMA design and different threshold rules (13/14 vs. 11/14).",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_08",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_08/case_08_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_08/case_08_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/case_08_audit_brief.pdf"
     },
     {
       "cluster_id": "clinical_ml_biomarkers_v1",
@@ -253,6 +269,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_09",
       "export_slug": "case_09",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_09/index.html",
       "citation": "Freeman et al., Cell Reports Medicine (2022)",
       "title": "Combined tumor and immune signals from genomes or transcriptomes predict outcomes of checkpoint inhibition in melanoma",
       "journal": "Cell Reports Medicine",
@@ -260,9 +277,10 @@
       "doi": "10.1016/j.xcrm.2021.100500",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "DNA TMBhigh+TCBhigh (OS HR 2.28 other vs double-high, p=3.6e-4) & locked MAP4K1+TBX3 OS (C=0.623) hold, but Figure4.Rmd (defs L1208/1319, calls L1418/1424) refits on n=180 validation; locked response AUC 0.577 (2-sided p=0.076; derived 1-sided p_adj=0.115)",
+      "key_finding": "DNA TMBhigh+TCBhigh survival/response and locked MAP4K1+TBX3 overall survival hold cleanly, but Figure4.Rmd refits regression weights in-sample on the 180-patient validation cohort; applying locked weights yields response AUROC 0.577 (2-sided MW p = 0.076; derived 1-sided Bonferroni p_adj = 0.115) vs 0.609 refit and 0.605 for MAP4K1 alone (DeLong p = 0.489).",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_09",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_09/case_09_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_09/case_09_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/case_09_audit_brief.pdf"
     },
     {
       "cluster_id": "clinical_ml_biomarkers_v1",
@@ -270,6 +288,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits",
       "case_id": "case_10",
       "export_slug": "case_10",
+      "case_page_path": "cases/clinical_ml_biomarkers_v1/case_10/index.html",
       "citation": "Li et al., Cell Reports Medicine (2023)",
       "title": "TimiGP: Inferring cell-cell interactions and prognostic associations in the tumor immune microenvironment through gene pairs",
       "journal": "Cell Reports Medicine",
@@ -277,9 +296,10 @@
       "doi": "10.1016/j.xcrm.2023.101121",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "TCGA-SKCM TimiGP Cox pipeline reproduces identically (2,773/2,773 pairs, 54/54 edges), but biological-role and normalization-free interpretations are sensitive: housekeeping & low-marginal-association controls receive unfavorable relative rankings (Out=0, In=2, -3.57% joint; -5.36%/-3.64% solo), Table S5 shows counterintuitive MDSC #3 / Treg #5 vs CD56dim NK #28 ranks, & GMNorm=FALSE recovers 17/54 (31.5%) edges",
+      "key_finding": "An independent Breslow re-run of the melanoma gene-pair pipeline matches the exact significant sets (2,773/2,773 gene pairs, 54/54 directed links), but housekeeping and low-association control genes receive unfavorable relative scores, the published 28-cell immune network ranks two immune-suppressing cell groups (#3 and #5) above cancer-killing cells (#28), and removing cohort median centering retains only 17 of 54 reference links (31.5%) among 23 selected.",
       "dossier_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_10",
-      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_10/case_10_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_10/case_10_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/case_10_audit_brief.pdf"
     },
     {
       "cluster_id": "community_requests_v1",
@@ -287,6 +307,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/community-requested-audits",
       "case_id": "case_01",
       "export_slug": "case_01",
+      "case_page_path": "cases/community_requests_v1/case_01/index.html",
       "citation": "Hällqvist et al., Nature Communications (2024)",
       "title": "Plasma proteomics identify biomarkers predicting Parkinson's disease up to 7 years before symptom onset",
       "journal": "Nature Communications",
@@ -294,9 +315,10 @@
       "doi": "10.1038/s41467-024-48961-3",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Phase I PD vs. HC plasma separation holds under leak-free nested RFECV (BAC=0.950, AUC=0.991; fixing line-174 CV index bug raises BAC 0.816 → 0.954) & Phase II protein shifts correlate with PD (r=0.905), but line-135 single-class self-z-scoring + unbalanced intercept (b=+0.823) calls 72.2% of Healthy Controls & 67.2% of N(0,1) noise PD-like, and 48.8%–58.5% of OND misclassify as PD",
+      "key_finding": "Strong separation of diagnosed Parkinson's cases from healthy controls survives reanalysis, but processing sensitivity, poor specificity and missing individual outcomes undermine the seven-year prediction claim.",
       "dossier_url": "https://github.com/science-buddy-audits/community-requested-audits/tree/main/case_01",
       "pdf_url": "https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_01/case_01_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/community-requested-audits/case_01/case_01_audit_brief.pdf",
       "nominated_by": "aminamos",
       "request_issue_url": "https://github.com/science-buddy-audits/audit-requests/issues/1",
       "request_issue_number": 1
@@ -307,6 +329,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/community-requested-audits",
       "case_id": "case_02",
       "export_slug": "case_02",
+      "case_page_path": "cases/community_requests_v1/case_02/index.html",
       "citation": "Ahmad et al., PLOS One (2026)",
       "title": "Integrative network analysis identifies candidate genes shared between ferroptosis and cuproptosis pathways in rheumatoid arthritis pathogenesis",
       "journal": "PLOS One",
@@ -314,9 +337,10 @@
       "doi": "10.1371/journal.pone.0358176",
       "verdict_category": "invalidated",
       "verdict_qualifier": "",
-      "key_finding": "Discovery FTH1 & SOD2 replicate, but CDKN2A fails stated GS > 0.50 (0.424) & HC2 control batch (padj=0.256); author regex bugs mislabeled OA & hras38:NA controls as RA (0/3 replicate upward in strict GSE55235/GSE55457), and GSE296117 scRNA-seq (100,387 cells) has CDKN2A median 0.00 across all 7 cell types vs. claimed 2–2.5",
+      "key_finding": "Discovery elevation holds for FTH1 and SOD2, but CDKN2A fails the paper's own selection cutoff, text-matching bugs mislabeled osteoarthritis and healthy controls as rheumatoid arthritis in external cohorts, and single-cell data directly contradict reported expression medians.",
       "dossier_url": "https://github.com/science-buddy-audits/community-requested-audits/tree/main/case_02",
       "pdf_url": "https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_02/case_02_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/community-requested-audits/case_02/case_02_audit_brief.pdf",
       "nominated_by": "aminamos",
       "request_issue_url": "https://github.com/science-buddy-audits/audit-requests/issues/2",
       "request_issue_number": 2
@@ -327,6 +351,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/community-requested-audits",
       "case_id": "case_03",
       "export_slug": "case_03",
+      "case_page_path": "cases/community_requests_v1/case_03/index.html",
       "citation": "Dregney et al., PLOS One (2025)",
       "title": "The impact of physical activity variety on physical activity participation",
       "journal": "PLOS One",
@@ -334,9 +359,10 @@
       "doi": "10.1371/journal.pone.0323195",
       "verdict_category": "invalidated",
       "verdict_qualifier": "",
-      "key_finding": "Stored weekly MVPA (F=3.42, p=0.072) divided sums by 8 even for partial dropouts (all in Consistency); averaging over observed weeks collapses MVPA to null (F=0.36, p=0.550, matching ActiGraph p=0.373), 0/58 efficacy ANCOVAs survive BH-FDR (min q=0.307), and 16 corrupted Excel SUM formulas in 8_paces_total drove Consistency PACES",
+      "key_finding": "The borderline self-reported exercise difference (+24.09 min/week, p=0.072) depends on dividing partial dropouts' totals by 8 and attenuates to an uncertain +7.89 min/week (p=0.5503) in an observed-week sensitivity analysis; complete-pair wrist-tracker activity is uncertain (N=13, p=0.373), 16 formula-flagged rows per visit inflated enjoyment totals past the 126 ceiling, and 0 of 58 efficacy tests survive multiple-testing control.",
       "dossier_url": "https://github.com/science-buddy-audits/community-requested-audits/tree/main/case_03",
       "pdf_url": "https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_03/case_03_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/community-requested-audits/case_03/case_03_audit_brief.pdf",
       "nominated_by": "aminamos",
       "request_issue_url": "https://github.com/science-buddy-audits/audit-requests/issues/3",
       "request_issue_number": 3
@@ -347,6 +373,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/community-requested-audits",
       "case_id": "case_04",
       "export_slug": "case_04",
+      "case_page_path": "cases/community_requests_v1/case_04/index.html",
       "citation": "Melini et al., PLOS One (2026)",
       "title": "Determining farm surface porcine reproductive and respiratory syndrome virus (PRRSV) contamination through viability RT-qPCR",
       "journal": "PLOS One",
@@ -354,9 +381,10 @@
       "doi": "10.1371/journal.pone.0344714",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Core detections (80/200 S+, 48/200 V+ across 6/10 farms) & 15/15 Table 5 kappas reproduce, but Table 3 divided all materials by Metal's N=85 (true Plastic 43.6% > Metal 42.4%), 120 unassayed ND rows inflate agreement (40% discordance in tested S+), 32/48 dual-positives have V_Ct < S_Ct (p=0.004), & the 10-farm GLMM flips under single-farm removal or Ct predictor",
+      "key_finding": "Overall surface virus counts and all 15 location agreement scores reproduce exactly, but Table 3 divided every surface material by Metal's count of 85, 120 untested swabs inflated assay agreement, and the 10-farm oral-fluid model is unstable when farm D1 is excluded.",
       "dossier_url": "https://github.com/science-buddy-audits/community-requested-audits/tree/main/case_04",
       "pdf_url": "https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_04/case_04_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/community-requested-audits/case_04/case_04_audit_brief.pdf",
       "nominated_by": "aminamos",
       "request_issue_url": "https://github.com/science-buddy-audits/audit-requests/issues/4",
       "request_issue_number": 4
@@ -367,6 +395,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/community-requested-audits",
       "case_id": "case_05",
       "export_slug": "case_05",
+      "case_page_path": "cases/community_requests_v1/case_05/index.html",
       "citation": "McGargill et al., PLOS Biology (2026)",
       "title": "Discovery Stack Pilot demonstrates the feasibility and outcomes of a scientist-designed peer-review model that separates quality and impact",
       "journal": "PLOS Biology",
@@ -374,9 +403,10 @@
       "doi": "10.1371/journal.pbio.3003986",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Nominated calibration negative control: all reported statistics reproduce from S1/S3 Tables & R code (dual-role r=0.729, Sub-JIF r=-0.506, 1/27 BH survey items), but 10/18 outside the regression mean's 95% CI shrinks to 1/18 (5.6%) outside the 95% Prediction Interval (ICC-disattenuated r=0.981), Williams JIF difference test is null (p=0.650), & dispersion depends on 1-sided testing without D136",
+      "key_finding": "Audited primary statistics reconstruct closely from public workbooks, but standard statistical checks at N = 18 manuscripts show fragile support for quality-versus-impact separation, journal prestige contrasts, and greater disagreement on impact.",
       "dossier_url": "https://github.com/science-buddy-audits/community-requested-audits/tree/main/case_05",
       "pdf_url": "https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_05/case_05_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/community-requested-audits/case_05/case_05_audit_brief.pdf",
       "nominated_by": "aminamos",
       "request_issue_url": "https://github.com/science-buddy-audits/audit-requests/issues/5",
       "request_issue_number": 5
@@ -387,6 +417,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_01",
       "export_slug": "case_01",
+      "case_page_path": "cases/negative_controls_v1/case_01/index.html",
       "citation": "Wirbel et al., Nature Medicine (2019)",
       "title": "Meta-analysis of fecal metagenomes reveals global microbial signatures that are specific for colorectal cancer",
       "journal": "Nature Medicine",
@@ -394,9 +425,10 @@
       "doi": "10.1038/s41591-019-0406-6",
       "verdict_category": "holds",
       "verdict_qualifier": "",
-      "key_finding": "29/29 core CRC markers replicate under CLR+covariate OLS; multi-study LOSO AUROC = 0.839 (external 3-country validation = 0.802) & cuts external control FPR 18.8% → 9.1%",
+      "key_finding": "Independent reanalysis of 768 stool samples across eight cohorts in seven countries confirms all 29 core colorectal cancer gut-bacteria markers, strong cross-country prediction, and halved average false-alarm rates in external healthy controls when studies are pooled.",
       "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_01",
-      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_01/case_01_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_01/case_01_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_01/case_01_audit_brief.pdf"
     },
     {
       "cluster_id": "negative_controls_v1",
@@ -404,6 +436,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_02",
       "export_slug": "case_02",
+      "case_page_path": "cases/negative_controls_v1/case_02/index.html",
       "citation": "Wirbel et al., Genome Biology (2021)",
       "title": "Microbiome meta-analysis and cross-disease comparison enabled by the SIAMCAT machine learning toolbox",
       "journal": "Genome Biology",
@@ -415,7 +448,8 @@
       "reopening_criteria": "Map each inline AUC to a unique comparator and source, then rerun.",
       "abstention_url": "https://github.com/science-buddy-audits/calibration-negative-controls#abstentions--staging-log",
       "dossier_url": "",
-      "pdf_url": ""
+      "pdf_url": "",
+      "pdf_pages_url": ""
     },
     {
       "cluster_id": "negative_controls_v1",
@@ -423,6 +457,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_03",
       "export_slug": "case_03",
+      "case_page_path": "cases/negative_controls_v1/case_03/index.html",
       "citation": "Mallick et al., PLOS Computational Biology (2021)",
       "title": "Multivariable association discovery in population-scale meta-omics studies",
       "journal": "PLOS Computational Biology",
@@ -430,9 +465,10 @@
       "doi": "10.1371/journal.pcbi.1009442",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Core mixed-effects advantage & canonical HMP2 hits hold, but LM.TSS.LOG exceeds 0.05 FDR in 71% of s010 cells (mean 0.080) & named B. ovatus dysbiosis finding has inverted sign",
+      "key_finding": "MaAsLin 2's mixed-effects advantage over competitors and canonical bowel-disease hits replicate, but its default longitudinal error rate exceeds 5% in most simulation cells, a highlighted Bacteroides ovatus result has an inverted sign, and discovery counts shift sharply under alternative adjustments.",
       "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_03",
-      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_03/case_03_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_03/case_03_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_03/case_03_audit_brief.pdf"
     },
     {
       "cluster_id": "negative_controls_v1",
@@ -440,6 +476,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_04",
       "export_slug": "case_04",
+      "case_page_path": "cases/negative_controls_v1/case_04/index.html",
       "citation": "Franzosa et al., Nature Microbiology (2019)",
       "title": "Gut microbiome structure and metabolic activity in inflammatory bowel disease",
       "journal": "Nature Microbiology",
@@ -451,7 +488,8 @@
       "reopening_criteria": "Obtain and verify Supplementary Datasets 1–8, then rerun.",
       "abstention_url": "https://github.com/science-buddy-audits/calibration-negative-controls#abstentions--staging-log",
       "dossier_url": "",
-      "pdf_url": ""
+      "pdf_url": "",
+      "pdf_pages_url": ""
     },
     {
       "cluster_id": "negative_controls_v1",
@@ -459,6 +497,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_05",
       "export_slug": "case_05",
+      "case_page_path": "cases/negative_controls_v1/case_05/index.html",
       "citation": "Lin & Peddada, Nature Communications (2020)",
       "title": "Analysis of compositions of microbiomes with bias correction",
       "journal": "Nature Communications",
@@ -466,9 +505,10 @@
       "doi": "10.1038/s41467-020-17041-7",
       "verdict_category": "holds",
       "verdict_qualifier": "",
-      "key_finding": "ANCOM-BC eliminates sampling-fraction bias (var 0.00013 vs. TSS 0.178), controls FDR (0.005–0.050 vs. edgeR 0.226 / ZIG 0.460), and runs 414× faster than ANCOM",
+      "key_finding": "Independent audit of archived benchmarks (60 normalization samples, 600 Poisson-Gamma runs, 600 Global Patterns soil runs, and archived 1,000-taxa CPU timings) plus 40 fresh Python reimplementation runs confirms that bias-corrected microbiome composition analysis (ANCOM-BC) sharply reduces sampling-fraction residual variance, keeps false discoveries at or below 5% where rival tools inflate, and reports a 414x archived runtime speedup over ANCOM, while breaking down as expected (62.4% FDR) under 60% unidirectional shifts; Global Gut checks cover 213 mixed-age Malawi/Venezuela records (including 74 aged two or younger overlapping the 124-infant analysis).",
       "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_05",
-      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_05/case_05_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_05/case_05_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_05/case_05_audit_brief.pdf"
     },
     {
       "cluster_id": "negative_controls_v1",
@@ -476,6 +516,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_06",
       "export_slug": "case_06",
+      "case_page_path": "cases/negative_controls_v1/case_06/index.html",
       "citation": "Vujkovic-Cvijin et al., Nature (2020)",
       "title": "Host variables confound gut microbiota studies of human disease",
       "journal": "Nature",
@@ -483,9 +524,10 @@
       "doi": "10.1038/s41586-020-2881-9",
       "verdict_category": "holds",
       "verdict_qualifier": "",
-      "key_finding": "Confounder matching reduces Canberra PERMANOVA F in 15/18 AGP diseases (83.3% across Q-weighted, uniform & Mahalanobis; r = 0.895 / 0.894 vs. Table S4B) on N = 4,324 subjects",
+      "key_finding": "Independent reanalysis of American Gut Project participants (4,324 core records excluding diabetes and IBD, plus separate eligibility pools for diabetes, IBD, and autism) confirms smaller apparent gut-bacteria differences in 15 of 18 testable conditions under each of three matching methods and closely tracks published effect-size rankings (r = 0.895 before / 0.894 after matching).",
       "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_06",
-      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_06/case_06_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_06/case_06_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_06/case_06_audit_brief.pdf"
     },
     {
       "cluster_id": "negative_controls_v1",
@@ -493,6 +535,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_07",
       "export_slug": "case_07",
+      "case_page_path": "cases/negative_controls_v1/case_07/index.html",
       "citation": "Nearing et al., Nature Communications (2022)",
       "title": "Microbiome differential abundance methods produce different results across 38 datasets",
       "journal": "Nature Communications",
@@ -500,9 +543,10 @@
       "doi": "10.1038/s41467-022-28034-z",
       "verdict_category": "holds",
       "verdict_qualifier": "",
-      "key_finding": "Core thesis holds across 38 datasets (9,405 samples; limma 40.5% vs. ANCOM-II 0.83%; >12-tool overlap 17.3%→38.6%; ALDEx2 1.353x consistency), with C4 qualified as Fragile: Fig. 4 measures mean % ASVs significant rather than formal complete-null empirical FDR (filtered ANCOM-II 0.0292% vs. 25.125%, 201/800 runs; ALDEx2 0.0040% vs. 0.750%, 6/800; edgeR 10.35% vs. 98.625%, 789/800)",
+      "key_finding": "Downstream audit of 38 datasets (9,405 samples) confirms 49-fold inter-tool divergence, confounder sensitivity, doubled consensus after filtering, and ALDEx2 consistency, while noting that Figure 4 reports mean percent features significant rather than formal complete-null empirical false-discovery rate.",
       "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_07",
-      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/case_07_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/case_07_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_07/case_07_audit_brief.pdf"
     },
     {
       "cluster_id": "negative_controls_v1",
@@ -510,6 +554,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_08",
       "export_slug": "case_08",
+      "case_page_path": "cases/negative_controls_v1/case_08/index.html",
       "citation": "Squair et al., Nature Communications (2021)",
       "title": "Confronting false discoveries in single-cell differential expression",
       "journal": "Nature Communications",
@@ -521,7 +566,8 @@
       "reopening_criteria": "Include and verify the public Zenodo sc_rnaseq.tar.gz archive, then rerun.",
       "abstention_url": "https://github.com/science-buddy-audits/calibration-negative-controls#abstentions--staging-log",
       "dossier_url": "",
-      "pdf_url": ""
+      "pdf_url": "",
+      "pdf_pages_url": ""
     },
     {
       "cluster_id": "negative_controls_v1",
@@ -529,6 +575,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_09",
       "export_slug": "case_09",
+      "case_page_path": "cases/negative_controls_v1/case_09/index.html",
       "citation": "Li et al., Genome Biology (2022)",
       "title": "Exaggerated false positives by popular differential expression methods when analyzing human population samples",
       "journal": "Genome Biology",
@@ -536,9 +583,10 @@
       "doi": "10.1186/s13059-022-02648-4",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Wilcoxon controls FDR under balanced TCGA shuffles (0.0 FP) and exchangeable NB nulls (0.0% family FDR), but 1 confirmed TCGA NOISeq -s=l discrepancy, 100% unmodeled donor pairing (401 pairs), unstaged GSE91061/GTEx, and 73.1%–100.0% equal-mean estimand sensitivity make broad comparative conclusions fragile",
+      "key_finding": "The rank-based test yielded 0 discoveries across 20 matched-distribution simulation families (1,000 genes each, n=50/group) and 0.0 mean discoveries across balanced TCGA shuffles, but a confirmed NOISeq script mismatch, 100% unmodeled donor pairing across 401 pairs (802 samples), unstaged headline cohorts, and equal-mean unequal-dispersion sensitivity make broad comparative conclusions fragile.",
       "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_09",
-      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/case_09_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/case_09_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_09/case_09_audit_brief.pdf"
     },
     {
       "cluster_id": "negative_controls_v1",
@@ -546,6 +594,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
       "case_id": "case_10",
       "export_slug": "case_10",
+      "case_page_path": "cases/negative_controls_v1/case_10/index.html",
       "citation": "Gihawi et al., mBio (2023)",
       "title": "Major data analysis errors invalidate cancer microbiome findings",
       "journal": "mBio",
@@ -553,9 +602,238 @@
       "doi": "10.1128/mbio.01607-23",
       "verdict_category": "holds",
       "verdict_qualifier": "",
-      "key_finding": "Table 2 raw-count inflation reproduces to the exact integer (BLCA 98.54%, HNSC 92.94%, BRCA 97.92%; DB-verified 98.84%) & all-zero Voom-SNM matrices reach median AUROC 0.821–0.882",
+      "key_finding": "Independent reanalysis comparing Gihawi et al.'s released tables against Poore et al.'s original TCGA matrices reproduces Table 2's ≥10× read-count gap to the exact integer (92.9%–98.5%) and confirms that zero raw counts with varying adjusted values yield 0.82–0.88 median one-versus-rest ranking scores across 32 cancers.",
       "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_10",
-      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_10/case_10_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_10/case_10_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_10/case_10_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_12",
+      "export_slug": "case_12",
+      "case_page_path": "cases/negative_controls_v1/case_12/index.html",
+      "citation": "Brick, McDowell, & Freeman, Royal Society Open Science (2020)",
+      "title": "Risk communication in tables versus text: a registered report randomized trial on 'fact boxes'",
+      "journal": "Royal Society Open Science",
+      "pub_year": 2020,
+      "doi": "10.1098/rsos.190876",
+      "verdict_category": "fragile",
+      "verdict_qualifier": "",
+      "key_finding": "Immediate (79.64% vs 69.67%, d = 0.392) and 6-week open-book (d = 0.425) comprehension gains from medical fact boxes hold strongly after repairing an archived Text Flu item 8 scoring bug, but the co-primary 6-week closed-book recall comparison among returning respondents (d = 0.1269, approximate 95% CI 0.0307–0.2231) is sensitive to model specification, sum-of-squares type, and survey weighting, and its published CI (0.09–0.15) is 3.21× narrower.",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_12",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_12/case_12_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_12/case_12_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_13",
+      "export_slug": "case_13",
+      "case_page_path": "cases/negative_controls_v1/case_13/index.html",
+      "citation": "Willis et al., Brain Communications (2024)",
+      "title": "Rehabilitating homonymous visual field deficits: white matter markers of recovery—stage 2 registered report",
+      "journal": "Brain Communications",
+      "pub_year": 2024,
+      "doi": "10.1093/braincomms/fcae323",
+      "verdict_category": "invalidated",
+      "verdict_qualifier": "",
+      "key_finding": "Within-person vision test improvements (N = 18 motion, N = 16 visual field; 14 overlapping with N = 16 distal scans) and the three planned brain-scan regressions reproduce, while the exploratory distal white-matter mixed model understates uncertainty 3.05x–4.10x relative to participant-level paired tests (frozen Rev. 1 automated verdict: Invalidated; post-execution scientific review endorses Fragile).",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_13",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_13/case_13_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_13/case_13_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_14",
+      "export_slug": "case_14",
+      "case_page_path": "cases/negative_controls_v1/case_14/index.html",
+      "citation": "Wolfe, Sirota, & Clarke, Royal Society Open Science (2021)",
+      "title": "Age differences in COVID-19 risk-taking, and the relationship with risk attitude and numerical ability",
+      "journal": "Royal Society Open Science",
+      "pub_year": 2021,
+      "doi": "10.1098/rsos.201445",
+      "verdict_category": "fragile",
+      "verdict_qualifier": "",
+      "key_finding": "Checked direct age and math-skill estimates reproduce cleanly (N = 469 of 489; 232 younger, 237 older), while statistical mediation pathways depend strongly on measurement choice—including an 11-item math-skill nonmediation that the authors already disclosed transparently in the paper.",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_14",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_14/case_14_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_14/case_14_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_15",
+      "export_slug": "case_15",
+      "case_page_path": "cases/negative_controls_v1/case_15/index.html",
+      "citation": "Yonemitsu et al., Royal Society Open Science (2020)",
+      "title": "Warning 'Don't spread' versus 'Don't be a spreader' to prevent the COVID-19 pandemic",
+      "journal": "Royal Society Open Science",
+      "pub_year": 2020,
+      "doi": "10.1098/rsos.200793",
+      "verdict_category": "fragile",
+      "verdict_qualifier": "",
+      "key_finding": "The primary randomized COVID-19 messaging null and planned equivalence tests on self-reported outcomes hold at the ±0.50 and ±0.32 margins across 1,104 participants, but a verified reverse-scoring bug flips the secondary pre- versus during-pandemic perceived-susceptibility and germ-aversion comparison and leaves an unexplained degrees-of-freedom discrepancy (df = 3,177 vs. 2,684; difference = 493).",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_15",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_15/case_15_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_15/case_15_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_16",
+      "export_slug": "case_16",
+      "case_page_path": "cases/negative_controls_v1/case_16/index.html",
+      "citation": "Tabandeh, Veitch, & Spitschan, npj Biological Timing and Sleep (2026)",
+      "title": "Constructing melanopic light exposure profiles from sparse daily-route measurements",
+      "journal": "npj Biological Timing and Sleep",
+      "pub_year": 2026,
+      "doi": "10.1038/s44323-026-00108-x",
+      "verdict_category": "fragile",
+      "verdict_qualifier": "",
+      "key_finding": "Across 800,000 newly generated profiles (6 original-rule + 2 corrected-rule runs of 100,000 successive RNG draws), the qualitative finding that mixed indoor/outdoor slot-assignment rules primarily alter central 95% dose spread (1.8623×) rather than typical centers holds, while a verified car-to-home misclassification bug inflates two scenario medians by 3,503.2 and 3,277.9 lx·h and adds an artificial half-hour above 1,000 lx.",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_16",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_16/case_16_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_16/case_16_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_17",
+      "export_slug": "case_17",
+      "case_page_path": "cases/negative_controls_v1/case_17/index.html",
+      "citation": "Sinha et al., Cancer Research (2022)",
+      "title": "Immune Determinants of the Association between Tumor Mutational Burden and Immunotherapy Response across Cancer Types",
+      "journal": "Cancer Research",
+      "pub_year": 2022,
+      "doi": "10.1158/0008-5472.CAN-21-2542",
+      "verdict_category": "fragile",
+      "verdict_qualifier": "",
+      "key_finding": "A manuscript-aligned reconstruction recovers the published two-feature immune model across 13 OS-analyzable cancer types (from 2,277 treated patients across 14 types), but zero of 31 individual immune markers pass survival multiple-testing adjustment, genuinely nested cross-validation (excluding each test cancer during selection and fitting) drops to rho = 0.3681 with R² = −0.1827, and alternative mutation cutoffs reverse or weaken the signal.",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_17",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_17/case_17_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_17/case_17_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_18",
+      "export_slug": "case_18",
+      "case_page_path": "cases/negative_controls_v1/case_18/index.html",
+      "citation": "Beale et al., GigaScience (2021)",
+      "title": "The case for using mapped exonic non-duplicate reads when reporting RNA-sequencing depth: examples from pediatric cancer datasets",
+      "journal": "GigaScience",
+      "pub_year": 2021,
+      "doi": "10.1093/gigascience/giab011",
+      "verdict_category": "holds",
+      "verdict_qualifier": "",
+      "key_finding": "Across 2,179 public RNA-sequencing datasets from 48 cancer cohorts, the paper's core finding that roughly half of total reads are mapped exonic nonduplicate (MEND) reads (median 50.2%) holds cleanly across weighting schemes, deduplication, and outlier-cohort exclusions.",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_18",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_18/case_18_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_18/case_18_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_19",
+      "export_slug": "case_19",
+      "case_page_path": "cases/negative_controls_v1/case_19/index.html",
+      "citation": "Geady et al., Scientific Reports (2025)",
+      "title": "Measured intrapatient radiomic variability as a predictor of treatment response in multi-metastatic soft tissue sarcoma patients",
+      "journal": "Scientific Reports",
+      "pub_year": 2025,
+      "doi": "10.1038/s41598-025-12451-3",
+      "verdict_category": "fragile",
+      "verdict_qualifier": "",
+      "key_finding": "Two feature-selection bugs retained strongly volume-correlated imaging features (up to 0.74 vs. the stated 0.10 cap); fixing them weakens nominal leiomyosarcoma survival evidence (which already missed the 5% 8-test adjusted threshold) and marginal MaxCos liquid-biopsy links, while lesion-count-adjusted liquid-biopsy tests are non-significant in both pipelines and all three primary lesion-count-adjusted lung-response correlations are nominally significant after correction (p <= 0.0047; whereas only Vrange was nominally significant before correction).",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_19",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_19/case_19_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_19/case_19_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_20",
+      "export_slug": "case_20",
+      "case_page_path": "cases/negative_controls_v1/case_20/index.html",
+      "citation": "Bhatia et al., Microorganisms (2025)",
+      "title": "Wastewater Speaks: Evaluating SARS-CoV-2 Surveillance, Sampling Methods, and Seasonal Infection Trends on a University Campus",
+      "journal": "Microorganisms",
+      "pub_year": 2025,
+      "doi": "10.3390/microorganisms13040924",
+      "verdict_category": "invalidated",
+      "verdict_qualifier": "",
+      "key_finding": "Grab-versus-composite rank tracking holds cleanly (raw Spearman ρ² = 0.8466 / 0.8079; residual r = 0.7032 / 0.6581), while 48 of 148 dates were misparsed and Spring 2022 geometric-mean positive viral readings are 214x higher than Spring 2021 (frozen Rev. 1 automated verdict: Invalidated; post-execution review caught a verifier multi-change error and endorses Fragile).",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_20",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_20/case_20_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_20/case_20_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_21",
+      "export_slug": "case_21",
+      "case_page_path": "cases/negative_controls_v1/case_21/index.html",
+      "citation": "Santos, Goren, Chabris, & Meyer, JAMA Network Open (2021)",
+      "title": "Effect of Targeted Behavioral Science Messages on COVID-19 Vaccination Registration Among Employees of a Large Health System",
+      "journal": "JAMA Network Open",
+      "pub_year": 2021,
+      "doi": "10.1001/jamanetworkopen.2021.18702",
+      "verdict_category": "holds",
+      "verdict_qualifier": "",
+      "key_finding": "Across 9,566 health-system employees in the OSF dataset, both behavioral-science emails more than doubled 3-day COVID-19 vaccine appointment registrations (207/3,198 [6.47%] in A1 and 220/3,190 [6.90%] in B1 vs. 101/3,178 [3.18%] in C1 Delayed Control; pooled risk difference +3.5063 percentage points), and both exact 72-hour analysis-window checks and worst-case attrition bounds across all 9,723 randomized employees preserve the advantage at reduced magnitude.",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_21",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_21/case_21_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_21/case_21_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_24",
+      "export_slug": "case_24",
+      "case_page_path": "cases/negative_controls_v1/case_24/index.html",
+      "citation": "Al-Zaiti et al., Nature Medicine (2023)",
+      "title": "Machine learning for ECG diagnosis and risk stratification of occlusion myocardial infarction",
+      "journal": "Nature Medicine",
+      "pub_year": 2023,
+      "doi": "10.1038/s41591-023-02396-3",
+      "verdict_category": "fragile",
+      "verdict_qualifier": "",
+      "key_finding": "Genuine multi-lead ECG signal for detecting coronary occlusion holds up strongly on external validation, but clinical superiority claims compare a three-tier score against single-threshold benchmarks and 90.8% of external rows show an unexpected negative sign shift in one T-wave feature.",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_24",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_24/case_24_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_24/case_24_audit_brief.pdf"
+    },
+    {
+      "cluster_id": "negative_controls_v1",
+      "cluster_short_label": "Negative Controls",
+      "cluster_repo_url": "https://github.com/science-buddy-audits/calibration-negative-controls",
+      "case_id": "case_25",
+      "export_slug": "case_25",
+      "case_page_path": "cases/negative_controls_v1/case_25/index.html",
+      "citation": "Torta et al., Nature Communications (2024)",
+      "title": "Concordant inter-laboratory derived concentrations of ceramides in human plasma reference materials via authentic standards",
+      "journal": "Nature Communications",
+      "pub_year": 2024,
+      "doi": "10.1038/s41467-024-52087-x",
+      "verdict_category": "holds",
+      "verdict_qualifier": "",
+      "key_finding": "Independent recomputation across all 39 raw laboratory workbooks (34 distinct labs pre-filter; 29–34 retained workbooks / 27–30 unique labs per analyte) confirms between-laboratory variability of 8.33%–13.69% in NIST SRM 1950 (vs. 58.28% for Cer 24:0 normalized to a non-authentic standard across 34 workbooks) and 2.12x–6.23x unfiltered (2.02x–2.85x filtered) variability reduction after shared SRM 1950 recalibration.",
+      "dossier_url": "https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_25",
+      "pdf_url": "https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_25/case_25_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/calibration-negative-controls/case_25/case_25_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -563,6 +841,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_00",
       "export_slug": "case_00_seed",
+      "case_page_path": "cases/poore_2020/case_00/index.html",
       "citation": "Poore et al., Nature (2020)",
       "title": "Microbiome Analyses of Blood and Tissues Suggest Cancer Diagnostic Approach (Retracted Seed Paper)",
       "journal": "Nature",
@@ -570,9 +849,10 @@
       "doi": "10.1038/s41586-020-2095-1",
       "verdict_category": "invalidated",
       "verdict_qualifier": "Retracted seed paper",
-      "key_finding": "3 synthetic spike-ins score 57.4% (MCC 0.553); leak-free WGS LOCO & same-specimen RNA→WGS collapse to MCC ≤ 0.092",
+      "key_finding": "Cancer labels leaked into adjusted empty cells and fake control columns during normalization, while sequencing-center and lab-batch differences outweigh cancer type and break cross-center testing.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_00_seed",
       "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_00_seed/case_00_poore_2020_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_00_seed/case_00_poore_2020_audit_brief.pdf",
       "publication_status": {
         "label": "Retracted (2024)",
         "doi": "10.1038/s41586-024-07656-x"
@@ -584,6 +864,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_01",
       "export_slug": "case_01",
+      "case_page_path": "cases/poore_2020/case_01/index.html",
       "citation": "Chen et al., Frontiers in Molecular Biosciences (2020)",
       "title": "Identifying Robust Microbiota Signatures and Interpretable Rules to Distinguish Cancer Subtypes",
       "journal": "Frontiers in Molecular Biosciences",
@@ -591,9 +872,10 @@
       "doi": "10.3389/fmolb.2020.604794",
       "verdict_category": "invalidated",
       "verdict_qualifier": "",
-      "key_finding": "Pre-CV SMOTE inflates kNN (−0.441 / −0.327 MCC); SHOGUN raw-zero cells alone score MCC 0.774; WGS LOCO & RNA→WGS collapse to MCC ≤ 0.068",
+      "key_finding": "Independent patient-grouped refits without oversampling drop nearest-neighbor MCC scores by 37%–55%, replacing nonzero counts with training-fold medians while retaining SHOGUN-Voom values at raw-zero positions still classifies 32 cancers above binary presence, and both pipelines collapse on held-out sequencing centers and same-patient DNA.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_01",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_01/case_01_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_01/case_01_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/case_01_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -601,6 +883,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_02",
       "export_slug": "case_02",
+      "case_page_path": "cases/poore_2020/case_02/index.html",
       "citation": "Yue et al., Microbiology Spectrum (2023)",
       "title": "Bidirectional Mediation Effects between Intratumoral Microbiome and Host DNA Methylation Changes Contribute to Stomach Adenocarcinoma",
       "journal": "Microbiology Spectrum",
@@ -608,9 +891,10 @@
       "doi": "10.1128/spectrum.00904-23",
       "verdict_category": "invalidated",
       "verdict_qualifier": "",
-      "key_finding": "4 line-level bugs in authors' GitHub code (mediation loop hardcodes 1 pair ×741; pre-split SNM/Boruta + hand-picked fold 5; 9 blocklist typos) + 24.2× TSS batch variance",
+      "key_finding": "Four line-level defects in the authors' public code—a hardcoded mediation loop repeating one pair 741 times, outcome-informed pre-split normalization, explicit fold-5 selection, and 9 misspelled contaminant entries—plus a 24.2× stronger collection-site association invalidate the computational claims.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_02",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_02/case_02_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_02/case_02_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/case_02_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -618,6 +902,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_03",
       "export_slug": "case_03",
+      "case_page_path": "cases/poore_2020/case_03/index.html",
       "citation": "Shi et al., Microbial Cell (2024)",
       "title": "Predictable Regulation of Survival by Intratumoral Microbe-Immune Crosstalk in Patients with Lung Adenocarcinoma",
       "journal": "Microbial Cell",
@@ -625,9 +910,10 @@
       "doi": "10.15698/mic2024.02.813",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "Host immune Cox holds (OOF C = 0.658), but RNA-Seq microbe–M1 links vanish in matched WGS DNA (n=138: +0.307 → +0.001) & 5/9 genera fail Poore decontamination",
+      "key_finding": "An independently constructed 297-gene human immune proxy survival model retains above-chance internal cross-validation discrimination, but headline RNA-based microbe-immune links attenuate in paired DNA from matched patients and most headline bacteria are flagged as candidate contaminants.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_03",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_03/case_03_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_03/case_03_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/case_03_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -635,6 +921,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_04",
       "export_slug": "case_04",
+      "case_page_path": "cases/poore_2020/case_04/index.html",
       "citation": "Bard et al., Frontiers in Oncology (2022)",
       "title": "Multimodal Dimension Reduction and Subtype Classification of Head and Neck Squamous Cell Tumors",
       "journal": "Frontiers in Oncology",
@@ -642,9 +929,10 @@
       "doi": "10.3389/fonc.2022.892207",
       "verdict_category": "invalidated",
       "verdict_qualifier": "",
-      "key_finding": "Basal bacterial gradients (RNA ρ = +0.51 to +0.65) vanish completely in matched WGS DNA of the same 157 tumors (ρ = −0.09 to −0.13, NS), while HPV replicates in both",
+      "key_finding": "The three bacteria highlighted across basal head-and-neck tumor subtypes correlate strongly in RNA counts (+0.51 to +0.57 raw; +0.56 to +0.65 Voom) but fail to reproduce in matched DNA from 157 paired tumors (157/157 same sample UUID, 0/157 same aliquot or center), while HPV replicates in both.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_04",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_04/case_04_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_04/case_04_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/case_04_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -652,6 +940,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_05",
       "export_slug": "case_05",
+      "case_page_path": "cases/poore_2020/case_05/index.html",
       "citation": "Li et al., iMeta (2023)",
       "title": "Intratumoral Microbiota Is Associated with Prognosis in Patients with Adrenocortical Carcinoma",
       "journal": "iMeta",
@@ -659,9 +948,10 @@
       "doi": "10.1002/imt2.102",
       "verdict_category": "invalidated",
       "verdict_qualifier": "",
-      "key_finding": "105 completely absent genera (0 raw reads in all 77 tumors) separate author clusters with AUC = 1.000 (94.8% PAM match); 14/15 raw PAM specs null & raw CV AFT = 0.529",
+      "key_finding": "105 bacterial genera with zero raw detections in all 77 adrenal tumors rank the Putative cluster labels at AUC 1.000 (73/77 PAM agreement), while raw counts show non-significant survival splits in 14 of 15 clustering specs and drop the fixed 15-genus model to near-chance CV AUC 0.529.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_05",
       "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_05/case_05_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/case_05_audit_brief.pdf",
       "publication_status": {
         "label": "Expression of Concern (2024)",
         "doi": "10.1002/imt2.255"
@@ -673,6 +963,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_06",
       "export_slug": "case_06",
+      "case_page_path": "cases/poore_2020/case_06/index.html",
       "citation": "Zhou et al., Journal of Translational Medicine (2023)",
       "title": "Leveraging Circulating Microbiome Signatures to Predict Tumor Immune Microenvironment and Prognosis of Patients with Non-Small Cell Lung Cancer",
       "journal": "Journal of Translational Medicine",
@@ -680,9 +971,10 @@
       "doi": "10.1186/s12967-023-04582-w",
       "verdict_category": "invalidated",
       "verdict_qualifier": "",
-      "key_finding": "0/1,553 genera pass BH-FDR; 100-perm random-label null beats real data (median C = 0.886 vs. 0.878); leak-free nested CV collapses to C = 0.462–0.473",
+      "key_finding": "Zero of 1,553 blood microbial groups survive BH-FDR correction, 60 of 100 modified shuffled-survival stress runs match or exceed the published in-sample C-index, and 5×5 patient-grouped nested CV refits drop to below-0.50 point estimates.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_06",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_06/case_06_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_06/case_06_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_06/case_06_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -690,6 +982,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_07",
       "export_slug": "case_07",
+      "case_page_path": "cases/poore_2020/case_07/index.html",
       "citation": "Zhou et al., Microbiology Spectrum (2023)",
       "title": "Intratumoral Microbiota-Host Interactions Shape the Variability of Lung Adenocarcinoma and Lung Squamous Cell Carcinoma in Recurrence and Metastasis",
       "journal": "Microbiology Spectrum",
@@ -697,9 +990,10 @@
       "doi": "10.1128/spectrum.03738-22",
       "verdict_category": "invalidated",
       "verdict_qualifier": "",
-      "key_finding": "Pre-CV feature leakage gives random labels AUC = 0.856 (nested CV = 0.587); 34 Gaussian noise variables hit 0.857–0.973 4y KM AUC in-sample (OOF 0.445–0.518); 0 FDR taxa",
+      "key_finding": "In Python reconstructions on overlapping 3-year cohorts (DFI N=105, PFI N=182), pre-split selection lets shuffled labels score 0.856 while training-fold selection drops to 0.587; 34 noise variables reach 0.82–0.97 fitted survival AUROCs before falling to 0.44–0.52 held-out; and no recurrence microbial difference was detected.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_07",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_07/case_07_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_07/case_07_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/case_07_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -707,6 +1001,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_08",
       "export_slug": "case_08",
+      "case_page_path": "cases/poore_2020/case_08/index.html",
       "citation": "Xu et al., Frontiers in Microbiology (2023)",
       "title": "The Microbiome Types of Colorectal Tissue Are Potentially Associated with the Prognosis of Patients with Colorectal Cancer",
       "journal": "Frontiers in Microbiology",
@@ -714,9 +1009,10 @@
       "doi": "10.3389/fmicb.2023.1100873",
       "verdict_category": "invalidated",
       "verdict_qualifier": "",
-      "key_finding": "Post-hoc 5→2 merge fails multiplicity (50k null P = 0.0605); unsupervised PAM k=2 is null (p = 0.654) & tracks assay/platform (p = 3.4×10⁻¹⁰⁰); 0/3 phyla replicate",
+      "key_finding": "Survival-informed 5-to-2 cluster merging is sensitive to search scope (0.03692 for 8 documented merges; 0.06086 across all 15 bipartitions), unsupervised 2-group clustering showed no detectable survival difference while tracking assay and platform, 0/3 phyla replicated, and raw 575-patient RNA networks were 86%–91% positive.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_08",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_08/case_08_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_08/case_08_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/case_08_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -724,6 +1020,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_09",
       "export_slug": "case_09",
+      "case_page_path": "cases/poore_2020/case_09/index.html",
       "citation": "Kim et al., Cancer Cell International (2022)",
       "title": "Microbial and Molecular Differences According to the Location of Head and Neck Cancers",
       "journal": "Cancer Cell International",
@@ -731,9 +1028,10 @@
       "doi": "10.1186/s12935-022-02554-6",
       "verdict_category": "fragile",
       "verdict_qualifier": "",
-      "key_finding": "4/4 oral genera & 12/12 oral genes hold after HPV+Center+TSS adj., but non-oral Clostridium (HPV R²=66%) & Pseudoalteromonas (Center R²=43%) fail; 100% RNA/WGS overlap",
+      "key_finding": "All four oral-enriched genera and 12/12 oral host gene hits hold after adjustment, whereas non-oral Clostridium tracks HPV, marine Pseudoalteromonas shows strong sequencing-center batch sensitivity and model-dependent contrasts, non-oral host gene hits drop sharply, and 100% of DNA patients overlap RNA patients.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_09",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_09/case_09_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_09/case_09_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_09/case_09_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -741,6 +1039,7 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_10",
       "export_slug": "case_10",
+      "case_page_path": "cases/poore_2020/case_10/index.html",
       "citation": "Kartal et al., Gut (2022)",
       "title": "A Faecal Microbiota Signature with High Specificity for Pancreatic Cancer",
       "journal": "Gut",
@@ -748,9 +1047,10 @@
       "doi": "10.1136/gutjnl-2021-324755",
       "verdict_category": "fragile",
       "verdict_qualifier": "Non-TCGA control",
-      "key_finding": "Leak-free stool signal holds (SIAMCAT M1 = 0.836, M2 ext. FPR = 0.68%), but non-jaundiced AUC drops to 0.711/0.566 & gain over continuous CA19-9 is NS (p = 0.170)",
+      "key_finding": "Model 1 (0.836 Spanish; 0.784 German; 13.42% external flags) and Model 2 (0.711 Spanish; 0.708 German; 0.68% external flags) represent distinct trade-offs; neither achieves both headline numbers, both drop sharply in non-jaundiced patients, and neither shows a clear gain over a continuous blood test under the tested combination rule.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_10",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_10/case_10_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_10/case_10_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/case_10_audit_brief.pdf"
     },
     {
       "cluster_id": "poore_2020",
@@ -758,16 +1058,18 @@
       "cluster_repo_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits",
       "case_id": "case_11",
       "export_slug": "case_11",
+      "case_page_path": "cases/poore_2020/case_11/index.html",
       "citation": "Zhu et al., The ISME Journal (2021)",
       "title": "Compositional and Genetic Alterations in Graves’ Disease Gut Microbiome Reveal Specific Diagnostic Biomarkers",
       "journal": "The ISME Journal",
       "pub_year": 2021,
       "doi": "10.1038/s41396-021-01016-7",
-      "verdict_category": "invalidated",
+      "verdict_category": "fragile",
       "verdict_qualifier": "Non-TCGA control",
-      "key_finding": "Saved combined .RData loses to MAGs alone (0.926 vs. 0.947, mismatched N/CV); 5-MAG classifier separates Healthy vs. Healthy at AUC = 0.999 amid 87,233× scale gap",
+      "key_finding": "Within-cohort three-group gut differences across Hainan participants hold up (adjusted R² = 0.0625, p = 0.0025, N = 162), but the deposited combined model (2-fold CV, 8,044 features, AUROC 0.9261) leaves the claimed 32-biomarker 0.9808 model unverified under unequal evaluation designs, and healthy Hainan controls separate from external healthy controls at AUROC 0.9990.",
       "dossier_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_11",
-      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_11/case_11_audit_brief.pdf"
+      "pdf_url": "https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_11/case_11_audit_brief.pdf",
+      "pdf_pages_url": "https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/case_11_audit_brief.pdf"
     }
   ]
 }

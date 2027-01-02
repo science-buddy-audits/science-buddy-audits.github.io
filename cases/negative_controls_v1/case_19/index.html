@@ -1,0 +1,1803 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geady et al., Scientific Reports (2025) (case_19) — Science Buddy Audits</title>
+  <meta name="description" content="Two feature-selection bugs retained strongly volume-correlated imaging features (up to 0.74 vs. the stated 0.10 cap); fixing them weakens nominal leiomyosarcoma survival evidence (which already missed the 5% 8-test adjusted threshold) and marginal MaxCos liquid-biopsy links, whil">
+  <meta property="og:title" content="Geady et al., Scientific Reports (2025) (case_19) — Science Buddy Audits">
+  <meta property="og:description" content="Two feature-selection bugs retained strongly volume-correlated imaging features (up to 0.74 vs. the stated 0.10 cap); fixing them weakens nominal leiomyosarcoma survival evidence (which already missed the 5% 8-test adjusted threshold) and marginal MaxCos liquid-biopsy links, whil">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_19/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_19/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_19</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Measured intrapatient radiomic variability as a predictor of treatment response in multi-metastatic soft tissue sarcoma patients</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Geady et al., Scientific Reports (2025)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41598-025-12451-3" target="_blank" rel="noopener">doi:10.1038/s41598-025-12451-3 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12311145/" target="_blank" rel="noopener">PMC12311145 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_19/case_19_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_19" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_19 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_19/index.html. Auditing DOI: 10.1038/s41598-025-12451-3.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_19%5D%20Feedback%20/%20Right%20of%20Reply%20%28Geady%20et%20al.%2C%20Scientific%20Reports%20%282025%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">After bug fixes, all three primary lung tumor-response links are statistically significant, but two coding bugs leaked tumor-size features—and fixing them weakens survival evidence that already missed the multiple-testing threshold.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Survival finding</div>
+                <div class="kpi-value">Weakened after fix</div>
+                
+                  <div class="kpi-sub">In the 165 leiomyosarcoma patients (of 397 total), fixing both bugs made the unadjusted survival-curve difference indistinguishable from chance—and it already fell short after accounting for 8 comparisons.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Volume-filter leak</div>
+                <div class="kpi-value">0.74 vs 0.10 cap</div>
+                
+                  <div class="kpi-sub">Instead of capping tumor-volume correlation at 0.10 as described, two coding mistakes let features up to 0.74 slip through.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">What held up</div>
+                <div class="kpi-value">Lung links after fix</div>
+                
+                  <div class="kpi-sub">After bug fixes and tumor-count control, all three primary lung tumor-response links are statistically significant (only one was before the fix); blood-test links adjusted for tumor count were not significant in either version.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The authors&#x27; public code reproduced their published numbers, but two verified coding mistakes violated their stated rule for removing tumor-size features—allowing strongly size-linked features to slip through. Fixing those bugs weakened the unadjusted survival-curve evidence in leiomyosarcoma patients until it no longer stood out from chance (and it already fell short once multiple comparisons were accounted for), while blood-test comparisons adjusted for tumor count were not statistically significant in either version. However, after both fixes and tumor-count adjustment, all three primary lung tumor-response links are statistically significant (whereas only one of the three was before the fix).</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (134)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Patients with advanced soft-tissue sarcoma often have multiple tumors across the body. Using CT scans, researchers built a <strong>tumor-variety score</strong> measuring how much a patient&#x27;s tumors differ in texture and appearance—testing whether it predicts overall survival, lung tumor shrinkage, and tumor DNA in blood independently of tumor size.</p>
+<h4>What was measured and how</h4>
+<p>From a large clinical trial, the team analyzed <strong>397 patients</strong> for survival (including <strong>165</strong> with leiomyosarcoma), <strong>85</strong> with lung metastases tracked during treatment, and <strong>53</strong> with liquid-biopsy blood tests (13 positive). To stay independent of tumor size, the paper&#x27;s methods required removing any scan feature correlated with tumor volume above <strong>0.10</strong> (positive or negative) before taking the largest pairwise difference across each patient&#x27;s tumors.</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>CT texture features</strong></td>
+                          
+                            <td>Numerical patterns extracted by software from routine CT scans—such as brightness, roughness, or shape—to describe how a tumor looks.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Volume filter</strong></td>
+                          
+                            <td>A screening step meant to throw out scan features that simply track how big a tumor is, so the final score reflects texture variety rather than tumor size.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Lesion count</strong></td>
+                          
+                            <td>How many separate tumors a patient has. When you take the <em>maximum</em> difference across all pairs of tumors, having more tumors naturally gives more chances to find a big gap—even by luck.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Liquid biopsy</strong></td>
+                          
+                            <td>A blood test checking for tiny fragments of tumor DNA shed into the bloodstream.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Pairwise ranking &amp; tuning scores</strong></td>
+                          
+                            <td>Prediction models are scored on a <strong>0–1 pairwise ranking scale</strong> (AUROC), where <strong>0.50</strong> equals random guessing and values <strong>below 0.50</strong> are possible when rankings run backwards. A score measured while still tuning model settings is more optimistic than a score on brand-new unseen patients.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We re-ran the authors&#x27; code and compared it against the paper&#x27;s stated rules:</p>
+<ol><li><strong>Two verified coding mistakes let size-linked features slip past the filter.</strong> First, indexing the full table with numeric-only column positions shifted every selected feature by one column. Second, filtering only below +0.10 instead of capping absolute correlation (≤ 0.10) kept strongly negative volume-linked features up to <strong>0.65–0.74</strong>; fixing both brought maximum volume correlation down to <strong>0.092</strong>.</li><li><strong>Fixing both bugs weakened the leiomyosarcoma survival evidence.</strong> In the 165 leiomyosarcoma patients (among 397 total), the original score already missed the 5% threshold after accounting for 8 comparisons; fixing the column shift weakened the unadjusted survival-curve evidence further, and enforcing the full 0.10 volume cap left both unadjusted and adjusted survival models statistically non-significant.</li><li><strong>Liquid-biopsy blood-test links were non-significant after adjusting for tumor count.</strong> Among 53 blood tests (13 positive), patients with more tumors were both more likely to have tumor DNA and higher maximum-difference scores; once adjusted for tumor count, <strong>neither</strong> pipeline showed a statistically significant link (though non-significance after adjustment alone does not prove tumor count explains the association).</li><li><strong>All three primary lung tumor-response links are statistically significant after correction.</strong> In the 85 lung-metastasis patients, after both fixes and controlling for tumor count, all three primary lung shrinkage and uneven-growth links are statistically significant—whereas only the uneven-growth range link was statistically significant before correction (and in the 5-fold tuning model, adding tumor count alone matched adding the scan-variety score).</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Two verified coding mistakes allowed tumor-size features to leak into a score designed to be independent of tumor size. Once repaired to match the paper&#x27;s own stated rule, unadjusted survival-curve evidence in leiomyosarcoma weakens to non-significance (after already missing the 5% multiple-testing threshold in the original code), and tumor-count-adjusted liquid-biopsy tests are non-significant in both pipelines.</p>
+<p>Because all three primary lung tumor-response correlations are statistically significant after both fixes and tumor-count adjustment (with one already significant before correction), our verdict is <strong>Fragile</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Geady et al.</em> (<em>Scientific Reports</em>, 2025; PMC12311145), a Phase III SARC021 clinical radiomics study proposing Measured Intrapatient Radiomic Variability (MIRV) as a volume-independent biomarker of overall survival (N = 397 total; n = 165 leiomyosarcoma [LMS]), lung volumetric response (n = 85), and pre-cycle-3 circulating tumor DNA (ctDNA, n = 53, 13 positive). <em>Scope disclosure:</em> the complete SARC021 radiomics tables and upstream Python codebase are publicly archived and reproduced offline.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Fixing Two Feature-Selection Bugs Weakens Nominal LMS Survival Evidence</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_19/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Fixing Two Feature-Selection Bugs Weakens Nominal LMS Survival Evidence" data-zoom-caption="In leiomyosarcoma (n = 165 of 397), the upstream MIRV MaxCos log-rank nominal association (p = 0.0072; 8-test adjusted 0.0580, already above the 5% threshold) weakens to p = 0.0400 (adjusted 0.3204) after fixing column-index misalignment and to p = 0.1682 (adjusted 0.2691) after enforcing the stated |rho| <= 0.10 volume filter." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Fixing Two Feature-Selection Bugs Weakens Nominal LMS Survival Evidence">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_19/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Fixing Two Feature-Selection Bugs Weakens Nominal LMS Survival Evidence" loading="lazy">
+                    </button>
+                    
+                      <figcaption>In leiomyosarcoma (n = 165 of 397), the upstream MIRV MaxCos log-rank nominal association (p = 0.0072; 8-test adjusted 0.0580, already above the 5% threshold) weakens to p = 0.0400 (adjusted 0.3204) after fixing column-index misalignment and to p = 0.1682 (adjusted 0.2691) after enforcing the stated |rho| <= 0.10 volume filter.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Multi-metastatic sarcoma exhibits pronounced inter-lesion heterogeneity. Geady et al. asked whether pairwise radiomic dissimilarity across lesions (MaxCos, MaxEuc) predicts LMS survival, lung response heterogeneity, and ctDNA positivity independently of tumor volume and lesion burden.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>All three primary lung response-heterogeneity partial correlations are nominally significant after correction:</strong> After enforcing the stated |rho_vol| ≤ 0.10 filter (5 features, actual max |rho_vol| = 0.0778) and controlling for lesion count K (partial Spearman, df = 82), all three primary partial associations are nominally significant after correction at p ≤ 0.0047—MaxCos vs. target-sum response change (TSRC, partial rho = −0.3618, author p = 0.058960 → fixed p = 0.000720), MaxCos vs. volumetric range (Vrange, +0.3109, 0.000530 → 0.003994), and MaxEuc vs. TSRC (−0.3061, 0.091598 → 0.004624)—whereas only Vrange was nominally significant before correction. Separately, AvgCos vs. TSRC yields partial rho = −0.2843 (author p = 0.026471 → fixed p = 0.008770).</li><li><strong>Upstream code reproduces published values numerically:</strong> Running the unmodified upstream scripts reproduces the published survival, lung, and ctDNA figures.</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Two verified feature-selection bugs leaked volume-correlated features (max |rho_vol| 0.65–0.74 vs. stated ≤ 0.10):</strong> Although Methods state that features with |rho| &gt; 0.1 against tumor volume were removed, the upstream feature-selection module (1) indexed the full table using numeric-only column positions (shifting columns by one) and (2) applied signed rho ≤ 0.1 instead of |rho| ≤ 0.1. This retained features correlated up to 0.6609 (survival), 0.6529 (lung), and 0.7359 (liquid biopsy) with volume. Fixing both bugs restores compliance (max |rho_vol| = 0.0920 / 0.0778 / 0.0768).</li><li><strong>Fixing both bugs weakens nominal LMS survival evidence (original already misses 5% adjusted):</strong> In LMS (n = 165 among 397 patients), MaxCos log-rank nominal evidence weakens from <strong>p = 0.0072</strong> (8-test adjusted = <strong>0.0580</strong>, already missing the 5% adjusted threshold) in upstream code, to <strong>p = 0.0400</strong> (adjusted <strong>0.3204</strong>) after index alignment, to <strong>p = 0.1682</strong> (adjusted <strong>0.2691</strong>; adjusted Cox HR = 0.8799, p = 0.4647) once |rho| ≤ 0.10 is enforced (see Figure 1).</li><li><strong>Lesion-count (K) adjustment leaves ctDNA tests non-significant in both pipelines:</strong> Among 53 blood tests (13 positive), marginal Spearman (df = 51) weakens for MaxCos (p = 0.0074 → 0.3792) while marginal MaxEuc remains nominally significant (p = 0.0169 → 0.0191). Partial correlations adjusting for lesion count K (df = 50) are non-significant in both pipelines—Original |K: MaxCos p = 0.1510, MaxEuc p = 0.0895; Corrected |K: MaxCos p = 0.6049, MaxEuc p = 0.1378. Loss of significance after adjustment weakens the claim of K-independent signal, though non-significance alone cannot establish that lesion count explains the associations.</li><li><strong>Predictive AUROCs are internal 5-fold tuning-CV scores matched by Base + K:</strong> AUROC scores pairwise ranking on a 0–1 scale where 0.50 is chance and values below 0.50 are possible under reversed ordering. Reported 5-fold AUROCs (85 lung and 53 blood records) come from internal hyperparameter tuning cross-validation—not independent held-out validation—and in lung response Base + K (0.750) matches Base + MIRV + RECIST (0.747).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For sarcoma oncologists, MIRV is <strong>not</strong> validated as a volume-independent prognostic biomarker for LMS overall survival or ctDNA positivity; its surviving signal is currently confined to lung volumetric-response correlations. For editors, the upstream feature-selection code warrants a correction and erratum updating the LMS survival and ctDNA sections.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>External validation in an independent multi-metastatic sarcoma cohort using the corrected |rho_vol| ≤ 0.10 filter, nested out-of-sample evaluation, and explicit lesion-count (K) adjustment is required before clinical translation.</p></div>
+              
+
+              
+                <div class="callout callout-warn">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because all three primary lung partial |K correlations (MaxCos TSRC, MaxCos Vrange, MaxEuc TSRC; df = 82) are nominally significant after bug fixes and lesion-count control (p ≤ 0.0047; whereas only Vrange was nominally significant before correction: author p = 0.058960, 0.000530, 0.091598 → fixed p = 0.000720, 0.003994, 0.004624), whereas nominal LMS overall-survival evidence weakens to non-significance once the stated |rho| ≤ 0.10 filter is enforced (p = 0.0072 → 0.0400 → 0.1682; 8-test adjusted 0.0580 → 0.3204 → 0.2691, already above 5% originally), and lesion-count-adjusted ctDNA tests (df = 50) are non-significant in both pipelines.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All values below are reproduced deterministically offline by <code>case_19/reproduce_audit.py</code> (<code>audit_metrics.json</code>) on the staged SARC021 MIRV tables, explicitly separating marginal Spearman (df = n − 2: 83 lung, 51 blood), partial Spearman |K (df = n − 3: 82 lung, 50 blood), lesion-count-preserving permutations ((exceedances + 1)/(B + 1), B = 200), and 5-fold tuning-CV AUROCs (<code>GridSearchCV.best_score_</code>; 0–1 pairwise ranking scale, 0.50 = chance, &lt;0.50 possible; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Check</th>
+                        
+                          <th scope="col">Cohort / Method Type</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Bug-Fix / Confounder Control</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Volume Filter (<code>functionals.py</code>)</strong></td>
+                          
+                            <td>SURV (397) / LUNG (85) / LIQB (53)</td>
+                          
+                            <td>Author max <code>|rho_vol|</code> = <strong>0.6609 / 0.6529 / 0.7359</strong></td>
+                          
+                            <td>Fixed <code>unshifted_abs</code>: <strong>0.0920 / 0.0778 / 0.0768</strong> (<code>&lt;= 0.10</code>)</td>
+                          
+                            <td>Bug Confirmed</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>LMS MaxCos Survival (n = 165/397)</strong></td>
+                          
+                            <td>Log-rank &amp; Cox (3 bug-fix stages)</td>
+                          
+                            <td>Author <strong>p = 0.0072</strong> (adj8 <strong>0.0580</strong>, &gt;0.05); Index-fix <strong>0.0400</strong> (0.3204)</td>
+                          
+                            <td>Full-fix <strong>p = 0.1682</strong> (adj8 <strong>0.2691</strong>); Adj Cox <strong>HR = 0.8799</strong> (p = 0.4647)</td>
+                          
+                            <td>Weakens (NS)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Lung TSRC &amp; Vrange (n = 85)</strong></td>
+                          
+                            <td>Author → Fixed <code>unshifted_abs</code>, partial <code>|K</code> (df = 82)</td>
+                          
+                            <td>All 3 primary sig. after fix (<code>p &lt;= 0.0047</code>; only Vrange before): MaxCos TSRC <strong>−0.3618</strong> (0.058960 → 0.000720), Vrange <strong>+0.3109</strong> (0.000530 → 0.003994)</td>
+                          
+                            <td>MaxEuc TSRC <strong>−0.3061</strong> (0.091598 → 0.004624); separate AvgCos TSRC <strong>−0.2843</strong> (0.026471 → 0.008770)</td>
+                          
+                            <td>Sig. After Fix</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>ctDNA 4-Row Decomposition (n = 53, 13 pos.)</strong></td>
+                          
+                            <td>Marginal (df = 51) vs. partial <code>|K</code> (df = 50)</td>
+                          
+                            <td>MaxCos unadj <strong>0.0074 → 0.3792</strong>; <code>|K</code> <strong>0.1510 → 0.6049</strong></td>
+                          
+                            <td>MaxEuc unadj <strong>0.0169 → 0.0191</strong>; <code>|K</code> <strong>0.0895 → 0.1378</strong> (both <code>|K</code> NS in both pipelines)</td>
+                          
+                            <td>|K Non-Sig.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Author-Pipeline Tuning-CV &amp; Perm</strong></td>
+                          
+                            <td>5-fold <code>GridSearchCV.best_score_</code> (85 lung, 53 blood)</td>
+                          
+                            <td>Lung AUROC: Base <strong>0.700</strong>, +MIRV <strong>0.736</strong>, +REC <strong>0.747</strong>, +K <strong>0.750</strong></td>
+                          
+                            <td>ctDNA AUROC: Base <strong>0.679</strong>, +MIRV <strong>0.771</strong>, +K <strong>0.721</strong>; perm Cos 0.070, Euc 0.090</td>
+                          
+                            <td>Tuning-CV Only</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Volume-Leakage Audit & 4-Row ctDNA Decomposition (Original vs. Corrected)</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_19/figures/fig2_layer2_endpoints_and_volume.png" data-zoom-title="Figure 2 · Volume-Leakage Audit & 4-Row ctDNA Decomposition (Original vs. Corrected)" data-zoom-caption="Left: Upstream code retained volume-correlated features (max |rho| 0.65–0.74 vs. stated <=0.10 cap); both fixes restore compliance (<=0.10; actual max 0.092). Right (n = 53 blood tests, 13 positive): Marginal Spearman tests (df = 51) weaken for MaxCos (p = 0.0074 → 0.3792) while MaxEuc stays nominally significant (p = 0.0169 → 0.0191); partial |K tests (df = 50) are non-significant in both pipelines (Original p = 0.1510 / 0.0895; Corrected p = 0.6049 / 0.1378), though non-significance alone does not establish that lesion count explains the associations. In lung (n = 85), the three primary partial |K endpoints (df = 82; MaxCos TSRC, MaxCos Vrange, MaxEuc TSRC) hold at p <= 0.0047 (separate from AvgCos TSRC p = 0.008770)." aria-label="Enlarge figure: Figure 2 · Volume-Leakage Audit & 4-Row ctDNA Decomposition (Original vs. Corrected)">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_19/figures/fig2_layer2_endpoints_and_volume.png" alt="Figure 2 · Volume-Leakage Audit & 4-Row ctDNA Decomposition (Original vs. Corrected)" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Upstream code retained volume-correlated features (max |rho| 0.65–0.74 vs. stated <=0.10 cap); both fixes restore compliance (<=0.10; actual max 0.092). Right (n = 53 blood tests, 13 positive): Marginal Spearman tests (df = 51) weaken for MaxCos (p = 0.0074 → 0.3792) while MaxEuc stays nominally significant (p = 0.0169 → 0.0191); partial |K tests (df = 50) are non-significant in both pipelines (Original p = 0.1510 / 0.0895; Corrected p = 0.6049 / 0.1378), though non-significance alone does not establish that lesion count explains the associations. In lung (n = 85), the three primary partial |K endpoints (df = 82; MaxCos TSRC, MaxCos Vrange, MaxEuc TSRC) hold at p <= 0.0047 (separate from AvgCos TSRC p = 0.008770).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Two Verified Feature-Selection Bugs in <code>functionals.py</code></h4>
+<ul><li><strong>Question answered:</strong> Does the upstream pipeline actually implement the Methods&#x27; stated |rho| ≤ 0.10 volume-decorrelation filter?</li><li><strong>Mechanism:</strong> First, <code>functionals.py</code> computes volume correlations on numeric columns and then uses those positional indices to slice the full DataFrame (which starts with an identifier column), shifting every selected feature by one column. Second, it filters by signed rho ≤ 0.10 rather than |rho| ≤ 0.10, retaining strongly negatively volume-correlated features. Across the three cohorts, this retains 13 / 16 / 10 features with max |rho_vol| of <strong>0.6609 / 0.6529 / 0.7359</strong>. Fixing column alignment alone (<code>unshifted_signed</code>) still retains max |rho_vol| = 0.7094 (9 features); enforcing both fixes (<code>unshifted_abs</code>) retains 5 / 5 / 4 features with max |rho_vol| = 0.0920 / 0.0778 / 0.0768 ≤ 0.10.</li></ul>
+<h4>2. Three-Stage LMS Survival Breakdown (n = 165 of 397)</h4>
+<ul><li><strong>Step-by-step progression:</strong> Under <code>author</code>, MaxCos yields nominal log-rank p = 0.0072, whose 8-test adjusted value (<strong>FDR8 = 0.0580</strong>) already misses the 5% adjusted threshold, alongside univariable Cox HR = 2.0163 (p = 0.0016) and adjusted Cox HR = 1.7232 (p = 0.0363; 3-df histology LRT p = 0.0019). Under <code>unshifted_signed</code> (index fix only), nominal log-rank evidence weakens to p = 0.0400 (FDR8 = 0.3204) and adjusted Cox is non-significant (HR = 0.9324, p = 0.7468). Under <code>unshifted_abs</code> (full fix), MaxCos log-rank weakens further to p = 0.1682 (FDR8 = 0.2691; univ HR = 1.1285, p = 0.4267; adj HR = 0.8799, p = 0.4647), and MaxEuc remains non-significant (p = 0.0517, FDR8 = 0.2691, adj HR = 1.0775, p = 0.2515).</li></ul>
+<h4>3. Lesion-Count (K) Adjustment in ctDNA (n = 53) vs. Lung Response (n = 85)</h4>
+<ul><li><strong>Functional explanation before notation:</strong> Because MaxCos and MaxEuc take the <em>maximum</em> pairwise distance across all K(K − 1)/2 lesion pairs in a patient, MIRV increases mechanically with lesion count K (rho(K, MaxCos) = +0.5311 in SURV; +0.5495 after fixes), and K itself correlates with lung outcomes (marginal df = 83: TSRC rho = −0.3378, p = 0.001569; Vrange rho = +0.5180, p = 3.82 × 10⁻⁷) and ctDNA positivity (marginal df = 51: rho = +0.3286, p = 0.0163).</li><li><strong>4-row ctDNA decomposition (n = 53, 13 positive):</strong> Marginal Spearman tests (df = 51) weaken under bug fixes for MaxCos (p = 0.0074 → 0.3792) while marginal MaxEuc stays nominally significant (p = 0.0169 → 0.0191). Partial correlations adjusting for K (df = 50) are non-significant in <em>both</em> pipelines: MaxCos |K (<code>author</code> p = 0.1510, fixed p = 0.6049) and MaxEuc |K (<code>author</code> p = 0.0895, fixed p = 0.1378). Non-significance after K-adjustment does not alone establish that lesion count explains these associations, though lesion-count-preserving permutations (B = 200) also yield non-significant author-pipeline p-values (Cos p = 0.0697, Euc p = 0.0896).</li><li><strong>Lung response after correction (n = 85; partial |K df = 82):</strong> Under <code>unshifted_abs</code>, all three primary partial Spearman |K associations are nominally significant after correction at <strong>p ≤ 0.0047</strong>, whereas only Vrange was nominally significant before correction: MaxCos TSRC (−0.3618, author p = 0.058960 → fixed p = 0.000720), MaxCos Vrange (+0.3109, 0.000530 → 0.003994), and MaxEuc TSRC (−0.3061, 0.091598 → 0.004624). Separately, AvgCos TSRC yields partial rho = −0.2843 (0.026471 → 0.008770). On the 0–1 pairwise ranking AUROC scale (0.50 = chance, &lt;0.50 possible), author-pipeline 5-fold <code>GridSearchCV.best_score_</code> (internal tuning CV on 85 lung and 53 blood records, not independent validation) gives Lung AUROC Base + K = 0.750 vs. Base + MIRV + REC = 0.747.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically produced offline by <code>case_19/reproduce_audit.py</code> (<code>audit_metrics.json</code>, 134 flat keys) against <code>data/case_19/MIRV/</code> (<code>SARC021</code> tables and upstream <code>bhklab/MIRV</code> code).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Pipeline Stage</th>
+                          
+                            <th scope="col">Exact <code>audit_metrics.json</code> Keys</th>
+                          
+                            <th scope="col">Feats / Max |rho_vol| &amp; MaxCos</th>
+                          
+                            <th scope="col">MaxCos Cox HR (p) &amp; MaxEuc</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>author</code> (shifted + signed)</td>
+                            
+                              <td><code>surv_author_n_feats</code>, <code>surv_author_max_vol_rho</code>, <code>surv_author_lms_maxcos_lr_p</code>, <code>surv_author_lms_maxcos_fdr8</code>, <code>surv_author_lms_maxcos_univ_hr</code>, <code>surv_author_lms_maxcos_univ_p</code>, <code>surv_author_lms_maxcos_adj_hr</code>, <code>surv_author_lms_maxcos_adj_p</code>, <code>surv_author_lms_maxeuc_lr_p</code>, <code>surv_author_lms_maxeuc_fdr8</code></td>
+                            
+                              <td>13 feats / 0.6609; MaxCos LR p = 0.0072 (FDR8 0.0580, &gt;0.05)</td>
+                            
+                              <td>Univ 2.0163 (0.0016) / Adj 1.7232 (0.0363); MaxEuc LR p = 0.0613 (0.2453)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>unshifted_signed</code> (index-fix)</td>
+                            
+                              <td><code>surv_unshifted_signed_n_feats</code>, <code>surv_unshifted_signed_max_vol_rho</code>, <code>surv_unshifted_signed_lms_maxcos_lr_p</code>, <code>surv_unshifted_signed_lms_maxcos_fdr8</code>, <code>surv_unshifted_signed_lms_maxcos_univ_hr</code>, <code>surv_unshifted_signed_lms_maxcos_univ_p</code>, <code>surv_unshifted_signed_lms_maxcos_adj_hr</code>, <code>surv_unshifted_signed_lms_maxcos_adj_p</code>, <code>surv_unshifted_signed_lms_maxeuc_lr_p</code>, <code>surv_unshifted_signed_lms_maxeuc_fdr8</code></td>
+                            
+                              <td>9 feats / 0.7094; MaxCos LR p = 0.0400 (FDR8 0.3204)</td>
+                            
+                              <td>Univ 1.3153 (0.1210) / Adj 0.9324 (0.7468); MaxEuc LR p = 0.0868 (0.3471)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>unshifted_abs</code> (full fix)</td>
+                            
+                              <td><code>surv_unshifted_abs_n_feats</code>, <code>surv_unshifted_abs_max_vol_rho</code>, <code>surv_unshifted_abs_lms_maxcos_lr_p</code>, <code>surv_unshifted_abs_lms_maxcos_fdr8</code>, <code>surv_unshifted_abs_lms_maxcos_univ_hr</code>, <code>surv_unshifted_abs_lms_maxcos_univ_p</code>, <code>surv_unshifted_abs_lms_maxcos_adj_hr</code>, <code>surv_unshifted_abs_lms_maxcos_adj_p</code>, <code>surv_unshifted_abs_lms_maxeuc_lr_p</code>, <code>surv_unshifted_abs_lms_maxeuc_fdr8</code></td>
+                            
+                              <td>5 feats / 0.0920; MaxCos LR p = 0.1682 (FDR8 0.2691)</td>
+                            
+                              <td>Univ 1.1285 (0.4267) / Adj 0.8799 (0.4647); MaxEuc LR p = 0.0517 (0.2691)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort &amp; Endpoint</th>
+                          
+                            <th scope="col">Exact <code>audit_metrics.json</code> Keys</th>
+                          
+                            <th scope="col">Author → Fixed (<code>unshifted_abs</code>)</th>
+                          
+                            <th scope="col">Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Lung MaxCos TSRC: marginal (df = 83) / partial |K (df = 82)</td>
+                            
+                              <td><code>lung_author_maxcos_tsrc_rho</code>, <code>lung_author_maxcos_tsrc_p</code>, <code>lung_author_maxcos_tsrc_partial_k_rho</code>, <code>lung_author_maxcos_tsrc_partial_k_p_dfn3</code>, <code>lung_unshifted_abs_maxcos_tsrc_rho</code>, <code>lung_unshifted_abs_maxcos_tsrc_p</code>, <code>lung_unshifted_abs_maxcos_tsrc_partial_k_rho</code>, <code>lung_unshifted_abs_maxcos_tsrc_partial_k_p_dfn3</code>, <code>lung_unshifted_abs_n_feats</code>, <code>lung_unshifted_abs_max_vol_rho</code>, <code>lung_unshifted_abs_k_tsrc_rho</code>, <code>lung_unshifted_abs_k_tsrc_p</code></td>
+                            
+                              <td>Author: −0.3242 (0.002474) / −0.2069 (0.058960) → Fixed: −0.4584 (1e-5) / −0.3618 (0.000720)</td>
+                            
+                              <td>5 feats (max |rho_vol| = 0.0778); K vs TSRC −0.3378 (p = 0.001569, df = 83)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Lung MaxCos Vrange: marginal (df = 83) / partial |K (df = 82)</td>
+                            
+                              <td><code>lung_author_maxcos_vrange_rho</code>, <code>lung_author_maxcos_vrange_p</code>, <code>lung_author_maxcos_vrange_partial_k_rho</code>, <code>lung_author_maxcos_vrange_partial_k_p_dfn3</code>, <code>lung_unshifted_abs_maxcos_vrange_rho</code>, <code>lung_unshifted_abs_maxcos_vrange_p</code>, <code>lung_unshifted_abs_maxcos_vrange_partial_k_rho</code>, <code>lung_unshifted_abs_maxcos_vrange_partial_k_p_dfn3</code>, <code>lung_unshifted_abs_k_vrange_rho</code>, <code>lung_unshifted_abs_k_vrange_p</code></td>
+                            
+                              <td>Author: +0.5132 (1e-6) / +0.3701 (0.000530) → Fixed: +0.4760 (4e-6) / +0.3109 (0.003994)</td>
+                            
+                              <td>K vs Vrange +0.5180 (p = 3.82e-7, df = 83); earlier verdict.json p = 0.0038 is historical</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Lung MaxEuc &amp; AvgCos TSRC: partial |K only (df = 82)</td>
+                            
+                              <td><code>lung_author_maxeuc_tsrc_partial_k_rho</code>, <code>lung_author_maxeuc_tsrc_partial_k_p_dfn3</code>, <code>lung_unshifted_abs_maxeuc_tsrc_partial_k_rho</code>, <code>lung_unshifted_abs_maxeuc_tsrc_partial_k_p_dfn3</code>, <code>lung_author_avgcos_tsrc_partial_k_rho</code>, <code>lung_author_avgcos_tsrc_partial_k_p_dfn3</code>, <code>lung_unshifted_abs_avgcos_tsrc_partial_k_rho</code>, <code>lung_unshifted_abs_avgcos_tsrc_partial_k_p_dfn3</code></td>
+                            
+                              <td>MaxEuc: −0.1852 (0.091598) → −0.3061 (0.004624); AvgCos: −0.2422 (0.026471) → −0.2843 (0.008770)</td>
+                            
+                              <td>All 3 primary partial associations (MaxCos TSRC, MaxCos Vrange, MaxEuc TSRC; separate from AvgCos) are nominally sig. after fix (p &lt;= 0.0047); only Vrange before</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>ctDNA MaxCos: marginal (df = 51) / partial |K (df = 50)</td>
+                            
+                              <td><code>liqb_author_maxcos_ctdna_rho</code>, <code>liqb_author_maxcos_ctdna_p</code>, <code>liqb_author_maxcos_ctdna_partial_k_rho</code>, <code>liqb_author_maxcos_ctdna_partial_k_p_dfn3</code>, <code>liqb_unshifted_abs_maxcos_ctdna_rho</code>, <code>liqb_unshifted_abs_maxcos_ctdna_p</code>, <code>liqb_unshifted_abs_maxcos_ctdna_partial_k_rho</code>, <code>liqb_unshifted_abs_maxcos_ctdna_partial_k_p_dfn3</code>, <code>liqb_unshifted_abs_n_feats</code>, <code>liqb_unshifted_abs_max_vol_rho</code>, <code>liqb_unshifted_abs_k_ctdna_rho</code>, <code>liqb_unshifted_abs_k_ctdna_p</code></td>
+                            
+                              <td>Author: +0.3641 (0.0074) / +0.2020 (0.1510) → Fixed: +0.1233 (0.3792) / −0.0734 (0.6049)</td>
+                            
+                              <td>4 feats (max |rho_vol| = 0.0768); K vs ctDNA +0.3286 (p = 0.0163, df = 51)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>ctDNA MaxEuc: marginal (df = 51) / partial |K (df = 50)</td>
+                            
+                              <td><code>liqb_author_maxeuc_ctdna_rho</code>, <code>liqb_author_maxeuc_ctdna_p</code>, <code>liqb_author_maxeuc_ctdna_partial_k_rho</code>, <code>liqb_author_maxeuc_ctdna_partial_k_p_dfn3</code>, <code>liqb_unshifted_abs_maxeuc_ctdna_rho</code>, <code>liqb_unshifted_abs_maxeuc_ctdna_p</code>, <code>liqb_unshifted_abs_maxeuc_ctdna_partial_k_rho</code>, <code>liqb_unshifted_abs_maxeuc_ctdna_partial_k_p_dfn3</code>, <code>liqb_author_perm_ctdna_cos_p_plus1</code>, <code>liqb_author_perm_ctdna_euc_p_plus1</code></td>
+                            
+                              <td>Author: +0.3268 (0.0169) / +0.2379 (0.0895) → Fixed: +0.3211 (0.0191) / +0.2086 (0.1378)</td>
+                            
+                              <td>Both |K NS in both pipelines; author perm Cos 0.0697, Euc 0.0896</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Author-pipeline 5-fold tuning-CV AUROC (n = 85, n = 53)</td>
+                            
+                              <td><code>lung_author_tuning_cv_auc_base</code>, <code>lung_author_tuning_cv_auc_base_mirv</code>, <code>lung_author_tuning_cv_auc_base_mirv_rec</code>, <code>lung_author_tuning_cv_auc_base_k</code>, <code>liqb_author_tuning_cv_auc_base</code>, <code>liqb_author_tuning_cv_auc_base_mirv</code>, <code>liqb_author_tuning_cv_auc_base_mirv_rec</code>, <code>liqb_author_tuning_cv_auc_base_k</code></td>
+                            
+                              <td>Lung: Base 0.700, +MIRV 0.736, +REC 0.747, +K 0.750; ctDNA: Base 0.679, +MIRV 0.771, +REC 0.750, +K 0.721</td>
+                            
+                              <td><code>GridSearchCV.best_score_</code> (0–1 scale, 0.50 = chance; internal tuning-CV, not held-out validation)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Statistical Specifications</h4>
+<ul><li><strong>Manuscript:</strong> Geady et al., <em>Scientific Reports</em> (2025), DOI 10.1038/s41598-025-12451-3, PMCID PMC12311145 (<code>bhklab/MIRV</code>).</li><li><strong>Three feature-selection regimes:</strong> <code>author</code> (shifted + signed ≤ 0.10), <code>unshifted_signed</code> (index-aligned + signed ≤ 0.10), and <code>unshifted_abs</code> (index-aligned + |rho| ≤ 0.10).</li><li><strong>Exact inference rules:</strong> Marginal Spearman tests use exact df = n − 2 (df = 83 in LUNG, df = 51 in LIQB); partial Spearman |K tests use exact df = n − 3 (df = 82 in LUNG, df = 50 in LIQB); lesion-count-preserving permutations use (exceedances + 1) / (B + 1) with B = 200, <code>seed = 42</code>; 5-fold logistic regression AUROCs (0–1 pairwise ranking scale, 0.50 = chance, &lt;0.50 possible) on 85 lung and 53 blood records are explicitly labeled as internal <code>GridSearchCV.best_score_</code> tuning-CV.</li><li><strong>Historical provenance note:</strong> An earlier benchmark adjudication (<code>verdict.json</code>) recorded lung partial MaxCos Vrange p = 0.0038 (computed with df = n − 2 instead of exact partial df = n − 3); that value is historical relative to the current deterministic audit value <code>lung_unshifted_abs_maxcos_vrange_partial_k_p_dfn3</code> (0.003994) and does not alter the Fragile verdict.</li></ul>
+<h4>2. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_19
+uv run --frozen python case_19/reproduce_audit.py
+uv run --frozen python case_19/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_19/case_19_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_19/case_19_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_19/case_19_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Geady et al., Scientific Reports (2025)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_19/case_19_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">134 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "liqb_author_k_ctdna_p": 0.0163,
+  "liqb_author_k_ctdna_rho": 0.3286,
+  "liqb_author_max_vol_rho": 0.7359,
+  "liqb_author_maxcos_ctdna_p": 0.0074,
+  "liqb_author_maxcos_ctdna_partial_k_p_dfn3": 0.151,
+  "liqb_author_maxcos_ctdna_partial_k_rho": 0.202,
+  "liqb_author_maxcos_ctdna_rho": 0.3641,
+  "liqb_author_maxeuc_ctdna_p": 0.0169,
+  "liqb_author_maxeuc_ctdna_partial_k_p_dfn3": 0.0895,
+  "liqb_author_maxeuc_ctdna_partial_k_rho": 0.2379,
+  "liqb_author_maxeuc_ctdna_rho": 0.3268,
+  "liqb_author_n": 53,
+  "liqb_author_n_feats": 10,
+  "liqb_author_perm_ctdna_cos_p_plus1": 0.0697,
+  "liqb_author_perm_ctdna_euc_p_plus1": 0.0896,
+  "liqb_author_pos_n": 13,
+  "liqb_author_tuning_cv_auc_base": 0.6792,
+  "liqb_author_tuning_cv_auc_base_k": 0.7208,
+  "liqb_author_tuning_cv_auc_base_mirv": 0.7708,
+  "liqb_author_tuning_cv_auc_base_mirv_rec": 0.75,
+  "liqb_author_tuning_cv_auc_sd_base": 0.1379,
+  "liqb_author_tuning_cv_auc_sd_base_k": 0.2499,
+  "liqb_author_tuning_cv_auc_sd_base_mirv": 0.1816,
+  "liqb_author_tuning_cv_auc_sd_base_mirv_rec": 0.1603,
+  "liqb_unshifted_abs_k_ctdna_p": 0.0163,
+  "liqb_unshifted_abs_k_ctdna_rho": 0.3286,
+  "liqb_unshifted_abs_max_vol_rho": 0.0768,
+  "liqb_unshifted_abs_maxcos_ctdna_p": 0.3792,
+  "liqb_unshifted_abs_maxcos_ctdna_partial_k_p_dfn3": 0.6049,
+  "liqb_unshifted_abs_maxcos_ctdna_partial_k_rho": -0.0734,
+  "liqb_unshifted_abs_maxcos_ctdna_rho": 0.1233,
+  "liqb_unshifted_abs_maxeuc_ctdna_p": 0.0191,
+  "liqb_unshifted_abs_maxeuc_ctdna_partial_k_p_dfn3": 0.1378,
+  "liqb_unshifted_abs_maxeuc_ctdna_partial_k_rho": 0.2086,
+  "liqb_unshifted_abs_maxeuc_ctdna_rho": 0.3211,
+  "liqb_unshifted_abs_n": 53,
+  "liqb_unshifted_abs_n_feats": 4,
+  "liqb_unshifted_abs_pos_n": 13,
+  "lung_author_avgcos_tsrc_partial_k_p_dfn3": 0.026471,
+  "lung_author_avgcos_tsrc_partial_k_rho": -0.2422,
+  "lung_author_k_tsrc_p": 0.001569,
+  "lung_author_k_tsrc_rho": -0.3378,
+  "lung_author_k_vrange_p": 3.8196e-07,
+  "lung_author_k_vrange_rho": 0.518,
+  "lung_author_max_vol_rho": 0.6529,
+  "lung_author_maxcos_tsrc_p": 0.002474,
+  "lung_author_maxcos_tsrc_partial_k_p_dfn3": 0.05896,
+  "lung_author_maxcos_tsrc_partial_k_rho": -0.2069,
+  "lung_author_maxcos_tsrc_rho": -0.3242,
+  "lung_author_maxcos_vrange_p": 1e-06,
+  "lung_author_maxcos_vrange_partial_k_p_dfn3": 0.00053,
+  "lung_author_maxcos_vrange_partial_k_rho": 0.3701,
+  "lung_author_maxcos_vrange_rho": 0.5132,
+  "lung_author_maxeuc_tsrc_partial_k_p_dfn3": 0.091598,
+  "lung_author_maxeuc_tsrc_partial_k_rho": -0.1852,
+  "lung_author_n": 85,
+  "lung_author_n_feats": 16,
+  "lung_author_perm_tsrc_cos_p_plus1": 0.1244,
+  "lung_author_perm_vrange_cos_p_plus1": 0.0249,
+  "lung_author_perm_vrange_euc_p_plus1": 0.01,
+  "lung_author_tuning_cv_auc_base": 0.7,
+  "lung_author_tuning_cv_auc_base_k": 0.75,
+  "lung_author_tuning_cv_auc_base_mirv": 0.7361,
+  "lung_author_tuning_cv_auc_base_mirv_rec": 0.7472,
+  "lung_author_tuning_cv_auc_sd_base": 0.1064,
+  "lung_author_tuning_cv_auc_sd_base_k": 0.1532,
+  "lung_author_tuning_cv_auc_sd_base_mirv": 0.0982,
+  "lung_author_tuning_cv_auc_sd_base_mirv_rec": 0.1307,
+  "lung_unshifted_abs_avgcos_tsrc_partial_k_p_dfn3": 0.00877,
+  "lung_unshifted_abs_avgcos_tsrc_partial_k_rho": -0.2843,
+  "lung_unshifted_abs_k_tsrc_p": 0.001569,
+  "lung_unshifted_abs_k_tsrc_rho": -0.3378,
+  "lung_unshifted_abs_k_vrange_p": 3.8196e-07,
+  "lung_unshifted_abs_k_vrange_rho": 0.518,
+  "lung_unshifted_abs_max_vol_rho": 0.0778,
+  "lung_unshifted_abs_maxcos_tsrc_p": 1e-05,
+  "lung_unshifted_abs_maxcos_tsrc_partial_k_p_dfn3": 0.00072,
+  "lung_unshifted_abs_maxcos_tsrc_partial_k_rho": -0.3618,
+  "lung_unshifted_abs_maxcos_tsrc_rho": -0.4584,
+  "lung_unshifted_abs_maxcos_vrange_p": 4e-06,
+  "lung_unshifted_abs_maxcos_vrange_partial_k_p_dfn3": 0.003994,
+  "lung_unshifted_abs_maxcos_vrange_partial_k_rho": 0.3109,
+  "lung_unshifted_abs_maxcos_vrange_rho": 0.476,
+  "lung_unshifted_abs_maxeuc_tsrc_partial_k_p_dfn3": 0.004624,
+  "lung_unshifted_abs_maxeuc_tsrc_partial_k_rho": -0.3061,
+  "lung_unshifted_abs_n": 85,
+  "lung_unshifted_abs_n_feats": 5,
+  "perm_b": 200,
+  "surv_author_lms_maxcos_adj_hr": 1.7232,
+  "surv_author_lms_maxcos_adj_p": 0.0363,
+  "surv_author_lms_maxcos_fdr8": 0.058,
+  "surv_author_lms_maxcos_lr_p": 0.0072,
+  "surv_author_lms_maxcos_univ_hr": 2.0163,
+  "surv_author_lms_maxcos_univ_p": 0.0016,
+  "surv_author_lms_maxeuc_adj_hr": 1.0112,
+  "surv_author_lms_maxeuc_adj_p": 0.7034,
+  "surv_author_lms_maxeuc_fdr8": 0.2453,
+  "surv_author_lms_maxeuc_lr_p": 0.0613,
+  "surv_author_max_vol_rho": 0.6609,
+  "surv_author_n_feats": 13,
+  "surv_author_n_full": 397,
+  "surv_author_n_lms": 165,
+  "surv_author_onehot_ix_lrt_p": 0.0019,
+  "surv_author_rho_k_cos": 0.5311,
+  "surv_unshifted_abs_lms_maxcos_adj_hr": 0.8799,
+  "surv_unshifted_abs_lms_maxcos_adj_p": 0.4647,
+  "surv_unshifted_abs_lms_maxcos_fdr8": 0.2691,
+  "surv_unshifted_abs_lms_maxcos_lr_p": 0.1682,
+  "surv_unshifted_abs_lms_maxcos_univ_hr": 1.1285,
+  "surv_unshifted_abs_lms_maxcos_univ_p": 0.4267,
+  "surv_unshifted_abs_lms_maxeuc_adj_hr": 1.0775,
+  "surv_unshifted_abs_lms_maxeuc_adj_p": 0.2515,
+  "surv_unshifted_abs_lms_maxeuc_fdr8": 0.2691,
+  "surv_unshifted_abs_lms_maxeuc_lr_p": 0.0517,
+  "surv_unshifted_abs_max_vol_rho": 0.092,
+  "surv_unshifted_abs_n_feats": 5,
+  "surv_unshifted_abs_n_full": 397,
+  "surv_unshifted_abs_n_lms": 165,
+  "surv_unshifted_abs_rho_k_cos": 0.5495,
+  "surv_unshifted_signed_lms_maxcos_adj_hr": 0.9324,
+  "surv_unshifted_signed_lms_maxcos_adj_p": 0.7468,
+  "surv_unshifted_signed_lms_maxcos_fdr8": 0.3204,
+  "surv_unshifted_signed_lms_maxcos_lr_p": 0.04,
+  "surv_unshifted_signed_lms_maxcos_univ_hr": 1.3153,
+  "surv_unshifted_signed_lms_maxcos_univ_p": 0.121,
+  "surv_unshifted_signed_lms_maxeuc_adj_hr": 1.0435,
+  "surv_unshifted_signed_lms_maxeuc_adj_p": 0.3168,
+  "surv_unshifted_signed_lms_maxeuc_fdr8": 0.3471,
+  "surv_unshifted_signed_lms_maxeuc_lr_p": 0.0868,
+  "surv_unshifted_signed_max_vol_rho": 0.7094,
+  "surv_unshifted_signed_n_feats": 9,
+  "surv_unshifted_signed_n_full": 397,
+  "surv_unshifted_signed_n_lms": 165,
+  "surv_unshifted_signed_rho_k_cos": 0.6139
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="liqb_author_k_ctdna_p 0.0163">
+                    <td><code>liqb_author_k_ctdna_p</code></td>
+                    <td class="metric-val"><code>0.0163</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_k_ctdna_rho 0.3286">
+                    <td><code>liqb_author_k_ctdna_rho</code></td>
+                    <td class="metric-val"><code>0.3286</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_max_vol_rho 0.7359">
+                    <td><code>liqb_author_max_vol_rho</code></td>
+                    <td class="metric-val"><code>0.7359</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_maxcos_ctdna_p 0.0074">
+                    <td><code>liqb_author_maxcos_ctdna_p</code></td>
+                    <td class="metric-val"><code>0.0074</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_maxcos_ctdna_partial_k_p_dfn3 0.151">
+                    <td><code>liqb_author_maxcos_ctdna_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.151</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_maxcos_ctdna_partial_k_rho 0.202">
+                    <td><code>liqb_author_maxcos_ctdna_partial_k_rho</code></td>
+                    <td class="metric-val"><code>0.202</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_maxcos_ctdna_rho 0.3641">
+                    <td><code>liqb_author_maxcos_ctdna_rho</code></td>
+                    <td class="metric-val"><code>0.3641</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_maxeuc_ctdna_p 0.0169">
+                    <td><code>liqb_author_maxeuc_ctdna_p</code></td>
+                    <td class="metric-val"><code>0.0169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_maxeuc_ctdna_partial_k_p_dfn3 0.0895">
+                    <td><code>liqb_author_maxeuc_ctdna_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.0895</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_maxeuc_ctdna_partial_k_rho 0.2379">
+                    <td><code>liqb_author_maxeuc_ctdna_partial_k_rho</code></td>
+                    <td class="metric-val"><code>0.2379</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_maxeuc_ctdna_rho 0.3268">
+                    <td><code>liqb_author_maxeuc_ctdna_rho</code></td>
+                    <td class="metric-val"><code>0.3268</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_n 53">
+                    <td><code>liqb_author_n</code></td>
+                    <td class="metric-val"><code>53</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_n_feats 10">
+                    <td><code>liqb_author_n_feats</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_perm_ctdna_cos_p_plus1 0.0697">
+                    <td><code>liqb_author_perm_ctdna_cos_p_plus1</code></td>
+                    <td class="metric-val"><code>0.0697</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_perm_ctdna_euc_p_plus1 0.0896">
+                    <td><code>liqb_author_perm_ctdna_euc_p_plus1</code></td>
+                    <td class="metric-val"><code>0.0896</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_pos_n 13">
+                    <td><code>liqb_author_pos_n</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_tuning_cv_auc_base 0.6792">
+                    <td><code>liqb_author_tuning_cv_auc_base</code></td>
+                    <td class="metric-val"><code>0.6792</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_tuning_cv_auc_base_k 0.7208">
+                    <td><code>liqb_author_tuning_cv_auc_base_k</code></td>
+                    <td class="metric-val"><code>0.7208</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_tuning_cv_auc_base_mirv 0.7708">
+                    <td><code>liqb_author_tuning_cv_auc_base_mirv</code></td>
+                    <td class="metric-val"><code>0.7708</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_tuning_cv_auc_base_mirv_rec 0.75">
+                    <td><code>liqb_author_tuning_cv_auc_base_mirv_rec</code></td>
+                    <td class="metric-val"><code>0.75</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_tuning_cv_auc_sd_base 0.1379">
+                    <td><code>liqb_author_tuning_cv_auc_sd_base</code></td>
+                    <td class="metric-val"><code>0.1379</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_tuning_cv_auc_sd_base_k 0.2499">
+                    <td><code>liqb_author_tuning_cv_auc_sd_base_k</code></td>
+                    <td class="metric-val"><code>0.2499</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_tuning_cv_auc_sd_base_mirv 0.1816">
+                    <td><code>liqb_author_tuning_cv_auc_sd_base_mirv</code></td>
+                    <td class="metric-val"><code>0.1816</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_author_tuning_cv_auc_sd_base_mirv_rec 0.1603">
+                    <td><code>liqb_author_tuning_cv_auc_sd_base_mirv_rec</code></td>
+                    <td class="metric-val"><code>0.1603</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_k_ctdna_p 0.0163">
+                    <td><code>liqb_unshifted_abs_k_ctdna_p</code></td>
+                    <td class="metric-val"><code>0.0163</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_k_ctdna_rho 0.3286">
+                    <td><code>liqb_unshifted_abs_k_ctdna_rho</code></td>
+                    <td class="metric-val"><code>0.3286</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_max_vol_rho 0.0768">
+                    <td><code>liqb_unshifted_abs_max_vol_rho</code></td>
+                    <td class="metric-val"><code>0.0768</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_maxcos_ctdna_p 0.3792">
+                    <td><code>liqb_unshifted_abs_maxcos_ctdna_p</code></td>
+                    <td class="metric-val"><code>0.3792</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_maxcos_ctdna_partial_k_p_dfn3 0.6049">
+                    <td><code>liqb_unshifted_abs_maxcos_ctdna_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.6049</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_maxcos_ctdna_partial_k_rho -0.0734">
+                    <td><code>liqb_unshifted_abs_maxcos_ctdna_partial_k_rho</code></td>
+                    <td class="metric-val"><code>-0.0734</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_maxcos_ctdna_rho 0.1233">
+                    <td><code>liqb_unshifted_abs_maxcos_ctdna_rho</code></td>
+                    <td class="metric-val"><code>0.1233</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_maxeuc_ctdna_p 0.0191">
+                    <td><code>liqb_unshifted_abs_maxeuc_ctdna_p</code></td>
+                    <td class="metric-val"><code>0.0191</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_maxeuc_ctdna_partial_k_p_dfn3 0.1378">
+                    <td><code>liqb_unshifted_abs_maxeuc_ctdna_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.1378</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_maxeuc_ctdna_partial_k_rho 0.2086">
+                    <td><code>liqb_unshifted_abs_maxeuc_ctdna_partial_k_rho</code></td>
+                    <td class="metric-val"><code>0.2086</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_maxeuc_ctdna_rho 0.3211">
+                    <td><code>liqb_unshifted_abs_maxeuc_ctdna_rho</code></td>
+                    <td class="metric-val"><code>0.3211</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_n 53">
+                    <td><code>liqb_unshifted_abs_n</code></td>
+                    <td class="metric-val"><code>53</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_n_feats 4">
+                    <td><code>liqb_unshifted_abs_n_feats</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liqb_unshifted_abs_pos_n 13">
+                    <td><code>liqb_unshifted_abs_pos_n</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_avgcos_tsrc_partial_k_p_dfn3 0.026471">
+                    <td><code>lung_author_avgcos_tsrc_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.026471</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_avgcos_tsrc_partial_k_rho -0.2422">
+                    <td><code>lung_author_avgcos_tsrc_partial_k_rho</code></td>
+                    <td class="metric-val"><code>-0.2422</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_k_tsrc_p 0.001569">
+                    <td><code>lung_author_k_tsrc_p</code></td>
+                    <td class="metric-val"><code>0.001569</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_k_tsrc_rho -0.3378">
+                    <td><code>lung_author_k_tsrc_rho</code></td>
+                    <td class="metric-val"><code>-0.3378</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_k_vrange_p 3.8196e-07">
+                    <td><code>lung_author_k_vrange_p</code></td>
+                    <td class="metric-val"><code>3.8196e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_k_vrange_rho 0.518">
+                    <td><code>lung_author_k_vrange_rho</code></td>
+                    <td class="metric-val"><code>0.518</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_max_vol_rho 0.6529">
+                    <td><code>lung_author_max_vol_rho</code></td>
+                    <td class="metric-val"><code>0.6529</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxcos_tsrc_p 0.002474">
+                    <td><code>lung_author_maxcos_tsrc_p</code></td>
+                    <td class="metric-val"><code>0.002474</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxcos_tsrc_partial_k_p_dfn3 0.05896">
+                    <td><code>lung_author_maxcos_tsrc_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.05896</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxcos_tsrc_partial_k_rho -0.2069">
+                    <td><code>lung_author_maxcos_tsrc_partial_k_rho</code></td>
+                    <td class="metric-val"><code>-0.2069</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxcos_tsrc_rho -0.3242">
+                    <td><code>lung_author_maxcos_tsrc_rho</code></td>
+                    <td class="metric-val"><code>-0.3242</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxcos_vrange_p 1e-06">
+                    <td><code>lung_author_maxcos_vrange_p</code></td>
+                    <td class="metric-val"><code>1e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxcos_vrange_partial_k_p_dfn3 0.00053">
+                    <td><code>lung_author_maxcos_vrange_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.00053</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxcos_vrange_partial_k_rho 0.3701">
+                    <td><code>lung_author_maxcos_vrange_partial_k_rho</code></td>
+                    <td class="metric-val"><code>0.3701</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxcos_vrange_rho 0.5132">
+                    <td><code>lung_author_maxcos_vrange_rho</code></td>
+                    <td class="metric-val"><code>0.5132</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxeuc_tsrc_partial_k_p_dfn3 0.091598">
+                    <td><code>lung_author_maxeuc_tsrc_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.091598</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_maxeuc_tsrc_partial_k_rho -0.1852">
+                    <td><code>lung_author_maxeuc_tsrc_partial_k_rho</code></td>
+                    <td class="metric-val"><code>-0.1852</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_n 85">
+                    <td><code>lung_author_n</code></td>
+                    <td class="metric-val"><code>85</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_n_feats 16">
+                    <td><code>lung_author_n_feats</code></td>
+                    <td class="metric-val"><code>16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_perm_tsrc_cos_p_plus1 0.1244">
+                    <td><code>lung_author_perm_tsrc_cos_p_plus1</code></td>
+                    <td class="metric-val"><code>0.1244</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_perm_vrange_cos_p_plus1 0.0249">
+                    <td><code>lung_author_perm_vrange_cos_p_plus1</code></td>
+                    <td class="metric-val"><code>0.0249</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_perm_vrange_euc_p_plus1 0.01">
+                    <td><code>lung_author_perm_vrange_euc_p_plus1</code></td>
+                    <td class="metric-val"><code>0.01</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_tuning_cv_auc_base 0.7">
+                    <td><code>lung_author_tuning_cv_auc_base</code></td>
+                    <td class="metric-val"><code>0.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_tuning_cv_auc_base_k 0.75">
+                    <td><code>lung_author_tuning_cv_auc_base_k</code></td>
+                    <td class="metric-val"><code>0.75</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_tuning_cv_auc_base_mirv 0.7361">
+                    <td><code>lung_author_tuning_cv_auc_base_mirv</code></td>
+                    <td class="metric-val"><code>0.7361</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_tuning_cv_auc_base_mirv_rec 0.7472">
+                    <td><code>lung_author_tuning_cv_auc_base_mirv_rec</code></td>
+                    <td class="metric-val"><code>0.7472</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_tuning_cv_auc_sd_base 0.1064">
+                    <td><code>lung_author_tuning_cv_auc_sd_base</code></td>
+                    <td class="metric-val"><code>0.1064</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_tuning_cv_auc_sd_base_k 0.1532">
+                    <td><code>lung_author_tuning_cv_auc_sd_base_k</code></td>
+                    <td class="metric-val"><code>0.1532</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_tuning_cv_auc_sd_base_mirv 0.0982">
+                    <td><code>lung_author_tuning_cv_auc_sd_base_mirv</code></td>
+                    <td class="metric-val"><code>0.0982</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_author_tuning_cv_auc_sd_base_mirv_rec 0.1307">
+                    <td><code>lung_author_tuning_cv_auc_sd_base_mirv_rec</code></td>
+                    <td class="metric-val"><code>0.1307</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_avgcos_tsrc_partial_k_p_dfn3 0.00877">
+                    <td><code>lung_unshifted_abs_avgcos_tsrc_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.00877</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_avgcos_tsrc_partial_k_rho -0.2843">
+                    <td><code>lung_unshifted_abs_avgcos_tsrc_partial_k_rho</code></td>
+                    <td class="metric-val"><code>-0.2843</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_k_tsrc_p 0.001569">
+                    <td><code>lung_unshifted_abs_k_tsrc_p</code></td>
+                    <td class="metric-val"><code>0.001569</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_k_tsrc_rho -0.3378">
+                    <td><code>lung_unshifted_abs_k_tsrc_rho</code></td>
+                    <td class="metric-val"><code>-0.3378</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_k_vrange_p 3.8196e-07">
+                    <td><code>lung_unshifted_abs_k_vrange_p</code></td>
+                    <td class="metric-val"><code>3.8196e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_k_vrange_rho 0.518">
+                    <td><code>lung_unshifted_abs_k_vrange_rho</code></td>
+                    <td class="metric-val"><code>0.518</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_max_vol_rho 0.0778">
+                    <td><code>lung_unshifted_abs_max_vol_rho</code></td>
+                    <td class="metric-val"><code>0.0778</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxcos_tsrc_p 1e-05">
+                    <td><code>lung_unshifted_abs_maxcos_tsrc_p</code></td>
+                    <td class="metric-val"><code>1e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxcos_tsrc_partial_k_p_dfn3 0.00072">
+                    <td><code>lung_unshifted_abs_maxcos_tsrc_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.00072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxcos_tsrc_partial_k_rho -0.3618">
+                    <td><code>lung_unshifted_abs_maxcos_tsrc_partial_k_rho</code></td>
+                    <td class="metric-val"><code>-0.3618</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxcos_tsrc_rho -0.4584">
+                    <td><code>lung_unshifted_abs_maxcos_tsrc_rho</code></td>
+                    <td class="metric-val"><code>-0.4584</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxcos_vrange_p 4e-06">
+                    <td><code>lung_unshifted_abs_maxcos_vrange_p</code></td>
+                    <td class="metric-val"><code>4e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxcos_vrange_partial_k_p_dfn3 0.003994">
+                    <td><code>lung_unshifted_abs_maxcos_vrange_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.003994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxcos_vrange_partial_k_rho 0.3109">
+                    <td><code>lung_unshifted_abs_maxcos_vrange_partial_k_rho</code></td>
+                    <td class="metric-val"><code>0.3109</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxcos_vrange_rho 0.476">
+                    <td><code>lung_unshifted_abs_maxcos_vrange_rho</code></td>
+                    <td class="metric-val"><code>0.476</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxeuc_tsrc_partial_k_p_dfn3 0.004624">
+                    <td><code>lung_unshifted_abs_maxeuc_tsrc_partial_k_p_dfn3</code></td>
+                    <td class="metric-val"><code>0.004624</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_maxeuc_tsrc_partial_k_rho -0.3061">
+                    <td><code>lung_unshifted_abs_maxeuc_tsrc_partial_k_rho</code></td>
+                    <td class="metric-val"><code>-0.3061</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_n 85">
+                    <td><code>lung_unshifted_abs_n</code></td>
+                    <td class="metric-val"><code>85</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lung_unshifted_abs_n_feats 5">
+                    <td><code>lung_unshifted_abs_n_feats</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_b 200">
+                    <td><code>perm_b</code></td>
+                    <td class="metric-val"><code>200</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxcos_adj_hr 1.7232">
+                    <td><code>surv_author_lms_maxcos_adj_hr</code></td>
+                    <td class="metric-val"><code>1.7232</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxcos_adj_p 0.0363">
+                    <td><code>surv_author_lms_maxcos_adj_p</code></td>
+                    <td class="metric-val"><code>0.0363</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxcos_fdr8 0.058">
+                    <td><code>surv_author_lms_maxcos_fdr8</code></td>
+                    <td class="metric-val"><code>0.058</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxcos_lr_p 0.0072">
+                    <td><code>surv_author_lms_maxcos_lr_p</code></td>
+                    <td class="metric-val"><code>0.0072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxcos_univ_hr 2.0163">
+                    <td><code>surv_author_lms_maxcos_univ_hr</code></td>
+                    <td class="metric-val"><code>2.0163</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxcos_univ_p 0.0016">
+                    <td><code>surv_author_lms_maxcos_univ_p</code></td>
+                    <td class="metric-val"><code>0.0016</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxeuc_adj_hr 1.0112">
+                    <td><code>surv_author_lms_maxeuc_adj_hr</code></td>
+                    <td class="metric-val"><code>1.0112</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxeuc_adj_p 0.7034">
+                    <td><code>surv_author_lms_maxeuc_adj_p</code></td>
+                    <td class="metric-val"><code>0.7034</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxeuc_fdr8 0.2453">
+                    <td><code>surv_author_lms_maxeuc_fdr8</code></td>
+                    <td class="metric-val"><code>0.2453</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_lms_maxeuc_lr_p 0.0613">
+                    <td><code>surv_author_lms_maxeuc_lr_p</code></td>
+                    <td class="metric-val"><code>0.0613</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_max_vol_rho 0.6609">
+                    <td><code>surv_author_max_vol_rho</code></td>
+                    <td class="metric-val"><code>0.6609</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_n_feats 13">
+                    <td><code>surv_author_n_feats</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_n_full 397">
+                    <td><code>surv_author_n_full</code></td>
+                    <td class="metric-val"><code>397</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_n_lms 165">
+                    <td><code>surv_author_n_lms</code></td>
+                    <td class="metric-val"><code>165</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_onehot_ix_lrt_p 0.0019">
+                    <td><code>surv_author_onehot_ix_lrt_p</code></td>
+                    <td class="metric-val"><code>0.0019</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_author_rho_k_cos 0.5311">
+                    <td><code>surv_author_rho_k_cos</code></td>
+                    <td class="metric-val"><code>0.5311</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxcos_adj_hr 0.8799">
+                    <td><code>surv_unshifted_abs_lms_maxcos_adj_hr</code></td>
+                    <td class="metric-val"><code>0.8799</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxcos_adj_p 0.4647">
+                    <td><code>surv_unshifted_abs_lms_maxcos_adj_p</code></td>
+                    <td class="metric-val"><code>0.4647</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxcos_fdr8 0.2691">
+                    <td><code>surv_unshifted_abs_lms_maxcos_fdr8</code></td>
+                    <td class="metric-val"><code>0.2691</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxcos_lr_p 0.1682">
+                    <td><code>surv_unshifted_abs_lms_maxcos_lr_p</code></td>
+                    <td class="metric-val"><code>0.1682</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxcos_univ_hr 1.1285">
+                    <td><code>surv_unshifted_abs_lms_maxcos_univ_hr</code></td>
+                    <td class="metric-val"><code>1.1285</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxcos_univ_p 0.4267">
+                    <td><code>surv_unshifted_abs_lms_maxcos_univ_p</code></td>
+                    <td class="metric-val"><code>0.4267</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxeuc_adj_hr 1.0775">
+                    <td><code>surv_unshifted_abs_lms_maxeuc_adj_hr</code></td>
+                    <td class="metric-val"><code>1.0775</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxeuc_adj_p 0.2515">
+                    <td><code>surv_unshifted_abs_lms_maxeuc_adj_p</code></td>
+                    <td class="metric-val"><code>0.2515</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxeuc_fdr8 0.2691">
+                    <td><code>surv_unshifted_abs_lms_maxeuc_fdr8</code></td>
+                    <td class="metric-val"><code>0.2691</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_lms_maxeuc_lr_p 0.0517">
+                    <td><code>surv_unshifted_abs_lms_maxeuc_lr_p</code></td>
+                    <td class="metric-val"><code>0.0517</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_max_vol_rho 0.092">
+                    <td><code>surv_unshifted_abs_max_vol_rho</code></td>
+                    <td class="metric-val"><code>0.092</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_n_feats 5">
+                    <td><code>surv_unshifted_abs_n_feats</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_n_full 397">
+                    <td><code>surv_unshifted_abs_n_full</code></td>
+                    <td class="metric-val"><code>397</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_n_lms 165">
+                    <td><code>surv_unshifted_abs_n_lms</code></td>
+                    <td class="metric-val"><code>165</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_abs_rho_k_cos 0.5495">
+                    <td><code>surv_unshifted_abs_rho_k_cos</code></td>
+                    <td class="metric-val"><code>0.5495</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxcos_adj_hr 0.9324">
+                    <td><code>surv_unshifted_signed_lms_maxcos_adj_hr</code></td>
+                    <td class="metric-val"><code>0.9324</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxcos_adj_p 0.7468">
+                    <td><code>surv_unshifted_signed_lms_maxcos_adj_p</code></td>
+                    <td class="metric-val"><code>0.7468</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxcos_fdr8 0.3204">
+                    <td><code>surv_unshifted_signed_lms_maxcos_fdr8</code></td>
+                    <td class="metric-val"><code>0.3204</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxcos_lr_p 0.04">
+                    <td><code>surv_unshifted_signed_lms_maxcos_lr_p</code></td>
+                    <td class="metric-val"><code>0.04</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxcos_univ_hr 1.3153">
+                    <td><code>surv_unshifted_signed_lms_maxcos_univ_hr</code></td>
+                    <td class="metric-val"><code>1.3153</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxcos_univ_p 0.121">
+                    <td><code>surv_unshifted_signed_lms_maxcos_univ_p</code></td>
+                    <td class="metric-val"><code>0.121</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxeuc_adj_hr 1.0435">
+                    <td><code>surv_unshifted_signed_lms_maxeuc_adj_hr</code></td>
+                    <td class="metric-val"><code>1.0435</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxeuc_adj_p 0.3168">
+                    <td><code>surv_unshifted_signed_lms_maxeuc_adj_p</code></td>
+                    <td class="metric-val"><code>0.3168</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxeuc_fdr8 0.3471">
+                    <td><code>surv_unshifted_signed_lms_maxeuc_fdr8</code></td>
+                    <td class="metric-val"><code>0.3471</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_lms_maxeuc_lr_p 0.0868">
+                    <td><code>surv_unshifted_signed_lms_maxeuc_lr_p</code></td>
+                    <td class="metric-val"><code>0.0868</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_max_vol_rho 0.7094">
+                    <td><code>surv_unshifted_signed_max_vol_rho</code></td>
+                    <td class="metric-val"><code>0.7094</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_n_feats 9">
+                    <td><code>surv_unshifted_signed_n_feats</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_n_full 397">
+                    <td><code>surv_unshifted_signed_n_full</code></td>
+                    <td class="metric-val"><code>397</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_n_lms 165">
+                    <td><code>surv_unshifted_signed_n_lms</code></td>
+                    <td class="metric-val"><code>165</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="surv_unshifted_signed_rho_k_cos 0.6139">
+                    <td><code>surv_unshifted_signed_rho_k_cos</code></td>
+                    <td class="metric-val"><code>0.6139</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_19 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_19 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_19/README.md" target="_blank" rel="noopener"><code>case_19/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_19/reproduce_audit.py" target="_blank" rel="noopener"><code>case_19/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_19/make_figures.py" target="_blank" rel="noopener"><code>case_19/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_19/audit_metrics.json" target="_blank" rel="noopener"><code>case_19/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_19/explore.ipynb" target="_blank" rel="noopener"><code>case_19/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_19/case_19_audit_brief.pdf" target="_blank" rel="noopener"><code>case_19/case_19_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>MIRV/.gitattributes</code></td>
+                      <td class="nowrap">169 B</td>
+                      <td><code title="c2e7d21c81fc7938907f44ab97e8a2e7b1ec79f098caeaf2dce0df11fee70235">c2e7d21c81fc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/.gitignore</code></td>
+                      <td class="nowrap">132 B</td>
+                      <td><code title="289eaaed2add57fad3c5f0e15580b7b288959a37db861f0bad588f732dceccfd">289eaaed2add&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/LICENSE</code></td>
+                      <td class="nowrap">1.0 KB</td>
+                      <td><code title="758c7137683c432cfbc9cd7a1ff1f3596478ff87aad87b788a9b3b41fd1004ce">758c7137683c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/README.md</code></td>
+                      <td class="nowrap">2.6 KB</td>
+                      <td><code title="d957e507f7a4c5f71b3206c88ce6b361feea625a90156940ebba615c3aa36deb">d957e507f7a4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/pixi.lock</code></td>
+                      <td class="nowrap">147.3 KB</td>
+                      <td><code title="f7e1b4cd3c51b674e804865bcf3658bf3b508b1ba0a9786a927fc5cfece6e8bf">f7e1b4cd3c51&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/pixi.toml</code></td>
+                      <td class="nowrap">542 B</td>
+                      <td><code title="ed7a52c986f3f64ec69597ce5c75649ec6b52977fca4088bf6e9607a0d0f5654">ed7a52c986f3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/procdata/SARC021/radiomics-all.csv</code></td>
+                      <td class="nowrap">18.2 MB</td>
+                      <td><code title="eb3510d5810d629f11a98f063bf1488f3650d0a4b1581f9ea84a34cbe0e8e569">eb3510d5810d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/procdata/SARC021/radiomics-liqb.csv</code></td>
+                      <td class="nowrap">18.2 MB</td>
+                      <td><code title="6028f6e6666deee5a032855f85c565f5771f1575af60ff05d01bf818afa41efe">6028f6e6666d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/procdata/SARC021/radiomics-lung.csv</code></td>
+                      <td class="nowrap">14.9 MB</td>
+                      <td><code title="b35e6a6df101f615c0f02d8e5480b8d639ad86c1f2e6705cb1411e60ac3dc012">b35e6a6df101&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/rawdata/SARC021/baseline-all.csv</code></td>
+                      <td class="nowrap">34.7 KB</td>
+                      <td><code title="256a7b0166cef4998ee478a496d92c17baab218e196a76f01421f74a7446e888">256a7b0166ce&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/rawdata/SARC021/ctdna-lms.csv</code></td>
+                      <td class="nowrap">5.1 KB</td>
+                      <td><code title="649aeb1be6c1cd6f61bb9c608de0eb41f7f267f808f0074532e399013b40c61a">649aeb1be6c1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/rawdata/SARC021/recist-all.csv</code></td>
+                      <td class="nowrap">33.0 KB</td>
+                      <td><code title="4b588236697cfd70942c28b29a313c952deb002534548d1e0bfec5f8cddabfa6">4b588236697c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/rawdata/SARC021/survival-all.csv</code></td>
+                      <td class="nowrap">53.4 KB</td>
+                      <td><code title="5b46de47797e54a2dd8eb237b4565be71156bd3f3b20b7175ef578850cd0abec">5b46de47797e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/workflow/config/pyradiomics_params.yaml</code></td>
+                      <td class="nowrap">1.8 KB</td>
+                      <td><code title="da6572c93a11d5f08a908d69ee98b0996998075ffe549c56370b6b8111762c66">da6572c93a11&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/workflow/scripts/functionals.py</code></td>
+                      <td class="nowrap">37.0 KB</td>
+                      <td><code title="0962adc82dc06dc88d998dfe5789afeeb1e7cffdf5bcb431290c572cba6429a1">0962adc82dc0&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/workflow/scripts/mirv-corrplot.Rmd</code></td>
+                      <td class="nowrap">6.8 KB</td>
+                      <td><code title="e170a0fa3cdd9ca7e56713c6d271d3948ac540a428935610f72f69ff94204f55">e170a0fa3cdd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MIRV/workflow/scripts/mirvpipe.py</code></td>
+                      <td class="nowrap">25.2 KB</td>
+                      <td><code title="572248882f7f8deb0cbdb19e903b54c2f9b3614d8245e80441c69c318aeab3c7">572248882f7f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/bhklab/MIRV.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_18/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_18 &middot; Beale et al., GigaScience (2021)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_20/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_20 &middot; Bhatia et al., Microorganisms (2025)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_19</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

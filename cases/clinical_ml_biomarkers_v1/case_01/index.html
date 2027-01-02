@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kong et al., Nature Communications (2022) (case_01) — Science Buddy Audits</title>
+  <meta name="description" content="The rebuilt 45-patient gastric cancer model reproduces cleanly and beats 80 random pathway draws, but correcting overlapping splits and multiple comparisons cuts claimed wins from 55/72 (76.4%) to 21/72 (29.2%) and 10/72 (13.9%), with no clear evidence of superiority or equivalen">
+  <meta property="og:title" content="Kong et al., Nature Communications (2022) (case_01) — Science Buddy Audits">
+  <meta property="og:description" content="The rebuilt 45-patient gastric cancer model reproduces cleanly and beats 80 random pathway draws, but correcting overlapping splits and multiple comparisons cuts claimed wins from 55/72 (76.4%) to 21/72 (29.2%) and 10/72 (13.9%), with no clear evidence of superiority or equivalen">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_01/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_01</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Network-based machine learning approach to predict immunotherapy response in cancer patients</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Kong et al., Nature Communications (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41467-022-31535-6" target="_blank" rel="noopener">doi:10.1038/s41467-022-31535-6 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9240063/" target="_blank" rel="noopener">PMC9240063 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_01" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_01 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_01/index.html. Auditing DOI: 10.1038/s41467-022-31535-6.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_01%5D%20Feedback%20/%20Right%20of%20Reply%20%28Kong%20et%20al.%2C%20Nature%20Communications%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">The gastric cancer model reproduces cleanly, but broad claims of beating standard biomarkers collapse under corrected testing.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">What held up</div>
+                <div class="kpi-value">38/45 (84.4%)</div>
+                
+                  <div class="kpi-sub">The rebuilt gastric cancer classifier reproduced cleanly (ranking score 0.81) and beat randomly chosen pathway groups.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">What shrank</div>
+                <div class="kpi-value">55 → 21 → 10</div>
+                
+                  <div class="kpi-sub">Across 72 saved comparisons, wins fell from 55 (76.4%) to 21 (29.2%) after overlap adjustment and 10 (13.9%) after multiple-testing control.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Key head-to-head</div>
+                <div class="kpi-value">No clear edge</div>
+                
+                  <div class="kpi-sub">On the same 45 patients, the model showed no clear evidence of superiority or equivalence over an existing exhaustion marker.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The network-guided cancer model genuinely separated immunotherapy responders from non-responders in the 45-patient gastric cancer cohort (38 of 45 correct, ranking score 0.81) and outperformed randomly chosen groups of biological pathways. However, the headline claim that it consistently beats standard biomarkers weakens substantially once overlapping test splits and multiple comparisons are accounted for (55 → 21 → 10 of 72), and the testing method itself can produce below-chance scores for single-gene markers even on random inputs.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (37)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, overlap corrections, and simulations.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Immunotherapy drugs help a patient&#x27;s own immune system attack cancer cells. They can produce dramatic, long-lasting responses, but only a minority of patients benefit, and the treatments carry real side effects and high costs.</p>
+<p>Researchers wanted to build a better computer test to predict which patients will respond to immunotherapy before treatment starts. Instead of looking at just one or two genes, they mapped how proteins interact with each other inside cells, found biological pathways located close to the drug&#x27;s target, and used those network-selected pathways to predict treatment response.</p>
+<p>To judge what the study shows, it helps to separate <strong>two distinct questions</strong>:</p>
+<ol><li><strong>Does the network model work better than random guessing on its own?</strong></li><li><strong>Does it reliably beat simpler, already-published immune markers across multiple cancer cohorts?</strong></li></ol>
+<p>Our audit found that the first answer is yes in the one patient dataset with full gene measurements staged here, but the second claim—broad superiority over existing markers—is much weaker than reported.</p>
+<h4>What was measured and how</h4>
+<p>The researchers started with tumor gene-activity measurements from cancer patients who later received immunotherapy. They grouped thousands of genes into biological pathways, then used a map of protein-to-protein connections to pick <strong>292 pathways</strong> sitting close to the immunotherapy drug target. A computer classifier then learned how those pathway scores differed between patients whose tumors shrank (responders) and those whose tumors did not (non-responders).</p>
+<p>What was available for our independent audit:</p>
+<ul><li><strong>One rebuilt classifier on 45 gastric cancer patients</strong> (12 responders and 33 non-responders), starting from the authors&#x27; deposited tumor gene-activity tables, pathway scores, and network propagation results.</li><li><strong>Four saved cross-validation summary tables</strong> covering four cancer cohorts (two melanoma cohorts, one gastric cancer cohort, and one bladder cancer cohort) across <strong>72 head-to-head comparisons</strong> against 9 simpler baseline markers on two scoring measures. Full patient-level gene tables for the other three cohorts were not included in the staged public repository.</li></ul>
+<p>It is important to note the difference between a <strong>prognostic</strong> marker (which predicts who lives longer regardless of treatment) and a <strong>treatment-predictive</strong> marker (which identifies who specifically benefits from a given drug). Because all 45 gastric cancer patients received immunotherapy without an untreated control arm, this dataset measures response association among treated patients rather than proving a treatment-specific benefit.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions make the audit findings easy to follow:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Biological pathway</strong></td>
+                          
+                            <td>A team of genes that work together to carry out a specific cellular job, such as activating immune cells or repairing cell damage.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Protein interaction network</strong></td>
+                          
+                            <td>A wiring diagram showing which proteins physically connect or signal to one another inside a cell. Pathways close to a drug target on this map are hypothesized to be more relevant.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score (0 to 1)</strong></td>
+                          
+                            <td>A measure of how often a test gives a higher score to a true responder than to a non-responder, ranging from 0.0 to 1.0. A score of 0.50 is no better than flipping a coin; 1.00 is perfect separation; scores below 0.50 are possible and mean the test ranks non-responders higher than responders.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Repeated random splits</strong></td>
+                          
+                            <td>Splitting the same group of patients into 80% training and 20% testing 100 times in a row. Because the 100 splits reuse the exact same patients over and over, they are not 100 independent experiments.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Overlap correction</strong></td>
+                          
+                            <td>A statistical adjustment that accounts for the fact that repeated splits share most of the same patients. Without it, tiny random differences look falsely certain.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Multiple-testing adjustment</strong></td>
+                          
+                            <td>When you run 72 comparisons at once, some will look positive purely by luck. Adjusting for the number of tests prevents false alarms.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Leave-one-out sign-flip quirk</strong></td>
+                          
+                            <td>When a balanced computer test uses only a single weak measurement and holds out one patient at a time, removing that patient nudges the remaining group average in the opposite direction—making pure random noise score far below chance.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Prognostic vs. predictive</strong></td>
+                          
+                            <td>A prognostic marker reflects overall outlook; a predictive marker tells doctors whether one specific drug works better than an alternative. Single-arm treated cohorts cannot cleanly separate the two.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We rebuilt the gastric cancer classifier from the deposited pathway scores and network propagation results, and audited the saved 4-cohort comparison tables. Four findings stand out:</p>
+<ol><li><strong>The gastric cancer model genuinely works and beats random pathway groups.</strong> When we fitted data scaling inside each outer training split on the 45 gastric cancer patients (12 responders, 33 non-responders), the network model correctly classified <strong>38 of 45 patients (84.4% accuracy)</strong> and achieved a <strong>0.806 ranking score</strong> (compared with <strong>0.821</strong> when scaling used all 45 patients at once). Under a fixed model setting (0.818), it also outperformed both all pathways combined and <strong>80 randomly chosen pathway groups</strong> of the same size—confirming a real biological signal in this cohort.</li><li><strong>Most claimed wins over standard markers shrink once repeated splits and multiple tests are corrected.</strong> In the saved 4-cohort tables covering 72 comparisons, naive independent tests credited the model with <strong>55 of 72 wins (76.4%)</strong>. Switching to paired overlap-adjusted tests (assuming matching iterations reflect the same patient splits) cut wins to <strong>21 of 72 (29.2%)</strong>, and adjusting for running 72 tests at once left <strong>10 of 72 (13.9%)</strong>. (A separate single-run leave-one-out summary table showed higher point estimates in 71 of 72 pairs without split-level uncertainty.)</li><li><strong>No clear advantage over an existing immune-exhaustion marker.</strong> Under the same fixed model setting on the 45 gastric cancer patients, the 292-pathway network model scored <strong>0.818</strong> versus <strong>0.793</strong> for a simpler published immune-exhaustion signature (a <strong>+0.025</strong> gap easily consistent with chance)—providing no clear evidence of superiority or equivalence.</li><li><strong>The testing method can produce below-chance scores even with random inputs.</strong> In the paper, single-gene markers such as PD-L1 scored far below 0.50. We showed that a class-balanced single-feature leave-one-out test shifts the remaining group average opposite each held-out patient: Kim PD-L1 dropped from a near-chance raw ranking score of <strong>0.470</strong> to <strong>0.061</strong>, and in a separate set of <strong>30 synthetic pure-noise trials</strong> (distinct from the 80 random pathway draws), the same testing setup reached a minimum ranking score of <strong>0.003</strong>. This shows the testing method can produce extreme below-chance scores even with random inputs.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>In the 45-patient gastric cancer cohort, the rebuilt network classifier captured a real immunotherapy response signal (38/45 correct, outer-fold ranking score 0.806) and outperformed 80 randomly chosen pathway groups.</p>
+<p>However, across 72 saved 4-cohort comparisons, claimed wins dropped from <strong>55/72 (76.4%)</strong> to <strong>21/72 (29.2%)</strong> after overlap adjustment and <strong>10/72 (13.9%)</strong> after multiple-testing control, and the model showed no clear evidence of superiority or equivalence over an existing exhaustion signature on the same 45 patients.</p>
+<p>Our verdict is <strong>Fragile</strong>. The method is biologically interesting, but the public evidence does not establish consistent superiority over simpler biomarkers.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Kong et al.</em> (<em>Nature Communications</em>, 2022; PMC9240063), which uses protein-interaction network propagation (NetBio) to select pathway features for predicting immune checkpoint inhibitor (ICI) response. <em>Scope disclosure:</em> primary mRNA expression, deposited pathway scores, and network propagation outputs are staged only for <strong>one rebuilt cohort</strong> (Kim et al. gastric cancer, 45 patients: 12 responders, 33 non-responders), whereas 4-cohort within-study checks audit <strong>four saved cross-validation summary tables</strong> (Gide, Liu, Kim, and IMvigor210); cross-study melanoma and TCGA cohorts were not staged in the public repository.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Overlap & Multiple-Testing Corrections Cut Wins 55 → 21 → 10 of 72</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Overlap & Multiple-Testing Corrections Cut Wins 55 → 21 → 10 of 72" data-zoom-caption="Across 72 saved 4-cohort comparisons (100 repeated 80/20 splits, assuming matching iterations represent corresponding splits), switching from naive independent tests to paired overlap-adjusted tests cuts NetBio wins from 55/72 (76.4%) to 21/72 (29.2%), and multiple-testing adjustment leaves 10/72 (13.9%)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Overlap & Multiple-Testing Corrections Cut Wins 55 → 21 → 10 of 72">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Overlap & Multiple-Testing Corrections Cut Wins 55 → 21 → 10 of 72" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Across 72 saved 4-cohort comparisons (100 repeated 80/20 splits, assuming matching iterations represent corresponding splits), switching from naive independent tests to paired overlap-adjusted tests cuts NetBio wins from 55/72 (76.4%) to 21/72 (29.2%), and multiple-testing adjustment leaves 10/72 (13.9%).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically, the study asks whether selecting biological pathways proximal to immunotherapy targets in a protein–protein interaction network yields a superior predictor of ICI response compared with conventional single-gene markers (such as PD-1, PD-L1, and CTLA-4) and established tumor-microenvironment signatures. Evaluating this claim requires separating <strong>(a) internal predictive validity</strong> within a treated cohort from <strong>(b) comparative superiority</strong> over simpler existing baselines.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Clean reproduction of the rebuilt Kim gastric cancer classifier:</strong> Rebuilding the 292-pathway classifier from deposited pathway scores and propagation outputs—with feature scaling fitted in each outer training fold before inner 5-fold tuning—reproduces strong response separation (<strong>38/45 correct [84.4% accuracy]</strong>, outer-fold <strong>AUROC 0.806</strong>, F1 <strong>0.667</strong>), close to the whole-cohort scaled benchmark (<strong>AUROC 0.821</strong>).</li><li><strong>Genuine advantage over untargeted and random pathway groups:</strong> Under a fixed regularization comparison on the Kim cohort (<strong>AUROC 0.818</strong>), NetBio outperforms both all Reactome pathways combined (<strong>0.720</strong>) and <strong>80 size-matched random pathway draws</strong> (mean <strong>0.721</strong>, empirical p = 0.012), supporting real biological enrichment in this cohort.</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Overlap and multiple-testing corrections shrink claimed wins (see Figure 1):</strong> Across 72 comparisons in the saved 4-cohort cross-validation tables, naive independent tests credit NetBio with <strong>55/72 (76.4%)</strong> wins. Switching to paired overlap-adjusted tests (assuming matching iterations reflect corresponding splits) reduces wins to <strong>21/72 (29.2%)</strong>, and multiple-testing adjustment leaves <strong>10/72 (13.9%)</strong>. (The separate single-run leave-one-out summary shows 71/72 point-estimate wins without split-level uncertainty.)</li><li><strong>No clear evidence of superiority or equivalence over an existing exhaustion signature:</strong> Under the same fixed-regularization comparison on the 45 Kim patients, NetBio (<strong>AUROC 0.818</strong>) exceeds the published T-cell exhaustion signature (<strong>AUROC 0.793</strong>) by <strong>+0.025</strong> (p = <strong>0.778</strong>)—providing no clear evidence of either superiority or equivalence.</li><li><strong>Single-feature leave-one-out testing can produce below-chance scores even on random inputs:</strong> Class-balanced single-feature leave-one-out cross-validation shifts training class means opposite the held-out patient. On Kim PD-L1, a near-chance raw ranking score (<strong>0.470</strong>) drops to <strong>0.061</strong> (31.1% accuracy); in the saved Liu PD-1 table, accuracy is <strong>6.7%</strong> with predicted probabilities tightly clustered near 0.50. Across <strong>30 separate synthetic Gaussian-noise trials</strong>, the same testing method reaches a minimum AUROC of <strong>0.003</strong> (3.4% accuracy), showing this testing setup can produce extreme below-chance scores even with random inputs.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, network-propagated pathway selection is a promising research strategy, but these results do <strong>not</strong> show that a 292-pathway model offers a reliable clinical advantage over compact existing immune signatures such as the T-cell exhaustion signature—nor does a single-arm treated cohort distinguish treatment-predictive benefit from general prognosis. For editors and reviewers, comparative ML biomarker claims built on repeated random splits require overlap-adjusted variance estimators and multiple-testing control, and single-feature leave-one-out baselines should be checked for class-balancing sign-flip behavior.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Resolving the Fragile verdict requires: (1) releasing primary expression and clinical matrices for all four cohorts so rebuilt classifiers and paired comparisons against compact signatures can be verified beyond Kim (N = 45), (2) pre-registered external cohort testing with frozen pathway weights and overlap-corrected inference, and (3) randomized or two-arm comparative cohorts to separate treatment-predictive value from general prognosis.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because the rebuilt Kim PD1-NetBio classifier reproduces cleanly (38/45 correct [84.4%], outer-fold AUROC 0.806; whole-cohort scaled 0.821) and fixed-regularization NetBio (0.818) beats 80 size-matched random pathway draws (empirical p = 0.012). However, saved 4-cohort wins drop from <strong>55/72 (76.4%)</strong> to <strong>21/72 (29.2%)</strong> paired overlap-adjusted and <strong>10/72 (13.9%)</strong> after multiple-testing control, fixed-C head-to-head testing shows no clear superiority or equivalence over T-cell exhaustion (0.818 vs. 0.793, p = 0.778), and the 1D balanced-LOOCV method can produce extreme below-chance scores even with random inputs.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the four independent verification checks reproduced offline by <code>case_01/reproduce_audit.py</code> (<code>audit_metrics.json</code>) against the public <code>SBIlab/NetBio</code> repository (primary Kim N = 45 matrices and saved 4-cohort cross-validation tables; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Check / Benchmark</th>
+                        
+                          <th scope="col">Cohort / Scope</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Control / Stress Test</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Kim PD1-NetBio Outer-Fold</strong></td>
+                          
+                            <td>Kim gastric (N = 45, K = 292)</td>
+                          
+                            <td>Tuned AUROC <strong>0.8056</strong> (Acc <strong>84.4%</strong>, p = 4.9 × 10⁻⁴)</td>
+                          
+                            <td>Fixed C = 0.1 (<strong>0.8182</strong>) beats All-Reactome (p = 0.040) &amp; RandK (p = 0.012)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Monte Carlo CV (72 Pairs)</strong></td>
+                          
+                            <td>4-cohort saved 80/20 splits</td>
+                          
+                            <td>Naive <strong>55/72 (76.4%)</strong> → NB <strong>21/72 (29.2%)</strong></td>
+                          
+                            <td>BH-FDR corrected: <strong>10/72 (13.9%)</strong> (0 worse)</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>NetBio vs. T_exhaust_Pos</strong></td>
+                          
+                            <td>Kim gastric (N = 45, C = 0.1)</td>
+                          
+                            <td>0.8182 vs. 0.7929 (<strong>Δ = +0.0253</strong>)</td>
+                          
+                            <td>Bootstrap p = <strong>0.778</strong>; McNemar p = <strong>1.000</strong></td>
+                          
+                            <td>NS</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>1D Balanced-LOOCV Artifact</strong></td>
+                          
+                            <td>Kim PD-L1 &amp; pure noise</td>
+                          
+                            <td>Raw PD-L1 <strong>0.470</strong> → LOOCV <strong>0.061</strong></td>
+                          
+                            <td>Pure Gaussian noise min over 30 trials = <strong>0.003</strong></td>
+                          
+                            <td>Artifact</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Artifact</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/figures/fig2_layer2_kim_and_loocv_artifact.png" data-zoom-title="Figure 2 · Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Artifact" data-zoom-caption="Left (fixed C=0.1, N=45): Kim PD1-NetBio (0.818) beats All-Reactome (0.720, boot p=0.040) and 80 size-matched random pathway draws (mean 0.721, empirical p=0.012 with add-one correction) but shows no clear superiority or equivalence versus T_exhaust_Pos (0.793, boot p=0.778); dashed line shows separately evaluated outer-fold-scaled tuned NetBio (0.806). Right: Balanced 1D LOOCV collapses uninformative PD-L1 (0.470 → 0.061) and demonstrates that pure Gaussian noise can reach 0.003 (minimum across 30 separate synthetic trials)." aria-label="Enlarge figure: Figure 2 · Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Artifact">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/figures/fig2_layer2_kim_and_loocv_artifact.png" alt="Figure 2 · Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Artifact" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left (fixed C=0.1, N=45): Kim PD1-NetBio (0.818) beats All-Reactome (0.720, boot p=0.040) and 80 size-matched random pathway draws (mean 0.721, empirical p=0.012 with add-one correction) but shows no clear superiority or equivalence versus T_exhaust_Pos (0.793, boot p=0.778); dashed line shows separately evaluated outer-fold-scaled tuned NetBio (0.806). Right: Balanced 1D LOOCV collapses uninformative PD-L1 (0.470 → 0.061) and demonstrates that pure Gaussian noise can reach 0.003 (minimum across 30 separate synthetic trials).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Kim Gastric Cancer Rebuilt Classifier and Scaling-Scope Check</h4>
+<ul><li><strong>Question answered:</strong> Does the rebuilt Kim PD1-NetBio classifier retain strong performance when feature standardization is moved inside each outer leave-one-out training fold, and does network propagation actually beat random pathway subsets of identical size?</li><li><strong>Data used:</strong> Matched mRNA expression, deposited Reactome ssGSEA pathway scores, deposited <code>PD1.txt</code> network propagation scores, and binary immunotherapy response labels for <strong>1 rebuilt cohort of 45 Kim gastric cancer patients</strong> (12 responders, 33 non-responders). Starting from the deposited <code>PD1.txt</code> propagation scores and ssGSEA pathway table, selecting the top 200 expressed genes and running Holm–Šidák hypergeometric enrichment (<code>q &lt;= 0.01</code>) yields <strong>K = 292</strong> PD1-NetBio Reactome pathways.</li><li><strong>What changed and why it matters:</strong> In the baseline whole-cohort scaling workflow, feature standardization is computed across all 45 patients before cross-validation (AUROC <strong>0.820707</strong>, accuracy <strong>38/45 = 84.4%</strong>). Moving <code>StandardScaler</code> inside each outer leave-one-out training fold prior to inner 5-fold <code>GridSearchCV</code> over <code>C</code> in 0.1..1.0 avoids outer test-sample scaling leakage and yields AUROC <strong>0.805556</strong>, accuracy <strong>38/45 (84.4%)</strong>, F1 <strong>0.6667</strong>, and Fisher exact p = <strong>4.91 × 10⁻⁴</strong> (note: scaling is fitted once per outer training fold before inner 5-fold tuning, with no separate scaling refit inside each inner fold). By contrast, univariate <code>SelectKBest</code> (K = 292) inside outer folds achieves only AUROC <strong>0.7197</strong>.</li><li><strong>Size-matched random-pathway control (80 draws):</strong> To test whether network selection beats arbitrary pathway sets of the same count and gene-set size distribution, we evaluated fixed-regularization (<code>C = 0.1</code>) class-balanced logistic regression with in-fold scaling across <strong>80 quartile-size-matched random 292-pathway draws</strong>. Fixed-C NetBio (AUROC <strong>0.818182</strong>) exceeds All-Reactome (<strong>0.7197</strong>, Δ = +0.0985, paired bootstrap p = <strong>0.040</strong>), non-NetBio pathways (Δ = +0.1212, bootstrap p = <strong>0.031</strong>), and the 80 size-matched random draws (mean AUROC <strong>0.7213</strong>, empirical add-one p = <strong>0.0123</strong>).</li><li><strong>Scope boundary:</strong> This confirms a genuine signal in the 1 rebuilt Kim cohort (N = 45), whereas primary expression matrices for Gide, Liu, and IMvigor210 were not staged in the public repository; those cohorts are audited through the 4 saved cross-validation summary tables.</li></ul>
+<h4>2. Overlap-Corrected Inference on Saved 4-Cohort Monte Carlo CV Tables</h4>
+<ul><li><strong>Question answered:</strong> How many of NetBio&#x27;s 72 reported Monte Carlo cross-validation wins survive once the correlation among overlapping 80/20 training/test splits and multiplicity across 72 comparisons are corrected?</li><li><strong>Functional explanation before notation:</strong> When researchers draw 100 random 80/20 splits from the same cohort, any two splits share roughly 64% of their training patients. Treating those 100 accuracy or F1 values as 100 independent observations severely underestimates the standard error and inflates t-statistics. The Nadeau–Bengio corrected paired t-test inflates the variance of paired split differences by <code>1/n_rep + n_test/n_train</code> (here <code>1/100 + 0.25 = 0.26</code> instead of <code>1/100 = 0.01</code>), accounting for shared patients across splits.</li><li><strong>What happened:</strong> Across the 72 cohort × baseline × metric pairs in the saved 4-cohort tables (Gide, Liu, Kim, IMvigor210; 9 baselines; accuracy and F1), naive two-sample t-tests yield <strong>55/72 (76.4%)</strong> significant NetBio wins (2 significantly worse). Switching to the Nadeau–Bengio corrected paired t-test (matching by study, iteration, and metric) reduces wins to <strong>21/72 (29.2%)</strong> nominally (0 worse), and adding Benjamini–Hochberg FDR control across all 72 comparisons leaves <strong>10/72 (13.9%)</strong>. Separately, in the saved single-run LOOCV summary table, NetBio has numerically higher point estimates in <strong>71/72</strong> pairs, which carries no split-level uncertainty.</li><li><strong>Qualification:</strong> The Nadeau–Bengio paired difference assumes each recorded iteration index represents the same 80/20 patient partition across NetBio and comparator models.</li></ul>
+<h4>3. Head-to-Head Comparison Against <code>T_exhaust_Pos</code> on Kim (N = 45)</h4>
+<ul><li><strong>Question answered:</strong> Does the 292-pathway NetBio model provide a statistically meaningful gain over an existing compact T-cell exhaustion gene signature (<code>T_exhaust_Pos</code>) on the same patients?</li><li><strong>What happened:</strong> Running both models under identical in-fold scaling and fixed <code>C = 0.1</code> LOOCV on Kim (N = 45), NetBio achieves AUROC <strong>0.818182</strong> versus <strong>0.792929</strong> for <code>T_exhaust_Pos</code> (ΔAUROC = <strong>+0.025253</strong>). A 4,000-draw two-sided paired patient bootstrap yields p = <strong>0.7775</strong>, and an exact McNemar test on binary classifications yields p = <strong>1.0000</strong>. This provides no clear evidence of either superiority or equivalence between NetBio and <code>T_exhaust_Pos</code> in this 45-patient cohort.</li></ul>
+<h4>4. Mechanical Demonstration of the 1D Balanced-LOOCV Sign-Flip Artifact (30 Synthetic Trials)</h4>
+<ul><li><strong>Question answered:</strong> Why can single-gene baselines such as Kim PD-L1 or Liu PD-1 exhibit extreme below-chance LOOCV performance (accuracy 6.7%–31.1%, AUROC 0.061)?</li><li><strong>Functional explanation:</strong> Suppose a single feature has zero true correlation with the outcome, so responders and non-responders have nearly identical means. When you leave out one responder with an above-average feature value, the remaining responders in the training fold now have a slightly <em>lower</em> mean than non-responders, causing a class-balanced 1D logistic regression to fit a <em>negative</em> slope and predict the held-out responder as a non-responder—and vice versa for every patient. The result is systematic anti-prediction on pure noise.</li><li><strong>Observed &amp; simulated demonstration:</strong> On Kim PD-L1 (<code>CD274</code>), raw unmodeled AUROC is <strong>0.4697</strong> (Pearson p = <strong>0.3961</strong>, consistent with chance), yet 1D balanced LOOCV drops to AUROC <strong>0.0606</strong> and accuracy <strong>31.1%</strong>. In the authors&#x27; saved Liu PD-1 LOOCV output (N = 119; 47 responders, 72 non-responders), accuracy is <strong>6.7%</strong> while predicted probabilities all sit inside <strong>0.4744–0.5110</strong> (SD = <strong>0.0054</strong>). In a separate simulation of <strong>30 synthetic standard-normal noise trials</strong> matched to Liu&#x27;s sample size and class balance (distinct from the 80 Kim random-pathway draws), the same testing setup reaches a minimum LOOCV AUROC of <strong>0.0031</strong> and accuracy of <strong>3.4%</strong>. While a noise minimum cannot prove the sole explanation for any specific marker, it demonstrates that the testing method can produce this pattern even with random inputs.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_01/reproduce_audit.py</code> against <code>data/case_01/</code> (<code>SBIlab/NetBio</code>; SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (37 metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Artifact</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Events / Split</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Kim et al. gastric cancer</td>
+                            
+                              <td>45 patients (292 NetBio pathways)</td>
+                            
+                              <td>12 responders, 33 non-responders</td>
+                            
+                              <td>End-to-end LOOCV, in-fold scaling, RandK null, <code>T_exhaust_Pos</code> &amp; PD-L1 checks</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Saved 4-cohort Monte Carlo CV</td>
+                            
+                              <td>72 pairs (4 cohorts × 9 controls × 2 metrics)</td>
+                            
+                              <td>100 repeated 80/20 splits per pair</td>
+                            
+                              <td>Naive vs. Nadeau–Bengio variance correction and BH-FDR control</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Saved Liu PD-1 LOOCV output</td>
+                            
+                              <td>119 patients</td>
+                            
+                              <td>47 responders, 72 non-responders</td>
+                            
+                              <td>Audit of saved accuracy (6.7%) and probability spread (0.474–0.511)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Liu-sized Gaussian null simulation</td>
+                            
+                              <td>30 trials × 119 synthetic observations</td>
+                            
+                              <td>47 positive, 72 negative</td>
+                            
+                              <td>Mechanical demonstration of 1D balanced-LOOCV sign-flip collapse (not patients)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Kim PD1-NetBio whole-cohort scaling</td>
+                            
+                              <td><code>kim_netbio_whole_auc</code> / <code>kim_netbio_whole_acc</code></td>
+                            
+                              <td>0.820707 / 0.844444</td>
+                            
+                              <td>Author-style global scaling prior to LOOCV (N = 45, K = 292)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Kim PD1-NetBio outer-fold scaling</td>
+                            
+                              <td><code>kim_netbio_infold_auc</code> / <code>kim_netbio_infold_acc</code></td>
+                            
+                              <td>0.805556 / 0.844444</td>
+                            
+                              <td>Outer-fold <code>StandardScaler</code>; <code>kim_netbio_infold_f1</code> = 0.666667, Fisher p = 0.000491</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Univariate <code>SelectKBest</code> (K = 292)</td>
+                            
+                              <td><code>kim_selectkbest_infold_auc</code></td>
+                            
+                              <td>0.719697</td>
+                            
+                              <td>In-fold ANOVA F-test pathway selection baseline</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fixed-C (0.1) NetBio vs. All-Reactome</td>
+                            
+                              <td><code>kim_netbio_c01_auc</code> / <code>kim_all_reactome_c01_auc</code></td>
+                            
+                              <td>0.818182 / 0.719697</td>
+                            
+                              <td><code>kim_dauc_vs_all_reactome</code> = +0.098485 (<code>kim_dauc_vs_all_boot_p</code> = 0.040000)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fixed-C NetBio vs. non-NetBio</td>
+                            
+                              <td><code>kim_dauc_vs_non_netbio</code> / <code>kim_dauc_vs_non_boot_p</code></td>
+                            
+                              <td>+0.121212 / 0.031000</td>
+                            
+                              <td>Paired 4,000-draw bootstrap against complementary Reactome pathways</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Size-matched random-K null (80 draws)</td>
+                            
+                              <td><code>kim_size_matched_randk_mean_auc</code> / <code>kim_size_matched_randk_p_emp</code></td>
+                            
+                              <td>0.721307 / 0.012346</td>
+                            
+                              <td>Quartile-size-matched 292-pathway draws (add-one empirical p)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fixed-C NetBio vs. <code>T_exhaust_Pos</code></td>
+                            
+                              <td><code>kim_texhaust_c01_auc</code> / <code>kim_dauc_vs_texhaust</code></td>
+                            
+                              <td>0.792929 / +0.025253</td>
+                            
+                              <td><code>kim_dauc_vs_texhaust_boot_p</code> = 0.777500; <code>kim_mcnemar_p_vs_texhaust</code> = 1.000000</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Saved LOOCV point-estimate wins</td>
+                            
+                              <td><code>loocv_wins_of_72</code></td>
+                            
+                              <td>71 / 72</td>
+                            
+                              <td>4 cohorts × 9 controls × 2 metrics (accuracy, F1)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Monte Carlo 80/20 naive t-test wins</td>
+                            
+                              <td><code>mc_naive_sig_better_of_72</code> / <code>mc_naive_sig_worse_of_72</code></td>
+                            
+                              <td>55 / 72 (2 worse)</td>
+                            
+                              <td>Unpaired t-test ignoring 80/20 split overlap (76.4% wins)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Nadeau–Bengio corrected wins (nominal)</td>
+                            
+                              <td><code>mc_nadeau_bengio_sig_better_of_72</code> / <code>mc_nadeau_bengio_sig_worse_of_72</code></td>
+                            
+                              <td>21 / 72 (0 worse)</td>
+                            
+                              <td>Overlap-adjusted variance factor <code>1/100 + 0.25</code> (29.2% wins)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Nadeau–Bengio + BH-FDR wins</td>
+                            
+                              <td><code>mc_nadeau_bengio_fdr_better_of_72</code></td>
+                            
+                              <td>10 / 72</td>
+                            
+                              <td>FDR &lt; 0.05 across 72 comparisons (13.9% wins)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Kim PD-L1 (<code>CD274</code>) raw vs. 1D LOOCV</td>
+                            
+                              <td><code>kim_pdl1_raw_auc</code> → <code>kim_pdl1_loocv_auc</code></td>
+                            
+                              <td>0.469697 → 0.060606</td>
+                            
+                              <td><code>kim_pdl1_raw_pearson_p</code> = 0.396093; <code>kim_pdl1_loocv_acc</code> = 0.311111</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Saved Liu PD-1 LOOCV output</td>
+                            
+                              <td><code>liu_pd1_loocv_acc</code> / <code>liu_pd1_prob_std</code></td>
+                            
+                              <td>0.067227 / 0.005440</td>
+                            
+                              <td>Probabilities clustered in [0.474429, 0.510972] (<code>liu_pd1_prob_min</code> / <code>liu_pd1_prob_max</code>)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>30-trial Gaussian null (Liu N = 119)</td>
+                            
+                              <td><code>noise_sim_liu_min_loocv_auc</code> / <code>noise_sim_liu_min_loocv_acc</code></td>
+                            
+                              <td>0.003103 / 0.033613</td>
+                            
+                              <td>Minimum observed across 30 zero-signal 1D balanced-LOOCV trials</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Kong et al., <em>Nature Communications</em> (2022), DOI <code>10.1038/s41467-022-31535-6</code>, PMCID <code>PMC9240063</code>.</li><li><strong>Deposited repository:</strong> https://github.com/SBIlab/NetBio</li><li><strong>Staged primary inputs:</strong> <code>Kim_et_al/clinical.txt</code>, <code>expression_mRNA.norm3.txt</code>, <code>ssgsea/Kim/msigdb_c2/ssgsea.txt</code>, <code>Marker_summary.txt</code>, <code>c2.all.v7.2.symbols.gmt</code>, and <code>PD1.txt</code>.</li><li><strong>Staged saved CV tables:</strong> <code>LOOCV_LogisticRegression_predictProba_False.txt</code>, <code>..._PredictedResponse.txt</code>, <code>monteCarlo_testsize_0.2_LogisticRegression.txt</code>, and <code>summary_results_LogisticRegression_test_size_0.2.txt</code>.</li></ul>
+<h4>2. Model Specifications, Resampling &amp; Seeds</h4>
+<ul><li><strong>Estimator:</strong> <code>LogisticRegression(class_weight=&#x27;balanced&#x27;, max_iter=1000, solver=&#x27;lbfgs&#x27;)</code>.</li><li><strong>Outer-fold tuned LOOCV (<code>_loocv_gcv</code>):</strong> Leave-one-out outer loop over Kim N = 45; <code>StandardScaler</code> fitted on each outer training fold (for <code>scale_mode=&#x27;infold&#x27;</code>) prior to inner 5-fold <code>GridSearchCV</code> over <code>C = 0.1, 0.2, ..., 1.0</code> scoring <code>roc_auc</code>.</li><li><strong>Fixed-regularization paired benchmarks (<code>_loocv_fast</code>):</strong> Leave-one-out loop with in-fold mean/SD standardization and fixed <code>C = 0.1</code> across PD1-NetBio (K = 292), All-Reactome, non-NetBio Reactome, <code>T_exhaust_Pos</code>, and 80 quartile-size-matched random 292-pathway subsets (<code>np.random.default_rng(2025)</code>).</li><li><strong>Paired inference:</strong> Two-sided paired bootstrap ΔAUROC (<code>B = 4000</code>, <code>seed = 7</code>) and exact binomial McNemar test on binary LOOCV predictions.</li><li><strong>Nadeau–Bengio Monte Carlo CV correction:</strong> For 100 repeated 80/20 splits (<code>n_test / n_train = 0.25</code>), <code>SE_NB = sqrt((1/100 + 0.25) * Var(diff, ddof=1))</code>, two-sided t-test with <code>df = 99</code>, followed by Benjamini–Hochberg FDR across all 72 pairs.</li><li><strong>Null 1D LOOCV simulation:</strong> 30 independent draws of <code>X ~ N(0, 1)</code> sized to Liu (N = 119; 47 positive, 72 negative) using the continued <code>default_rng(2025)</code> stream, evaluated under <code>_loocv_fast(C=0.1)</code>.</li></ul>
+<h4>3. Reproducible Commands &amp; Unstaged Scope</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_01
+uv run --frozen python case_01/reproduce_audit.py
+uv run --frozen python case_01/make_figures.py</code></pre>
+<ul><li><strong>Unstaged artifacts:</strong> Primary patient-level expression and ssGSEA matrices for Gide, Liu, IMvigor210, and cross-study melanoma/TCGA cohorts are not bundled in the staged <code>SBIlab/NetBio</code> data pack.</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Kong et al., Nature Communications (2022)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_01/case_01_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">37 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "kim_all_reactome_c01_auc": 0.719697,
+  "kim_dauc_vs_all_boot_p": 0.04,
+  "kim_dauc_vs_all_reactome": 0.098485,
+  "kim_dauc_vs_non_boot_p": 0.031,
+  "kim_dauc_vs_non_netbio": 0.121212,
+  "kim_dauc_vs_texhaust": 0.025253,
+  "kim_dauc_vs_texhaust_boot_p": 0.7775,
+  "kim_mcnemar_p_vs_texhaust": 1.0,
+  "kim_n": 45,
+  "kim_netbio_c01_auc": 0.818182,
+  "kim_netbio_infold_acc": 0.844444,
+  "kim_netbio_infold_auc": 0.805556,
+  "kim_netbio_infold_f1": 0.666667,
+  "kim_netbio_infold_fisher_p": 0.000491,
+  "kim_netbio_n_pathways": 292,
+  "kim_netbio_whole_acc": 0.844444,
+  "kim_netbio_whole_auc": 0.820707,
+  "kim_pdl1_loocv_acc": 0.311111,
+  "kim_pdl1_loocv_auc": 0.060606,
+  "kim_pdl1_raw_auc": 0.469697,
+  "kim_pdl1_raw_pearson_p": 0.396093,
+  "kim_selectkbest_infold_auc": 0.719697,
+  "kim_size_matched_randk_mean_auc": 0.721307,
+  "kim_size_matched_randk_p_emp": 0.012346,
+  "kim_texhaust_c01_auc": 0.792929,
+  "liu_pd1_loocv_acc": 0.067227,
+  "liu_pd1_prob_max": 0.510972,
+  "liu_pd1_prob_min": 0.474429,
+  "liu_pd1_prob_std": 0.00544,
+  "loocv_wins_of_72": 71,
+  "mc_nadeau_bengio_fdr_better_of_72": 10,
+  "mc_nadeau_bengio_sig_better_of_72": 21,
+  "mc_nadeau_bengio_sig_worse_of_72": 0,
+  "mc_naive_sig_better_of_72": 55,
+  "mc_naive_sig_worse_of_72": 2,
+  "noise_sim_liu_min_loocv_acc": 0.033613,
+  "noise_sim_liu_min_loocv_auc": 0.003103
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="kim_all_reactome_c01_auc 0.719697">
+                    <td><code>kim_all_reactome_c01_auc</code></td>
+                    <td class="metric-val"><code>0.719697</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_dauc_vs_all_boot_p 0.04">
+                    <td><code>kim_dauc_vs_all_boot_p</code></td>
+                    <td class="metric-val"><code>0.04</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_dauc_vs_all_reactome 0.098485">
+                    <td><code>kim_dauc_vs_all_reactome</code></td>
+                    <td class="metric-val"><code>0.098485</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_dauc_vs_non_boot_p 0.031">
+                    <td><code>kim_dauc_vs_non_boot_p</code></td>
+                    <td class="metric-val"><code>0.031</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_dauc_vs_non_netbio 0.121212">
+                    <td><code>kim_dauc_vs_non_netbio</code></td>
+                    <td class="metric-val"><code>0.121212</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_dauc_vs_texhaust 0.025253">
+                    <td><code>kim_dauc_vs_texhaust</code></td>
+                    <td class="metric-val"><code>0.025253</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_dauc_vs_texhaust_boot_p 0.7775">
+                    <td><code>kim_dauc_vs_texhaust_boot_p</code></td>
+                    <td class="metric-val"><code>0.7775</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_mcnemar_p_vs_texhaust 1">
+                    <td><code>kim_mcnemar_p_vs_texhaust</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_n 45">
+                    <td><code>kim_n</code></td>
+                    <td class="metric-val"><code>45</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_netbio_c01_auc 0.818182">
+                    <td><code>kim_netbio_c01_auc</code></td>
+                    <td class="metric-val"><code>0.818182</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_netbio_infold_acc 0.844444">
+                    <td><code>kim_netbio_infold_acc</code></td>
+                    <td class="metric-val"><code>0.844444</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_netbio_infold_auc 0.805556">
+                    <td><code>kim_netbio_infold_auc</code></td>
+                    <td class="metric-val"><code>0.805556</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_netbio_infold_f1 0.666667">
+                    <td><code>kim_netbio_infold_f1</code></td>
+                    <td class="metric-val"><code>0.666667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_netbio_infold_fisher_p 0.000491">
+                    <td><code>kim_netbio_infold_fisher_p</code></td>
+                    <td class="metric-val"><code>0.000491</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_netbio_n_pathways 292">
+                    <td><code>kim_netbio_n_pathways</code></td>
+                    <td class="metric-val"><code>292</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_netbio_whole_acc 0.844444">
+                    <td><code>kim_netbio_whole_acc</code></td>
+                    <td class="metric-val"><code>0.844444</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_netbio_whole_auc 0.820707">
+                    <td><code>kim_netbio_whole_auc</code></td>
+                    <td class="metric-val"><code>0.820707</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_pdl1_loocv_acc 0.311111">
+                    <td><code>kim_pdl1_loocv_acc</code></td>
+                    <td class="metric-val"><code>0.311111</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_pdl1_loocv_auc 0.060606">
+                    <td><code>kim_pdl1_loocv_auc</code></td>
+                    <td class="metric-val"><code>0.060606</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_pdl1_raw_auc 0.469697">
+                    <td><code>kim_pdl1_raw_auc</code></td>
+                    <td class="metric-val"><code>0.469697</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_pdl1_raw_pearson_p 0.396093">
+                    <td><code>kim_pdl1_raw_pearson_p</code></td>
+                    <td class="metric-val"><code>0.396093</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_selectkbest_infold_auc 0.719697">
+                    <td><code>kim_selectkbest_infold_auc</code></td>
+                    <td class="metric-val"><code>0.719697</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_size_matched_randk_mean_auc 0.721307">
+                    <td><code>kim_size_matched_randk_mean_auc</code></td>
+                    <td class="metric-val"><code>0.721307</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_size_matched_randk_p_emp 0.012346">
+                    <td><code>kim_size_matched_randk_p_emp</code></td>
+                    <td class="metric-val"><code>0.012346</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kim_texhaust_c01_auc 0.792929">
+                    <td><code>kim_texhaust_c01_auc</code></td>
+                    <td class="metric-val"><code>0.792929</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liu_pd1_loocv_acc 0.067227">
+                    <td><code>liu_pd1_loocv_acc</code></td>
+                    <td class="metric-val"><code>0.067227</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liu_pd1_prob_max 0.510972">
+                    <td><code>liu_pd1_prob_max</code></td>
+                    <td class="metric-val"><code>0.510972</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liu_pd1_prob_min 0.474429">
+                    <td><code>liu_pd1_prob_min</code></td>
+                    <td class="metric-val"><code>0.474429</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="liu_pd1_prob_std 0.00544">
+                    <td><code>liu_pd1_prob_std</code></td>
+                    <td class="metric-val"><code>0.00544</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="loocv_wins_of_72 71">
+                    <td><code>loocv_wins_of_72</code></td>
+                    <td class="metric-val"><code>71</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mc_nadeau_bengio_fdr_better_of_72 10">
+                    <td><code>mc_nadeau_bengio_fdr_better_of_72</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mc_nadeau_bengio_sig_better_of_72 21">
+                    <td><code>mc_nadeau_bengio_sig_better_of_72</code></td>
+                    <td class="metric-val"><code>21</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mc_nadeau_bengio_sig_worse_of_72 0">
+                    <td><code>mc_nadeau_bengio_sig_worse_of_72</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mc_naive_sig_better_of_72 55">
+                    <td><code>mc_naive_sig_better_of_72</code></td>
+                    <td class="metric-val"><code>55</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mc_naive_sig_worse_of_72 2">
+                    <td><code>mc_naive_sig_worse_of_72</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="noise_sim_liu_min_loocv_acc 0.033613">
+                    <td><code>noise_sim_liu_min_loocv_acc</code></td>
+                    <td class="metric-val"><code>0.033613</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="noise_sim_liu_min_loocv_auc 0.003103">
+                    <td><code>noise_sim_liu_min_loocv_auc</code></td>
+                    <td class="metric-val"><code>0.003103</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_01 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_01 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_01/README.md" target="_blank" rel="noopener"><code>case_01/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_01/reproduce_audit.py" target="_blank" rel="noopener"><code>case_01/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_01/make_figures.py" target="_blank" rel="noopener"><code>case_01/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_01/audit_metrics.json" target="_blank" rel="noopener"><code>case_01/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_01/explore.ipynb" target="_blank" rel="noopener"><code>case_01/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener"><code>case_01/case_01_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>NetBio/LICENSE</code></td>
+                      <td class="nowrap">1.0 KB</td>
+                      <td><code title="1feabbfdc9fca88db13b92e902390a8d943a302ccb976ad099ad477f35c4e6e2">1feabbfdc9fc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/README.md</code></td>
+                      <td class="nowrap">1.2 KB</td>
+                      <td><code title="bff1362bd5b9f2e6d7c7d3f1ac7befeb3f10cd5e5c3f7065df7b49b1c6674b55">bff1362bd5b9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/0_data_collection_and_preprocessing/README.txt</code></td>
+                      <td class="nowrap">424 B</td>
+                      <td><code title="39d14dd174748a644d3f9b1461c7623fd5b259697014d143657e530f54d28064">39d14dd17474&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/0_data_collection_and_preprocessing/TMM.R</code></td>
+                      <td class="nowrap">2.6 KB</td>
+                      <td><code title="d8d67f4b5fee1e17db23713fbd1c95b633633a42420437806a09cbae19d2ab08">d8d67f4b5fee&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/0_data_collection_and_preprocessing/download_new.R</code></td>
+                      <td class="nowrap">2.8 KB</td>
+                      <td><code title="abf846ada567a3064e221f2c312fdebf9962cd7b161fb489ca441c16d80bd100">abf846ada567&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/0_data_collection_and_preprocessing/network_propagate_immune_biomarkers.py</code></td>
+                      <td class="nowrap">3.7 KB</td>
+                      <td><code title="d067dfdcf053ceac433d0f98ae55a03a834f1902cb0ed960877dcb3fb31bc7d1">d067dfdcf053&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/1_within_study_prediction/compute_LOOCV.py</code></td>
+                      <td class="nowrap">10.1 KB</td>
+                      <td><code title="529bd3f645a45f1dc0aca17c2e3247abf0f7f8a583c84c08c420cb6b5edcf443">529bd3f645a4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/1_within_study_prediction/compute_monte_carlo_cv.py</code></td>
+                      <td class="nowrap">6.5 KB</td>
+                      <td><code title="7acf48741f0a7edfdb28490876c909f105952b20af7954a664076105b4c38da0">7acf48741f0a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/2_cross_study_prediction/across_study_prediction.py</code></td>
+                      <td class="nowrap">10.4 KB</td>
+                      <td><code title="b6e6d1df5e78a46b94efab63785a935ecd3ed290013d4f46c66c75c6a125c7ae">b6e6d1df5e78&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/2_cross_study_prediction/visualize_results.py</code></td>
+                      <td class="nowrap">8.6 KB</td>
+                      <td><code title="6a1232e7ac814babc4e96facf5cb926c7e96e7950f64d0f01d377259bd2725a2">6a1232e7ac81&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/3_NetBio_plus_TMB/TMB_distribution.py</code></td>
+                      <td class="nowrap">3.6 KB</td>
+                      <td><code title="1cfd940f5b91cc875bc6346c1e82ec480f5746f03b1b79bdfcea6edb5ec3f663">1cfd940f5b91&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/3_NetBio_plus_TMB/performance_TMB.plus.py</code></td>
+                      <td class="nowrap">8.2 KB</td>
+                      <td><code title="c323af39af664011050c23e397346c28f9e25d6ccde0b8069139bf207963a0de">c323af39af66&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/3_NetBio_plus_TMB/visualize_LOOCV_overall_survival.py</code></td>
+                      <td class="nowrap">7.5 KB</td>
+                      <td><code title="9a31ef326e45c55d80a6086db3c00f53d2efef07779818cf9b272ca0bde050e2">9a31ef326e45&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/utilities/DNN.py</code></td>
+                      <td class="nowrap">11.7 KB</td>
+                      <td><code title="c4d22814dda3339eb55568ef84c3c2297db62714fbb8da75b3083e40d2d32fcf">c4d22814dda3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/utilities/ML.py</code></td>
+                      <td class="nowrap">5.5 KB</td>
+                      <td><code title="7fce05e590f30786223f276e73ee35d898aef70985666a9cf4db7ccbc74fec03">7fce05e590f3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/utilities/network_utilities_ver4.py</code></td>
+                      <td class="nowrap">1.1 KB</td>
+                      <td><code title="d195cdb521e73d2159b75814ca5f2a7cd369897e9bd5da20900a8aaa47ec8d35">d195cdb521e7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/utilities/parse_TCGA_data.py</code></td>
+                      <td class="nowrap">5.0 KB</td>
+                      <td><code title="2b54ffc8ac35f90708e1be1e32626c4fd0406cb744d4748bdd0ce1965688badf">2b54ffc8ac35&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/utilities/parse_patient_data.py</code></td>
+                      <td class="nowrap">10.6 KB</td>
+                      <td><code title="1edaf1c00abf2c347da82cb8ea8609e24bb24a5d0c06cf2c0b24f4908af806f8">1edaf1c00abf&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/utilities/useful_utilities.py</code></td>
+                      <td class="nowrap">767 B</td>
+                      <td><code title="ae77b5f3c4ab06651e986ae3a21c17b07554a7b5074cdfc9fe0f60cf0310279f">ae77b5f3c4ab&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/code/utilities/utilities_for_network_based_ML.py</code></td>
+                      <td class="nowrap">1.8 KB</td>
+                      <td><code title="c7f2ec3c3e38bb13219c22c4afdc0e84e76bf79dc406b3c7e820aeaba1dc0d03">c7f2ec3c3e38&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/data/ImmunoTherapy/Kim_et_al/README.txt</code></td>
+                      <td class="nowrap">399 B</td>
+                      <td><code title="fe1a654f9b274806539aa6daa0fb57f7d899bf57efb91b9115d1ae3b816599fb">fe1a654f9b27&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/data/ImmunoTherapy/Kim_et_al/clinical.txt</code></td>
+                      <td class="nowrap">1.4 KB</td>
+                      <td><code title="21daed679a2a46106874a5a02d36d7647af591f16644d70708e33ed212070901">21daed679a2a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/data/ImmunoTherapy/Kim_et_al/clinical_original.txt</code></td>
+                      <td class="nowrap">603 B</td>
+                      <td><code title="d5ec1eb69b9575e3f1c9893c4ad9df1eb791a0f96ea8af0403b3fe908582bccc">d5ec1eb69b95&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/data/ImmunoTherapy/Kim_et_al/expression_mRNA.norm3.txt</code></td>
+                      <td class="nowrap">14.2 MB</td>
+                      <td><code title="844c91ea3cc2f4b52d6e21920ad7e045d80e0e99dad81a30c4b70b7469f33dc4">844c91ea3cc2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>NetBio/data/ImmunoTherapy/Kim_et_al/patient_df.txt</code></td>
+                      <td class="nowrap">1.4 KB</td>
+                      <td><code title="4ba0b92316f82b966c5b01400fdc57518f113e7b04356e5e7cd3c7ee4a7121c9">4ba0b92316f8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBIlab/NetBio.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 233 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_02/index.html">
+            <span class="pager-dir">Next in Clinical ML Biomarkers &rarr;</span>
+            <span class="pager-title">case_02 &middot; Drexler et al., Nature Medicine (2024)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_01</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

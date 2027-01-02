@@ -1,0 +1,1765 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhu et al., The ISME Journal (2021) (case_11) — Science Buddy Audits</title>
+  <meta name="description" content="Within-cohort three-group gut differences across Hainan participants hold up (adjusted R² = 0.0625, p = 0.0025, N = 162), but the deposited combined model (2-fold CV, 8,044 features, AUROC 0.9261) leaves the claimed 32-biomarker 0.9808 model unverified under unequal evaluation de">
+  <meta property="og:title" content="Zhu et al., The ISME Journal (2021) (case_11) — Science Buddy Audits">
+  <meta property="og:description" content="Within-cohort three-group gut differences across Hainan participants hold up (adjusted R² = 0.0625, p = 0.0025, N = 162), but the deposited combined model (2-fold CV, 8,044 features, AUROC 0.9261) leaves the claimed 32-biomarker 0.9808 model unverified under unequal evaluation de">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/poore_2020/case_11/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=poore_2020#registry">Poore et al. (2020)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_11</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+          <span class="case-qualifier">Non-TCGA control</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Compositional and Genetic Alterations in Graves’ Disease Gut Microbiome Reveal Specific Diagnostic Biomarkers</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Zhu et al., The ISME Journal (2021)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41396-021-01016-7" target="_blank" rel="noopener">doi:10.1038/s41396-021-01016-7 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8528855/" target="_blank" rel="noopener">PMC8528855 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/commit/85fd547986ecb57e625c625199f12da6bce6aa6f" target="_blank" rel="noopener" class="muted">commit <code>85fd547</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/case_11_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_11" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_11 Audit Dossier in Poore et al. (2020) (commit 85fd547). https://science-buddy-audits.github.io/cases/poore_2020/case_11/index.html. Auditing DOI: 10.1038/s41396-021-01016-7.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/issues/new?title=%5Bcase_11%5D%20Feedback%20/%20Right%20of%20Reply%20%28Zhu%20et%20al.%2C%20The%20ISME%20Journal%20%282021%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Within-cohort gut shift holds up, but released model artifacts show an unresolved discrepancy and healthy-vs-healthy negative controls undermine cross-disease specificity.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Deposited model gap</div>
+                <div class="kpi-value">0.926 vs 0.981</div>
+                
+                  <div class="kpi-sub">The uploaded 4-layer file (8,044 features, split into two equal halves) scored 0.926 on severe-vs-healthy pairwise ranking (0.50 = chance) and 70.4% exact 3-group accuracy; the 32-marker file is absent.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Healthy vs. healthy</div>
+                <div class="kpi-value">0.999 separation</div>
+                
+                  <div class="kpi-sub">The 5-bacterium cross-disease test separated healthy Hainan volunteers from external healthy volunteers at 0.999 pairwise ranking (0.50 = chance), undermining disease specificity.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Within-cohort shift</div>
+                <div class="kpi-value">Holds (6.3% var.)</div>
+                
+                  <div class="kpi-sub">Across all 162 Hainan participants (healthy, mild, severe), three-group gut-microbiome differences survived age, body-mass, and sex adjustment (6.25% incremental variance).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>Included as an independent unretracted control study, this Graves&#x27; disease gut-microbiome paper publicly released its data tables and saved classifier files across 162 participants (62 healthy, 64 mild, 36 severe). Throughout this brief, pairwise ranking scores run from 0.00 to 1.00 (0.50 = random guessing, 1.00 = perfect separation). Direct inspection confirms a genuine three-group gut-microbiome shift within the Hainan cohort after age, body-mass, and sex adjustment, but undermines both headline diagnostic claims: the deposited combined model file uses all 8,044 features tested across two equal halves (scoring 0.9261 on pairwise ranking and 70.4% on exact 3-group accuracy, leaving the claimed 32-biomarker 0.9808 model undeposited and unverified), and the cross-disease 5-bacterium test separates healthy Hainan controls from external healthy controls at 0.9990.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (92)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Graves&#x27; disease is an autoimmune thyroid disorder. Researchers collected stool samples from patients in Hainan, China to ask whether gut bacteria differ across healthy, mild, and severe Graves&#x27; disease, and whether bacterial signatures can diagnose the condition. Diagnostic performance is measured by a <strong>pairwise ranking score</strong> (0.00 to 1.00, where 0.50 is random guessing and 1.00 is perfect separation). The authors reported that combining four layers of gut data reached a ranking score of <strong>0.981</strong> (98.08%) and that a 5-bacterium test distinguished Graves&#x27; disease from Parkinson&#x27;s disease at <strong>0.973</strong>.</p>
+<p>We included this paper as an <strong>independent unretracted control</strong> because it did not use the retracted cancer-microbiome database and commendably posted its data tables and saved computer models publicly online.</p>
+<h4>What was measured and how</h4>
+<p>The core Hainan study included <strong>162 people</strong>: <strong>62 healthy volunteers</strong>, <strong>64 people with mild Graves&#x27; disease</strong>, and <strong>36 people with severe Graves&#x27; disease</strong>. (Notably, the paper&#x27;s Results prose accidentally swapped 64 and 36 relative to its own Methods and data table.) For cross-disease testing, the authors pooled <strong>370 stool samples</strong> across six different studies.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>Five everyday concepts explain what held up and where the evidence broke down inside the authors&#x27; own released files:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score (AUROC) vs. ordinary accuracy</strong></td>
+                          
+                            <td>A ranking score ranges from 0.00 to 1.00 (0.50 = random guessing, 1.00 = perfect separation, and values below 0.50 are possible) and measures how well a test ranks sick people above healthy people across all cutoffs. Ordinary accuracy is the percentage of people assigned the exact right label—here, the combined model scored 0.926 on severe-vs-healthy ranking but only 70.4% on ordinary 3-group accuracy.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Unresolved released-artifact discrepancy</strong></td>
+                          
+                            <td>Opening the authors&#x27; uploaded combined model file revealed a 2-split model trained on all 8,044 features, whereas the paper&#x27;s 0.981 headline refers to a selected 32-marker model whose saved file was not uploaded—leaving the published 32-marker claim unverified rather than definitively disproved.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Unequal evaluation designs</strong></td>
+                          
+                            <td>The uploaded combined model was tested on 162 people (98 severe-vs-healthy) with 2 splits and 8,044 features, whereas the uploaded single-layer bacterial-genome model was tested on 140 people (84 severe-vs-healthy) with 5 splits and 181 features—so the two saved files are not directly comparable under identical conditions.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Healthy-vs-healthy negative control</strong></td>
+                          
+                            <td>Asking a cross-disease test to tell healthy volunteers from Study A apart from healthy volunteers from Study B. A disease-specific test should score near 0.50 (random); scoring 0.999 shows strong cross-cohort separation that undermines disease-specific interpretation.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Raw scale mismatch vs. transformed data</strong></td>
+                          
+                            <td>Raw bacterial totals differed by 87,233 times across studies. Even after applying a scale-invariant mathematical transformation (centered log-ratio), healthy controls from different studies still separated at 0.999—showing that cohort differences extend beyond raw total-count scaling alone.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Inspecting the authors&#x27; own released data and saved model files separated one genuine within-cohort finding from two major diagnostic problems:</p>
+<ol><li><strong>What genuinely held up (within-cohort gut shift).</strong> Across all 162 Hainan participants (62 healthy, 64 mild, and 36 severe), gut-microbiome composition differed significantly across the three groups—and that incremental three-group association survived adjustment for age, body-mass index, and sex (<strong>6.25%</strong> incremental variance explained, strongly unlikely by chance across 399 label shuffles). Clean fresh-split testing strictly within the Hainan cohort (98 severe-vs-healthy participants) separated severe Graves&#x27; disease from healthy volunteers at a ranking score of <strong>0.950</strong>.</li><li><strong>An unresolved discrepancy in the authors&#x27; uploaded combined model files.</strong> The paper reported that combining four microbial data layers into a selected 32-biomarker model reached a ranking score of <strong>0.9808</strong>. Direct inspection of the uploaded combined model file showed it actually contains a <strong>2-split model trained on all 8,044 features</strong> (ranking score <strong>0.9261</strong> for severe Graves&#x27; disease vs. healthy, ordinary 3-group accuracy <strong>70.37%</strong>), while the saved file for the selected 32-biomarker model is not deposited. Meanwhile, the uploaded single-layer bacterial-genome model scored <strong>0.9474</strong> (ordinary accuracy <strong>73.57%</strong>), but was evaluated under an unequal design (140 participants, 84 severe-vs-healthy, 5 splits, 181 features vs. 162 participants, 98 severe-vs-healthy, 2 splits, 8,044 features), so neither saved file establishes multi-modal superiority under identical conditions.</li><li><strong>Healthy-vs-healthy negative controls undermine cross-disease specificity.</strong> Using the authors&#x27; exact 5-bacterium meta-analysis table, our reconstructed cross-validated classifier separated Graves&#x27; disease from Parkinson&#x27;s disease at a ranking score of <strong>0.9948</strong> (the published figure reports <strong>0.9731</strong>)—but the exact same classifier separated <strong>healthy Hainan controls from Parkinson&#x27;s at 0.9992</strong> and <strong>healthy Hainan controls from external healthy controls at 0.9990</strong>. While raw bacterial totals differed by <strong>87,232.6×</strong> across studies, this near-perfect healthy-vs-healthy separation persisted even after scale-invariant log-ratio transformation, demonstrating substantial cross-cohort separation (which could reflect laboratory processing, geography, or other cohort differences) that undermines disease-specific interpretation.</li><li><strong>Genetic-mutation claims were heavily zero-inflated.</strong> Nearly three-quarters (<strong>73.4%</strong>) of the 15,275 bacterial mutation table consisted of exact zeros, mixing absent bacteria together with true genetic shifts.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Within the Hainan study itself, severe Graves&#x27; disease is genuinely linked to altered gut bacteria. However, <strong>both headline diagnostic claims remain fragile on the authors&#x27; uploaded files</strong>: the deposited combined model file is an 8,044-feature 2-split model scoring 0.9261 (leaving the claimed 32-biomarker 0.9808 model undeposited and evaluated unequally against single-layer files), and the cross-disease 5-bacterium test separates healthy Hainan volunteers from external healthy volunteers at 0.9990.</p>
+<p>Our verdict is <strong>Fragile</strong>: within-cohort gut-microbiome differences hold up, but the multi-modal superiority claim is unverified on the deposited files and cross-cohort disease specificity is severely undermined by healthy-vs-healthy separation.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Zhu et al.</em> (<em>The ISME Journal</em>, 2021; unretracted)—included as an <strong>independent control</strong> studying 162 gut metagenomes in Graves&#x27; disease (GD: 62 healthy, 64 mild GD I, 36 severe GD II) that publicly released its data tables and saved Random Forest model objects.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Cross-Cohort Negative Controls vs. Graves' Disease Discrimination (5-MAG CLR AUROC)</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Cross-Cohort Negative Controls vs. Graves' Disease Discrimination (5-MAG CLR AUROC)" data-zoom-caption="Dot plot from 0.50 (random chance) to 1.00: using the exact same 5 MAGs in CLR space, healthy Hainan controls separate external Parkinson's (0.9992) and external healthy controls (HB, 0.9990) at AUROCs exceeding both reconstructed GR-vs-PD (0.9948) and published Fig. S7 (0.9731), undermining disease-specific interpretation." aria-label="Enlarge figure: Figure 1 · Cross-Cohort Negative Controls vs. Graves' Disease Discrimination (5-MAG CLR AUROC)">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Cross-Cohort Negative Controls vs. Graves' Disease Discrimination (5-MAG CLR AUROC)" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Dot plot from 0.50 (random chance) to 1.00: using the exact same 5 MAGs in CLR space, healthy Hainan controls separate external Parkinson's (0.9992) and external healthy controls (HB, 0.9990) at AUROCs exceeding both reconstructed GR-vs-PD (0.9948) and published Fig. S7 (0.9731), undermining disease-specific interpretation.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Do the authors&#x27; released multi-modal and 5-MAG gut-microbiome artifacts validly substantiate the claimed 0.9808 multi-modal AUROC and 0.9731 cross-disease specificity AUROC against Parkinson&#x27;s and other disorders?</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Within-cohort three-group community shift is real:</strong> Beta-diversity alteration across all 162 Hainan participants (62 healthy, 64 mild GD I, 36 severe GD II) reproduces cleanly (marginal three-group Aitchison PERMANOVA R² = <strong>0.0635</strong>, p = 0.0025; incremental three-group association adjusted for age, BMI, and sex R² = <strong>0.062527</strong>, p = 0.0025 across 399 permutations; Bray-Curtis R² = 0.0929). This adjusted PERMANOVA tests the three-group disease status factor rather than a severe-only contrast.</li><li><strong>Strong within-Hainan discrimination under nested CV with in-fold selection:</strong> Within Hainan alone (N = 98 severe GD vs. healthy), 5×3 nested CV with in-fold top-32 selection achieves AUROC <strong>0.9496</strong> (species top-32) and <strong>0.9493</strong> (MAGs top-32), though this has no batch-free external validation.</li></ul>
+<h4>3. What undermines the headline diagnostic claims</h4>
+<ul><li><strong>Unresolved released-artifact discrepancy and unequal evaluation designs in saved model files:</strong> The paper reports that a selected 32-biomarker 4-modality model reaches AUROC 0.9808 (+4.65 to +9.90 percentage points over single modalities). Direct inspection of the deposited combined model file confirms it contains 2-fold CV random forests trained on all <strong>8,044 features</strong> (N = 162 total, n = 98 Health-vs-GR), yielding Health-vs-GR AUROC <strong>0.926075</strong>, 3-class OVR AUROC <strong>0.8574</strong>, and ordinary 3-class classification accuracy <strong>0.703704</strong>—whereas no saved model file for the claimed 32-biomarker model is deposited. Meanwhile, the single-modality MAG saved model object uses a different evaluation design (N = 140 total, n = 84 Health-vs-GR, <strong>5-fold CV</strong>, 181 features) and scores Health-vs-GR AUROC <strong>0.947385</strong> (3-class OVR AUROC <strong>0.8848</strong>, ordinary accuracy <strong>0.7357</strong>). Because the saved combined and single-modality files differ in sample size, CV folds, and feature selection, this represents an <strong>unresolved released-artifact discrepancy</strong> rather than an apples-to-apples superiority test or definitive disproof of the undeposited 32-biomarker model.</li><li><strong>Healthy-vs-healthy negative controls undermine cross-disease 5-MAG specificity:</strong> On the authors&#x27; exact 5-MAG meta-analysis table (N = 370), 5×5 CV CLR Random Forest reconstructs GD vs. Parkinson&#x27;s at AUROC <strong>0.9948</strong> (published Fig. S7 reports <strong>0.9731</strong>)—but the exact same reconstructed classifier separates <strong>Hainan Healthy controls vs. Parkinson&#x27;s at AUROC 0.9992</strong> and <strong>Hainan Healthy controls vs. External Healthy controls (HB) at AUROC 0.998974</strong> (see Figure 1). Separately, raw 19-MAG per-sample totals differ by <strong>87,232.62×</strong> across cohorts; because CLR transformation is scale-invariant per sample, the 0.9990 healthy-vs-healthy separation in CLR space shows substantial cross-cohort separation (which may reflect batch, protocol, or population differences) that undermines disease-specific interpretation rather than being solely a raw-scale artifact.</li><li><strong>SNP zero-inflation and Results sample-count swap:</strong> <strong>73.39%</strong> (0.733927) of the 15,275-site SNP table consists of exact zeros (conflating bacterial absence with allele-frequency shifts), and the Results prose swaps mild GD I (64) and severe GD II (36) relative to Methods and the released patient metadata table.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, neither the 4-modality diagnostic score nor the 5-MAG cross-disease biomarker panel is clinically validated. For editors at <em>The ISME Journal</em>, the missing 32-biomarker combined model artifact, unequal evaluation designs across released model files, and 0.9990 healthy-vs-healthy cross-cohort separation warrant formal clarification or correction of the diagnostic biomarker claims.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Validating a GD gut-microbiome diagnostic requires depositing the exact 32-biomarker combined model and evaluating all single- and multi-modal models on identical samples and nested CV folds, alongside harmonized multi-center sequencing cohorts where healthy-vs-healthy negative-control AUROC is verified to remain near 0.50.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile'</div>
+                  
+                  <div class="brief-prose"><p>Within-Hainan gut-microbiome alteration reproduces cleanly (adjusted PERMANOVA R² = 0.0625, within-Hainan 5×3 nested CV AUROC 0.949–0.950), but both headline diagnostic biomarker claims are fragile on the released GitHub files: (1) the deposited combined model file is an 8,044-feature 2-fold CV object (N = 162, n = 98 Health-vs-GR) scoring AUROC 0.9261 (ordinary accuracy 70.37%), leaving the claimed 32-biomarker 0.9808 model undeposited and evaluated unequally against the 5-fold MAG file (N = 140, n = 84, AUROC 0.9474); (2) the cross-cohort 5-MAG classifier separates <strong>Hainan Healthy vs. External Healthy controls at AUROC 0.9990</strong>, undermining disease-specific interpretation.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All checks below are computed offline directly from <code>zhjch321123/Graves_Disease_Microbiome</code> (<code>Part_01</code>–<code>Part_04</code>) using pure-Python <code>rdata</code> extraction, 399-permutation PERMANOVA, 5×3 nested CV, and 5×5 cross-cohort negative-control CV (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Artifact / Check</th>
+                        
+                          <th scope="col">Paper Claim</th>
+                        
+                          <th scope="col">Executed Audit Result</th>
+                        
+                          <th scope="col">Key Discrepancy / Control</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Aitchison PERMANOVA</strong> (N = 162)</td>
+                          
+                            <td>R² = 6.08%, p &lt; 0.001</td>
+                          
+                            <td>Marginal <strong>R² = 0.0635</strong> (p = 0.0025); adj. <strong>R² = 0.062527</strong> (p = 0.0025)</td>
+                          
+                            <td>Survives Age + BMI + Sex adjustment</td>
+                          
+                            <td>Reproduces</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Saved Combined <code>.RData</code></strong></td>
+                          
+                            <td>Selected 32-marker AUROC = 0.9808 (0.8821 3-class)</td>
+                          
+                            <td>N = 162 (98 H-vs-GR), <strong>2-fold CV</strong>, 8,044 features (<code>mtry = 89</code>): <strong>AUROC 0.9261</strong>, OVR <strong>0.8574</strong>, Acc <strong>0.7037</strong></td>
+                          
+                            <td>32-marker <code>.RData</code> not deposited (unresolved artifact discrepancy)</td>
+                          
+                            <td>Unresolved discrepancy</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Saved Single-Modality MAG <code>.RData</code></strong></td>
+                          
+                            <td>Combined beats single by +4.65–9.90 pts</td>
+                          
+                            <td>N = 140 (84 H-vs-GR), <strong>5-fold CV</strong>, 181 features: <strong>AUROC 0.9474</strong>, OVR <strong>0.8848</strong>, Acc <strong>0.7357</strong></td>
+                          
+                            <td>Unequal design vs. combined (N, folds, feature count differ)</td>
+                          
+                            <td>Unequal design</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>5-MAG Cross-Cohort (CLR)</strong></td>
+                          
+                            <td>Published Fig. S7 GD vs. PD AUROC = 0.9731</td>
+                          
+                            <td>Reconstructed GD vs. PD RF AUROC <strong>0.9948</strong> (n = 99)</td>
+                          
+                            <td>Neg. ctrl Hainan CO vs. PD <strong>0.9992</strong>; CO vs. Ext HB <strong>0.9990</strong></td>
+                          
+                            <td>Undermines specificity</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cross-Cohort Raw Scale</strong></td>
+                          
+                            <td>Pooled 6-disease meta-analysis (N = 370)</td>
+                          
+                            <td>Max-to-min raw 19-MAG sum ratio = <strong>87,232.62×</strong></td>
+                          
+                            <td>Distinct from CLR analysis; GD subset is 36 severe <code>GR</code> only</td>
+                          
+                            <td>Raw scale mismatch</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Within-Hainan Nested CV (5×3)</strong></td>
+                          
+                            <td>Severe GD vs. Healthy discrimination</td>
+                          
+                            <td>Species Top-32 AUROC <strong>0.9496</strong> · MAGs Top-32 AUROC <strong>0.9493</strong> (n = 98)</td>
+                          
+                            <td>Real within-cohort signal (unvalidated externally)</td>
+                          
+                            <td>Within-cohort holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>SNP Matrix &amp; Cohort Swap</strong></td>
+                          
+                            <td>275 monotonic SNPs; Results GD I = 36, GD II = 64</td>
+                          
+                            <td>SNP matrix <strong>0.733927</strong> (73.39%) exact zeros (15,275 × 162)</td>
+                          
+                            <td>Actual <code>TEST_GROUP</code>: Ph1 = 64, Ph2 = 36, Health = 62</td>
+                          
+                            <td>Zero-inflation &amp; swap</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Cross-Cohort Negative Controls vs. Within-Hainan Nested CV & Saved .RData Models</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/figures/fig2_layer2_batch_negative_control.png" data-zoom-title="Figure 2 · Cross-Cohort Negative Controls vs. Within-Hainan Nested CV & Saved .RData Models" data-zoom-caption="Left (0.50–1.00 AUROC): Cross-cohort negative controls reach AUROC ~0.999 in scale-invariant CLR space, alongside published Fig. S7 (0.9731) and reconstructed GR-vs-PD (0.9948). Right (0.50–1.00): Top 4 rows show binary severe-vs-healthy AUROC (0.50 = chance), where within-Hainan 5×3 nested CV holds (0.949–0.950) and saved .RData files differ in design (MAGs 5-fold n = 84 AUROC 0.947 vs. combined 2-fold n = 98 8,044-feature AUROC 0.926). Separated below the divider is ordinary 3-class accuracy for the saved combined model (0.704; uniform 3-class chance = 0.333, not 0.50)." aria-label="Enlarge figure: Figure 2 · Cross-Cohort Negative Controls vs. Within-Hainan Nested CV & Saved .RData Models">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/figures/fig2_layer2_batch_negative_control.png" alt="Figure 2 · Cross-Cohort Negative Controls vs. Within-Hainan Nested CV & Saved .RData Models" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left (0.50–1.00 AUROC): Cross-cohort negative controls reach AUROC ~0.999 in scale-invariant CLR space, alongside published Fig. S7 (0.9731) and reconstructed GR-vs-PD (0.9948). Right (0.50–1.00): Top 4 rows show binary severe-vs-healthy AUROC (0.50 = chance), where within-Hainan 5×3 nested CV holds (0.949–0.950) and saved .RData files differ in design (MAGs 5-fold n = 84 AUROC 0.947 vs. combined 2-fold n = 98 8,044-feature AUROC 0.926). Separated below the divider is ordinary 3-class accuracy for the saved combined model (0.704; uniform 3-class chance = 0.333, not 0.50).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Direct Inspection &amp; Rescoring of All Five Saved <code>.RData</code> Models</h4>
+<ul><li><strong>Question answered:</strong> Do the authors&#x27; uploaded Random Forest <code>.RData</code> files substantiate the published 0.9808 multi-modal AUROC and superiority over single modalities?</li><li><strong>Unresolved released-artifact discrepancy:</strong> Direct RData inspection of <code>Part_04/All_all_rf_clf_res.2foldcv.RData</code> confirms it stores 2-fold CV <code>ranger</code> forests trained on all <strong>8,044 features</strong> (<code>num.independent.variables = 8044</code>, <code>mtry = 89</code>) across N = 162 participants (98 Health-vs-GR), yielding Health-vs-GR AUROC <strong>0.926075</strong>, Health-vs-GS AUROC <strong>0.7448</strong>, 3-class OVR AUROC <strong>0.8574</strong>, and ordinary 3-class accuracy <strong>0.703704</strong>. By contrast, the paper&#x27;s 0.9808 AUROC refers to a selected 32-biomarker model whose saved <code>.RData</code> file is not deposited. Accordingly, this is an <strong>unresolved released-artifact discrepancy</strong> rather than definitive disproof of the undeposited 32-biomarker model.</li><li><strong>Unequal evaluation designs across saved files:</strong> All four single-modality <code>.RData</code> objects (<code>bins</code>, <code>species</code>, <code>genes</code>, <code>snp</code>) were evaluated on <strong>N = 140</strong> participants (84 Health-vs-GR) with <strong>5-fold CV</strong>, rather than N = 162 and 2-fold CV. Under its 5-fold design, single-modality MAGs (<code>bins_rf_clf_res.RData</code>, 181 features) achieves Health-vs-GR AUROC <strong>0.947385</strong>, Health-vs-GS AUROC <strong>0.8321</strong>, 3-class OVR AUROC <strong>0.8848</strong>, and ordinary accuracy <strong>0.7357</strong> (with <code>species</code> AUROC 0.9216, <code>genes</code> 0.9324, <code>snp</code> 0.9145). Because sample sizes, CV folds, and feature counts differ across the saved files, direct superiority cannot be claimed under identical evaluation conditions.</li></ul>
+<h4>2. Cross-Cohort 5-MAG Negative Controls, Raw Scale vs. CLR, &amp; Within-Hainan Signal</h4>
+<ul><li><strong>Cross-cohort negative controls:</strong> On <code>Part_04/Disease_meta_analysis.xlsx</code> (N = 370; 5 MAGs <code>BIN0001</code>, <code>BIN0002</code>, <code>BIN0019</code>, <code>BIN0049</code>, <code>BIN0065</code>), 5×5 CV reconstructs GD (<code>GR</code>, n = 36 severe only, 0 mild <code>GS</code>) vs. pooled Parkinson&#x27;s (n = 63; total n = 99) at RF AUROC <strong>0.9948</strong> in CLR space (<strong>0.9939</strong> raw)—higher than the published Fig. S7 estimate of <strong>0.9731</strong>. Crucially, in CLR space the exact same classifier separates <strong>Hainan Healthy controls from Parkinson&#x27;s</strong> (n = 125) at RF AUROC <strong>0.9992</strong> and <strong>Hainan Healthy controls from External Healthy controls (HB)</strong> (n = 92) at AUROC <strong>0.998974</strong>—both exceeding CLR GD-vs-PD (<strong>0.9948</strong>). In raw abundance space, Hainan Healthy vs. External Healthy reaches <strong>0.9943</strong> (exceeding raw GD-vs-PD <strong>0.9939</strong>), while Hainan Healthy vs. Parkinson&#x27;s reaches <strong>0.9899</strong> (0.989872, slightly below raw GD-vs-PD <strong>0.9939</strong>) (see Figure 2). This demonstrates substantial cross-cohort separation that undermines disease-specific interpretation, without excluding non-batch cohort differences (such as geography, diet, or recruitment).</li><li><strong>Distinguishing raw scale from transformed-feature separation:</strong> Across the 19 raw MAG rows, mean per-sample sums vary by <strong>87,232.62×</strong> between the highest and lowest cohorts. Because centered log-ratio (CLR) transformation removes per-sample multiplicative scaling, the raw cohort-scale discrepancy did <strong>not</strong> cause the 0.9990 CLR negative-control separation; rather, both raw-scale heterogeneity and transformed-feature compositional differences separate cohorts independently of Graves&#x27; disease.</li><li><strong>What genuinely holds:</strong> Within Hainan alone, three-group Aitchison PERMANOVA (62 healthy, 64 mild, 36 severe; N = 162) survives covariate adjustment for Age (KW p = 0.0307), BMI (p = 0.0065), and Sex (p = 0.2551) with incremental three-group partial R² = <strong>0.062527</strong> (p = 0.0025, 399 permutations), and strict 5×3 nested CV (<code>GR</code> vs. <code>CO</code>, n = 98) achieves AUROC <strong>0.9496</strong> (species top-32) and <strong>0.9493</strong> (MAGs top-32; see Figure 2).</li><li><strong>SNP zero-inflation:</strong> <code>Part_03/SNP_profile.xlsx</code> (15,275 sites × 162 samples) has an exact-zero fraction of <strong>0.733927</strong> (73.39%), conflating species/coverage dropout with allele-frequency shifts across the 3,267 FDR-significant monotonic sites.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All 92 computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_11/reproduce_audit.py</code> (<code>audit_metrics.json</code>) directly on <code>zhjch321123/Graves_Disease_Microbiome</code> in <code>data/case_11/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Subset</th>
+                          
+                            <th scope="col">Source Artifact</th>
+                          
+                            <th scope="col">Sample Count &amp; Breakdown</th>
+                          
+                            <th scope="col">Analytical Role &amp; Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Hainan discovery cohort</td>
+                            
+                              <td><code>Part_01/Grave_patients_Infro.xlsx</code></td>
+                            
+                              <td>N = 162 (62 Health, 64 Ph1 mild GD I, 36 Ph2 severe GD II)</td>
+                            
+                              <td>PERMANOVA, SNP zero-inflation; Results prose swaps 64 and 36</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Hainan severe GD vs. Healthy</td>
+                            
+                              <td><code>Part_02/</code> species &amp; MAG tables</td>
+                            
+                              <td>n = 98 (36 severe <code>GR</code>, 62 Healthy <code>CO</code>)</td>
+                            
+                              <td>5×3 nested CV (top-32 &amp; full) and within-Hainan 5-MAG baseline</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Cross-disease meta-analysis</td>
+                            
+                              <td><code>Part_04/Disease_meta_analysis.xlsx</code></td>
+                            
+                              <td>N = 370 across 6 cohorts (<code>GR</code> = 36 severe only, 0 mild <code>GS</code>)</td>
+                            
+                              <td>Raw 19-MAG cohort scale ratio = 87,232.62×</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Cross-cohort GD vs. PD</td>
+                            
+                              <td><code>Disease_meta_analysis.xlsx</code> (5 MAGs)</td>
+                            
+                              <td>n = 99 (36 severe <code>GR</code>, 63 pooled PD)</td>
+                            
+                              <td>5×5 CV CLR RF AUROC = 0.9948 (published Fig. S7 = 0.9731)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Negative controls (CO vs. PD / CO vs. Ext HB)</td>
+                            
+                              <td><code>Disease_meta_analysis.xlsx</code> (5 MAGs)</td>
+                            
+                              <td>n = 125 (62 CO vs. 63 PD); n = 92 (62 CO vs. 30 Ext HB)</td>
+                            
+                              <td>CLR RF AUROC = 0.9992 (CO vs. PD) and 0.998974 (CO vs. HB)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Saved <code>.RData</code> File</th>
+                          
+                            <th scope="col">Design (N total / H-vs-GR / Folds / Features)</th>
+                          
+                            <th scope="col">Health vs. GR AUROC</th>
+                          
+                            <th scope="col">3-Class OVR AUROC &amp; Ordinary Accuracy</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Combined (<code>All_all_rf_clf_res.2foldcv.RData</code>)</td>
+                            
+                              <td>N = 162 / n = 98 / 2-fold / 8,044 (<code>mtry = 89</code>)</td>
+                            
+                              <td>0.926075</td>
+                            
+                              <td>OVR AUROC 0.857373 · Accuracy 0.703704</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>MAGs (<code>bins_rf_clf_res.RData</code>)</td>
+                            
+                              <td>N = 140 / n = 84 / 5-fold / 181</td>
+                            
+                              <td>0.947385</td>
+                            
+                              <td>OVR AUROC 0.884779 · Accuracy 0.735714</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Species (<code>species_rf_clf_res.RData</code>)</td>
+                            
+                              <td>N = 140 / n = 84 / 5-fold / 2,831</td>
+                            
+                              <td>0.921556</td>
+                            
+                              <td>OVR AUROC 0.873565 · Accuracy 0.721429</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Genes (<code>genes_rf_clf_res.RData</code>)</td>
+                            
+                              <td>N = 140 / n = 84 / 5-fold / 1,054</td>
+                            
+                              <td>0.932398</td>
+                            
+                              <td>OVR AUROC 0.819161 · Accuracy 0.578571</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>SNPs (<code>snp_rf_clf_res.RData</code>)</td>
+                            
+                              <td>N = 140 / n = 84 / 5-fold / 3,978</td>
+                            
+                              <td>0.914541</td>
+                            
+                              <td>OVR AUROC 0.808921 · Accuracy 0.678571</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Paper 32-biomarker model (undeposited)</td>
+                            
+                              <td>Not deposited in repository</td>
+                            
+                              <td>0.9808 (reported)</td>
+                            
+                              <td>Reported 3-class AUROC 0.8821 (unresolved artifact discrepancy)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification / Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Aitchison PERMANOVA (marginal → adjusted)</td>
+                            
+                              <td><code>aitchison_permanova_r2</code> / <code>aitchison_permanova_adj_r2</code></td>
+                            
+                              <td>0.063474 / 0.062527</td>
+                            
+                              <td>Both p = 0.0025 (399 perms, incremental 3-group N = 162; Bray-Curtis = 0.092851)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Cross-cohort 5-MAG CLR RF AUROC</td>
+                            
+                              <td><code>clr_gd_vs_pd_rf_auc</code> / <code>clr_neg_hainan_co_vs_pd_rf_auc</code> / <code>clr_neg_hainan_co_vs_ext_hb_rf_auc</code></td>
+                            
+                              <td>0.994817 / 0.999231 / 0.998974</td>
+                            
+                              <td>Published Fig. S7 GD vs. PD = 0.9731; raw ratio = 87,232.62×</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Within-Hainan 5×3 nested CV AUROC (Species / MAGs Top-32)</td>
+                            
+                              <td><code>nested_species_top32_infold_auc</code> / <code>nested_mags_top32_infold_auc</code></td>
+                            
+                              <td>0.949645 / 0.949252</td>
+                            
+                              <td>n = 98 (<code>GR</code> vs. <code>CO</code>); full CLR = 0.956578 / 0.938408</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>SNP exact-zero fraction &amp; monotonic sites</td>
+                            
+                              <td><code>snp_exact_zero_fraction</code> / <code>snp_fdr_monotonic_sites</code></td>
+                            
+                              <td>0.733927 / 3,267</td>
+                            
+                              <td>15,275 sites × 162 samples (<code>Part_03/SNP_profile.xlsx</code>)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts, Provenance &amp; Validation-Design Notes</h4>
+<ul><li><strong>Manuscript:</strong> Zhu et al., <em>The ISME Journal</em> 15, 3399–3413 (2021), DOI <code>10.1038/s41396-021-01016-7</code>, PMCID <code>PMC8528855</code> (unretracted independent control).</li><li><strong>Released <code>.RData</code> architecture (<code>Part_04/*.RData</code>):</strong> Direct inspection of <code>All_all_rf_clf_res.2foldcv.RData</code> verifies 2-fold CV <code>ranger</code> models trained on all 8,044 concatenated features (<code>num.independent.variables = 8044</code>, <code>mtry = 89</code>, N = 162, n = 98 Health-vs-GR). The four single-modality <code>.RData</code> objects (<code>bins</code>, <code>species</code>, <code>genes</code>, <code>snp</code>) each use 5-fold CV on N = 140 (n = 84 Health-vs-GR). No <code>.RData</code> object for the paper&#x27;s selected 32-biomarker combined model is deposited.</li><li><strong>Model specifications:</strong> Within-Hainan 5×3 nested <code>RandomForestClassifier(n_estimators=200, random_state=42)</code> with strictly in-fold top-32 feature selection (<code>GR</code> vs. <code>CO</code>, n = 98); cross-cohort 5×5 CV <code>RandomForestClassifier(200)</code> and <code>StandardScaler + LogisticRegression(max_iter=1000)</code> in CLR and raw space; 399-permutation marginal and partial PERMANOVA (<code>seed=42</code>).</li></ul>
+<h4>2. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_11
+uv run --frozen python case_11/reproduce_audit.py
+uv run --frozen python case_11/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/case_11_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/case_11_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_11/case_11_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Zhu et al., The ISME Journal (2021)"
+              data-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_11/case_11_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">92 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "age_kw_p": 0.03066,
+  "aitchison_permanova_adj_p": 0.0025,
+  "aitchison_permanova_adj_r2": 0.062527,
+  "aitchison_permanova_p": 0.0025,
+  "aitchison_permanova_r2": 0.063474,
+  "bmi_kw_p": 0.006498,
+  "bray_curtis_permanova_p": 0.0025,
+  "bray_curtis_permanova_r2": 0.092851,
+  "clr_gd_vs_pd_lr_auc": 0.990375,
+  "clr_gd_vs_pd_n": 99,
+  "clr_gd_vs_pd_rf_auc": 0.994817,
+  "clr_neg_hainan_co_vs_ext_hb_lr_auc": 0.996795,
+  "clr_neg_hainan_co_vs_ext_hb_n": 92,
+  "clr_neg_hainan_co_vs_ext_hb_rf_auc": 0.998974,
+  "clr_neg_hainan_co_vs_pd_lr_auc": 0.985641,
+  "clr_neg_hainan_co_vs_pd_n": 125,
+  "clr_neg_hainan_co_vs_pd_rf_auc": 0.999231,
+  "clr_within_hainan_gd_vs_co_lr_auc": 0.941314,
+  "clr_within_hainan_gd_vs_co_n": 98,
+  "clr_within_hainan_gd_vs_co_rf_auc": 0.9275,
+  "meta_gd_gr_count": 36,
+  "meta_n_samples": 370,
+  "n_health": 62,
+  "n_ph1_mild_gd": 64,
+  "n_ph2_severe_gd": 36,
+  "n_total": 162,
+  "nested_mags_full_auc": 0.938408,
+  "nested_mags_n": 98,
+  "nested_mags_top32_infold_auc": 0.949252,
+  "nested_species_full_auc": 0.956578,
+  "nested_species_n": 98,
+  "nested_species_top32_infold_auc": 0.949645,
+  "raw_gd_vs_pd_lr_auc": 0.996374,
+  "raw_gd_vs_pd_n": 99,
+  "raw_gd_vs_pd_rf_auc": 0.993864,
+  "raw_mag_cohort_scale_ratio_max_to_min": 87232.62,
+  "raw_neg_hainan_co_vs_ext_hb_lr_auc": 0.987051,
+  "raw_neg_hainan_co_vs_ext_hb_n": 92,
+  "raw_neg_hainan_co_vs_ext_hb_rf_auc": 0.994274,
+  "raw_neg_hainan_co_vs_pd_lr_auc": 0.953333,
+  "raw_neg_hainan_co_vs_pd_n": 125,
+  "raw_neg_hainan_co_vs_pd_rf_auc": 0.989872,
+  "raw_within_hainan_gd_vs_co_lr_auc": 0.941218,
+  "raw_within_hainan_gd_vs_co_n": 98,
+  "raw_within_hainan_gd_vs_co_rf_auc": 0.927113,
+  "saved_bins_mags_accuracy": 0.735714,
+  "saved_bins_mags_cv_folds": 5,
+  "saved_bins_mags_health_vs_gr_auc": 0.947385,
+  "saved_bins_mags_health_vs_gs_auc": 0.832111,
+  "saved_bins_mags_n": 140,
+  "saved_bins_mags_n_features": 181,
+  "saved_bins_mags_n_health_vs_gr": 84,
+  "saved_bins_mags_ovr_3class_auc": 0.884779,
+  "saved_combined_accuracy": 0.703704,
+  "saved_combined_cv_folds": 2,
+  "saved_combined_health_vs_gr_auc": 0.926075,
+  "saved_combined_health_vs_gs_auc": 0.744834,
+  "saved_combined_n": 162,
+  "saved_combined_n_features": 8044,
+  "saved_combined_n_health_vs_gr": 98,
+  "saved_combined_ovr_3class_auc": 0.857373,
+  "saved_genes_accuracy": 0.578571,
+  "saved_genes_cv_folds": 5,
+  "saved_genes_health_vs_gr_auc": 0.932398,
+  "saved_genes_health_vs_gs_auc": 0.721142,
+  "saved_genes_n": 140,
+  "saved_genes_n_features": 1054,
+  "saved_genes_n_health_vs_gr": 84,
+  "saved_genes_ovr_3class_auc": 0.819161,
+  "saved_snps_accuracy": 0.678571,
+  "saved_snps_cv_folds": 5,
+  "saved_snps_health_vs_gr_auc": 0.914541,
+  "saved_snps_health_vs_gs_auc": 0.703922,
+  "saved_snps_n": 140,
+  "saved_snps_n_features": 3978,
+  "saved_snps_n_health_vs_gr": 84,
+  "saved_snps_ovr_3class_auc": 0.808921,
+  "saved_species_accuracy": 0.721429,
+  "saved_species_cv_folds": 5,
+  "saved_species_health_vs_gr_auc": 0.921556,
+  "saved_species_health_vs_gs_auc": 0.805963,
+  "saved_species_n": 140,
+  "saved_species_n_features": 2831,
+  "saved_species_n_health_vs_gr": 84,
+  "saved_species_ovr_3class_auc": 0.873565,
+  "sex_chi2_p": 0.255094,
+  "shannon_co_vs_gr_mw_p": 0.107356,
+  "shannon_gs_vs_gr_mw_p": 0.000896,
+  "snp_exact_zero_fraction": 0.733927,
+  "snp_fdr_monotonic_sites": 3267,
+  "snp_n_samples": 162,
+  "snp_n_sites": 15275
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="age_kw_p 0.03066">
+                    <td><code>age_kw_p</code></td>
+                    <td class="metric-val"><code>0.03066</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aitchison_permanova_adj_p 0.0025">
+                    <td><code>aitchison_permanova_adj_p</code></td>
+                    <td class="metric-val"><code>0.0025</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aitchison_permanova_adj_r2 0.062527">
+                    <td><code>aitchison_permanova_adj_r2</code></td>
+                    <td class="metric-val"><code>0.062527</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aitchison_permanova_p 0.0025">
+                    <td><code>aitchison_permanova_p</code></td>
+                    <td class="metric-val"><code>0.0025</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aitchison_permanova_r2 0.063474">
+                    <td><code>aitchison_permanova_r2</code></td>
+                    <td class="metric-val"><code>0.063474</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bmi_kw_p 0.006498">
+                    <td><code>bmi_kw_p</code></td>
+                    <td class="metric-val"><code>0.006498</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bray_curtis_permanova_p 0.0025">
+                    <td><code>bray_curtis_permanova_p</code></td>
+                    <td class="metric-val"><code>0.0025</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bray_curtis_permanova_r2 0.092851">
+                    <td><code>bray_curtis_permanova_r2</code></td>
+                    <td class="metric-val"><code>0.092851</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_gd_vs_pd_lr_auc 0.990375">
+                    <td><code>clr_gd_vs_pd_lr_auc</code></td>
+                    <td class="metric-val"><code>0.990375</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_gd_vs_pd_n 99">
+                    <td><code>clr_gd_vs_pd_n</code></td>
+                    <td class="metric-val"><code>99</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_gd_vs_pd_rf_auc 0.994817">
+                    <td><code>clr_gd_vs_pd_rf_auc</code></td>
+                    <td class="metric-val"><code>0.994817</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_neg_hainan_co_vs_ext_hb_lr_auc 0.996795">
+                    <td><code>clr_neg_hainan_co_vs_ext_hb_lr_auc</code></td>
+                    <td class="metric-val"><code>0.996795</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_neg_hainan_co_vs_ext_hb_n 92">
+                    <td><code>clr_neg_hainan_co_vs_ext_hb_n</code></td>
+                    <td class="metric-val"><code>92</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_neg_hainan_co_vs_ext_hb_rf_auc 0.998974">
+                    <td><code>clr_neg_hainan_co_vs_ext_hb_rf_auc</code></td>
+                    <td class="metric-val"><code>0.998974</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_neg_hainan_co_vs_pd_lr_auc 0.985641">
+                    <td><code>clr_neg_hainan_co_vs_pd_lr_auc</code></td>
+                    <td class="metric-val"><code>0.985641</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_neg_hainan_co_vs_pd_n 125">
+                    <td><code>clr_neg_hainan_co_vs_pd_n</code></td>
+                    <td class="metric-val"><code>125</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_neg_hainan_co_vs_pd_rf_auc 0.999231">
+                    <td><code>clr_neg_hainan_co_vs_pd_rf_auc</code></td>
+                    <td class="metric-val"><code>0.999231</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_within_hainan_gd_vs_co_lr_auc 0.941314">
+                    <td><code>clr_within_hainan_gd_vs_co_lr_auc</code></td>
+                    <td class="metric-val"><code>0.941314</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_within_hainan_gd_vs_co_n 98">
+                    <td><code>clr_within_hainan_gd_vs_co_n</code></td>
+                    <td class="metric-val"><code>98</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clr_within_hainan_gd_vs_co_rf_auc 0.9275">
+                    <td><code>clr_within_hainan_gd_vs_co_rf_auc</code></td>
+                    <td class="metric-val"><code>0.9275</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="meta_gd_gr_count 36">
+                    <td><code>meta_gd_gr_count</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="meta_n_samples 370">
+                    <td><code>meta_n_samples</code></td>
+                    <td class="metric-val"><code>370</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_health 62">
+                    <td><code>n_health</code></td>
+                    <td class="metric-val"><code>62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_ph1_mild_gd 64">
+                    <td><code>n_ph1_mild_gd</code></td>
+                    <td class="metric-val"><code>64</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_ph2_severe_gd 36">
+                    <td><code>n_ph2_severe_gd</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_total 162">
+                    <td><code>n_total</code></td>
+                    <td class="metric-val"><code>162</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nested_mags_full_auc 0.938408">
+                    <td><code>nested_mags_full_auc</code></td>
+                    <td class="metric-val"><code>0.938408</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nested_mags_n 98">
+                    <td><code>nested_mags_n</code></td>
+                    <td class="metric-val"><code>98</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nested_mags_top32_infold_auc 0.949252">
+                    <td><code>nested_mags_top32_infold_auc</code></td>
+                    <td class="metric-val"><code>0.949252</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nested_species_full_auc 0.956578">
+                    <td><code>nested_species_full_auc</code></td>
+                    <td class="metric-val"><code>0.956578</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nested_species_n 98">
+                    <td><code>nested_species_n</code></td>
+                    <td class="metric-val"><code>98</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nested_species_top32_infold_auc 0.949645">
+                    <td><code>nested_species_top32_infold_auc</code></td>
+                    <td class="metric-val"><code>0.949645</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_gd_vs_pd_lr_auc 0.996374">
+                    <td><code>raw_gd_vs_pd_lr_auc</code></td>
+                    <td class="metric-val"><code>0.996374</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_gd_vs_pd_n 99">
+                    <td><code>raw_gd_vs_pd_n</code></td>
+                    <td class="metric-val"><code>99</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_gd_vs_pd_rf_auc 0.993864">
+                    <td><code>raw_gd_vs_pd_rf_auc</code></td>
+                    <td class="metric-val"><code>0.993864</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_mag_cohort_scale_ratio_max_to_min 87232.6">
+                    <td><code>raw_mag_cohort_scale_ratio_max_to_min</code></td>
+                    <td class="metric-val"><code>87232.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_neg_hainan_co_vs_ext_hb_lr_auc 0.987051">
+                    <td><code>raw_neg_hainan_co_vs_ext_hb_lr_auc</code></td>
+                    <td class="metric-val"><code>0.987051</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_neg_hainan_co_vs_ext_hb_n 92">
+                    <td><code>raw_neg_hainan_co_vs_ext_hb_n</code></td>
+                    <td class="metric-val"><code>92</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_neg_hainan_co_vs_ext_hb_rf_auc 0.994274">
+                    <td><code>raw_neg_hainan_co_vs_ext_hb_rf_auc</code></td>
+                    <td class="metric-val"><code>0.994274</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_neg_hainan_co_vs_pd_lr_auc 0.953333">
+                    <td><code>raw_neg_hainan_co_vs_pd_lr_auc</code></td>
+                    <td class="metric-val"><code>0.953333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_neg_hainan_co_vs_pd_n 125">
+                    <td><code>raw_neg_hainan_co_vs_pd_n</code></td>
+                    <td class="metric-val"><code>125</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_neg_hainan_co_vs_pd_rf_auc 0.989872">
+                    <td><code>raw_neg_hainan_co_vs_pd_rf_auc</code></td>
+                    <td class="metric-val"><code>0.989872</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_within_hainan_gd_vs_co_lr_auc 0.941218">
+                    <td><code>raw_within_hainan_gd_vs_co_lr_auc</code></td>
+                    <td class="metric-val"><code>0.941218</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_within_hainan_gd_vs_co_n 98">
+                    <td><code>raw_within_hainan_gd_vs_co_n</code></td>
+                    <td class="metric-val"><code>98</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_within_hainan_gd_vs_co_rf_auc 0.927113">
+                    <td><code>raw_within_hainan_gd_vs_co_rf_auc</code></td>
+                    <td class="metric-val"><code>0.927113</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_bins_mags_accuracy 0.735714">
+                    <td><code>saved_bins_mags_accuracy</code></td>
+                    <td class="metric-val"><code>0.735714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_bins_mags_cv_folds 5">
+                    <td><code>saved_bins_mags_cv_folds</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_bins_mags_health_vs_gr_auc 0.947385">
+                    <td><code>saved_bins_mags_health_vs_gr_auc</code></td>
+                    <td class="metric-val"><code>0.947385</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_bins_mags_health_vs_gs_auc 0.832111">
+                    <td><code>saved_bins_mags_health_vs_gs_auc</code></td>
+                    <td class="metric-val"><code>0.832111</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_bins_mags_n 140">
+                    <td><code>saved_bins_mags_n</code></td>
+                    <td class="metric-val"><code>140</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_bins_mags_n_features 181">
+                    <td><code>saved_bins_mags_n_features</code></td>
+                    <td class="metric-val"><code>181</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_bins_mags_n_health_vs_gr 84">
+                    <td><code>saved_bins_mags_n_health_vs_gr</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_bins_mags_ovr_3class_auc 0.884779">
+                    <td><code>saved_bins_mags_ovr_3class_auc</code></td>
+                    <td class="metric-val"><code>0.884779</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_combined_accuracy 0.703704">
+                    <td><code>saved_combined_accuracy</code></td>
+                    <td class="metric-val"><code>0.703704</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_combined_cv_folds 2">
+                    <td><code>saved_combined_cv_folds</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_combined_health_vs_gr_auc 0.926075">
+                    <td><code>saved_combined_health_vs_gr_auc</code></td>
+                    <td class="metric-val"><code>0.926075</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_combined_health_vs_gs_auc 0.744834">
+                    <td><code>saved_combined_health_vs_gs_auc</code></td>
+                    <td class="metric-val"><code>0.744834</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_combined_n 162">
+                    <td><code>saved_combined_n</code></td>
+                    <td class="metric-val"><code>162</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_combined_n_features 8044">
+                    <td><code>saved_combined_n_features</code></td>
+                    <td class="metric-val"><code>8044</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_combined_n_health_vs_gr 98">
+                    <td><code>saved_combined_n_health_vs_gr</code></td>
+                    <td class="metric-val"><code>98</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_combined_ovr_3class_auc 0.857373">
+                    <td><code>saved_combined_ovr_3class_auc</code></td>
+                    <td class="metric-val"><code>0.857373</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_genes_accuracy 0.578571">
+                    <td><code>saved_genes_accuracy</code></td>
+                    <td class="metric-val"><code>0.578571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_genes_cv_folds 5">
+                    <td><code>saved_genes_cv_folds</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_genes_health_vs_gr_auc 0.932398">
+                    <td><code>saved_genes_health_vs_gr_auc</code></td>
+                    <td class="metric-val"><code>0.932398</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_genes_health_vs_gs_auc 0.721142">
+                    <td><code>saved_genes_health_vs_gs_auc</code></td>
+                    <td class="metric-val"><code>0.721142</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_genes_n 140">
+                    <td><code>saved_genes_n</code></td>
+                    <td class="metric-val"><code>140</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_genes_n_features 1054">
+                    <td><code>saved_genes_n_features</code></td>
+                    <td class="metric-val"><code>1054</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_genes_n_health_vs_gr 84">
+                    <td><code>saved_genes_n_health_vs_gr</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_genes_ovr_3class_auc 0.819161">
+                    <td><code>saved_genes_ovr_3class_auc</code></td>
+                    <td class="metric-val"><code>0.819161</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_snps_accuracy 0.678571">
+                    <td><code>saved_snps_accuracy</code></td>
+                    <td class="metric-val"><code>0.678571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_snps_cv_folds 5">
+                    <td><code>saved_snps_cv_folds</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_snps_health_vs_gr_auc 0.914541">
+                    <td><code>saved_snps_health_vs_gr_auc</code></td>
+                    <td class="metric-val"><code>0.914541</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_snps_health_vs_gs_auc 0.703922">
+                    <td><code>saved_snps_health_vs_gs_auc</code></td>
+                    <td class="metric-val"><code>0.703922</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_snps_n 140">
+                    <td><code>saved_snps_n</code></td>
+                    <td class="metric-val"><code>140</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_snps_n_features 3978">
+                    <td><code>saved_snps_n_features</code></td>
+                    <td class="metric-val"><code>3978</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_snps_n_health_vs_gr 84">
+                    <td><code>saved_snps_n_health_vs_gr</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_snps_ovr_3class_auc 0.808921">
+                    <td><code>saved_snps_ovr_3class_auc</code></td>
+                    <td class="metric-val"><code>0.808921</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_species_accuracy 0.721429">
+                    <td><code>saved_species_accuracy</code></td>
+                    <td class="metric-val"><code>0.721429</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_species_cv_folds 5">
+                    <td><code>saved_species_cv_folds</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_species_health_vs_gr_auc 0.921556">
+                    <td><code>saved_species_health_vs_gr_auc</code></td>
+                    <td class="metric-val"><code>0.921556</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_species_health_vs_gs_auc 0.805963">
+                    <td><code>saved_species_health_vs_gs_auc</code></td>
+                    <td class="metric-val"><code>0.805963</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_species_n 140">
+                    <td><code>saved_species_n</code></td>
+                    <td class="metric-val"><code>140</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_species_n_features 2831">
+                    <td><code>saved_species_n_features</code></td>
+                    <td class="metric-val"><code>2831</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_species_n_health_vs_gr 84">
+                    <td><code>saved_species_n_health_vs_gr</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="saved_species_ovr_3class_auc 0.873565">
+                    <td><code>saved_species_ovr_3class_auc</code></td>
+                    <td class="metric-val"><code>0.873565</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sex_chi2_p 0.255094">
+                    <td><code>sex_chi2_p</code></td>
+                    <td class="metric-val"><code>0.255094</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_co_vs_gr_mw_p 0.107356">
+                    <td><code>shannon_co_vs_gr_mw_p</code></td>
+                    <td class="metric-val"><code>0.107356</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_gs_vs_gr_mw_p 0.000896">
+                    <td><code>shannon_gs_vs_gr_mw_p</code></td>
+                    <td class="metric-val"><code>0.000896</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="snp_exact_zero_fraction 0.733927">
+                    <td><code>snp_exact_zero_fraction</code></td>
+                    <td class="metric-val"><code>0.733927</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="snp_fdr_monotonic_sites 3267">
+                    <td><code>snp_fdr_monotonic_sites</code></td>
+                    <td class="metric-val"><code>3267</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="snp_n_samples 162">
+                    <td><code>snp_n_samples</code></td>
+                    <td class="metric-val"><code>162</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="snp_n_sites 15275">
+                    <td><code>snp_n_sites</code></td>
+                    <td class="metric-val"><code>15275</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_11
+uv run --frozen python case_11/reproduce_audit.py
+git diff -- case_11/audit_metrics.json">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_11
+uv run --frozen python case_11/reproduce_audit.py
+git diff -- case_11/audit_metrics.json</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_11/README.md" target="_blank" rel="noopener"><code>case_11/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_11/reproduce_audit.py" target="_blank" rel="noopener"><code>case_11/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_11/make_figures.py" target="_blank" rel="noopener"><code>case_11/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_11/audit_metrics.json" target="_blank" rel="noopener"><code>case_11/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_11/explore.ipynb" target="_blank" rel="noopener"><code>case_11/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_11/case_11_audit_brief.pdf" target="_blank" rel="noopener"><code>case_11/case_11_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_01/Adonis_heatmap.pdf</code></td>
+                      <td class="nowrap">6.1 KB</td>
+                      <td><code title="8f30ae31bd6b429ee6339ccdeedb1727cf936d03bae78bca0e39de30294e1401">8f30ae31bd6b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_01/Adonis_test.xlsx</code></td>
+                      <td class="nowrap">32.2 KB</td>
+                      <td><code title="c8989993ead28e1c169a2f5a6594a1d775b499c6c2d07c852f3b17ba37aa5d59">c8989993ead2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_01/Clinical_index.pzfx</code></td>
+                      <td class="nowrap">86.8 KB</td>
+                      <td><code title="d14479dc6b6c8155e71c1cc04790527fdfe3d473b4833e608627baf46e68daad">d14479dc6b6c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_01/FIG1_HEATMAP.r</code></td>
+                      <td class="nowrap">895 B</td>
+                      <td><code title="81d4140087ff57f05af04484cced019a56a62af2527d7d6a20504339b92de4dc">81d4140087ff&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_01/Grave_patients_Infro.xlsx</code></td>
+                      <td class="nowrap">57.7 KB</td>
+                      <td><code title="a00c0a532a7983e00e9dc816c5337cc332e272e3375fd3ae886f405847a8021f">a00c0a532a79&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_01/legend</code></td>
+                      <td class="nowrap">98 B</td>
+                      <td><code title="ce6ac5a31d01ff5163a009bf7f8bad114af213d7704f2e1e73e95fecc17bbe4c">ce6ac5a31d01&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_01/mantel_all.xlsx</code></td>
+                      <td class="nowrap">2.5 MB</td>
+                      <td><code title="41817170626bdb8cc0ea055287064b627173503b87cf25aa44acc79c1af1fabc">41817170626b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_01/mental_heatmap.pdf</code></td>
+                      <td class="nowrap">4.7 KB</td>
+                      <td><code title="c4dbcdb0d2fea0a1fbf9489ead5351f57673b6be1aff3173d9b7c313abee1778">c4dbcdb0d2fe&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/Aitchison_distance.txt</code></td>
+                      <td class="nowrap">433.0 KB</td>
+                      <td><code title="99c99701180c481a0bfdd816b766b4a99da16460440f20094b83a51ea1ff30c2">99c99701180c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/FUN_AIT_pcoa.txt</code></td>
+                      <td class="nowrap">405.5 KB</td>
+                      <td><code title="3cbb0af69ee807f6d8dddf2e4b41a69af65ddd04d70432d8fbe8efdeb5efc640">3cbb0af69ee8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/FUN_CLR.dist.txt</code></td>
+                      <td class="nowrap">381.1 KB</td>
+                      <td><code title="8e3aa559d1d88cf0c1acb6aad2c0577baf824f2a4ae58bce70db728f394a6f01">8e3aa559d1d8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/FUN_bray.dist.txt</code></td>
+                      <td class="nowrap">430.4 KB</td>
+                      <td><code title="f7276e1c9c51f9192bb716afa43a8598ccef0e28306a49cad78a2bcd273412eb">f7276e1c9c51&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/FUN_clr.txt</code></td>
+                      <td class="nowrap">2.9 MB</td>
+                      <td><code title="e1a8dc1b0ce923f8e5d31f55a87861f0901871209dc152ecb1b3ebc64cfdb904">e1a8dc1b0ce9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/FUN_pcoa.txt</code></td>
+                      <td class="nowrap">228.9 KB</td>
+                      <td><code title="a2f209d0755627727021f0a0e7406e1c811326e973a1d324365613977422dc1c">a2f209d07556&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/GENE_DATA.txt</code></td>
+                      <td class="nowrap">338.7 KB</td>
+                      <td><code title="597963016070be29fbfae6bdcc6273cbccf7cbd55df9482fa2952c5d94f837aa">597963016070&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/Grave_DIFF_HEATMAP.r</code></td>
+                      <td class="nowrap">588 B</td>
+                      <td><code title="a11a59678bcd7e960c2eb6c2938f42487a35c1c5b512f8b616b46bd8e9a70577">a11a59678bcd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/LAST_input_bins.tre.treefile</code></td>
+                      <td class="nowrap">9.0 KB</td>
+                      <td><code title="a93865a94436f052b7e19db1051aa66d32326172685e1a6d71ed617491c0fa44">a93865a94436&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/MAG_DATA.txt</code></td>
+                      <td class="nowrap">11.0 KB</td>
+                      <td><code title="c3ab2df7352bd52d9a16876066cec28a4ed0b828ce4cbab32ea9388d84e364a2">c3ab2df7352b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/PATHWAY.txt</code></td>
+                      <td class="nowrap">2.5 KB</td>
+                      <td><code title="281f326efcc7b30893020fcc0409ad81cdd2039cf431ee4fecebefa58f44926a">281f326efcc7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/PC.R</code></td>
+                      <td class="nowrap">1.1 KB</td>
+                      <td><code title="a2470ef67492b778d7dde8b9837fa7857e3acc93f62dce65a122eb0f70642295">a2470ef67492&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/TAX_AIT_pcoa.txt</code></td>
+                      <td class="nowrap">463.0 KB</td>
+                      <td><code title="e69b46bcac48076519f57d1d27485ed8913b2d050e0c126ed011c10e32f3cfed">e69b46bcac48&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/alpha_diversity.r</code></td>
+                      <td class="nowrap">467 B</td>
+                      <td><code title="556dc784963590b82af9cb699976efa4a860213abf0396a94b09d87cdf5e57f8">556dc7849635&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/colgroup.txt</code></td>
+                      <td class="nowrap">2.3 KB</td>
+                      <td><code title="70ae2ab4f92b75230a71ff98b18598a3dc40599eb4365a882cd7a0217f4a33f7">70ae2ab4f92b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/group.txt</code></td>
+                      <td class="nowrap">1.3 KB</td>
+                      <td><code title="f7cd340ac29424f3ad699490b1e412fd4c1889113191194a3126e934c41242b9">f7cd340ac294&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Graves_Disease_Microbiome/Part_02/legend</code></td>
+                      <td class="nowrap">82 B</td>
+                      <td><code title="e2b95feca15eba58e77526e2f04a7b1846b3ee30e77c2bd8e4dfc490953330ca">e2b95feca15e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zhjch321123/Graves_Disease_Microbiome.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 66 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/poore_2020/case_10/index.html">
+            <span class="pager-dir">&larr; Previous in Poore et al. (2020)</span>
+            <span class="pager-title">case_10 &middot; Kartal et al., Gut (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=poore_2020#registry">All Poore et al. (2020)</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Poore et al. (2020) &middot; case_11</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

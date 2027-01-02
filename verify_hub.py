@@ -31,6 +31,7 @@ REQUIRED_FILES = (
     "corrections.html",
     "styles.css",
     "app.js",
+    "case.js",
     "README.md",
     "LICENSE",
     ".nojekyll",
@@ -109,6 +110,12 @@ def _check_registry(root: Path) -> tuple[list[str], dict | None]:
 
         global_counts[vc] += 1
         cluster_counts[cid][vc] += 1
+
+        case_page = str(s.get("case_page_path") or "")
+        if not case_page:
+            errors.append(f"Study {pair} missing case_page_path")
+        elif not (root / case_page).is_file():
+            errors.append(f"Study {pair} case_page_path does not exist: {case_page}")
 
         if vc == "abstained":
             if s.get("dossier_url") or s.get("pdf_url"):

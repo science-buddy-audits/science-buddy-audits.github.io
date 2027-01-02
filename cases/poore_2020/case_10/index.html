@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kartal et al., Gut (2022) (case_10) — Science Buddy Audits</title>
+  <meta name="description" content="Model 1 (0.836 Spanish; 0.784 German; 13.42% external flags) and Model 2 (0.711 Spanish; 0.708 German; 0.68% external flags) represent distinct trade-offs; neither achieves both headline numbers, both drop sharply in non-jaundiced patients, and neither shows a clear gain over a c">
+  <meta property="og:title" content="Kartal et al., Gut (2022) (case_10) — Science Buddy Audits">
+  <meta property="og:description" content="Model 1 (0.836 Spanish; 0.784 German; 13.42% external flags) and Model 2 (0.711 Spanish; 0.708 German; 0.68% external flags) represent distinct trade-offs; neither achieves both headline numbers, both drop sharply in non-jaundiced patients, and neither shows a clear gain over a c">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/poore_2020/case_10/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=poore_2020#registry">Poore et al. (2020)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_10</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+          <span class="case-qualifier">Non-TCGA control</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">A Faecal Microbiota Signature with High Specificity for Pancreatic Cancer</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Kartal et al., Gut (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1136/gutjnl-2021-324755" target="_blank" rel="noopener">doi:10.1136/gutjnl-2021-324755 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9185815/" target="_blank" rel="noopener">PMC9185815 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/commit/85fd547986ecb57e625c625199f12da6bce6aa6f" target="_blank" rel="noopener" class="muted">commit <code>85fd547</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_10" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_10 Audit Dossier in Poore et al. (2020) (commit 85fd547). https://science-buddy-audits.github.io/cases/poore_2020/case_10/index.html. Auditing DOI: 10.1136/gutjnl-2021-324755.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/issues/new?title=%5Bcase_10%5D%20Feedback%20/%20Right%20of%20Reply%20%28Kartal%20et%20al.%2C%20Gut%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Two stool models trade off ranking strength against false alarms, and both drop sharply when patients with jaundice are excluded.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Model 1 vs. Model 2</div>
+                <div class="kpi-value">Better ranking (M1)</div>
+                
+                  <div class="kpi-sub">Model 1 ranked higher (0.836 Spain; 0.784 Germany) but flagged 497 of 3,703 external non-cancer controls (13.42%).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Model 2 external flags</div>
+                <div class="kpi-value">25 of 3,703</div>
+                
+                  <div class="kpi-sub">Model 2 cut external flags to 0.68% (deposited summary), with lower ranking (0.711 Spain; 0.708 Germany).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Early non-jaundiced</div>
+                <div class="kpi-value">7 early cases</div>
+                
+                  <div class="kpi-sub">Without jaundice, saved scores fell to 0.711/0.566; early-stage estimates (0.637/0.446) rest on 7 cases and 48 controls.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>This pancreatic-cancer stool study built two models with a sharp trade-off: Model 1 ranked higher (0.836 Spain, 0.784 Germany) but flagged 13.42% of 3,703 external controls, whereas Model 2 flagged only 0.68% but ranked lower (0.711/0.708). Neither model delivers both headline numbers, both drop sharply without jaundice, and neither adds clear benefit over the continuous standard blood test under the tested rule.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (81)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the subgroup checks, cross-validation rebuild, and blood-marker tests.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine cohort provenance, exact metrics, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Pancreatic cancer is often caught late. These researchers collected <strong>stool samples</strong> from patients in Spain and Germany to test whether gut bacteria could help detect pancreatic cancer—and whether adding a stool score improves on the standard pancreatic-cancer blood test (called <strong>CA19-9</strong>, a protein measured in blood).</p>
+<h4>What was measured and how</h4>
+<p>The authors shared their bacterial tables, saved computer models, and analysis scripts covering:</p>
+<ul><li>A <strong>Spanish discovery group of 107 people</strong> (57 with pancreatic cancer, 50 controls without cancer).</li><li>A <strong>German validation group of 76 people</strong> (44 with pancreatic cancer, 32 controls).</li><li><strong>25 external studies</strong> (summarized in the authors&#x27; deposited table covering <strong>3,703 controls</strong> and <strong>382 type-2 diabetes patients</strong>) to check how often each stool model wrongly flags people without pancreatic cancer.</li></ul>
+<p>Crucially, the authors built <strong>two distinct models</strong> with opposite strengths: <strong>Model 1</strong> (unconstrained, using all informative gut bacteria) and <strong>Model 2</strong> (restricted to bacteria enriched in pancreatic cancer to reduce false alarms).</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>Four everyday concepts explain both what held up and what remains clinically limited:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score (0 to 1)</strong></td>
+                          
+                            <td>How reliably a test scores cancer cases higher than non-cancer controls in pairwise comparisons. <strong>0.50</strong> is chance, <strong>1.00</strong> is perfect, and values <strong>below 0.50</strong> can occur—especially in tiny subgroups—without proving reversed performance.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Model 1 vs. Model 2 trade-off</strong></td>
+                          
+                            <td>Model 1 ranks cases and controls better but flags many external controls (13.42%). Model 2 flags far fewer external controls (0.68%) but ranks considerably lower. No single model achieves both.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Obstructive jaundice</strong></td>
+                          
+                            <td>Yellowing of the skin caused by a tumor blocking the bile duct. Blocked bile strongly alters gut bacteria, so scores are much higher in jaundiced patients than in non-jaundiced patients.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cutoff vs. continuous blood test</strong></td>
+                          
+                            <td>Turning the standard CA19-9 blood test into a simple yes/no cutoff discards information. Comparing against the full continuous blood level is a fairer check of whether the stool test adds value.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Auditing the saved models and an independent fold-local Python rebuild showed a <strong>reproducible gut-microbiome signal</strong> with four clinical limits:</p>
+<ol><li><strong>Model 1 and Model 2 trade off ranking against false alarms.</strong> Saved <strong>Model 1</strong> scored <strong>0.836</strong> in Spain (<strong>0.784</strong> German fresh-fit) but flagged <strong>497 of 3,703 external controls (13.42%)</strong>. <strong>Model 2</strong> flagged <strong>25 of 3,703 controls (0.68%</strong>, deposited summary) but scored <strong>0.711</strong> in Spain and <strong>0.708</strong> in Germany. Fold-local repeated 10-fold CV matched Spain closely (<strong>0.820–0.839</strong> Model 1; <strong>0.738</strong> Model 2), though matching a rebuild does not prove the original pipeline was free of leakage.</li><li><strong>Discrimination dropped sharply without jaundice.</strong> Scores were much higher in jaundiced cancer patients. <strong>Saved Spanish models</strong> fell from <strong>0.836 / 0.711</strong> overall to <strong>0.711 / 0.566</strong> in <strong>73 non-jaundiced people</strong> (25 cancer, 48 controls), and to <strong>0.637 / 0.446</strong> in <strong>7 early non-jaundiced cases vs. 48 controls</strong> (too few cases to infer reversed performance). <strong>Reconstructed models</strong> scored <strong>0.906 / 0.831</strong> (jaundiced vs. non-jaundiced controls), <strong>0.696 / 0.598</strong> (non-jaundiced), and <strong>0.664 / 0.476</strong> (early non-jaundiced).</li><li><strong>No clear gain over continuous CA19-9 under the tested rule.</strong> Among <strong>77 Spanish complete cases</strong> (44 cancer, 33 controls), adding raw stool scores to a binary cutoff helped (0.883 to 0.967), but summing standardized scores with continuous CA19-9 (<strong>0.908</strong> alone) showed no clear gain. Separately, German CA19-9 was missing in <strong>24/32 controls (75.0%)</strong> vs. <strong>1/44 cancer cases (2.3%)</strong>.</li><li><strong>Moderate cross-hospital sensitivity.</strong> Testing on one held-out Spanish hospital lowered one variant to <strong>0.611</strong>, though a smoother penalty stabilized it at <strong>0.770</strong>.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>This pancreatic-cancer stool study shows a reproducible gut-microbiome signal across Spain and Germany, with a sharp trade-off between Model 1 (higher ranking, 13.42% external flags) and Model 2 (0.68% external flags, lower ranking).</p>
+<p>Our verdict is <strong>Fragile</strong>—not Invalidated—because neither model delivers both headline numbers, both drop substantially when jaundiced patients are excluded, early-stage estimates rest on just 7 cases, and no clear incremental gain over continuous CA19-9 was seen under the tested combination rule.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Kartal et al.</em> (<em>Gut</em>, 2022; PMC9185815), which prospectively evaluates faecal shotgun metagenomic classifiers for pancreatic ductal adenocarcinoma (PDAC) in Spanish (N = 107) and German (N = 76) cohorts plus a deposited 25-study external specificity summary (3,703 controls; 382 type-2 diabetes patients).</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Reconstructed Stool-Model Ranking Across Jaundice Subgroups</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Reconstructed Stool-Model Ranking Across Jaundice Subgroups" data-zoom-caption="Bars show the fold-local Python repeated 10×10 CV reconstruction (Model 1 solid teal, Model 2 hatched red; fixed settings) and fresh-fit German transfer (n=76). Jaundiced PDAC vs. non-jaundiced controls scores 0.906/0.831 vs. 0.696/0.598 in non-jaundiced subjects (n=73) and 0.664/0.476 in early non-jaundiced subjects (7 cases, 48 controls). Separately, saved Spanish SIAMCAT ensembles score 0.836/0.711 overall, 0.711/0.566 non-jaundiced, and 0.637/0.446 early non-jaundiced." aria-label="Enlarge figure: Figure 1 · Reconstructed Stool-Model Ranking Across Jaundice Subgroups">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Reconstructed Stool-Model Ranking Across Jaundice Subgroups" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Bars show the fold-local Python repeated 10×10 CV reconstruction (Model 1 solid teal, Model 2 hatched red; fixed settings) and fresh-fit German transfer (n=76). Jaundiced PDAC vs. non-jaundiced controls scores 0.906/0.831 vs. 0.696/0.598 in non-jaundiced subjects (n=73) and 0.664/0.476 in early non-jaundiced subjects (7 cases, 48 controls). Separately, saved Spanish SIAMCAT ensembles score 0.836/0.711 overall, 0.711/0.566 non-jaundiced, and 0.637/0.446 early non-jaundiced.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Can a faecal metagenomic classifier reliably detect pancreatic cancer—particularly early-stage, non-jaundiced disease—without high false-positive rates, and does it provide incremental diagnostic value over continuous serum CA19-9?</p>
+<h4>2. What held up (keeping Model 1 and Model 2 distinct)</h4>
+<ul><li><strong>Reproducible Spanish discovery and external specificity trade-off:</strong> Extracting the authors&#x27; saved ensembles reproduces the Spanish discovery AUROCs for <strong>Model 1 (0.836)</strong> and <strong>Model 2 (0.711)</strong>. Independent Python reconstruction using repeated stratified 10-fold cross-validation (10 repeats, fixed settings, fold-local preprocessing) produces comparable scores (<strong>0.820–0.839</strong> Model 1; <strong>0.738</strong> Model 2)—noting that agreement with a fold-local rebuild does not certify the original pipeline free of leakage. In the deposited 25-study external summary (3,703 controls), <strong>Model 1</strong> flags <strong>497/3,703 (13.42%)</strong> controls (27.49% in T2D), whereas <strong>Model 2</strong> flags <strong>25/3,703 (0.68%)</strong> controls (0.79% in T2D). Neither model achieves both 0.836 ranking and 0.68% external flagging.</li><li><strong>Independent German transfer and adjusted association:</strong> Fresh-fit Python transfer to the German cohort (N = 76: 44 cancer, 32 controls) reaches AUROC <strong>0.784</strong> (Model 1) and <strong>0.708</strong> (Model 2; see Figure 1). In multivariable logistic regression adjusting for jaundice, diabetes, age, sex, and hospital (N = 106), Model 1 remains independently associated with PDAC (OR = <strong>3.43</strong>, p = 6.6 × 10⁻⁴; Model 2 OR = 1.76, p = 0.048).</li></ul>
+<h4>3. What weakens the headline clinical claim</h4>
+<ul><li><strong>Sharp performance drop without jaundice (saved vs. reconstructed kept separate):</strong> Within PDAC cases, scores are markedly higher in jaundiced than non-jaundiced patients (Mann–Whitney p = 7.5 × 10⁻⁶ M1; 1.7 × 10⁻⁴ M2; jaundice OR = 19.3–22.5 in adjusted models). In the <strong>saved Spanish ensembles</strong>, AUROC drops from <strong>0.836 / 0.711</strong> overall to <strong>0.711 / 0.566</strong> in non-jaundiced subjects (N = 73: 25 cases, 48 controls), and to <strong>0.637 / 0.446</strong> in early-stage (T1–T2) non-jaundiced disease (<strong>7 cases, 48 controls</strong>). With only 7 cases, the 0.446 estimate has wide uncertainty and does not establish reversed performance. In the <strong>reconstructed models</strong>, jaundiced cases vs. non-jaundiced controls score <strong>0.906 / 0.831</strong>, dropping to <strong>0.696 / 0.598</strong> in non-jaundiced subjects and <strong>0.664 / 0.476</strong> in early non-jaundiced subjects.</li><li><strong>No clear incremental gain over continuous CA19-9 under tested combination rule:</strong> Among the <strong>77 Spanish complete cases</strong> (44 cancer, 33 controls), adding raw stool scores to a binary CA19-9 indicator (&gt;37 U/mL; alone 0.883) improves AUROC (0.967, DeLong p = 0.0014). By contrast, summing standardized stool scores with continuous log-transformed CA19-9 (alone <strong>0.908</strong>) yields no statistically clear gain for saved Model 1 (0.957, DeLong p = <strong>0.170</strong>) or Model 2 (0.895, p = <strong>0.760</strong>). Separately, in the German cohort, CA19-9 is missing in <strong>24/32 controls (75.0%)</strong> versus <strong>1/44 cancer cases (2.3%)</strong> (Fisher p = 5.95 × 10⁻¹²).</li><li><strong>Cross-hospital sensitivity:</strong> Leave-one-hospital-out transfer to Spanish Center 8 (N = 64) lowers LASSO to <strong>0.611</strong>, whereas Ridge regression stabilizes at <strong>0.770</strong>.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, this study demonstrates a reproducible faecal microbiome signal in PDAC, but <strong>not yet an established asymptomatic early-stage screening test</strong> because of the Model 1 vs. Model 2 trade-off, lower non-jaundiced performance, very small early-stage counts (n = 7), and lack of clear incremental benefit over continuous CA19-9 under the tested combination rule. For editors, claims should separate Model 1 and Model 2 metrics cleanly and report non-jaundiced and continuous-CA19-9 benchmarks.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>A prospective screening cohort powered specifically for <strong>non-jaundiced early-stage (T1–T2) PDAC</strong> with complete continuous CA19-9 measurements in both cases and controls—and prespecified combination rules—would clarify incremental clinical utility.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> (not Invalidated). The faecal microbiome signal replicates across Spain and Germany (Model 1: 0.836 Spain, 0.784 Germany, 13.42% external flags; Model 2: 0.711 Spain, 0.708 Germany, 0.68% external flags). Fragility reflects the clinical limits: neither model achieves both headline metrics, discrimination drops sharply without jaundice (saved 0.711/0.566; early non-jaundiced 0.637/0.446 on 7 cases), and adding either model to continuous CA19-9 showed no clear incremental gain under the tested combination rule.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All checks below are computed offline from <code>psecekartal/PDAC</code>—extracting the authors&#x27; saved S4 SIAMCAT <code>@pred_matrix</code> ensembles alongside an independent fold-local Python repeated stratified 10-fold CV reconstruction (10 repeats, fixed hyperparameters, no inner tuning loop), jaundice stratification, binary vs. continuous CA19-9 DeLong tests, German transfer, and external 25-study specificity (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Check / Subgroup</th>
+                        
+                          <th scope="col">Cohort (N)</th>
+                        
+                          <th scope="col">Model 1 (Unconstrained)</th>
+                        
+                          <th scope="col">Model 2 (Enrichment-Constrained)</th>
+                        
+                          <th scope="col">Assessment</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Saved SIAMCAT Ensembles</strong></td>
+                          
+                            <td>Spanish ES (N = 107)</td>
+                          
+                            <td><strong>0.8361</strong> (sens@≥90% spec 61.4%)</td>
+                          
+                            <td><strong>0.7105</strong> (sens@≥90% spec 22.8%)</td>
+                          
+                            <td>Matches paper (0.84 / 0.71)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Fold-Local Repeated 10×10 CV</strong></td>
+                          
+                            <td>Spanish ES (N = 107; fixed settings)</td>
+                          
+                            <td><strong>0.8200</strong> (C = 0.1) / <strong>0.8393</strong> (C = 0.25)</td>
+                          
+                            <td><strong>0.7379</strong> (top-50: <strong>0.7425</strong>)</td>
+                          
+                            <td>Matches global preproc (0.8200)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Deposited External 25-Study FPR</strong></td>
+                          
+                            <td>Controls 3,703 / T2D 382</td>
+                          
+                            <td>CTR 497/3,703 (<strong>13.42%</strong>) · T2D 27.49%</td>
+                          
+                            <td>CTR 25/3,703 (<strong>0.68%</strong>) · T2D <strong>0.79%</strong></td>
+                          
+                            <td>Sharp M1 vs. M2 trade-off</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Saved vs. Reconstructed Non-Jaundiced</strong></td>
+                          
+                            <td>ES non-jaundiced (N = 73: 25 PC, 48 CTR)</td>
+                          
+                            <td>Saved <strong>0.7108</strong> · Reconst. <strong>0.6958</strong></td>
+                          
+                            <td>Saved <strong>0.5658</strong> · Reconst. <strong>0.5975</strong></td>
+                          
+                            <td>Substantial drop without jaundice</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Early T1–T2 Non-Jaundiced</strong></td>
+                          
+                            <td>ES early non-jaundiced (7 PC, 48 CTR)</td>
+                          
+                            <td>Saved <strong>0.6369</strong> · Reconst. <strong>0.6637</strong></td>
+                          
+                            <td>Saved <strong>0.4464</strong> · Reconst. <strong>0.4762</strong></td>
+                          
+                            <td>Very small n = 7; high uncertainty</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Adjusted Multivariable Logit</strong></td>
+                          
+                            <td>ES (N = 106, +jaundice/diab/age/sex/hosp)</td>
+                          
+                            <td>Score <strong>OR = 3.43</strong> (p = 6.6 × 10⁻⁴)</td>
+                          
+                            <td>Score <strong>OR = 1.76</strong> (p = 0.0482)</td>
+                          
+                            <td>Jaundice OR = 19.3–22.5</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Continuous log1p(CA19-9) Rule</strong></td>
+                          
+                            <td>ES complete cases (N = 77: 44 PC, 33 CTR; alone 0.9081)</td>
+                          
+                            <td>SIAMCAT 0.9573 (<strong>p = 0.170</strong>); L1 0.9545 (p = 0.169)</td>
+                          
+                            <td>SIAMCAT 0.8953 (<strong>p = 0.760</strong>); L1 0.9050 (p = 0.938)</td>
+                          
+                            <td>No clear gain under tested rule</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>DE Transfer, Missingness &amp; LOHO</strong></td>
+                          
+                            <td>DE (44 PC, 32 CTR); ES Center 8 (N = 64)</td>
+                          
+                            <td>Fresh-fit DE <strong>0.7841</strong>; LOHO C8 <strong>0.6111</strong></td>
+                          
+                            <td>Fresh-fit DE <strong>0.7081</strong>; DE CA19 miss <strong>24/32 CTR vs. 1/44 PC</strong></td>
+                          
+                            <td>Fisher p = 5.95 × 10⁻¹²</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Reconstructed Subgroup Stratification and CA19-9 Combination Rules</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/figures/fig2_layer2_jaundice_and_ca19.png" data-zoom-title="Figure 2 · Reconstructed Subgroup Stratification and CA19-9 Combination Rules" data-zoom-caption="Left (0–1 scale): Reconstructed Model 1 (solid) and Model 2 (hatched) AUROCs across subgroups. Right (restricted y-axis 0.72–1.00; full scale 0–1; 77 complete Spanish cases: 44 cancer, 33 controls): Adding raw scores to a binary CA19-9 indicator is significant (p=0.0014), whereas summing standardized scores with continuous log1p(CA19-9) shows no clear incremental gain (p=0.169 M1, p=0.938 M2)." aria-label="Enlarge figure: Figure 2 · Reconstructed Subgroup Stratification and CA19-9 Combination Rules">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/figures/fig2_layer2_jaundice_and_ca19.png" alt="Figure 2 · Reconstructed Subgroup Stratification and CA19-9 Combination Rules" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left (0–1 scale): Reconstructed Model 1 (solid) and Model 2 (hatched) AUROCs across subgroups. Right (restricted y-axis 0.72–1.00; full scale 0–1; 77 complete Spanish cases: 44 cancer, 33 controls): Adding raw scores to a binary CA19-9 indicator is significant (p=0.0014), whereas summing standardized scores with continuous log1p(CA19-9) shows no clear incremental gain (p=0.169 M1, p=0.938 M2).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Saved Ensembles, Fold-Local Repeated 10×10 CV &amp; External Specificity</h4>
+<ul><li><strong>Question answered:</strong> Do the saved Spanish discovery AUROCs match a clean fold-local reconstruction, and how do Model 1 and Model 2 trade off ranking against external false alarms?</li><li><strong>What we found:</strong> Loading the saved S4 SIAMCAT <code>@pred_matrix</code> ensembles (<code>pc.st.naive.Rdata</code> and <code>pc.st.constrain.enricht.Rdata</code>) gives AUROC <strong>0.8361</strong> (Model 1) and <strong>0.7105</strong> (Model 2). Rebuilding from scratch with fold-local abundance filtering (<code>max &gt; 0.001</code>), <code>log10(x + 1e-5)</code> row-centering, and <strong>repeated stratified 10-fold CV (10 repeats, fixed settings, no inner tuning loop)</strong> gives <strong>0.8200</strong> (L1, C = 0.1), <strong>0.8393</strong> (L1, C = 0.25), <strong>0.8140</strong> (Ridge, C = 0.05), and <strong>0.7379</strong> (Model 2)—matching global preprocessing (<strong>0.8200</strong>). <em>(Qualification: agreement with a fold-local rebuild shows preprocessing leakage is not required to match the score, but does not certify the original pipeline free of leakage.)</em> From the deposited external summary (<code>2021-10-29.ext.val.0.90.spec.tsv</code>), Model 1 flags <strong>497/3,703 controls (13.42%)</strong> and 27.49% of 382 T2D patients, whereas Model 2 flags <strong>25/3,703 controls (0.68%)</strong> and 0.79% of T2D patients.</li></ul>
+<h4>2. Jaundice Stratification (Saved vs. Reconstructed Kept Separate) &amp; Multivariable Adjustment</h4>
+<ul><li><strong>Subgroup comparison:</strong> Within PDAC cases, jaundiced patients have significantly higher microbiome scores (Mann–Whitney p = 7.51 × 10⁻⁶ M1; 1.73 × 10⁻⁴ M2). Keeping saved and reconstructed evaluations strictly separate:</li></ul>
+<ul><li><strong>Saved Spanish SIAMCAT ensembles:</strong> Full cohort (N = 107) <strong>0.8361 / 0.7105</strong> → non-jaundiced (N = 73: 25 PDAC, 48 controls) <strong>0.7108 / 0.5658</strong> → early-stage T1–T2 non-jaundiced (7 PDAC, 48 controls) <strong>0.6369 / 0.4464</strong>.</li></ul>
+<ul><li><strong>Reconstructed Python repeated 10×10 CV:</strong> Jaundiced PDAC vs. non-jaundiced controls <strong>0.9056 / 0.8314</strong> → non-jaundiced (N = 73) <strong>0.6958 / 0.5975</strong> → early T1–T2 non-jaundiced (7 PDAC, 48 controls) <strong>0.6637 / 0.4762</strong>.</li><li><strong>Qualification:</strong> Because early non-jaundiced estimates rest on only <strong>7 cases</strong>, values below 0.50 (0.4464 / 0.4762) carry wide uncertainty and do not demonstrate reversed performance; likewise, stratified drops do not quantify a causal share attributable to jaundice. Adjusting for <code>jaundice_imp</code>, <code>diabetes</code>, <code>age</code>, <code>gender</code>, and <code>center == 8</code> (N = 106) shows jaundice has the largest odds ratio (OR = 19.32–22.53), while Model 1 retains independent association (OR = 3.43, p = 6.6 × 10⁻⁴; Model 2 OR = 1.76, p = 0.048).</li></ul>
+<h4>3. Binary vs. Continuous CA19-9 Combination Rules &amp; German Validation</h4>
+<ul><li><strong>DeLong comparison (N = 77 complete Spanish cases: 44 PDAC, 33 controls):</strong> Adding raw stool scores to a binary CA19-9 indicator (&gt;37 U/mL, AUROC <strong>0.8826</strong>) significantly raises AUROC for M1 (0.9669, p = 0.0014) and M2 (0.9394, p = 0.0364). Summing standardized stool scores with continuous <code>log1p(CA19-9)</code> (alone <strong>0.9081</strong>) shows no statistically clear incremental gain under this combination rule for saved SIAMCAT M1 (0.9573, DeLong p = <strong>0.1702</strong>) or M2 (0.8953, p = <strong>0.7603</strong>), or for reconstructed L1 M1 (0.9545, p = 0.1691) and M2 (0.9050, p = 0.9378; see Figure 2).</li><li><strong>German transfer, separate missingness &amp; LOHO:</strong> Fresh-fit Python L1 transfer to Germany (N = 76: 44 PDAC, 32 controls) achieves <strong>0.7841</strong> (M1) and <strong>0.7081</strong> (M2). Separately from the Spanish CA19-9 analysis, German CA19-9 is missing in <strong>24/32 controls (75.0%)</strong> vs. <strong>1/44 PDAC cases (2.3%)</strong> (Fisher p = 5.95 × 10⁻¹²). Leave-one-hospital-out in Spain yields Center 2 LASSO 0.766 / Ridge 0.812 and Center 8 LASSO 0.611 / Ridge 0.770.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All 81 computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_10/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using pure-Python <code>rdata</code> directly on <code>psecekartal/PDAC</code> in <code>data/case_10/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Artifact</th>
+                          
+                            <th scope="col">Source File / Method</th>
+                          
+                            <th scope="col">Unit &amp; Denominator</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Spanish ES discovery (saved)</td>
+                            
+                              <td><code>pc.st.naive.Rdata</code> / <code>pc.st.constrain.enricht.Rdata</code></td>
+                            
+                              <td>107 people (57 PDAC, 50 controls)</td>
+                            
+                              <td>Saved SIAMCAT Model 1 &amp; Model 2 discovery and subgroup AUROCs</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Spanish ES discovery (reconstructed)</td>
+                            
+                              <td>Fold-local <code>RepeatedStratifiedKFold(10, 10)</code> (fixed C)</td>
+                            
+                              <td>107 people (73 non-jaundiced; 7 early T1–T2 vs. 48 controls)</td>
+                            
+                              <td>Fold-local Python reconstruction, jaundice strata, and LOHO (C2 n=43, C8 n=64)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Spanish ES multivariable &amp; CA19-9</td>
+                            
+                              <td>Deposited ES metadata + complete CA19-9</td>
+                            
+                              <td>106 adjusted logit; 77 complete CA19-9 (44 PDAC, 33 controls)</td>
+                            
+                              <td>Adjusted odds ratios and binary vs. continuous <code>log1p(CA19-9)</code> DeLong tests</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>German DE external cohort</td>
+                            
+                              <td>Fresh-fit Python L1 transfer + DE metadata</td>
+                            
+                              <td>76 people (44 PDAC, 32 controls)</td>
+                            
+                              <td>External country transfer (M1/M2) and separate CA19-9 missingness check (24/32 vs. 1/44)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>External 25-study specificity</td>
+                            
+                              <td>Deposited <code>2021-10-29.ext.val.0.90.spec.tsv</code></td>
+                            
+                              <td>3,703 controls; 382 T2D patients</td>
+                            
+                              <td>External control/T2D false-alarm counts (M1: 497/3,703; M2: 25/3,703)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Exact Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification / Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Saved SIAMCAT ES discovery (M1 / M2)</td>
+                            
+                              <td><code>siamcat_es_m1_auc</code> / <code>siamcat_es_m2_auc</code></td>
+                            
+                              <td>0.836140 / 0.710526</td>
+                            
+                              <td>Sens@≥90% spec: 61.40% (M1) / 22.81% (M2)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fold-local repeated 10×10 CV (M1 C=0.1 / C=0.25 / M2)</td>
+                            
+                              <td><code>es_m1_strict_10x10_c01_auc</code> / <code>es_m1_strict_10x10_c025_auc</code> / <code>es_m2_strict_10x10_auc</code></td>
+                            
+                              <td>0.820000 / 0.839298 / 0.737895</td>
+                            
+                              <td>Global pre-proc <code>es_m1_global_pre_c01_auc</code> = 0.820000; Ridge = 0.814035</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Saved SIAMCAT non-jaundiced &amp; early T1–T2</td>
+                            
+                              <td><code>siamcat_m1_non_jaundiced_auc</code> / <code>siamcat_m2_non_jaundiced_auc</code> / <code>siamcat_m1_early_non_jaundiced_auc</code> / <code>siamcat_m2_early_non_jaundiced_auc</code></td>
+                            
+                              <td>0.710833 / 0.565833 / 0.636905 / 0.446429</td>
+                            
+                              <td>Non-jaundiced N = 73 (25 PC, 48 CTR); early T1–T2 N = 55 (7 PC, 48 CTR)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Reconstructed jaundiced vs. non-jaundiced</td>
+                            
+                              <td><code>m1_jaundiced_pdac_vs_ctr_auc</code> / <code>m2_jaundiced_pdac_vs_ctr_auc</code> / <code>m1_non_jaundiced_auc</code> / <code>m2_non_jaundiced_auc</code></td>
+                            
+                              <td>0.905599 / 0.831380 / 0.695833 / 0.597500</td>
+                            
+                              <td>Reconstructed early non-jaundiced: <code>m1_early_non_jaundiced_auc</code> = 0.663690, <code>m2_early_non_jaundiced_auc</code> = 0.476190</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Multivariable logit OR (N = 106, M1 / M2)</td>
+                            
+                              <td><code>logit_m1_score_z_or</code> / <code>logit_m1_score_z_p</code> / <code>logit_m2_score_z_or</code> / <code>logit_m2_score_z_p</code></td>
+                            
+                              <td>3.4326 / 0.000659 / 1.7591 / 0.048236</td>
+                            
+                              <td>Jaundice OR = 19.32 (M1) / 22.53 (M2)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Continuous <code>log1p(CA19-9)</code> alone vs. +M1 (N = 77)</td>
+                            
+                              <td><code>continuous_log1p_ca19_alone_auc</code> / <code>siamcat_continuous_ca19_plus_m1_auc</code> / <code>siamcat_continuous_ca19_plus_m1_delong_p</code></td>
+                            
+                              <td>0.908058 → 0.957300 (p = 0.1702)</td>
+                            
+                              <td>No clear incremental gain over continuous CA19-9 alone</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Continuous <code>log1p(CA19-9)</code> +M2 (N = 77)</td>
+                            
+                              <td><code>siamcat_continuous_ca19_plus_m2_auc</code> / <code>siamcat_continuous_ca19_plus_m2_delong_p</code></td>
+                            
+                              <td>0.895317 (p = 0.7603)</td>
+                            
+                              <td>Reconstructed L1 +M1 p = 0.1691; +M2 p = 0.9378</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>German transfer, missingness &amp; external FPR</td>
+                            
+                              <td><code>de_m1_transfer_auc</code> / <code>de_m2_transfer_auc</code> / <code>de_ca19_controls_missing_prop</code> / <code>ext_m1_control_fpr</code> / <code>ext_m2_control_fpr</code></td>
+                            
+                              <td>0.784091 / 0.708097 / 0.7500 / 0.134216 / 0.006751</td>
+                            
+                              <td>DE missingness Fisher p = 5.95 × 10⁻¹²; <code>loho_center_8_lasso_auc</code> = 0.611111</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Kartal et al., <em>Gut</em> 71, 1359–1372 (2022), DOI <code>10.1136/gutjnl-2021-324755</code>, PMCID <code>PMC9185815</code>.</li><li><strong>Deposited repository:</strong> <code>psecekartal/PDAC</code> (saved S4 SIAMCAT objects <code>pc.st.naive.Rdata</code>, <code>pc.st.constrain.enricht.Rdata</code>, metadata tables, and external specificity summary <code>2021-10-29.ext.val.0.90.spec.tsv</code>).</li></ul>
+<h4>2. Model Specifications</h4>
+<ul><li><strong>Saved SIAMCAT ensembles:</strong> Direct pure-Python extraction of <code>@pred_matrix</code> from <code>pc.st.naive.Rdata</code> (Model 1) and <code>pc.st.constrain.enricht.Rdata</code> (Model 2).</li><li><strong>Fold-local repeated stratified 10-fold CV (<code>_cv_es</code>):</strong> <code>RepeatedStratifiedKFold(n_splits=10, n_repeats=10, random_state=42)</code> with fixed hyperparameters (no inner tuning loop), fold-local abundance filter (<code>max &gt; 0.001</code>), <code>log10(x + 1e-5)</code> row-centering, and <code>LogisticRegression(penalty=&#x27;l1&#x27;, solver=&#x27;liblinear&#x27;, C=0.1 or 0.25)</code> or L2 Ridge (<code>C=0.05</code>); paired DeLong AUROC test (<code>_delong_test</code>).</li><li><strong>CA19-9 combination rules:</strong> Binary rule adds raw stool score to binary indicator <code>CA19-9 &gt; 37 U/mL</code>; continuous rule sums z-standardized stool score with z-standardized <code>log1p(CA19-9)</code> across the 77 complete Spanish cases.</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_10
+uv run --frozen python case_10/reproduce_audit.py
+uv run --frozen python case_10/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Kartal et al., Gut (2022)"
+              data-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_10/case_10_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">81 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "binary_ca19_alone_auc": 0.882576,
+  "binary_ca19_plus_m1_auc": 0.966942,
+  "binary_ca19_plus_m1_delong_p": 0.001386,
+  "binary_ca19_plus_m2_auc": 0.939394,
+  "binary_ca19_plus_m2_delong_p": 0.036383,
+  "ca19_es_n_complete_cases": 77,
+  "ca19_es_n_controls": 33,
+  "ca19_es_n_pdac": 44,
+  "continuous_ca19_plus_m1_auc": 0.954545,
+  "continuous_ca19_plus_m1_delong_p": 0.169105,
+  "continuous_ca19_plus_m2_auc": 0.904959,
+  "continuous_ca19_plus_m2_delong_p": 0.937826,
+  "continuous_log1p_ca19_alone_auc": 0.908058,
+  "de_ca19_controls_missing_prop": 0.75,
+  "de_ca19_missingness_fisher_p": 5.94854e-12,
+  "de_ca19_pdac_missing_prop": 0.022727,
+  "de_m1_transfer_auc": 0.784091,
+  "de_m2_transfer_auc": 0.708097,
+  "de_n_controls": 32,
+  "de_n_pdac": 44,
+  "de_n_total": 76,
+  "es_m1_global_pre_c01_auc": 0.82,
+  "es_m1_ridge_strict_auc": 0.814035,
+  "es_m1_sens_at_90spec": 0.45614,
+  "es_m1_strict_10x10_c01_auc": 0.82,
+  "es_m1_strict_10x10_c025_auc": 0.839298,
+  "es_m2_sens_at_90spec": 0.385965,
+  "es_m2_strict_10x10_auc": 0.737895,
+  "es_m2_strict_top50_auc": 0.742456,
+  "es_n_controls": 50,
+  "es_n_pdac": 57,
+  "es_n_total": 107,
+  "ext_m1_control_fpr": 0.134216,
+  "ext_m1_t2d_fpr": 0.274869,
+  "ext_m2_control_fpr": 0.006751,
+  "ext_m2_t2d_fpr": 0.007853,
+  "ext_n_controls": 3703,
+  "ext_n_t2d": 382,
+  "logit_adj_n": 106,
+  "logit_m1_jaundice_or": 19.318084,
+  "logit_m1_jaundice_p": 0.00076,
+  "logit_m1_score_z_or": 3.432616,
+  "logit_m1_score_z_p": 0.000659,
+  "logit_m2_jaundice_or": 22.533978,
+  "logit_m2_jaundice_p": 0.000122,
+  "logit_m2_score_z_or": 1.759115,
+  "logit_m2_score_z_p": 0.048236,
+  "loho_center_2_lasso_auc": 0.766234,
+  "loho_center_2_n": 43,
+  "loho_center_2_n_pdac": 21,
+  "loho_center_2_ridge_auc": 0.811688,
+  "loho_center_8_lasso_auc": 0.611111,
+  "loho_center_8_n": 64,
+  "loho_center_8_n_pdac": 36,
+  "loho_center_8_ridge_auc": 0.769841,
+  "m1_early_non_jaundiced_auc": 0.66369,
+  "m1_jaundiced_pdac_vs_ctr_auc": 0.905599,
+  "m1_non_jaundiced_auc": 0.695833,
+  "m2_early_non_jaundiced_auc": 0.47619,
+  "m2_jaundiced_pdac_vs_ctr_auc": 0.83138,
+  "m2_non_jaundiced_auc": 0.5975,
+  "n_early_non_jaundiced_controls": 48,
+  "n_early_non_jaundiced_pdac": 7,
+  "n_early_non_jaundiced_total": 55,
+  "n_non_jaundiced": 73,
+  "n_non_jaundiced_controls": 48,
+  "n_non_jaundiced_pdac": 25,
+  "siamcat_continuous_ca19_plus_m1_auc": 0.9573,
+  "siamcat_continuous_ca19_plus_m1_delong_p": 0.170183,
+  "siamcat_continuous_ca19_plus_m2_auc": 0.895317,
+  "siamcat_continuous_ca19_plus_m2_delong_p": 0.760317,
+  "siamcat_es_m1_auc": 0.83614,
+  "siamcat_es_m1_sens_at_90spec": 0.614035,
+  "siamcat_es_m2_auc": 0.710526,
+  "siamcat_es_m2_sens_at_90spec": 0.22807,
+  "siamcat_m1_early_non_jaundiced_auc": 0.636905,
+  "siamcat_m1_non_jaundiced_auc": 0.710833,
+  "siamcat_m2_early_non_jaundiced_auc": 0.446429,
+  "siamcat_m2_non_jaundiced_auc": 0.565833,
+  "within_pdac_jaundice_mw_p_m1": 7.50814e-06,
+  "within_pdac_jaundice_mw_p_m2": 0.00017329
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="binary_ca19_alone_auc 0.882576">
+                    <td><code>binary_ca19_alone_auc</code></td>
+                    <td class="metric-val"><code>0.882576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="binary_ca19_plus_m1_auc 0.966942">
+                    <td><code>binary_ca19_plus_m1_auc</code></td>
+                    <td class="metric-val"><code>0.966942</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="binary_ca19_plus_m1_delong_p 0.001386">
+                    <td><code>binary_ca19_plus_m1_delong_p</code></td>
+                    <td class="metric-val"><code>0.001386</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="binary_ca19_plus_m2_auc 0.939394">
+                    <td><code>binary_ca19_plus_m2_auc</code></td>
+                    <td class="metric-val"><code>0.939394</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="binary_ca19_plus_m2_delong_p 0.036383">
+                    <td><code>binary_ca19_plus_m2_delong_p</code></td>
+                    <td class="metric-val"><code>0.036383</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ca19_es_n_complete_cases 77">
+                    <td><code>ca19_es_n_complete_cases</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ca19_es_n_controls 33">
+                    <td><code>ca19_es_n_controls</code></td>
+                    <td class="metric-val"><code>33</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ca19_es_n_pdac 44">
+                    <td><code>ca19_es_n_pdac</code></td>
+                    <td class="metric-val"><code>44</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="continuous_ca19_plus_m1_auc 0.954545">
+                    <td><code>continuous_ca19_plus_m1_auc</code></td>
+                    <td class="metric-val"><code>0.954545</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="continuous_ca19_plus_m1_delong_p 0.169105">
+                    <td><code>continuous_ca19_plus_m1_delong_p</code></td>
+                    <td class="metric-val"><code>0.169105</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="continuous_ca19_plus_m2_auc 0.904959">
+                    <td><code>continuous_ca19_plus_m2_auc</code></td>
+                    <td class="metric-val"><code>0.904959</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="continuous_ca19_plus_m2_delong_p 0.937826">
+                    <td><code>continuous_ca19_plus_m2_delong_p</code></td>
+                    <td class="metric-val"><code>0.937826</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="continuous_log1p_ca19_alone_auc 0.908058">
+                    <td><code>continuous_log1p_ca19_alone_auc</code></td>
+                    <td class="metric-val"><code>0.908058</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_ca19_controls_missing_prop 0.75">
+                    <td><code>de_ca19_controls_missing_prop</code></td>
+                    <td class="metric-val"><code>0.75</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_ca19_missingness_fisher_p 5.94854e-12">
+                    <td><code>de_ca19_missingness_fisher_p</code></td>
+                    <td class="metric-val"><code>5.94854e-12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_ca19_pdac_missing_prop 0.022727">
+                    <td><code>de_ca19_pdac_missing_prop</code></td>
+                    <td class="metric-val"><code>0.022727</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_m1_transfer_auc 0.784091">
+                    <td><code>de_m1_transfer_auc</code></td>
+                    <td class="metric-val"><code>0.784091</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_m2_transfer_auc 0.708097">
+                    <td><code>de_m2_transfer_auc</code></td>
+                    <td class="metric-val"><code>0.708097</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_n_controls 32">
+                    <td><code>de_n_controls</code></td>
+                    <td class="metric-val"><code>32</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_n_pdac 44">
+                    <td><code>de_n_pdac</code></td>
+                    <td class="metric-val"><code>44</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_n_total 76">
+                    <td><code>de_n_total</code></td>
+                    <td class="metric-val"><code>76</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_m1_global_pre_c01_auc 0.82">
+                    <td><code>es_m1_global_pre_c01_auc</code></td>
+                    <td class="metric-val"><code>0.82</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_m1_ridge_strict_auc 0.814035">
+                    <td><code>es_m1_ridge_strict_auc</code></td>
+                    <td class="metric-val"><code>0.814035</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_m1_sens_at_90spec 0.45614">
+                    <td><code>es_m1_sens_at_90spec</code></td>
+                    <td class="metric-val"><code>0.45614</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_m1_strict_10x10_c01_auc 0.82">
+                    <td><code>es_m1_strict_10x10_c01_auc</code></td>
+                    <td class="metric-val"><code>0.82</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_m1_strict_10x10_c025_auc 0.839298">
+                    <td><code>es_m1_strict_10x10_c025_auc</code></td>
+                    <td class="metric-val"><code>0.839298</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_m2_sens_at_90spec 0.385965">
+                    <td><code>es_m2_sens_at_90spec</code></td>
+                    <td class="metric-val"><code>0.385965</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_m2_strict_10x10_auc 0.737895">
+                    <td><code>es_m2_strict_10x10_auc</code></td>
+                    <td class="metric-val"><code>0.737895</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_m2_strict_top50_auc 0.742456">
+                    <td><code>es_m2_strict_top50_auc</code></td>
+                    <td class="metric-val"><code>0.742456</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_n_controls 50">
+                    <td><code>es_n_controls</code></td>
+                    <td class="metric-val"><code>50</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_n_pdac 57">
+                    <td><code>es_n_pdac</code></td>
+                    <td class="metric-val"><code>57</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="es_n_total 107">
+                    <td><code>es_n_total</code></td>
+                    <td class="metric-val"><code>107</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_m1_control_fpr 0.134216">
+                    <td><code>ext_m1_control_fpr</code></td>
+                    <td class="metric-val"><code>0.134216</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_m1_t2d_fpr 0.274869">
+                    <td><code>ext_m1_t2d_fpr</code></td>
+                    <td class="metric-val"><code>0.274869</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_m2_control_fpr 0.006751">
+                    <td><code>ext_m2_control_fpr</code></td>
+                    <td class="metric-val"><code>0.006751</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_m2_t2d_fpr 0.007853">
+                    <td><code>ext_m2_t2d_fpr</code></td>
+                    <td class="metric-val"><code>0.007853</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_n_controls 3703">
+                    <td><code>ext_n_controls</code></td>
+                    <td class="metric-val"><code>3703</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_n_t2d 382">
+                    <td><code>ext_n_t2d</code></td>
+                    <td class="metric-val"><code>382</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logit_adj_n 106">
+                    <td><code>logit_adj_n</code></td>
+                    <td class="metric-val"><code>106</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logit_m1_jaundice_or 19.3181">
+                    <td><code>logit_m1_jaundice_or</code></td>
+                    <td class="metric-val"><code>19.3181</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logit_m1_jaundice_p 0.00076">
+                    <td><code>logit_m1_jaundice_p</code></td>
+                    <td class="metric-val"><code>0.00076</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logit_m1_score_z_or 3.43262">
+                    <td><code>logit_m1_score_z_or</code></td>
+                    <td class="metric-val"><code>3.43262</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logit_m1_score_z_p 0.000659">
+                    <td><code>logit_m1_score_z_p</code></td>
+                    <td class="metric-val"><code>0.000659</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logit_m2_jaundice_or 22.534">
+                    <td><code>logit_m2_jaundice_or</code></td>
+                    <td class="metric-val"><code>22.534</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logit_m2_jaundice_p 0.000122">
+                    <td><code>logit_m2_jaundice_p</code></td>
+                    <td class="metric-val"><code>0.000122</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logit_m2_score_z_or 1.75911">
+                    <td><code>logit_m2_score_z_or</code></td>
+                    <td class="metric-val"><code>1.75911</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logit_m2_score_z_p 0.048236">
+                    <td><code>logit_m2_score_z_p</code></td>
+                    <td class="metric-val"><code>0.048236</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="loho_center_2_lasso_auc 0.766234">
+                    <td><code>loho_center_2_lasso_auc</code></td>
+                    <td class="metric-val"><code>0.766234</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="loho_center_2_n 43">
+                    <td><code>loho_center_2_n</code></td>
+                    <td class="metric-val"><code>43</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="loho_center_2_n_pdac 21">
+                    <td><code>loho_center_2_n_pdac</code></td>
+                    <td class="metric-val"><code>21</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="loho_center_2_ridge_auc 0.811688">
+                    <td><code>loho_center_2_ridge_auc</code></td>
+                    <td class="metric-val"><code>0.811688</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="loho_center_8_lasso_auc 0.611111">
+                    <td><code>loho_center_8_lasso_auc</code></td>
+                    <td class="metric-val"><code>0.611111</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="loho_center_8_n 64">
+                    <td><code>loho_center_8_n</code></td>
+                    <td class="metric-val"><code>64</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="loho_center_8_n_pdac 36">
+                    <td><code>loho_center_8_n_pdac</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="loho_center_8_ridge_auc 0.769841">
+                    <td><code>loho_center_8_ridge_auc</code></td>
+                    <td class="metric-val"><code>0.769841</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="m1_early_non_jaundiced_auc 0.66369">
+                    <td><code>m1_early_non_jaundiced_auc</code></td>
+                    <td class="metric-val"><code>0.66369</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="m1_jaundiced_pdac_vs_ctr_auc 0.905599">
+                    <td><code>m1_jaundiced_pdac_vs_ctr_auc</code></td>
+                    <td class="metric-val"><code>0.905599</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="m1_non_jaundiced_auc 0.695833">
+                    <td><code>m1_non_jaundiced_auc</code></td>
+                    <td class="metric-val"><code>0.695833</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="m2_early_non_jaundiced_auc 0.47619">
+                    <td><code>m2_early_non_jaundiced_auc</code></td>
+                    <td class="metric-val"><code>0.47619</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="m2_jaundiced_pdac_vs_ctr_auc 0.83138">
+                    <td><code>m2_jaundiced_pdac_vs_ctr_auc</code></td>
+                    <td class="metric-val"><code>0.83138</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="m2_non_jaundiced_auc 0.5975">
+                    <td><code>m2_non_jaundiced_auc</code></td>
+                    <td class="metric-val"><code>0.5975</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_early_non_jaundiced_controls 48">
+                    <td><code>n_early_non_jaundiced_controls</code></td>
+                    <td class="metric-val"><code>48</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_early_non_jaundiced_pdac 7">
+                    <td><code>n_early_non_jaundiced_pdac</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_early_non_jaundiced_total 55">
+                    <td><code>n_early_non_jaundiced_total</code></td>
+                    <td class="metric-val"><code>55</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_non_jaundiced 73">
+                    <td><code>n_non_jaundiced</code></td>
+                    <td class="metric-val"><code>73</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_non_jaundiced_controls 48">
+                    <td><code>n_non_jaundiced_controls</code></td>
+                    <td class="metric-val"><code>48</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_non_jaundiced_pdac 25">
+                    <td><code>n_non_jaundiced_pdac</code></td>
+                    <td class="metric-val"><code>25</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_continuous_ca19_plus_m1_auc 0.9573">
+                    <td><code>siamcat_continuous_ca19_plus_m1_auc</code></td>
+                    <td class="metric-val"><code>0.9573</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_continuous_ca19_plus_m1_delong_p 0.170183">
+                    <td><code>siamcat_continuous_ca19_plus_m1_delong_p</code></td>
+                    <td class="metric-val"><code>0.170183</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_continuous_ca19_plus_m2_auc 0.895317">
+                    <td><code>siamcat_continuous_ca19_plus_m2_auc</code></td>
+                    <td class="metric-val"><code>0.895317</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_continuous_ca19_plus_m2_delong_p 0.760317">
+                    <td><code>siamcat_continuous_ca19_plus_m2_delong_p</code></td>
+                    <td class="metric-val"><code>0.760317</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_es_m1_auc 0.83614">
+                    <td><code>siamcat_es_m1_auc</code></td>
+                    <td class="metric-val"><code>0.83614</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_es_m1_sens_at_90spec 0.614035">
+                    <td><code>siamcat_es_m1_sens_at_90spec</code></td>
+                    <td class="metric-val"><code>0.614035</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_es_m2_auc 0.710526">
+                    <td><code>siamcat_es_m2_auc</code></td>
+                    <td class="metric-val"><code>0.710526</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_es_m2_sens_at_90spec 0.22807">
+                    <td><code>siamcat_es_m2_sens_at_90spec</code></td>
+                    <td class="metric-val"><code>0.22807</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_m1_early_non_jaundiced_auc 0.636905">
+                    <td><code>siamcat_m1_early_non_jaundiced_auc</code></td>
+                    <td class="metric-val"><code>0.636905</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_m1_non_jaundiced_auc 0.710833">
+                    <td><code>siamcat_m1_non_jaundiced_auc</code></td>
+                    <td class="metric-val"><code>0.710833</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_m2_early_non_jaundiced_auc 0.446429">
+                    <td><code>siamcat_m2_early_non_jaundiced_auc</code></td>
+                    <td class="metric-val"><code>0.446429</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="siamcat_m2_non_jaundiced_auc 0.565833">
+                    <td><code>siamcat_m2_non_jaundiced_auc</code></td>
+                    <td class="metric-val"><code>0.565833</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="within_pdac_jaundice_mw_p_m1 7.50814e-06">
+                    <td><code>within_pdac_jaundice_mw_p_m1</code></td>
+                    <td class="metric-val"><code>7.50814e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="within_pdac_jaundice_mw_p_m2 0.00017329">
+                    <td><code>within_pdac_jaundice_mw_p_m2</code></td>
+                    <td class="metric-val"><code>0.00017329</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_10
+uv run --frozen python case_10/reproduce_audit.py
+git diff -- case_10/audit_metrics.json">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_10
+uv run --frozen python case_10/reproduce_audit.py
+git diff -- case_10/audit_metrics.json</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_10/README.md" target="_blank" rel="noopener"><code>case_10/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_10/reproduce_audit.py" target="_blank" rel="noopener"><code>case_10/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_10/make_figures.py" target="_blank" rel="noopener"><code>case_10/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_10/audit_metrics.json" target="_blank" rel="noopener"><code>case_10/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_10/explore.ipynb" target="_blank" rel="noopener"><code>case_10/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener"><code>case_10/case_10_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>PDAC/R/consolidate.detect_transmission.alleles.R</code></td>
+                      <td class="nowrap">9.1 KB</td>
+                      <td><code title="2b0cb362711eba84b512d3ff6439360965cebe4c76b7a1717ba217c2215286e1">2b0cb362711e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/R/job.SNV_distances.R</code></td>
+                      <td class="nowrap">7.3 KB</td>
+                      <td><code title="84b24d5b87b184079eab2835ed73ffcc54b73ef3fdab90539b9d614000d9f18d">84b24d5b87b1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/R/job.detect_associations.alleles.R</code></td>
+                      <td class="nowrap">7.2 KB</td>
+                      <td><code title="807195e667e960a7032b8aa7da3ec42a3f85d74faf26db576407d40408a9f3b5">807195e667e9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/R/job.detect_transmission.alleles.R</code></td>
+                      <td class="nowrap">21.0 KB</td>
+                      <td><code title="793c2823c5053ab0ea1076e4a60a17f17f9be206e6186de5d54827f2003fd0d3">793c2823c505&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/R/job.prepare.data.SNV.R</code></td>
+                      <td class="nowrap">13.0 KB</td>
+                      <td><code title="f16a442d28cd35cd0020cb4199ce55224ac93606b9721eeee18d0c430ea03cd2">f16a442d28cd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/R/prepare.16S.beta_div.R</code></td>
+                      <td class="nowrap">3.2 KB</td>
+                      <td><code title="614c5b08b24257684074a81cd3db09d48cabfd076385affc137c91b38e29f9f8">614c5b08b242&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/README.md</code></td>
+                      <td class="nowrap">990 B</td>
+                      <td><code title="ab6b1d5af81507bae35a0c35c587f78cf66e27a5aa96bf14a98aed98d8835411">ab6b1d5af815&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/16S.data.asv.RData</code></td>
+                      <td class="nowrap">1.8 MB</td>
+                      <td><code title="38509042a3ab672d9fabe623aaeba73bcb6e7e3a4b44b091e43f49a9fdac0783">38509042a3ab&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/16S.data.beta_div.RData</code></td>
+                      <td class="nowrap">20.2 MB</td>
+                      <td><code title="7f1938339480dde344d71056205b37a80b46e1bb7cd368e06075c01730520916">7f1938339480&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/16S.data.otu.RData</code></td>
+                      <td class="nowrap">868.3 KB</td>
+                      <td><code title="07d393f220d98b6610ada911cf0edbaf76f7b76b669b246158500caca935d849">07d393f220d9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/16S.data.sample.RData</code></td>
+                      <td class="nowrap">50.6 KB</td>
+                      <td><code title="922dde0fa5bdb31ce0f38a4b5772938ca13325b0150341786bfc8f25ceab1722">922dde0fa5bd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/data.table.metag.Rdata</code></td>
+                      <td class="nowrap">337.3 KB</td>
+                      <td><code title="b90f3ff83e967dbfefe892c1f193f83accbb60747a5393a5a0fdf4846049022b">b90f3ff83e96&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/metag.alphadiv.Rdata</code></td>
+                      <td class="nowrap">200.8 KB</td>
+                      <td><code title="83deb31a57fe0ead3fac77c7bcf864204b1904a9844c9105c28195e33ec9f88b">83deb31a57fe&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/metag.external.validation.Rdata</code></td>
+                      <td class="nowrap">29.7 MB</td>
+                      <td><code title="8d12131c4f9cb2a6a428cb977f096e049d393b0f778c0f4ca9a2068334db40d1">8d12131c4f9c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/metag.pc.Rdata</code></td>
+                      <td class="nowrap">926.2 KB</td>
+                      <td><code title="d83674bab3d7178c01b38086387160a4bc8b75938633770b1b873905633dfcfe">d83674bab3d7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/metag.pc.metadata.Rdata</code></td>
+                      <td class="nowrap">7.8 KB</td>
+                      <td><code title="d29028277ac1f3de6a70b58f5b98493c0b69e5af443b24cca3761f45ac7e2f89">d29028277ac1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/metag.pc.metadata.imputed.Rdata</code></td>
+                      <td class="nowrap">15.8 KB</td>
+                      <td><code title="3600421024bb2ebc79743a14960cf5d911e0269bc4002c8ec55dc541f1e5d035">3600421024bb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/pc.or.naive.Rdata</code></td>
+                      <td class="nowrap">8.2 MB</td>
+                      <td><code title="e9a0c54dbd8276b567170bd90634c5e8e22b9e6d76b7e7f005c4f1c026ed9444">e9a0c54dbd82&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/pc.st.CPvsCTR.3mg.lasso_ll.log.clr.0.siamcat.Rdata</code></td>
+                      <td class="nowrap">12.1 MB</td>
+                      <td><code title="e5edeebc6afffe7bdeb51bed6d2356d0417ccb09d29c3364f15d70263a854422">e5edeebc6aff&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/pc.st.PDACvsCP.3mg.lasso_ll.log.clr.0.siamcat.Rdata</code></td>
+                      <td class="nowrap">13.7 MB</td>
+                      <td><code title="a6dcf6498f9387249b3b45e393e112401f9395e54e99946fb00807197168aca0">a6dcf6498f93&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/pc.st.constrain.enricht.Rdata</code></td>
+                      <td class="nowrap">2.3 MB</td>
+                      <td><code title="ec36c6ba4c048fd23ff337f735bce060bde10dcae11f5df57738f0fb75163b2f">ec36c6ba4c04&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rdata/pc.st.naive.Rdata</code></td>
+                      <td class="nowrap">16.8 MB</td>
+                      <td><code title="8f4f91eb4a58d82acef5b73e321e880121ccb103f422bfcf1dd4859dc0821ada">8f4f91eb4a58&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rmd/analysis.allele_distances.Rmd</code></td>
+                      <td class="nowrap">36.1 KB</td>
+                      <td><code title="753512256a014e40f65d397cd6c5931a1b0b13abfd920b2a2a58cf0ad06d8f2d">753512256a01&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rmd/analysis.tissue_serum.Rmd</code></td>
+                      <td class="nowrap">56.8 KB</td>
+                      <td><code title="256380a7e26dce3ef983d85b711492590d1695039ec6c6858b20ef9c123919c6">256380a7e26d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>PDAC/Rmd/analysis.tissue_serum.ece.Rmd</code></td>
+                      <td class="nowrap">56.8 KB</td>
+                      <td><code title="8135ce1d3bbd5dc08c483ff9c3f96a7ae9ba9fa73e0a1c3285b0daae1e6a7483">8135ce1d3bbd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/psecekartal/PDAC.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 980 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/poore_2020/case_09/index.html">
+            <span class="pager-dir">&larr; Previous in Poore et al. (2020)</span>
+            <span class="pager-title">case_09 &middot; Kim et al., Cancer Cell International (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=poore_2020#registry">All Poore et al. (2020)</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/poore_2020/case_11/index.html">
+            <span class="pager-dir">Next in Poore et al. (2020) &rarr;</span>
+            <span class="pager-title">case_11 &middot; Zhu et al., The ISME Journal (2021)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Poore et al. (2020) &middot; case_10</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

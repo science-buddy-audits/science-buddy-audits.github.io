@@ -1,0 +1,1957 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yonemitsu et al., Royal Society Open Science (2020) (case_15) — Science Buddy Audits</title>
+  <meta name="description" content="The primary randomized COVID-19 messaging null and planned equivalence tests on self-reported outcomes hold at the ±0.50 and ±0.32 margins across 1,104 participants, but a verified reverse-scoring bug flips the secondary pre- versus during-pandemic perceived-susceptibility and ge">
+  <meta property="og:title" content="Yonemitsu et al., Royal Society Open Science (2020) (case_15) — Science Buddy Audits">
+  <meta property="og:description" content="The primary randomized COVID-19 messaging null and planned equivalence tests on self-reported outcomes hold at the ±0.50 and ±0.32 margins across 1,104 participants, but a verified reverse-scoring bug flips the secondary pre- versus during-pandemic perceived-susceptibility and ge">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_15/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_15/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_15</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Warning 'Don't spread' versus 'Don't be a spreader' to prevent the COVID-19 pandemic</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Yonemitsu et al., Royal Society Open Science (2020)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1098/rsos.200793" target="_blank" rel="noopener">doi:10.1098/rsos.200793 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7540770/" target="_blank" rel="noopener">PMC7540770 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_15/case_15_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_15" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_15 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_15/index.html. Auditing DOI: 10.1098/rsos.200793.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_15%5D%20Feedback%20/%20Right%20of%20Reply%20%28Yonemitsu%20et%20al.%2C%20Royal%20Society%20Open%20Science%20%282020%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">The primary messaging experiment holds at the tested margins. A coding error in the public script reverses the secondary perceived-susceptibility and germ-aversion comparison.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Primary experiment</div>
+                <div class="kpi-value">Null holds cleanly</div>
+                
+                  <div class="kpi-sub">Across 1,104 adults, 'Don't spread' and 'Don't be a spreader' warnings showed equivalence on self-reported intentions and behavior at ±0.50 and ±0.32.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Secondary bug found</div>
+                <div class="kpi-value">Direction flipped</div>
+                
+                  <div class="kpi-sub">Six reverse-worded survey items were bypassed when averaging, flipping perceived susceptibility (infectability) from lower to higher in the during-pandemic sample.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Degrees-of-freedom gap</div>
+                <div class="kpi-value">df 3,177 vs. 2,684</div>
+                
+                  <div class="kpi-sub">Reported secondary t-tests list df = 3,177 versus 2,684 from archived files (1,382 + 1,304 − 2; difference = 493); missing individuals are not established.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The main experiment held up cleanly at the tested margins: wording a COVID-19 warning as &#x27;Don&#x27;t be a spreader&#x27; versus &#x27;Don&#x27;t spread&#x27; versus a neutral message made no meaningful difference to people&#x27;s self-reported prevention intentions or behaviors within ±0.50 and ±0.32. However, a verified coding mistake in the study&#x27;s secondary comparison—bypassing six reverse-scored survey items when averaging—flipped the direction of perceived susceptibility (infectability) and understated germ aversion by more than 18-fold.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (171)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Early in the COVID-19 pandemic, public-health communicators tested whether phrasing a warning around identity (<strong>&quot;Don&#x27;t be a spreader&quot;</strong>) shifted self-reported protective intentions or habits more than phrasing around action (<strong>&quot;Don&#x27;t spread&quot;</strong>) or a neutral control. They also compared two separate surveys—one collected before the pandemic and one during it—on <strong>perceived susceptibility to infection (infectability)</strong> and <strong>germ aversion</strong> (not general anxiety).</p>
+<h4>What was measured and how</h4>
+<p>In the primary randomized experiment, <strong>1,104 Japanese adults</strong> received &quot;Don&#x27;t spread&quot; (<strong>340</strong>), &quot;Don&#x27;t be a spreader&quot; (<strong>355</strong>), or control (<strong>409</strong>) and rated self-reported prevention intentions and behaviors. In the secondary comparison, a <strong>pre-pandemic sample (1,382)</strong> and a <strong>during-pandemic sample (1,304)</strong> completed a 15-item Perceived Vulnerability to Disease scale with two subscales—<strong>perceived infectability</strong> and <strong>germ aversion</strong>—including six reverse-worded items that must be flipped before averaging.</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Equivalence test &amp; margin</strong></td>
+                          
+                            <td>Tests whether a group difference is small enough to fall inside a pre-set cutoff (margin). Wider margins (±0.50) are easier to pass; tighter margins (±0.17) are stricter.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Planned vs. exploratory pair</strong></td>
+                          
+                            <td>A comparison specified before seeing the data (&#x27;Don&#x27;t spread&#x27; vs. control) versus extra pair comparisons checked afterward.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Reverse-scored survey item</strong></td>
+                          
+                            <td>A statement phrased in the opposite direction whose score must be flipped (e.g., 7 → 1) before averaging.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Internal consistency (Cronbach&#x27;s α)</strong></td>
+                          
+                            <td>Checks whether items on a subscale move together. Bypassing reverse-coding collapses α near or below zero; high α reflects consistency, not scale validity.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Degrees-of-freedom discrepancy</strong></td>
+                          
+                            <td>Reported secondary t-tests list df = 3,177 versus 2,684 calculated from archived files (1,382 + 1,304 − 2; difference = 493); missing individuals are not established.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<ol><li><strong>Primary messaging experiment held at tested margins.</strong> Across 1,104 participants, self-reported changes in intentions and behaviors did not differ significantly across the three wordings, and the planned comparison (&#x27;Don&#x27;t spread&#x27; vs. control) supported equivalence at ±0.50 and ±0.32 (limited to these tested margins and self-reported outcomes).</li><li><strong>Tighter post-hoc ±0.17 margin was inconclusive.</strong> Against the stricter ±0.17 margin raised in the discussion, the planned comparison did not clear equivalence.</li><li><strong>A verified coding mistake reversed the secondary comparison.</strong> The public script flipped the six reverse-worded items into a corrected table, then bypassed it and averaged the <em>un-flipped table</em>, collapsing internal consistency below zero. Using the corrected table markedly improved internal consistency (without claiming scale validity), flipped perceived infectability from lower to <strong>higher</strong> in the during-pandemic sample, and raised germ aversion <strong>more than 18-fold</strong> (without establishing a causal pandemic effect).</li><li><strong>An unexplained degrees-of-freedom discrepancy remains.</strong> Archived files give df = 2,684 (1,382 + 1,304 − 2), whereas the published secondary t-tests report df = 3,177 (difference = 493); missing individuals have not been established.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The primary experiment—showing equivalent self-reported COVID-19 prevention intentions and behaviors within the tested ±0.50 and ±0.32 margins—replicated cleanly. However, a verified reverse-scoring bug flipped the secondary perceived-susceptibility and germ-aversion comparison, and a 493-unit degrees-of-freedom discrepancy (df = 3,177 vs. 2,684) remains unexplained without establishing missing individuals. Our verdict is <strong>Fragile</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Yonemitsu et al.</em> (<em>Royal Society Open Science</em>, 2020; PMC7540770), a Stage 2 Registered Report testing identity- versus action-framed COVID-19 warnings on self-reported outcomes (N = 1,104 Japanese adults) alongside a preregistered secondary comparison of Perceived Vulnerability to Disease (PVD: perceived susceptibility/infectability and germ aversion) in pre-pandemic (N = 1,382) versus during-pandemic (N = 1,304) samples. <em>Scope disclosure:</em> the complete primary experiment dataset, archived pre/during PVD CSVs, and R analysis script are publicly deposited on OSF, except that the source of the degrees-of-freedom discrepancy in the manuscript&#x27;s PVD t-tests (reported df = 3,177 vs. archived df = 2,684; difference = 493) is unavailable; missing individuals have not been established.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Primary RCT Null Holds While Secondary PVD Reverses</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_15/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Primary RCT Null Holds While Secondary PVD Reverses" data-zoom-caption="Primary messaging null findings and preregistered TOST (±0.5) hold cleanly (N = 1,104). In the secondary pre- vs. during-COVID PVD comparison (df = 2,684), fixing the analysis.R L325–338 reverse-scoring omission flips Perceived Infectability from d = −0.287 to +0.200 and raises Germ Aversion from d = +0.042 (NS) to +0.760." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Primary RCT Null Holds While Secondary PVD Reverses">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_15/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Primary RCT Null Holds While Secondary PVD Reverses" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Primary messaging null findings and preregistered TOST (±0.5) hold cleanly (N = 1,104). In the secondary pre- vs. during-COVID PVD comparison (df = 2,684), fixing the analysis.R L325–338 reverse-scoring omission flips Perceived Infectability from d = −0.287 to +0.200 and raises Germ Aversion from d = +0.042 (NS) to +0.760.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Public-health campaigns often debate subtle linguistic framing (&#x27;Don&#x27;t be a spreader&#x27; vs. &#x27;Don&#x27;t spread&#x27;). This trial tested whether linguistic framing shifted self-reported infection-prevention intentions or behaviors beyond a preregistered ±0.50 equivalence bound, and secondarily compared Perceived Infectability (PVD-PI, perceived susceptibility) and Germ Aversion (PVD-GA) across pre-pandemic and during-pandemic samples (without establishing causal pandemic effects).</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Primary randomized null holds across all specifications:</strong> Neither self-reported infection-prevention intention change (F(2, 1101) = 0.725, p = 0.4848) nor behavior change (F(2, 1101) = 0.506, p = 0.6033) differed significantly across the three arms (though non-significant ANOVA alone does not establish equivalence), surviving ANCOVA, Kruskal–Wallis, linear mixed-effects, and non-ceiling subgroup checks (see Figure 1).</li><li><strong>Equivalence is supported at preregistered (±0.50) and power-implied (±0.32) margins:</strong> For self-reported outcomes, the planned spreading-versus-control equivalence test passes decisively at ±0.50 for intention (p = 1.25 × 10⁻⁸) and behavior (p = 1.00 × 10⁻⁹), and all three arm pairs pass both ±0.50 and ±0.32 (worst-of-3-pair p ≤ 0.0008). Equivalence conclusions are limited to these tested margins and self-reported outcomes.</li><li><strong>Randomization and baseline balance hold:</strong> Calendar-weighted birthday allocation chi-square (p = 0.1333; vs. naive equal-thirds p = 0.0279) and Wave 1 baseline balances (intention p = 0.650; behavior p = 0.935) show no imbalance.</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Verified reverse-scoring bug reverses secondary PVD-PI and inflates PVD-GA 18.3-fold:</strong> In the archived R analysis script, six during-pandemic PVD items were reverse-coded into a corrected table, but subscale means bypassed that table and were computed from the un-reversed table. This error produced negative Cronbach&#x27;s alpha (−0.0982 and −0.0247) and reported lower Perceived Infectability in the during-pandemic sample (<strong>d = −0.2873</strong>). Correcting the bug markedly improves internal consistency (α = 0.8601 and 0.7686, without treating alpha as scale validation), flips Perceived Infectability to <strong>higher</strong> in the during-pandemic sample (<strong>d = +0.2004</strong>, p = 2.26 × 10⁻⁷), and increases the Germ Aversion difference 18.28-fold from <strong>d = +0.0416</strong> (p = 0.282) to <strong>d = +0.7603</strong> (p = 9.45 × 10⁻⁸¹).</li><li><strong>Unexplained degrees-of-freedom discrepancy (df = 3,177 vs. 2,684):</strong> Archived PVD tables yield df = 2,684 (1,382 + 1,304 − 2), matching the sample sizes stated in the manuscript, yet the manuscript&#x27;s PVD t-tests report df = 3,177 (a difference of 493). Unavailable provenance prevents reconciling this discrepancy, and missing individuals have not been established.</li><li><strong>Tighter post-hoc literature equivalence margin (±0.17) is inconclusive:</strong> Separating comparison-pair status from equivalence-margin status shows that at the post-hoc ±0.17 margin cited in the Discussion, the planned spreading-versus-control pair is inconclusive (intention p = 0.128065, behavior p = 0.057722; worst-of-3 behavior p = 0.080148).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For public-health communicators, the primary conclusion stands within tested margins: identity-based wording did not outperform action-based wording on self-reported intentions or behaviors in this cohort. For editors and readers citing the pandemic-psychology literature, the secondary PVD conclusions in the paper&#x27;s Discussion—that Perceived Infectability was lower and Germ Aversion unchanged in the during-pandemic sample—are artifacts of a reverse-scoring coding bug and warrant a formal erratum.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Publishing a corrected PVD analysis script and clarifying the source of the unexplained degrees-of-freedom discrepancy (reported df = 3,177 vs. archived df = 2,684; difference = 493) would fully resolve the secondary record while leaving the intact primary trial unaffected.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Primary Holds, Secondary Reversed</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because the primary randomized messaging null and planned ±0.50 TOST equivalence claims replicate cleanly and robustly across 1,104 participants, whereas the preregistered secondary PVD comparison and its Discussion interpretation are reversed by a verified reverse-scoring bug in the archived R script alongside an unreconciled degrees-of-freedom gap (2,684 vs. 3,177).</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All values below are reproduced deterministically offline by <code>case_15/reproduce_audit.py</code> (<code>audit_metrics.json</code>) on <code>COVID19_analysis.zip</code> (<code>dataset.csv</code>, <code>PVD_before.csv</code>, <code>PVD_after.csv</code>, and <code>analysis.R</code>), separating comparison-pair status from equivalence-margin status and primary RCT tests from secondary PVD checks (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Check</th>
+                        
+                          <th scope="col">Scope &amp; Design</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Comparator / Sensitivity</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Primary IP-Intention ANOVA</strong></td>
+                          
+                            <td>3-arm RCT (N = 1,104)</td>
+                          
+                            <td><strong>F(2, 1101) = 0.7246</strong>, p = 0.4848, ηp² = 0.00131</td>
+                          
+                            <td>ANCOVA p = 0.652; KW p = 0.619; LMM p = 0.484; non-ceiling p = 0.123</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Primary IP-Behaviour ANOVA</strong></td>
+                          
+                            <td>3-arm RCT (N = 1,104)</td>
+                          
+                            <td><strong>F(2, 1101) = 0.5056</strong>, p = 0.6033, ηp² = 0.00092</td>
+                          
+                            <td>ANCOVA p = 0.488; KW p = 0.784; LMM p = 0.603; W1 α = <strong>0.5371</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Planned TOST (<code>spreading vs. control</code>)</strong></td>
+                          
+                            <td>Planned pair; prereg. ±0.50 vs. sensitivity margins</td>
+                          
+                            <td>Prereg. <strong>±0.50</strong>: Int |t|(747) = 5.633 (p = 1.25e-8), Beh |t|(747) = 6.073 (p = 1.00e-9)</td>
+                          
+                            <td>Power <strong>±0.32</strong> passes (p = 7.66e-4 / 1.57e-4); lit. <strong>±0.17</strong> fails (p = 0.128 / 0.058)</td>
+                          
+                            <td>Holds (±0.50)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Post-Hoc Pairs &amp; Worst-of-3 TOST</strong></td>
+                          
+                            <td>Post-hoc <code>spdg vs. spdr</code> &amp; <code>spdr vs. ctrl</code></td>
+                          
+                            <td>All 3 pairs pass <strong>±0.50</strong> (worst p = 1.25e-8 / 1.99e-9) &amp; <strong>±0.32</strong> (worst p = 7.66e-4 / 2.72e-4)</td>
+                          
+                            <td>Post-hoc lit. <strong>±0.17</strong> worst-of-3 p = <strong>0.1281</strong> (Int) / <strong>0.0801</strong> (Beh)</td>
+                          
+                            <td>Boundary</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Secondary PVD-PI (L325–338)</strong></td>
+                          
+                            <td>Pre (1,382) vs. During (1,304)</td>
+                          
+                            <td>Bugged <strong>d = −0.2873</strong> (α = −0.098) → Fixed <strong>d = +0.2004</strong> (α = <strong>0.860</strong>)</td>
+                          
+                            <td>Shift <strong>+0.4877 d</strong>; balanced F/R d = +0.232; female baseline p = 0.0067</td>
+                          
+                            <td>Sign flip</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Secondary PVD-GA (L325–338)</strong></td>
+                          
+                            <td>Pre (1,382) vs. During (1,304)</td>
+                          
+                            <td>Bugged <strong>d = +0.0416</strong> (p = 0.282, α = −0.025) → Fixed <strong>d = +0.7603</strong> (α = <strong>0.769</strong>)</td>
+                          
+                            <td><strong>18.28×</strong> ratio; female baseline d = +0.554 (p = 2.54e-26)</td>
+                          
+                            <td>Bug shift</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>PVD Degrees of Freedom Discrepancy</strong></td>
+                          
+                            <td>Archived CSVs vs. Manuscript</td>
+                          
+                            <td>Archived <strong>df = 2,684</strong> (1,382 + 1,304 − 2)</td>
+                          
+                            <td>Manuscript reports <strong>df = 3,177</strong> (diff = 493); missing individuals not established</td>
+                          
+                            <td>Unreconciled</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Primary TOST (Pair Status vs. Margin Status) & Secondary PVD Reliability Evidence</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_15/figures/fig2_layer2_tost_and_pvd_alpha.png" data-zoom-title="Figure 2 · Primary TOST (Pair Status vs. Margin Status) & Secondary PVD Reliability Evidence" data-zoom-caption="Left: Separates the planned comparison (spreading vs. control) from worst-of-3-pair summaries (which include post-hoc spreading vs. spreader and spreader vs. control) across preregistered ±0.50, power-implied ±0.32, and post-hoc literature ±0.17 margins. Right: Bypassing reverse-coding in PVD.after produces negative Cronbach's α (−0.098, −0.025); applying PVDchange.after markedly improves internal consistency (0.860, 0.769)." aria-label="Enlarge figure: Figure 2 · Primary TOST (Pair Status vs. Margin Status) & Secondary PVD Reliability Evidence">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_15/figures/fig2_layer2_tost_and_pvd_alpha.png" alt="Figure 2 · Primary TOST (Pair Status vs. Margin Status) & Secondary PVD Reliability Evidence" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Separates the planned comparison (spreading vs. control) from worst-of-3-pair summaries (which include post-hoc spreading vs. spreader and spreader vs. control) across preregistered ±0.50, power-implied ±0.32, and post-hoc literature ±0.17 margins. Right: Bypassing reverse-coding in PVD.after produces negative Cronbach's α (−0.098, −0.025); applying PVDchange.after markedly improves internal consistency (0.860, 0.769).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Primary Experiment Randomization, Null Findings, and Alternative Models</h4>
+<ul><li><strong>Question answered:</strong> Do the primary null findings on infection-prevention intention and behavior hold across randomization checks, covariate adjustments, non-parametric tests, and ceiling-effect sensitivities?</li><li><strong>Results:</strong> Participants were assigned to control (n = 409), spreader (n = 355), and spreading (n = 340) arms using calendar birth-date buckets. While a naive uniform chi-square is 7.158 (p = 0.0279), accounting for unequal calendar bucket widths yields χ² = 4.030 (p = 0.1333), and Wave 1 baseline scores are balanced across arms (p = 0.650 intention, p = 0.935 behavior). Primary one-way ANOVAs reproduce cleanly (IP-intention F = 0.7246, p = 0.4848, ηp² = 0.00131; IP-behaviour F = 0.5056, p = 0.6033, ηp² = 0.00092, noting low Wave 1 behavior reliability α = 0.5371). Null results persist under baseline-adjusted ANCOVA (p = 0.652 / 0.488), Kruskal–Wallis (p = 0.619 / 0.784), linear mixed-effects (p = 0.484 / 0.603), and restricting intention to non-ceiling respondents (n = 448, p = 0.123).</li></ul>
+<h4>2. Separating Comparison-Pair Status from Equivalence-Margin Status</h4>
+<ul><li><strong>Functional explanation before notation:</strong> Two One-Sided Tests (TOST) test whether a group difference is bounded strictly inside [−Δ, +Δ]. Here, two orthogonal dimensions must be kept distinct: <strong>(a) pair status</strong> (only spreading vs. control was preregistered as the planned pair; spreading vs. spreader and spreader vs. control were post-hoc pairs) and <strong>(b) margin status</strong> (±0.50 preregistered, ±0.32 power-implied, and ±0.17 post-hoc literature sensitivity).</li><li><strong>Results across all 3 pairs × 2 outcomes × 3 margins:</strong> At both ±0.50 and ±0.32, the planned pair and both post-hoc pairs pass decisively (±0.50 worst-of-3 p = 1.25 × 10⁻⁸ intention, 1.99 × 10⁻⁹ behavior; ±0.32 worst-of-3 p = 7.66 × 10⁻⁴ intention, 2.72 × 10⁻⁴ behavior). At the tighter post-hoc ±0.17 margin, the planned spreading vs. control pair fails to reach equivalence (p = 0.1281 intention, p = 0.0577 behavior; worst-of-3 p = 0.1281 / 0.0801).</li></ul>
+<h4>3. Verified Reverse-Scoring Bug in Secondary PVD Comparison (<code>analysis.R</code> L325–338)</h4>
+<ul><li><strong>Direct code evidence:</strong> In <code>analysis.R</code>, lines 325–338 create <code>PVDchange.after &lt;- PVD.after</code> and correctly reverse-score six items (<code>PVD2, PVD4, PVD5, PVD10, PVD12, PVD15</code>), but the immediately following aggregation sets <code>PVDa.sum &lt;- PVD.after</code>, computing both subscale means from the un-reversed data frame.</li><li><strong>Psychometric and directional impact (df = 2,684):</strong> Bypassing the six reverse-coded items produces negative Cronbach&#x27;s alpha (PI α = −0.0982, mean r = −0.0154; GA α = −0.0247, mean r = +0.0011), yielding PVD-PI d = −0.2873 (p = 1.33 × 10⁻¹³) and PVD-GA d = +0.0416 (p = 0.282). Applying <code>PVDchange.after</code> markedly improves internal consistency (PI α = 0.8601, mean r = 0.4769; GA α = 0.7686, mean r = 0.2944; note that alpha reflects internal consistency rather than scale validity), flips PVD-PI to <strong>d = +0.2004</strong> (p = 2.26 × 10⁻⁷, a +0.4877 d shift; confirmed on balanced forward/reverse items d = +0.2319 and female-only baseline p = 0.0067), and raises PVD-GA <strong>18.28-fold</strong> to <strong>d = +0.7603</strong> (p = 9.45 × 10⁻⁸¹; female-only baseline d = +0.5543).</li><li><strong>Unexplained df discrepancy:</strong> Archived <code>PVD_before.csv</code> (N = 1,382) and <code>PVD_after.csv</code> (N = 1,304) give df = 2,684, whereas the manuscript reports df = 3,177 (a difference of 493). Without additional provenance logs, the audit cannot explain this degrees-of-freedom discrepancy, and missing individuals have not been established.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically produced offline by <code>case_15/reproduce_audit.py</code> (<code>audit_metrics.json</code>, 171 flat keys) against <code>osf_dc7rs/COVID19_analysis.zip</code> (<code>dataset.csv</code>, <code>PVD_before.csv</code>, <code>PVD_after.csv</code>, <code>analysis.R</code>).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Check</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>RCT arm counts</td>
+                            
+                              <td><code>n_ip</code> / <code>n_control</code> / <code>n_spreader</code> / <code>n_spreading</code></td>
+                            
+                              <td>1,104 (409 / 355 / 340)</td>
+                            
+                              <td>Calendar chi-sq 4.0304 (p = 0.1333); uniform 7.1576 (p = 0.0279)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Wave 1 baseline balance</td>
+                            
+                              <td><code>w1_intention_balance_p</code> / <code>w1_behaviour_balance_p</code></td>
+                            
+                              <td>0.6497 / 0.9346</td>
+                            
+                              <td>W1 Cronbach&#x27;s alpha: intention 0.8860, behavior 0.5371</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>IP-Intention primary &amp; sensitivity</td>
+                            
+                              <td><code>ip_intention_f</code> (<code>ip_intention_p</code>) / <code>ip_intention_eta_p2</code></td>
+                            
+                              <td>F = 0.7246 (p = 0.4848), ηp² = 0.00131</td>
+                            
+                              <td>ANCOVA 0.6515, KW 0.6185, LMM 0.4838, non-ceiling (n = 448) 0.1226</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>IP-Behaviour primary &amp; sensitivity</td>
+                            
+                              <td><code>ip_behaviour_f</code> (<code>ip_behaviour_p</code>) / <code>ip_behaviour_eta_p2</code></td>
+                            
+                              <td>F = 0.5056 (p = 0.6033), ηp² = 0.00092</td>
+                            
+                              <td>ANCOVA 0.4877, KW 0.7841, LMM 0.6025</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                      <p class="brief-table-caption">Each row lists |t| and TOST p-values at ±0.50, ±0.32, and ±0.17 alongside exact audit_metrics.json p-value keys; matching _t, _df, and _d keys share the same prefix.</p>
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Outcome &amp; Pair (Status)</th>
+                          
+                            <th scope="col">df / d</th>
+                          
+                            <th scope="col">Prereg. ±0.50 / Power ±0.32 / Lit. ±0.17 (|t|, p)</th>
+                          
+                            <th scope="col">Exact p-Value Keys (±0.50 / ±0.32 / ±0.17)</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Intention: <code>spreading vs. control</code> (Planned)</td>
+                            
+                              <td>747 / +0.08660</td>
+                            
+                              <td>5.633 (1.2547e-08) / 3.180 (7.6595e-04) / 1.136 (0.128065)</td>
+                            
+                              <td><code>ip_intention_tost50_spreading_vs_control_p</code> / <code>ip_intention_tost32_spreading_vs_control_p</code> / <code>ip_intention_tost17_spreading_vs_control_p</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Intention: <code>spreading vs. spreader</code> (Post-hoc)</td>
+                            
+                              <td>693 / +0.05344</td>
+                            
+                              <td>5.885 (3.1014e-09) / 3.513 (2.3612e-04) / 1.536 (0.062495)</td>
+                            
+                              <td><code>ip_intention_tost50_spreading_vs_spreader_p</code> / <code>ip_intention_tost32_spreading_vs_spreader_p</code> / <code>ip_intention_tost17_spreading_vs_spreader_p</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Intention: <code>spreader vs. control</code> (Post-hoc)</td>
+                            
+                              <td>762 / +0.03684</td>
+                            
+                              <td>6.385 (1.4890e-10) / 3.904 (5.1592e-05) / 1.836 (0.033396)</td>
+                            
+                              <td><code>ip_intention_tost50_spreader_vs_control_p</code> / <code>ip_intention_tost32_spreader_vs_control_p</code> / <code>ip_intention_tost17_spreader_vs_control_p</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Behaviour: <code>spreading vs. control</code> (Planned)</td>
+                            
+                              <td>747 / −0.05433</td>
+                            
+                              <td>6.073 (1.0018e-09) / 3.620 (1.5731e-04) / 1.576 (0.057722)</td>
+                            
+                              <td><code>ip_behaviour_tost50_spreading_vs_control_p</code> / <code>ip_behaviour_tost32_spreading_vs_control_p</code> / <code>ip_behaviour_tost17_spreading_vs_control_p</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Behaviour: <code>spreading vs. spreader</code> (Post-hoc)</td>
+                            
+                              <td>693 / +0.01536</td>
+                            
+                              <td>6.387 (1.5527e-10) / 4.015 (3.3010e-05) / 2.038 (0.020968)</td>
+                            
+                              <td><code>ip_behaviour_tost50_spreading_vs_spreader_p</code> / <code>ip_behaviour_tost32_spreading_vs_spreader_p</code> / <code>ip_behaviour_tost17_spreading_vs_spreader_p</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Behaviour: <code>spreader vs. control</code> (Post-hoc)</td>
+                            
+                              <td>762 / −0.06805</td>
+                            
+                              <td>5.955 (1.9875e-09) / 3.473 (2.7155e-04) / 1.405 (0.080148)</td>
+                            
+                              <td><code>ip_behaviour_tost50_spreader_vs_control_p</code> / <code>ip_behaviour_tost32_spreader_vs_control_p</code> / <code>ip_behaviour_tost17_spreader_vs_control_p</code></td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Subscale / Check</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Bugged (<code>PVD.after</code>)</th>
+                          
+                            <th scope="col">Corrected (<code>PVDchange.after</code>)</th>
+                          
+                            <th scope="col">Shift &amp; Provenance</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>PVD Perceived Infectability (M_before = 3.8302)</td>
+                            
+                              <td><code>pvd_pi_bug_m_after</code>, <code>pvd_pi_bug_d</code>, <code>pvd_pi_bug_t</code>, <code>pvd_pi_bug_p</code>, <code>pvd_pi_bug_alpha</code> → <code>pvd_pi_corr_m_after</code>, <code>pvd_pi_corr_d</code>, <code>pvd_pi_corr_t</code>, <code>pvd_pi_corr_p</code>, <code>pvd_pi_corr_alpha</code></td>
+                            
+                              <td>M = 3.5673, d = −0.2873, t = −7.4418 (1.33e-13), α = −0.0982</td>
+                            
+                              <td>M = 4.0635, d = +0.2004, t = +5.1904 (2.26e-07), α = 0.8601</td>
+                            
+                              <td>Shift +0.4877 d; balanced F/R d = +0.2319 (2.14e-09)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>PVD Germ Aversion (M_before = 4.3298)</td>
+                            
+                              <td><code>pvd_ga_bug_m_after</code>, <code>pvd_ga_bug_d</code>, <code>pvd_ga_bug_t</code>, <code>pvd_ga_bug_p</code>, <code>pvd_ga_bug_alpha</code> → <code>pvd_ga_corr_m_after</code>, <code>pvd_ga_corr_d</code>, <code>pvd_ga_corr_t</code>, <code>pvd_ga_corr_p</code>, <code>pvd_ga_corr_alpha</code></td>
+                            
+                              <td>M = 4.3637, d = +0.0416, t = +1.0770 (0.2816), α = −0.0247</td>
+                            
+                              <td>M = 5.1030, d = +0.7603, t = +19.6933 (9.45e-81), α = 0.7686</td>
+                            
+                              <td>18.28× ratio; female-only d = +0.5543 (2.54e-26)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>PVD degrees of freedom discrepancy</td>
+                            
+                              <td><code>df_pvd_archived</code> / <code>df_pvd_manuscript</code> / <code>df_pvd_gap</code></td>
+                            
+                              <td>Archived: df = 2,684 (1,382 + 1,304 − 2)</td>
+                            
+                              <td>Manuscript: df = 3,177</td>
+                            
+                              <td>Difference = 493 (unexplained; missing individuals not established)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Verification Scope</h4>
+<ul><li><strong>Manuscript:</strong> Yonemitsu et al., <em>Royal Society Open Science</em> (2020), DOI 10.1098/rsos.200793, PMCID PMC7540770.</li><li><strong>OSF archive:</strong> <code>osf_dc7rs/COVID19_analysis.zip</code> (<code>dataset.csv</code>, <code>PVD_before.csv</code>, <code>PVD_after.csv</code>, <code>analysis.R</code>).</li><li><strong>Verified code bug (<code>bug_confirmed_in_analysis_R = True</code>):</strong> <code>analysis.R</code> L325–338 reverse-scores <code>PVD2, PVD4, PVD5, PVD10, PVD12, PVD15</code> in <code>PVDchange.after</code> but computes <code>PVDa.sum</code> from un-reversed <code>PVD.after</code>.</li></ul>
+<h4>2. Statistical Specifications</h4>
+<ul><li><strong>Primary RCT (N = 1,104):</strong> One-way ANOVA, baseline-adjusted ANCOVA, Kruskal–Wallis, linear mixed model (<code>smf.mixedlm</code>), and non-ceiling subset (n = 448).</li><li><strong>TOST (<code>_tost_d</code>):</strong> Student&#x27;s t pooled-SD TOST across all 3 arm pairs (spreading vs. control [planned, df = 747], spreading vs. spreader [df = 693], spreader vs. control [df = 762]) × 3 margins (±0.50, ±0.32, ±0.17).</li><li><strong>Secondary PVD (<code>_pvd_compare</code>, <code>_psychometrics</code>):</strong> Two-sample Student&#x27;s t (df = 2,684), Cohen&#x27;s d, Cronbach&#x27;s alpha, and mean inter-item Pearson r before and after applying <code>PVDchange.after</code>.</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_15
+uv run --frozen python case_15/reproduce_audit.py
+uv run --frozen python case_15/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_15/case_15_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_15/case_15_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_15/case_15_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Yonemitsu et al., Royal Society Open Science (2020)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_15/case_15_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">171 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "bug_confirmed_in_analysis_R": true,
+  "chi2_calendar": 4.0304,
+  "chi2_calendar_p": 0.1333,
+  "chi2_unif": 7.1576,
+  "chi2_unif_p": 0.0279,
+  "df_pvd_archived": 2684,
+  "df_pvd_gap": 493,
+  "df_pvd_manuscript": 3177,
+  "ip_behaviour_ancova_p": 0.4877,
+  "ip_behaviour_eta_p2": 0.00092,
+  "ip_behaviour_f": 0.5056,
+  "ip_behaviour_kw_p": 0.7841,
+  "ip_behaviour_lmm_p": 0.6025,
+  "ip_behaviour_p": 0.6033,
+  "ip_behaviour_tost17_spreader_vs_control_d": -0.06805,
+  "ip_behaviour_tost17_spreader_vs_control_df": 762,
+  "ip_behaviour_tost17_spreader_vs_control_diff": -0.04509,
+  "ip_behaviour_tost17_spreader_vs_control_p": 0.080148,
+  "ip_behaviour_tost17_spreader_vs_control_t": 1.405,
+  "ip_behaviour_tost17_spreading_vs_control_d": -0.05433,
+  "ip_behaviour_tost17_spreading_vs_control_df": 747,
+  "ip_behaviour_tost17_spreading_vs_control_diff": -0.03502,
+  "ip_behaviour_tost17_spreading_vs_control_p": 0.057722,
+  "ip_behaviour_tost17_spreading_vs_control_t": 1.576,
+  "ip_behaviour_tost17_spreading_vs_spreader_d": 0.01536,
+  "ip_behaviour_tost17_spreading_vs_spreader_df": 693,
+  "ip_behaviour_tost17_spreading_vs_spreader_diff": 0.01007,
+  "ip_behaviour_tost17_spreading_vs_spreader_p": 0.020968,
+  "ip_behaviour_tost17_spreading_vs_spreader_t": 2.038,
+  "ip_behaviour_tost17_worst_p": 0.0801,
+  "ip_behaviour_tost32_spreader_vs_control_d": -0.06805,
+  "ip_behaviour_tost32_spreader_vs_control_df": 762,
+  "ip_behaviour_tost32_spreader_vs_control_diff": -0.04509,
+  "ip_behaviour_tost32_spreader_vs_control_p": 0.00027155,
+  "ip_behaviour_tost32_spreader_vs_control_t": 3.473,
+  "ip_behaviour_tost32_spreading_vs_control_d": -0.05433,
+  "ip_behaviour_tost32_spreading_vs_control_df": 747,
+  "ip_behaviour_tost32_spreading_vs_control_diff": -0.03502,
+  "ip_behaviour_tost32_spreading_vs_control_p": 0.00015731,
+  "ip_behaviour_tost32_spreading_vs_control_t": 3.62,
+  "ip_behaviour_tost32_spreading_vs_spreader_d": 0.01536,
+  "ip_behaviour_tost32_spreading_vs_spreader_df": 693,
+  "ip_behaviour_tost32_spreading_vs_spreader_diff": 0.01007,
+  "ip_behaviour_tost32_spreading_vs_spreader_p": 3.301e-05,
+  "ip_behaviour_tost32_spreading_vs_spreader_t": 4.015,
+  "ip_behaviour_tost32_worst_p": 0.00027155,
+  "ip_behaviour_tost50_ctrl_spdg_df": 747,
+  "ip_behaviour_tost50_ctrl_spdg_p": 1.0018e-09,
+  "ip_behaviour_tost50_ctrl_spdg_t": 6.073,
+  "ip_behaviour_tost50_spreader_vs_control_d": -0.06805,
+  "ip_behaviour_tost50_spreader_vs_control_df": 762,
+  "ip_behaviour_tost50_spreader_vs_control_diff": -0.04509,
+  "ip_behaviour_tost50_spreader_vs_control_p": 1.9875e-09,
+  "ip_behaviour_tost50_spreader_vs_control_t": 5.955,
+  "ip_behaviour_tost50_spreading_vs_control_d": -0.05433,
+  "ip_behaviour_tost50_spreading_vs_control_df": 747,
+  "ip_behaviour_tost50_spreading_vs_control_diff": -0.03502,
+  "ip_behaviour_tost50_spreading_vs_control_p": 1.0018e-09,
+  "ip_behaviour_tost50_spreading_vs_control_t": 6.073,
+  "ip_behaviour_tost50_spreading_vs_spreader_d": 0.01536,
+  "ip_behaviour_tost50_spreading_vs_spreader_df": 693,
+  "ip_behaviour_tost50_spreading_vs_spreader_diff": 0.01007,
+  "ip_behaviour_tost50_spreading_vs_spreader_p": 1.5527e-10,
+  "ip_behaviour_tost50_spreading_vs_spreader_t": 6.387,
+  "ip_behaviour_tost50_worst_p": 1.9875e-09,
+  "ip_behaviour_w1_alpha": 0.5371,
+  "ip_intention_ancova_p": 0.6515,
+  "ip_intention_eta_p2": 0.00131,
+  "ip_intention_f": 0.7246,
+  "ip_intention_kw_p": 0.6185,
+  "ip_intention_lmm_p": 0.4838,
+  "ip_intention_nonceiling_n": 448,
+  "ip_intention_nonceiling_p": 0.1226,
+  "ip_intention_p": 0.4848,
+  "ip_intention_tost17_spreader_vs_control_d": 0.03684,
+  "ip_intention_tost17_spreader_vs_control_df": 762,
+  "ip_intention_tost17_spreader_vs_control_diff": 0.023,
+  "ip_intention_tost17_spreader_vs_control_p": 0.033396,
+  "ip_intention_tost17_spreader_vs_control_t": 1.836,
+  "ip_intention_tost17_spreading_vs_control_d": 0.0866,
+  "ip_intention_tost17_spreading_vs_control_df": 747,
+  "ip_intention_tost17_spreading_vs_control_diff": 0.05345,
+  "ip_intention_tost17_spreading_vs_control_p": 0.128065,
+  "ip_intention_tost17_spreading_vs_control_t": 1.136,
+  "ip_intention_tost17_spreading_vs_spreader_d": 0.05344,
+  "ip_intention_tost17_spreading_vs_spreader_df": 693,
+  "ip_intention_tost17_spreading_vs_spreader_diff": 0.03045,
+  "ip_intention_tost17_spreading_vs_spreader_p": 0.062495,
+  "ip_intention_tost17_spreading_vs_spreader_t": 1.536,
+  "ip_intention_tost17_worst_p": 0.1281,
+  "ip_intention_tost32_spreader_vs_control_d": 0.03684,
+  "ip_intention_tost32_spreader_vs_control_df": 762,
+  "ip_intention_tost32_spreader_vs_control_diff": 0.023,
+  "ip_intention_tost32_spreader_vs_control_p": 5.1592e-05,
+  "ip_intention_tost32_spreader_vs_control_t": 3.904,
+  "ip_intention_tost32_spreading_vs_control_d": 0.0866,
+  "ip_intention_tost32_spreading_vs_control_df": 747,
+  "ip_intention_tost32_spreading_vs_control_diff": 0.05345,
+  "ip_intention_tost32_spreading_vs_control_p": 0.00076595,
+  "ip_intention_tost32_spreading_vs_control_t": 3.18,
+  "ip_intention_tost32_spreading_vs_spreader_d": 0.05344,
+  "ip_intention_tost32_spreading_vs_spreader_df": 693,
+  "ip_intention_tost32_spreading_vs_spreader_diff": 0.03045,
+  "ip_intention_tost32_spreading_vs_spreader_p": 0.00023612,
+  "ip_intention_tost32_spreading_vs_spreader_t": 3.513,
+  "ip_intention_tost32_worst_p": 0.00076595,
+  "ip_intention_tost50_ctrl_spdg_df": 747,
+  "ip_intention_tost50_ctrl_spdg_p": 1.2547e-08,
+  "ip_intention_tost50_ctrl_spdg_t": 5.633,
+  "ip_intention_tost50_spreader_vs_control_d": 0.03684,
+  "ip_intention_tost50_spreader_vs_control_df": 762,
+  "ip_intention_tost50_spreader_vs_control_diff": 0.023,
+  "ip_intention_tost50_spreader_vs_control_p": 1.489e-10,
+  "ip_intention_tost50_spreader_vs_control_t": 6.385,
+  "ip_intention_tost50_spreading_vs_control_d": 0.0866,
+  "ip_intention_tost50_spreading_vs_control_df": 747,
+  "ip_intention_tost50_spreading_vs_control_diff": 0.05345,
+  "ip_intention_tost50_spreading_vs_control_p": 1.2547e-08,
+  "ip_intention_tost50_spreading_vs_control_t": 5.633,
+  "ip_intention_tost50_spreading_vs_spreader_d": 0.05344,
+  "ip_intention_tost50_spreading_vs_spreader_df": 693,
+  "ip_intention_tost50_spreading_vs_spreader_diff": 0.03045,
+  "ip_intention_tost50_spreading_vs_spreader_p": 3.1014e-09,
+  "ip_intention_tost50_spreading_vs_spreader_t": 5.885,
+  "ip_intention_tost50_worst_p": 1.2547e-08,
+  "ip_intention_w1_alpha": 0.886,
+  "n_control": 409,
+  "n_ip": 1104,
+  "n_pvd_after": 1304,
+  "n_pvd_before": 1382,
+  "n_spreader": 355,
+  "n_spreading": 340,
+  "pvd_ga_bug_alpha": -0.0247,
+  "pvd_ga_bug_d": 0.0416,
+  "pvd_ga_bug_m_after": 4.3637,
+  "pvd_ga_bug_mean_r": 0.0011,
+  "pvd_ga_bug_p": 0.2816,
+  "pvd_ga_bug_t": 1.077,
+  "pvd_ga_corr_alpha": 0.7686,
+  "pvd_ga_corr_d": 0.7603,
+  "pvd_ga_corr_m_after": 5.103,
+  "pvd_ga_corr_mean_r": 0.2944,
+  "pvd_ga_corr_p": 9.4506e-81,
+  "pvd_ga_corr_t": 19.6933,
+  "pvd_ga_d_ratio": 18.28,
+  "pvd_ga_female_d": 0.5543,
+  "pvd_ga_female_p": 2.5413e-26,
+  "pvd_ga_m_before": 4.3298,
+  "pvd_pi_balanced_fr_d": 0.2319,
+  "pvd_pi_balanced_fr_p": 2.1415e-09,
+  "pvd_pi_bug_alpha": -0.0982,
+  "pvd_pi_bug_d": -0.2873,
+  "pvd_pi_bug_m_after": 3.5673,
+  "pvd_pi_bug_mean_r": -0.0154,
+  "pvd_pi_bug_p": 1.33e-13,
+  "pvd_pi_bug_t": -7.4418,
+  "pvd_pi_corr_alpha": 0.8601,
+  "pvd_pi_corr_d": 0.2004,
+  "pvd_pi_corr_m_after": 4.0635,
+  "pvd_pi_corr_mean_r": 0.4769,
+  "pvd_pi_corr_p": 2.2556e-07,
+  "pvd_pi_corr_t": 5.1904,
+  "pvd_pi_d_shift": 0.4877,
+  "pvd_pi_female_p": 0.0067054,
+  "pvd_pi_fwd_diff": 0.0123,
+  "pvd_pi_fwd_p": 0.8006,
+  "pvd_pi_m_before": 3.8302,
+  "pvd_pi_rev_diff": 0.5281,
+  "pvd_pi_rev_p": 2.8711e-25,
+  "w1_behaviour_balance_p": 0.9346,
+  "w1_intention_balance_p": 0.6497
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="bug_confirmed_in_analysis_r true">
+                    <td><code>bug_confirmed_in_analysis_R</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="chi2_calendar 4.0304">
+                    <td><code>chi2_calendar</code></td>
+                    <td class="metric-val"><code>4.0304</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="chi2_calendar_p 0.1333">
+                    <td><code>chi2_calendar_p</code></td>
+                    <td class="metric-val"><code>0.1333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="chi2_unif 7.1576">
+                    <td><code>chi2_unif</code></td>
+                    <td class="metric-val"><code>7.1576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="chi2_unif_p 0.0279">
+                    <td><code>chi2_unif_p</code></td>
+                    <td class="metric-val"><code>0.0279</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="df_pvd_archived 2684">
+                    <td><code>df_pvd_archived</code></td>
+                    <td class="metric-val"><code>2684</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="df_pvd_gap 493">
+                    <td><code>df_pvd_gap</code></td>
+                    <td class="metric-val"><code>493</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="df_pvd_manuscript 3177">
+                    <td><code>df_pvd_manuscript</code></td>
+                    <td class="metric-val"><code>3177</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_ancova_p 0.4877">
+                    <td><code>ip_behaviour_ancova_p</code></td>
+                    <td class="metric-val"><code>0.4877</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_eta_p2 0.00092">
+                    <td><code>ip_behaviour_eta_p2</code></td>
+                    <td class="metric-val"><code>0.00092</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_f 0.5056">
+                    <td><code>ip_behaviour_f</code></td>
+                    <td class="metric-val"><code>0.5056</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_kw_p 0.7841">
+                    <td><code>ip_behaviour_kw_p</code></td>
+                    <td class="metric-val"><code>0.7841</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_lmm_p 0.6025">
+                    <td><code>ip_behaviour_lmm_p</code></td>
+                    <td class="metric-val"><code>0.6025</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_p 0.6033">
+                    <td><code>ip_behaviour_p</code></td>
+                    <td class="metric-val"><code>0.6033</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreader_vs_control_d -0.06805">
+                    <td><code>ip_behaviour_tost17_spreader_vs_control_d</code></td>
+                    <td class="metric-val"><code>-0.06805</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreader_vs_control_df 762">
+                    <td><code>ip_behaviour_tost17_spreader_vs_control_df</code></td>
+                    <td class="metric-val"><code>762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreader_vs_control_diff -0.04509">
+                    <td><code>ip_behaviour_tost17_spreader_vs_control_diff</code></td>
+                    <td class="metric-val"><code>-0.04509</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreader_vs_control_p 0.080148">
+                    <td><code>ip_behaviour_tost17_spreader_vs_control_p</code></td>
+                    <td class="metric-val"><code>0.080148</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreader_vs_control_t 1.405">
+                    <td><code>ip_behaviour_tost17_spreader_vs_control_t</code></td>
+                    <td class="metric-val"><code>1.405</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_control_d -0.05433">
+                    <td><code>ip_behaviour_tost17_spreading_vs_control_d</code></td>
+                    <td class="metric-val"><code>-0.05433</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_control_df 747">
+                    <td><code>ip_behaviour_tost17_spreading_vs_control_df</code></td>
+                    <td class="metric-val"><code>747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_control_diff -0.03502">
+                    <td><code>ip_behaviour_tost17_spreading_vs_control_diff</code></td>
+                    <td class="metric-val"><code>-0.03502</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_control_p 0.057722">
+                    <td><code>ip_behaviour_tost17_spreading_vs_control_p</code></td>
+                    <td class="metric-val"><code>0.057722</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_control_t 1.576">
+                    <td><code>ip_behaviour_tost17_spreading_vs_control_t</code></td>
+                    <td class="metric-val"><code>1.576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_spreader_d 0.01536">
+                    <td><code>ip_behaviour_tost17_spreading_vs_spreader_d</code></td>
+                    <td class="metric-val"><code>0.01536</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_spreader_df 693">
+                    <td><code>ip_behaviour_tost17_spreading_vs_spreader_df</code></td>
+                    <td class="metric-val"><code>693</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_spreader_diff 0.01007">
+                    <td><code>ip_behaviour_tost17_spreading_vs_spreader_diff</code></td>
+                    <td class="metric-val"><code>0.01007</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_spreader_p 0.020968">
+                    <td><code>ip_behaviour_tost17_spreading_vs_spreader_p</code></td>
+                    <td class="metric-val"><code>0.020968</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_spreading_vs_spreader_t 2.038">
+                    <td><code>ip_behaviour_tost17_spreading_vs_spreader_t</code></td>
+                    <td class="metric-val"><code>2.038</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost17_worst_p 0.0801">
+                    <td><code>ip_behaviour_tost17_worst_p</code></td>
+                    <td class="metric-val"><code>0.0801</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreader_vs_control_d -0.06805">
+                    <td><code>ip_behaviour_tost32_spreader_vs_control_d</code></td>
+                    <td class="metric-val"><code>-0.06805</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreader_vs_control_df 762">
+                    <td><code>ip_behaviour_tost32_spreader_vs_control_df</code></td>
+                    <td class="metric-val"><code>762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreader_vs_control_diff -0.04509">
+                    <td><code>ip_behaviour_tost32_spreader_vs_control_diff</code></td>
+                    <td class="metric-val"><code>-0.04509</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreader_vs_control_p 0.00027155">
+                    <td><code>ip_behaviour_tost32_spreader_vs_control_p</code></td>
+                    <td class="metric-val"><code>0.00027155</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreader_vs_control_t 3.473">
+                    <td><code>ip_behaviour_tost32_spreader_vs_control_t</code></td>
+                    <td class="metric-val"><code>3.473</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_control_d -0.05433">
+                    <td><code>ip_behaviour_tost32_spreading_vs_control_d</code></td>
+                    <td class="metric-val"><code>-0.05433</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_control_df 747">
+                    <td><code>ip_behaviour_tost32_spreading_vs_control_df</code></td>
+                    <td class="metric-val"><code>747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_control_diff -0.03502">
+                    <td><code>ip_behaviour_tost32_spreading_vs_control_diff</code></td>
+                    <td class="metric-val"><code>-0.03502</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_control_p 0.00015731">
+                    <td><code>ip_behaviour_tost32_spreading_vs_control_p</code></td>
+                    <td class="metric-val"><code>0.00015731</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_control_t 3.62">
+                    <td><code>ip_behaviour_tost32_spreading_vs_control_t</code></td>
+                    <td class="metric-val"><code>3.62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_spreader_d 0.01536">
+                    <td><code>ip_behaviour_tost32_spreading_vs_spreader_d</code></td>
+                    <td class="metric-val"><code>0.01536</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_spreader_df 693">
+                    <td><code>ip_behaviour_tost32_spreading_vs_spreader_df</code></td>
+                    <td class="metric-val"><code>693</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_spreader_diff 0.01007">
+                    <td><code>ip_behaviour_tost32_spreading_vs_spreader_diff</code></td>
+                    <td class="metric-val"><code>0.01007</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_spreader_p 3.301e-05">
+                    <td><code>ip_behaviour_tost32_spreading_vs_spreader_p</code></td>
+                    <td class="metric-val"><code>3.301e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_spreading_vs_spreader_t 4.015">
+                    <td><code>ip_behaviour_tost32_spreading_vs_spreader_t</code></td>
+                    <td class="metric-val"><code>4.015</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost32_worst_p 0.00027155">
+                    <td><code>ip_behaviour_tost32_worst_p</code></td>
+                    <td class="metric-val"><code>0.00027155</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_ctrl_spdg_df 747">
+                    <td><code>ip_behaviour_tost50_ctrl_spdg_df</code></td>
+                    <td class="metric-val"><code>747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_ctrl_spdg_p 1.0018e-09">
+                    <td><code>ip_behaviour_tost50_ctrl_spdg_p</code></td>
+                    <td class="metric-val"><code>1.0018e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_ctrl_spdg_t 6.073">
+                    <td><code>ip_behaviour_tost50_ctrl_spdg_t</code></td>
+                    <td class="metric-val"><code>6.073</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreader_vs_control_d -0.06805">
+                    <td><code>ip_behaviour_tost50_spreader_vs_control_d</code></td>
+                    <td class="metric-val"><code>-0.06805</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreader_vs_control_df 762">
+                    <td><code>ip_behaviour_tost50_spreader_vs_control_df</code></td>
+                    <td class="metric-val"><code>762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreader_vs_control_diff -0.04509">
+                    <td><code>ip_behaviour_tost50_spreader_vs_control_diff</code></td>
+                    <td class="metric-val"><code>-0.04509</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreader_vs_control_p 1.9875e-09">
+                    <td><code>ip_behaviour_tost50_spreader_vs_control_p</code></td>
+                    <td class="metric-val"><code>1.9875e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreader_vs_control_t 5.955">
+                    <td><code>ip_behaviour_tost50_spreader_vs_control_t</code></td>
+                    <td class="metric-val"><code>5.955</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_control_d -0.05433">
+                    <td><code>ip_behaviour_tost50_spreading_vs_control_d</code></td>
+                    <td class="metric-val"><code>-0.05433</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_control_df 747">
+                    <td><code>ip_behaviour_tost50_spreading_vs_control_df</code></td>
+                    <td class="metric-val"><code>747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_control_diff -0.03502">
+                    <td><code>ip_behaviour_tost50_spreading_vs_control_diff</code></td>
+                    <td class="metric-val"><code>-0.03502</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_control_p 1.0018e-09">
+                    <td><code>ip_behaviour_tost50_spreading_vs_control_p</code></td>
+                    <td class="metric-val"><code>1.0018e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_control_t 6.073">
+                    <td><code>ip_behaviour_tost50_spreading_vs_control_t</code></td>
+                    <td class="metric-val"><code>6.073</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_spreader_d 0.01536">
+                    <td><code>ip_behaviour_tost50_spreading_vs_spreader_d</code></td>
+                    <td class="metric-val"><code>0.01536</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_spreader_df 693">
+                    <td><code>ip_behaviour_tost50_spreading_vs_spreader_df</code></td>
+                    <td class="metric-val"><code>693</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_spreader_diff 0.01007">
+                    <td><code>ip_behaviour_tost50_spreading_vs_spreader_diff</code></td>
+                    <td class="metric-val"><code>0.01007</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_spreader_p 1.5527e-10">
+                    <td><code>ip_behaviour_tost50_spreading_vs_spreader_p</code></td>
+                    <td class="metric-val"><code>1.5527e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_spreading_vs_spreader_t 6.387">
+                    <td><code>ip_behaviour_tost50_spreading_vs_spreader_t</code></td>
+                    <td class="metric-val"><code>6.387</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_tost50_worst_p 1.9875e-09">
+                    <td><code>ip_behaviour_tost50_worst_p</code></td>
+                    <td class="metric-val"><code>1.9875e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_behaviour_w1_alpha 0.5371">
+                    <td><code>ip_behaviour_w1_alpha</code></td>
+                    <td class="metric-val"><code>0.5371</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_ancova_p 0.6515">
+                    <td><code>ip_intention_ancova_p</code></td>
+                    <td class="metric-val"><code>0.6515</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_eta_p2 0.00131">
+                    <td><code>ip_intention_eta_p2</code></td>
+                    <td class="metric-val"><code>0.00131</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_f 0.7246">
+                    <td><code>ip_intention_f</code></td>
+                    <td class="metric-val"><code>0.7246</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_kw_p 0.6185">
+                    <td><code>ip_intention_kw_p</code></td>
+                    <td class="metric-val"><code>0.6185</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_lmm_p 0.4838">
+                    <td><code>ip_intention_lmm_p</code></td>
+                    <td class="metric-val"><code>0.4838</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_nonceiling_n 448">
+                    <td><code>ip_intention_nonceiling_n</code></td>
+                    <td class="metric-val"><code>448</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_nonceiling_p 0.1226">
+                    <td><code>ip_intention_nonceiling_p</code></td>
+                    <td class="metric-val"><code>0.1226</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_p 0.4848">
+                    <td><code>ip_intention_p</code></td>
+                    <td class="metric-val"><code>0.4848</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreader_vs_control_d 0.03684">
+                    <td><code>ip_intention_tost17_spreader_vs_control_d</code></td>
+                    <td class="metric-val"><code>0.03684</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreader_vs_control_df 762">
+                    <td><code>ip_intention_tost17_spreader_vs_control_df</code></td>
+                    <td class="metric-val"><code>762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreader_vs_control_diff 0.023">
+                    <td><code>ip_intention_tost17_spreader_vs_control_diff</code></td>
+                    <td class="metric-val"><code>0.023</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreader_vs_control_p 0.033396">
+                    <td><code>ip_intention_tost17_spreader_vs_control_p</code></td>
+                    <td class="metric-val"><code>0.033396</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreader_vs_control_t 1.836">
+                    <td><code>ip_intention_tost17_spreader_vs_control_t</code></td>
+                    <td class="metric-val"><code>1.836</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_control_d 0.0866">
+                    <td><code>ip_intention_tost17_spreading_vs_control_d</code></td>
+                    <td class="metric-val"><code>0.0866</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_control_df 747">
+                    <td><code>ip_intention_tost17_spreading_vs_control_df</code></td>
+                    <td class="metric-val"><code>747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_control_diff 0.05345">
+                    <td><code>ip_intention_tost17_spreading_vs_control_diff</code></td>
+                    <td class="metric-val"><code>0.05345</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_control_p 0.128065">
+                    <td><code>ip_intention_tost17_spreading_vs_control_p</code></td>
+                    <td class="metric-val"><code>0.128065</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_control_t 1.136">
+                    <td><code>ip_intention_tost17_spreading_vs_control_t</code></td>
+                    <td class="metric-val"><code>1.136</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_spreader_d 0.05344">
+                    <td><code>ip_intention_tost17_spreading_vs_spreader_d</code></td>
+                    <td class="metric-val"><code>0.05344</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_spreader_df 693">
+                    <td><code>ip_intention_tost17_spreading_vs_spreader_df</code></td>
+                    <td class="metric-val"><code>693</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_spreader_diff 0.03045">
+                    <td><code>ip_intention_tost17_spreading_vs_spreader_diff</code></td>
+                    <td class="metric-val"><code>0.03045</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_spreader_p 0.062495">
+                    <td><code>ip_intention_tost17_spreading_vs_spreader_p</code></td>
+                    <td class="metric-val"><code>0.062495</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_spreading_vs_spreader_t 1.536">
+                    <td><code>ip_intention_tost17_spreading_vs_spreader_t</code></td>
+                    <td class="metric-val"><code>1.536</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost17_worst_p 0.1281">
+                    <td><code>ip_intention_tost17_worst_p</code></td>
+                    <td class="metric-val"><code>0.1281</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreader_vs_control_d 0.03684">
+                    <td><code>ip_intention_tost32_spreader_vs_control_d</code></td>
+                    <td class="metric-val"><code>0.03684</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreader_vs_control_df 762">
+                    <td><code>ip_intention_tost32_spreader_vs_control_df</code></td>
+                    <td class="metric-val"><code>762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreader_vs_control_diff 0.023">
+                    <td><code>ip_intention_tost32_spreader_vs_control_diff</code></td>
+                    <td class="metric-val"><code>0.023</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreader_vs_control_p 5.1592e-05">
+                    <td><code>ip_intention_tost32_spreader_vs_control_p</code></td>
+                    <td class="metric-val"><code>5.1592e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreader_vs_control_t 3.904">
+                    <td><code>ip_intention_tost32_spreader_vs_control_t</code></td>
+                    <td class="metric-val"><code>3.904</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_control_d 0.0866">
+                    <td><code>ip_intention_tost32_spreading_vs_control_d</code></td>
+                    <td class="metric-val"><code>0.0866</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_control_df 747">
+                    <td><code>ip_intention_tost32_spreading_vs_control_df</code></td>
+                    <td class="metric-val"><code>747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_control_diff 0.05345">
+                    <td><code>ip_intention_tost32_spreading_vs_control_diff</code></td>
+                    <td class="metric-val"><code>0.05345</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_control_p 0.00076595">
+                    <td><code>ip_intention_tost32_spreading_vs_control_p</code></td>
+                    <td class="metric-val"><code>0.00076595</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_control_t 3.18">
+                    <td><code>ip_intention_tost32_spreading_vs_control_t</code></td>
+                    <td class="metric-val"><code>3.18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_spreader_d 0.05344">
+                    <td><code>ip_intention_tost32_spreading_vs_spreader_d</code></td>
+                    <td class="metric-val"><code>0.05344</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_spreader_df 693">
+                    <td><code>ip_intention_tost32_spreading_vs_spreader_df</code></td>
+                    <td class="metric-val"><code>693</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_spreader_diff 0.03045">
+                    <td><code>ip_intention_tost32_spreading_vs_spreader_diff</code></td>
+                    <td class="metric-val"><code>0.03045</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_spreader_p 0.00023612">
+                    <td><code>ip_intention_tost32_spreading_vs_spreader_p</code></td>
+                    <td class="metric-val"><code>0.00023612</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_spreading_vs_spreader_t 3.513">
+                    <td><code>ip_intention_tost32_spreading_vs_spreader_t</code></td>
+                    <td class="metric-val"><code>3.513</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost32_worst_p 0.00076595">
+                    <td><code>ip_intention_tost32_worst_p</code></td>
+                    <td class="metric-val"><code>0.00076595</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_ctrl_spdg_df 747">
+                    <td><code>ip_intention_tost50_ctrl_spdg_df</code></td>
+                    <td class="metric-val"><code>747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_ctrl_spdg_p 1.2547e-08">
+                    <td><code>ip_intention_tost50_ctrl_spdg_p</code></td>
+                    <td class="metric-val"><code>1.2547e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_ctrl_spdg_t 5.633">
+                    <td><code>ip_intention_tost50_ctrl_spdg_t</code></td>
+                    <td class="metric-val"><code>5.633</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreader_vs_control_d 0.03684">
+                    <td><code>ip_intention_tost50_spreader_vs_control_d</code></td>
+                    <td class="metric-val"><code>0.03684</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreader_vs_control_df 762">
+                    <td><code>ip_intention_tost50_spreader_vs_control_df</code></td>
+                    <td class="metric-val"><code>762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreader_vs_control_diff 0.023">
+                    <td><code>ip_intention_tost50_spreader_vs_control_diff</code></td>
+                    <td class="metric-val"><code>0.023</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreader_vs_control_p 1.489e-10">
+                    <td><code>ip_intention_tost50_spreader_vs_control_p</code></td>
+                    <td class="metric-val"><code>1.489e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreader_vs_control_t 6.385">
+                    <td><code>ip_intention_tost50_spreader_vs_control_t</code></td>
+                    <td class="metric-val"><code>6.385</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_control_d 0.0866">
+                    <td><code>ip_intention_tost50_spreading_vs_control_d</code></td>
+                    <td class="metric-val"><code>0.0866</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_control_df 747">
+                    <td><code>ip_intention_tost50_spreading_vs_control_df</code></td>
+                    <td class="metric-val"><code>747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_control_diff 0.05345">
+                    <td><code>ip_intention_tost50_spreading_vs_control_diff</code></td>
+                    <td class="metric-val"><code>0.05345</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_control_p 1.2547e-08">
+                    <td><code>ip_intention_tost50_spreading_vs_control_p</code></td>
+                    <td class="metric-val"><code>1.2547e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_control_t 5.633">
+                    <td><code>ip_intention_tost50_spreading_vs_control_t</code></td>
+                    <td class="metric-val"><code>5.633</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_spreader_d 0.05344">
+                    <td><code>ip_intention_tost50_spreading_vs_spreader_d</code></td>
+                    <td class="metric-val"><code>0.05344</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_spreader_df 693">
+                    <td><code>ip_intention_tost50_spreading_vs_spreader_df</code></td>
+                    <td class="metric-val"><code>693</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_spreader_diff 0.03045">
+                    <td><code>ip_intention_tost50_spreading_vs_spreader_diff</code></td>
+                    <td class="metric-val"><code>0.03045</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_spreader_p 3.1014e-09">
+                    <td><code>ip_intention_tost50_spreading_vs_spreader_p</code></td>
+                    <td class="metric-val"><code>3.1014e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_spreading_vs_spreader_t 5.885">
+                    <td><code>ip_intention_tost50_spreading_vs_spreader_t</code></td>
+                    <td class="metric-val"><code>5.885</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_tost50_worst_p 1.2547e-08">
+                    <td><code>ip_intention_tost50_worst_p</code></td>
+                    <td class="metric-val"><code>1.2547e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ip_intention_w1_alpha 0.886">
+                    <td><code>ip_intention_w1_alpha</code></td>
+                    <td class="metric-val"><code>0.886</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_control 409">
+                    <td><code>n_control</code></td>
+                    <td class="metric-val"><code>409</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_ip 1104">
+                    <td><code>n_ip</code></td>
+                    <td class="metric-val"><code>1104</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pvd_after 1304">
+                    <td><code>n_pvd_after</code></td>
+                    <td class="metric-val"><code>1304</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pvd_before 1382">
+                    <td><code>n_pvd_before</code></td>
+                    <td class="metric-val"><code>1382</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_spreader 355">
+                    <td><code>n_spreader</code></td>
+                    <td class="metric-val"><code>355</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_spreading 340">
+                    <td><code>n_spreading</code></td>
+                    <td class="metric-val"><code>340</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_bug_alpha -0.0247">
+                    <td><code>pvd_ga_bug_alpha</code></td>
+                    <td class="metric-val"><code>-0.0247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_bug_d 0.0416">
+                    <td><code>pvd_ga_bug_d</code></td>
+                    <td class="metric-val"><code>0.0416</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_bug_m_after 4.3637">
+                    <td><code>pvd_ga_bug_m_after</code></td>
+                    <td class="metric-val"><code>4.3637</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_bug_mean_r 0.0011">
+                    <td><code>pvd_ga_bug_mean_r</code></td>
+                    <td class="metric-val"><code>0.0011</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_bug_p 0.2816">
+                    <td><code>pvd_ga_bug_p</code></td>
+                    <td class="metric-val"><code>0.2816</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_bug_t 1.077">
+                    <td><code>pvd_ga_bug_t</code></td>
+                    <td class="metric-val"><code>1.077</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_corr_alpha 0.7686">
+                    <td><code>pvd_ga_corr_alpha</code></td>
+                    <td class="metric-val"><code>0.7686</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_corr_d 0.7603">
+                    <td><code>pvd_ga_corr_d</code></td>
+                    <td class="metric-val"><code>0.7603</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_corr_m_after 5.103">
+                    <td><code>pvd_ga_corr_m_after</code></td>
+                    <td class="metric-val"><code>5.103</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_corr_mean_r 0.2944">
+                    <td><code>pvd_ga_corr_mean_r</code></td>
+                    <td class="metric-val"><code>0.2944</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_corr_p 9.4506e-81">
+                    <td><code>pvd_ga_corr_p</code></td>
+                    <td class="metric-val"><code>9.4506e-81</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_corr_t 19.6933">
+                    <td><code>pvd_ga_corr_t</code></td>
+                    <td class="metric-val"><code>19.6933</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_d_ratio 18.28">
+                    <td><code>pvd_ga_d_ratio</code></td>
+                    <td class="metric-val"><code>18.28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_female_d 0.5543">
+                    <td><code>pvd_ga_female_d</code></td>
+                    <td class="metric-val"><code>0.5543</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_female_p 2.5413e-26">
+                    <td><code>pvd_ga_female_p</code></td>
+                    <td class="metric-val"><code>2.5413e-26</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_ga_m_before 4.3298">
+                    <td><code>pvd_ga_m_before</code></td>
+                    <td class="metric-val"><code>4.3298</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_balanced_fr_d 0.2319">
+                    <td><code>pvd_pi_balanced_fr_d</code></td>
+                    <td class="metric-val"><code>0.2319</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_balanced_fr_p 2.1415e-09">
+                    <td><code>pvd_pi_balanced_fr_p</code></td>
+                    <td class="metric-val"><code>2.1415e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_bug_alpha -0.0982">
+                    <td><code>pvd_pi_bug_alpha</code></td>
+                    <td class="metric-val"><code>-0.0982</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_bug_d -0.2873">
+                    <td><code>pvd_pi_bug_d</code></td>
+                    <td class="metric-val"><code>-0.2873</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_bug_m_after 3.5673">
+                    <td><code>pvd_pi_bug_m_after</code></td>
+                    <td class="metric-val"><code>3.5673</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_bug_mean_r -0.0154">
+                    <td><code>pvd_pi_bug_mean_r</code></td>
+                    <td class="metric-val"><code>-0.0154</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_bug_p 1.33e-13">
+                    <td><code>pvd_pi_bug_p</code></td>
+                    <td class="metric-val"><code>1.33e-13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_bug_t -7.4418">
+                    <td><code>pvd_pi_bug_t</code></td>
+                    <td class="metric-val"><code>-7.4418</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_corr_alpha 0.8601">
+                    <td><code>pvd_pi_corr_alpha</code></td>
+                    <td class="metric-val"><code>0.8601</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_corr_d 0.2004">
+                    <td><code>pvd_pi_corr_d</code></td>
+                    <td class="metric-val"><code>0.2004</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_corr_m_after 4.0635">
+                    <td><code>pvd_pi_corr_m_after</code></td>
+                    <td class="metric-val"><code>4.0635</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_corr_mean_r 0.4769">
+                    <td><code>pvd_pi_corr_mean_r</code></td>
+                    <td class="metric-val"><code>0.4769</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_corr_p 2.2556e-07">
+                    <td><code>pvd_pi_corr_p</code></td>
+                    <td class="metric-val"><code>2.2556e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_corr_t 5.1904">
+                    <td><code>pvd_pi_corr_t</code></td>
+                    <td class="metric-val"><code>5.1904</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_d_shift 0.4877">
+                    <td><code>pvd_pi_d_shift</code></td>
+                    <td class="metric-val"><code>0.4877</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_female_p 0.0067054">
+                    <td><code>pvd_pi_female_p</code></td>
+                    <td class="metric-val"><code>0.0067054</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_fwd_diff 0.0123">
+                    <td><code>pvd_pi_fwd_diff</code></td>
+                    <td class="metric-val"><code>0.0123</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_fwd_p 0.8006">
+                    <td><code>pvd_pi_fwd_p</code></td>
+                    <td class="metric-val"><code>0.8006</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_m_before 3.8302">
+                    <td><code>pvd_pi_m_before</code></td>
+                    <td class="metric-val"><code>3.8302</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_rev_diff 0.5281">
+                    <td><code>pvd_pi_rev_diff</code></td>
+                    <td class="metric-val"><code>0.5281</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pvd_pi_rev_p 2.8711e-25">
+                    <td><code>pvd_pi_rev_p</code></td>
+                    <td class="metric-val"><code>2.8711e-25</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="w1_behaviour_balance_p 0.9346">
+                    <td><code>w1_behaviour_balance_p</code></td>
+                    <td class="metric-val"><code>0.9346</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="w1_intention_balance_p 0.6497">
+                    <td><code>w1_intention_balance_p</code></td>
+                    <td class="metric-val"><code>0.6497</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_15 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_15 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_15/README.md" target="_blank" rel="noopener"><code>case_15/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_15/reproduce_audit.py" target="_blank" rel="noopener"><code>case_15/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_15/make_figures.py" target="_blank" rel="noopener"><code>case_15/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_15/audit_metrics.json" target="_blank" rel="noopener"><code>case_15/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_15/explore.ipynb" target="_blank" rel="noopener"><code>case_15/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_15/case_15_audit_brief.pdf" target="_blank" rel="noopener"><code>case_15/case_15_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>osf_dc7rs/COVID19_analysis.zip</code></td>
+                      <td class="nowrap">326.1 KB</td>
+                      <td><code title="b9218153128c4fff17be9d1d9cd74b149b7aa2e2cc8f5b8f7b3039630a7692c4">b9218153128c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://osf.io/download/z3tjp/" target="_blank" rel="noopener">osf.io &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_14/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_14 &middot; Wolfe, Sirota, & Clarke, Royal Society Open Science (2021)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_16/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_16 &middot; Tabandeh, Veitch, & Spitschan, npj Biological Timing and Sleep (2026)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_15</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

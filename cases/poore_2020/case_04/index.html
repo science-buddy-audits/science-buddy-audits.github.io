@@ -1,0 +1,1936 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bard et al., Frontiers in Oncology (2022) (case_04) — Science Buddy Audits</title>
+  <meta name="description" content="The three bacteria highlighted across basal head-and-neck tumor subtypes correlate strongly in RNA counts (+0.51 to +0.57 raw; +0.56 to +0.65 Voom) but fail to reproduce in matched DNA from 157 paired tumors (157/157 same sample UUID, 0/157 same aliquot or center), while HPV repl">
+  <meta property="og:title" content="Bard et al., Frontiers in Oncology (2022) (case_04) — Science Buddy Audits">
+  <meta property="og:description" content="The three bacteria highlighted across basal head-and-neck tumor subtypes correlate strongly in RNA counts (+0.51 to +0.57 raw; +0.56 to +0.65 Voom) but fail to reproduce in matched DNA from 157 paired tumors (157/157 same sample UUID, 0/157 same aliquot or center), while HPV repl">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/poore_2020/case_04/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=poore_2020#registry">Poore et al. (2020)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_04</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-invalidated">Invalidated</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Multimodal Dimension Reduction and Subtype Classification of Head and Neck Squamous Cell Tumors</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Bard et al., Frontiers in Oncology (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.3389/fonc.2022.892207" target="_blank" rel="noopener">doi:10.3389/fonc.2022.892207 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9326399/" target="_blank" rel="noopener">PMC9326399 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/commit/85fd547986ecb57e625c625199f12da6bce6aa6f" target="_blank" rel="noopener" class="muted">commit <code>85fd547</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_04" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_04 Audit Dossier in Poore et al. (2020) (commit 85fd547). https://science-buddy-audits.github.io/cases/poore_2020/case_04/index.html. Auditing DOI: 10.3389/fonc.2022.892207.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/issues/new?title=%5Bcase_04%5D%20Feedback%20/%20Right%20of%20Reply%20%28Bard%20et%20al.%2C%20Frontiers%20in%20Oncology%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Strong positive RNA basal bacterial gradients fail to reproduce in matched tumor DNA, while HPV replicates in both.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Basal gradient in DNA</div>
+                <div class="kpi-value">0 of 3 reproduce</div>
+                
+                  <div class="kpi-sub">All three headline basal bacteria fail to reproduce their positive RNA gradients in matched DNA across 157 paired tumors (minimum p = 0.1159).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Positive control (HPV)</div>
+                <div class="kpi-value">Replicates in both</div>
+                
+                  <div class="kpi-sub">Known tumor virus HPV tracked the basal score consistently in both RNA and matched DNA across those 157 paired tumors.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Direct RNA vs. DNA</div>
+                <div class="kpi-value">Weak (−0.07 median)</div>
+                
+                  <div class="kpi-sub">Direct cross-assay concordance across the five highlighted bacteria is weak/negative (median −0.0709), vs. HPV (+0.51) and Fusobacterium (+0.82).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>This unretracted head-and-neck cancer study blends human genes, DNA switches, and bacterial counts from the retracted 2020 dataset into nine tumor subtypes. Across 157 paired tumors with both RNA and DNA sequencing (157/157 same tumor sample, 0/157 same aliquot or submitting center), the headline positive RNA bacterial gradients fail to reproduce in matched DNA and direct cross-assay concordance is weak, whereas known tumor virus HPV replicates in both assays. Established human-gene and methylation biology stands separately.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (135)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Head and neck cancers vary widely in how they behave. Researchers combined human gene activity, chemical switches on human DNA, and bacterial counts from the 2020 cancer-microbiome release to sort tumors into <strong>9 subtypes</strong>, highlighting bacterial gradients (<em>Lactobacillus</em>, <em>Wolbachia</em>, <em>Mannheimia</em>) across four &quot;basal&quot; subtypes.</p>
+<h4>What was measured and how</h4>
+<p>We tested the paper&#x27;s exact <strong>1,406-microbe table</strong> alongside human gene activity from the same public cancer database across <strong>157 paired head-and-neck tumor samples</strong> measured with both <strong>RNA sequencing</strong> (active genetic messages) and <strong>whole-DNA sequencing</strong> (full tumor DNA). All 157 pairs match the same tumor sample (157/157 matching sample IDs), though each pair used separate lab aliquots at different sequencing centers (0/157 matching aliquot IDs or submitting centers)—leaving assay and center differences unresolved by this check alone.</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Basal tumor score</strong></td>
+                          
+                            <td>A human-gene score measuring how strongly a tumor expresses basal skin-lining genes.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Positive control (HPV &amp; Fusobacterium)</strong></td>
+                          
+                            <td>Known tumor microbes. Detecting them in both RNA and DNA shows both assays can detect those taxa, without guaranteeing equal sensitivity for every bacterium.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cross-method (RNA vs. DNA) check</strong></td>
+                          
+                            <td>Testing whether RNA basal gradients reproduce in matched DNA and whether RNA and DNA counts agree directly across the 157 pairs; proving a specific cause (like mislabeled human reads) requires independent evidence.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Equal-weight data blending</strong></td>
+                          
+                            <td>Giving the bacterial table an equal one-third vote alongside human gene activity and DNA switches when grouping tumors.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Testing 157 paired tumor samples revealed weak cross-assay agreement and failure of the headline RNA gradients to reproduce in matched DNA:</p>
+<ol><li><strong>All three headline bacterial basal gradients failed to reproduce in matched tumor DNA.</strong> In RNA, <em>Lactobacillus</em>, <em>Wolbachia</em>, and <em>Mannheimia</em> tracked the basal score strongly (+0.51 to +0.57 raw; +0.56 to +0.65 adjusted, on a −1 to +1 scale). <strong>In matched DNA from the 157 paired tumors, none reproduced a positive gradient</strong> (raw DNA −0.13 to −0.09; adjusted DNA +0.02 to +0.12; none statistically significant). Known tumor virus <strong>HPV</strong> tracked the basal score consistently in <strong>both</strong> RNA (−0.43 / −0.40) and matched DNA (−0.35 / −0.35).</li><li><strong>Direct RNA-to-DNA concordance was weak or slightly negative across the five highlighted bacteria.</strong> Distinct from the basal-score check, direct same-tumor RNA-vs-DNA agreement was strong for positive controls <strong>HPV</strong> (+0.51) and oral <strong>Fusobacterium</strong> (+0.82), but weak/negative across the five highlighted bacteria (median <strong>−0.07</strong>, including <em>Wolbachia</em> at −0.16), despite 100% presence in four of five. Adjusting RNA counts for total microbial reads strengthened the RNA basal gradient; host-read misclassification (human basal transcripts mislabeled as bacteria, including insect symbiont <em>Wolbachia</em>) is a plausible hypothesis requiring independent read-level evidence.</li><li><strong>Data adjustment shifted bacterial groups.</strong> Across 519 tumors, switching raw counts to the 2020 adjusted matrix scrambled 9-group bacterial clustering (agreement 0.17 of 1.0), despite equal 1/3 weight in the authors&#x27; code.</li><li><strong>Minor public-file discrepancies.</strong> <em>TWIST1</em> (described as rising along the basal trajectory) was absent from the authors&#x27; significant-gene table, and their public Figure 7 retained <em>Lorem ipsum</em> placeholder text.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The study&#x27;s headline claim that specific tumor bacteria define biological gradients across basal head-and-neck cancer subtypes does not reproduce in matched DNA from 157 paired tumor samples, and direct RNA-vs-DNA concordance across the five highlighted bacteria is weak (median −0.07), while positive-control HPV replicates in both assays.</p>
+<p>Our verdict is <strong>Invalidated</strong> for the multimodal microbiome-gradient claim. Well-established human RNA and DNA-methylation subtypes in head-and-neck cancer are separate findings and are not refuted by this audit.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Bard et al.</em> (<em>Frontiers in Oncology</em>, 2022; PMC9326399; unretracted), which integrates TCGA head-and-neck squamous cell carcinoma (HNSC) RNA-Seq, DNA methylation, and Poore et al. (2020) All-Putative-Contaminants-Removed microbiome counts (1,406 genera) into 9 subtypes and highlights bacterial gradients (<em>Lactobacillus</em>, <em>Wolbachia</em>, <em>Mannheimia</em>, <em>Prosthecomicrobium</em>, <em>Microvirga</em>) across four basal clusters.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Highlighted Basal Gradients Do Not Reproduce in DNA</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Highlighted Basal Gradients Do Not Reproduce in DNA" data-zoom-caption="Across 157 paired head-and-neck tumor samples (157/157 same sample UUID; 0/157 same aliquot or center), positive-control HPV tracks the basal score in both assays (−0.40 RNA, −0.35 DNA), whereas Lactobacillus, Wolbachia, and Mannheimia do not reproduce their positive RNA gradients in paired DNA (+0.02 to +0.12, p ≥ 0.1253; raw DNA −0.13 to −0.09, minimum p = 0.1159)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Highlighted Basal Gradients Do Not Reproduce in DNA">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Highlighted Basal Gradients Do Not Reproduce in DNA" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Across 157 paired head-and-neck tumor samples (157/157 same sample UUID; 0/157 same aliquot or center), positive-control HPV tracks the basal score in both assays (−0.40 RNA, −0.35 DNA), whereas Lactobacillus, Wolbachia, and Mannheimia do not reproduce their positive RNA gradients in paired DNA (+0.02 to +0.12, p ≥ 0.1253; raw DNA −0.13 to −0.09, minimum p = 0.1159).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Do the highlighted bacterial genera (<em>Lactobacillus</em>, <em>Wolbachia</em>, <em>Mannheimia</em>) reproduce their strong positive RNA-Seq basal gradients in matched TCGA-HNSC WGS DNA, and how concordant are RNA-Seq and WGS microbial abundances within a three-way equal-weight multimodal integration?</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Positive controls replicate across assays:</strong> In 157 paired TCGA-HNSC primary tumors with both RNA-Seq and whole-genome DNA (WGS; 157/157 matching sample UUIDs, 0/157 matching aliquot UUIDs, 0/157 matching submitting centers), <em>Alphapapillomavirus</em> (HPV) correlates inversely with the Basal Composite Score in <strong>both</strong> RNA-Seq (raw ρ = −0.4314; Voom −0.4015) and matched WGS DNA (raw ρ = −0.3543; Voom −0.3479; see Figure 1), and direct RNA-vs-WGS concordance is strong for both HPV (ρ = +0.5052) and oral <em>Fusobacterium</em> (ρ = +0.8153). These controls confirm detectability for those taxa across assays and centers, though they cannot establish equal sensitivity across all bacteria.</li><li><strong>Established human RNA and methylation biology stands separately:</strong> Host basal gene expression (<em>KRT14</em> log2FC = +2.04) and established HPV+/NSD1/EMT+ axes are distinct human-biology conclusions not refuted by this audit.</li></ul>
+<h4>3. What invalidates the headline claim</h4>
+<ul><li><strong>All three headline basal bacterial gradients fail to reproduce in matched WGS DNA (n = 157):</strong> Reconstructing the paper&#x27;s Basal Composite Score from TCGA-HNSC HiSeqV2 RNA-Seq reproduces strong positive RNA-Seq correlations for <em>Lactobacillus</em> (+0.5051 raw / +0.5571 Voom), <em>Wolbachia</em> (+0.5346 / +0.5925), and <em>Mannheimia</em> (+0.5733 / +0.6546). In <strong>matched WGS DNA from the 157 paired tumors</strong>, none of the three reproduces the positive RNA gradient: raw WGS correlations are −0.1050 (p = 0.1908), −0.1260 (p = 0.1159), and −0.0935 (p = 0.2439); Voom WGS correlations are +0.1228 (p = 0.1253), +0.0191 (p = 0.8124), and +0.0850 (p = 0.2901) — <strong>minimum p = 0.1159</strong> across all six WGS tests (see Figure 1).</li><li><strong>Weak/negative direct RNA-vs-WGS concordance (distinct from basal-score gradients):</strong> Four of the five highlighted genera are detected in 100% of samples on both assays with median depths up to 3,160 reads, yet their direct cross-assay concordance has median ρ = <strong>−0.0709</strong> (<em>Lactobacillus</em> −0.0709, p = 0.3777; <em>Mannheimia</em> −0.0583, p = 0.4682; <em>Microvirga</em> +0.0308, p = 0.7018; <em>Wolbachia</em> −0.1583, nominal p = 0.04767; <em>Prosthecomicrobium</em> −0.1726, nominal p = 0.03063). Because paired samples share 0/157 aliquot UUIDs and 0/157 submitting centers, assay and center differences remain unresolved. Relative-abundance normalization strengthens the RNA-Seq basal gradient (+0.5437 to +0.6068), which is consistent with a host-read misclassification hypothesis (e.g., human basal/keratin transcripts misassigned by Kraken), though establishing that mechanism requires independent read-level evidence.</li><li><strong>Voom-SNM alters clustering under equal 1/3 fusion weight:</strong> On the exact 1,406 genera across 519 HNSC tumors, switching between raw counts and Voom-SNM substantially alters k = 9 KMeans assignments (ARI = <strong>0.1703</strong>), while the authors&#x27; Spectrum integration script assigns the microbiome matrix an equal 1/3 kernel weight alongside RNA and methylation.</li><li><strong>Minor repository discrepancies:</strong> <em>TWIST1</em> (cited in prose as rising along B1–B4) is absent from the authors&#x27; B1–B4 differential-expression spreadsheet at q ≤ 0.05, and the GitHub Figure 7 PDF retains leftover <em>Lorem ipsum</em> placeholder text.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians and oncology researchers, basal HNSC subtyping should rely on validated host transcriptomic/epigenetic markers and HPV status rather than Poore-derived bacterial abundances (<em>Lactobacillus</em>, <em>Wolbachia</em>, <em>Mannheimia</em>). For editors at <em>Frontiers in Oncology</em>, the failure of the headline bacterial basal gradients to reproduce in matched WGS DNA and the weak cross-assay concordance undermine the paper&#x27;s central microbiome-subtyping claim.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Demonstrating genuine bacterial gradients across basal HNSC subtypes would require re-aligning raw reads against updated human references (directly testing the host-transcript cross-mapping hypothesis), controlling for submitting-center and aliquot effects, and confirming concordant gradients in matched DNA or direct tissue assays.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>The paper&#x27;s central novel multimodal claim—that intratumoral bacterial gradients (<em>Lactobacillus</em>, <em>Wolbachia</em>, <em>Mannheimia</em>) define biological structure across basal HNSC subtypes—fails to reproduce in matched WGS DNA across 157 paired tumors (raw WGS ρ = −0.1260 to −0.0935, Voom WGS +0.0191 to +0.1228; minimum p = 0.1159), with weak/negative direct RNA-vs-WGS concordance (5-genus median −0.0709 vs. HPV +0.5052 and <em>Fusobacterium</em> +0.8153). Established human RNA and methylation findings remain separate.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All numbers below are computed directly on Poore&#x27;s exact 1,406-genus <code>All-Putative-Contaminants-Removed</code> Voom-SNM matrix, Poore Raw counts, and real TCGA-HNSC <code>HiSeqV2</code> RNA-Seq across n = 157 paired RNA-Seq + WGS tumors and n = 519 HNSC RNA-Seq tumors (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Genus / Check</th>
+                        
+                          <th scope="col">Evidence Type</th>
+                        
+                          <th scope="col">RNA-Seq vs. Basal (n = 157)</th>
+                        
+                          <th scope="col">Matched WGS vs. Basal (n = 157)</th>
+                        
+                          <th scope="col">RNA vs. WGS Raw ρ (n = 157)</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Alphapapillomavirus</strong> (HPV ctrl)</td>
+                          
+                            <td>Paired RNA+WGS + Basal</td>
+                          
+                            <td>Raw <strong>−0.431</strong> (p = 1.7×10⁻⁸); Voom <strong>−0.402</strong></td>
+                          
+                            <td>Raw <strong>−0.354</strong> (p = 5.3×10⁻⁶); Voom <strong>−0.348</strong></td>
+                          
+                            <td><strong>+0.5052</strong> (p = 1.5×10⁻¹¹)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Fusobacterium</strong> (oral ctrl)</td>
+                          
+                            <td>Paired RNA+WGS</td>
+                          
+                            <td>—</td>
+                          
+                            <td>—</td>
+                          
+                            <td><strong>+0.8153</strong> (p = 1.3×10⁻³⁸)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Lactobacillus</strong> <em>(headline)</em></td>
+                          
+                            <td>Paired RNA+WGS + Basal</td>
+                          
+                            <td>Raw <strong>+0.5051</strong> (p = 1.5×10⁻¹¹); Voom <strong>+0.5571</strong></td>
+                          
+                            <td>Raw <strong>−0.1050</strong> (p = 0.1908); Voom <strong>+0.1228</strong> (p = 0.1253)</td>
+                          
+                            <td><strong>−0.0709</strong> (p = 0.3777; 100%/100% prev.)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Wolbachia</strong> <em>(arthropod symbiont)</em></td>
+                          
+                            <td>Paired RNA+WGS + Basal</td>
+                          
+                            <td>Raw <strong>+0.5346</strong> (p = 5.5×10⁻¹³); Voom <strong>+0.5925</strong></td>
+                          
+                            <td>Raw <strong>−0.1260</strong> (p = 0.1159); Voom <strong>+0.0191</strong> (p = 0.8124)</td>
+                          
+                            <td><strong>−0.1583</strong> (nominal p = 0.04767; 100%/100%)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Mannheimia</strong> <em>(headline)</em></td>
+                          
+                            <td>Paired RNA+WGS + Basal</td>
+                          
+                            <td>Raw <strong>+0.5733</strong> (p = 4.3×10⁻¹⁵); Voom <strong>+0.6546</strong></td>
+                          
+                            <td>Raw <strong>−0.0935</strong> (p = 0.2439); Voom <strong>+0.0850</strong> (p = 0.2901)</td>
+                          
+                            <td><strong>−0.0583</strong> (p = 0.4682; 100%/100% prev.)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Prosthecomicrobium / Microvirga</strong></td>
+                          
+                            <td>Paired RNA+WGS</td>
+                          
+                            <td>—</td>
+                          
+                            <td>—</td>
+                          
+                            <td>−0.1726 (p = 0.03063; 27% WGS) / +0.0308 (100%)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Exact Raw vs. Voom-1406</strong></td>
+                          
+                            <td>Same-feature comparison</td>
+                          
+                            <td>HNSC PT RNA-Seq (n = 519): Mantel <strong>0.7660</strong></td>
+                          
+                            <td>k = 9 KMeans <strong>ARI = 0.1703</strong></td>
+                          
+                            <td>Equal 1/3 kernel weight (<code>integrate_and_reduce.R</code> L46)</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Paired RNA-vs-WGS Basal Gradients & Direct Taxon Concordance</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/figures/fig2_layer2_basal_and_concordance.png" data-zoom-title="Figure 2 · Paired RNA-vs-WGS Basal Gradients & Direct Taxon Concordance" data-zoom-caption="A: Voom-1406 Spearman ρ vs. Basal Composite Score across 157 paired tumors (157/157 same sample UUID; 0/157 same aliquot or submitting center); raw WGS correlations are −0.1260 to −0.0935 (minimum p = 0.1159). B: Direct RNA-vs-WGS log2-CPM concordance: positive controls Fusobacterium (+0.8153) and HPV (+0.5052) replicate strongly, whereas the 5 highlighted genera show weak/negative concordance (median ρ = −0.0709; Wolbachia −0.1583, nominal p = 0.04767)." aria-label="Enlarge figure: Figure 2 · Paired RNA-vs-WGS Basal Gradients & Direct Taxon Concordance">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/figures/fig2_layer2_basal_and_concordance.png" alt="Figure 2 · Paired RNA-vs-WGS Basal Gradients & Direct Taxon Concordance" loading="lazy">
+                    </button>
+                    
+                      <figcaption>A: Voom-1406 Spearman ρ vs. Basal Composite Score across 157 paired tumors (157/157 same sample UUID; 0/157 same aliquot or submitting center); raw WGS correlations are −0.1260 to −0.0935 (minimum p = 0.1159). B: Direct RNA-vs-WGS log2-CPM concordance: positive controls Fusobacterium (+0.8153) and HPV (+0.5052) replicate strongly, whereas the 5 highlighted genera show weak/negative concordance (median ρ = −0.0709; Wolbachia −0.1583, nominal p = 0.04767).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Reconstructing the Basal Composite Score &amp; Paired WGS Check</h4>
+<ul><li><strong>Question answered:</strong> Do the strong positive RNA-Seq bacterial gradients reported across basal HNSC clusters reproduce in matched WGS DNA from paired TCGA-HNSC primary tumors?</li><li><strong>Method &amp; pairing structure:</strong> Using UCSC Xena TCGA-HNSC <code>HiSeqV2</code> RNA-Seq matched to 157 paired RNA-Seq + WGS primary tumors (<strong>157/157</strong> matching sample UUIDs, <strong>0/157</strong> matching aliquot UUIDs, and <strong>0/157</strong> matching submitting centers), we computed the paper&#x27;s Basal Composite Score (Z-scored sum of 12 basal markers minus 6 mesenchymal and 5 epithelial markers) and correlated it against microbial abundances in Raw RNA-Seq, relative-abundance RNA-Seq, Voom-1406 RNA-Seq, Raw WGS DNA, and Voom-1406 WGS DNA.</li><li><strong>What happened:</strong> In RNA-Seq, <em>Lactobacillus</em>, <em>Wolbachia</em>, and <em>Mannheimia</em> correlate strongly with the Basal Score (+0.5051 to +0.5733 raw; +0.5571 to +0.6546 Voom), and normalizing by total RNA microbial reads strengthens the correlation (+0.5437 to +0.6068), arguing against simple sequencing-depth confounding. In matched WGS DNA across the 157 paired tumors, none of the three reproduces the strong positive RNA gradient: raw WGS correlations are −0.1050 (p = 0.1908), −0.1260 (p = 0.1159), and −0.0935 (p = 0.2439); Voom WGS correlations are +0.1228 (p = 0.1253), +0.0191 (p = 0.8124), and +0.0850 (p = 0.2901; minimum p = 0.1159). Positive-control <code>Alphapapillomavirus</code> (HPV) reproduces its inverse basal gradient in both RNA-Seq (−0.4314 raw / −0.4015 Voom) and WGS DNA (−0.3543 raw / −0.3479 Voom; see Figure 2). Because aliquot UUIDs and submitting centers never match across assays (0/157), assay and center differences remain unresolved; host-read misclassification is a plausible hypothesis requiring independent read-level evidence rather than a mechanism proven by paired concordance alone.</li></ul>
+<h4>2. Direct Cross-Assay Concordance, TSS Variance &amp; Voom-1406 Clustering Shift</h4>
+<ul><li><strong>Direct cross-assay concordance (distinct from basal-score gradients):</strong> Across 760 prevalent background taxa, median direct RNA-vs-WGS log2-CPM correlation is +0.0233; across the 5 highlighted genera it is <strong>−0.0709</strong>, despite 100% prevalence in both assays for <em>Lactobacillus</em> (−0.0709, p = 0.3777; median 1,186 RNA / 3,160 WGS reads), <em>Wolbachia</em> (−0.1583, nominal p = 0.04767; 211 / 105), <em>Mannheimia</em> (−0.0583, p = 0.4682; 96 / 69), and <em>Microvirga</em> (+0.0308, p = 0.7018; 49 / 36). By contrast, positive controls HPV (+0.5052) and <em>Fusobacterium</em> (+0.8153) show strong direct concordance, demonstrating detectability for those taxa across assays and centers without establishing equal sensitivity for all bacteria.</li><li><strong>TSS batch variance &amp; clustering shift:</strong> Across 519 HNSC RNA-Seq tumors (26 TSS levels), TSS explains substantial adjusted variance in <em>Lactobacillus</em> (adj R² 0.1344), <em>Mannheimia</em> (0.1341), and <em>Wolbachia</em> (0.1086). Comparing Raw vs. Voom-1406 on the exact 1,406 genera yields Euclidean Mantel ρ = <strong>0.7660</strong> and k = 9 KMeans ARI = <strong>0.1703</strong>, showing Voom-SNM materially alters cluster structure before equal-weight 1/3 fusion in <code>Spectrum::Spectrum</code> (<code>integrate_and_reduce.R</code> L46).</li><li><strong>Scope boundaries:</strong> We did not re-run the authors&#x27; R <code>Spectrum</code> multi-omics clustering end-to-end on raw methylation arrays, and established human RNA/methylation HNSC subtypes stand separately from the invalidated microbiome gradient claim.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All 135 computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_04/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using unmodified Poore matrices, UCSC Xena TCGA-HNSC <code>HiSeqV2</code>, GDC UUID mapping, and <code>jebard/multimodal-tcga-hnsc</code> in <code>data/case_04/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Subset / Artifact</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Metric Key(s)</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>TCGA-HNSC primary tumors</td>
+                            
+                              <td>691 aliquots (519 RNA-Seq, 172 WGS; 26 RNA TSS)</td>
+                            
+                              <td><code>n_hnsc_pt_total</code>, <code>n_hnsc_pt_rna</code>, <code>n_hnsc_pt_wgs</code></td>
+                            
+                              <td>TSS ANOVA &amp; Raw-vs-Voom-1406 clustering</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Matched primary-tumor RNA + WGS pairs</td>
+                            
+                              <td>157 pairs (157/157 sample UUIDs; 0/157 aliquot UUIDs; 0/157 centers)</td>
+                            
+                              <td><code>n_matched_rna_wgs_pairs</code>, <code>n_pairs_different_center</code></td>
+                            
+                              <td>Paired Basal gradient &amp; direct taxon concordance</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Exact Voom-1406 overlapping genera</td>
+                            
+                              <td>1,406 genera (760 prevalent background)</td>
+                            
+                              <td><code>voom1406_feature_count</code>, <code>background_prevalent_taxa_count</code></td>
+                            
+                              <td>Mantel ρ &amp; k = 9 KMeans ARI</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>jebard/multimodal-tcga-hnsc</code> checks</td>
+                            
+                              <td>7,387 DEGs; <code>TWIST1</code> absent; <code>figure7.pdf</code> Lorem ipsum</td>
+                            
+                              <td><code>b1_b4_deg_count</code>, <code>twist1_in_b1_b4_degs</code>, <code>fig7_has_lorem_placeholder</code></td>
+                            
+                              <td>Author repository audit</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification / Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>HPV vs. Basal (Raw RNA / Raw WGS / Voom WGS)</td>
+                            
+                              <td><code>alphapapillomavirus_raw_rna_vs_basal_rho</code> / <code>alphapapillomavirus_raw_wgs_vs_basal_rho</code> / <code>alphapapillomavirus_voom1406_wgs_vs_basal_rho</code></td>
+                            
+                              <td>−0.4314 / −0.3543 / −0.3479</td>
+                            
+                              <td>Positive control: all p ≤ 8.01 × 10⁻⁶ (n = 157)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Lactobacillus vs. Basal (Raw RNA / Voom RNA → Raw WGS / Voom WGS)</td>
+                            
+                              <td><code>lactobacillus_raw_rna_vs_basal_rho</code> / <code>lactobacillus_voom1406_rna_vs_basal_rho</code> → <code>lactobacillus_raw_wgs_vs_basal_rho</code> / <code>lactobacillus_voom1406_wgs_vs_basal_rho</code></td>
+                            
+                              <td>+0.5051 / +0.5571 → −0.1050 / +0.1228</td>
+                            
+                              <td>WGS raw p = 0.1908, Voom p = 0.1253 (NS)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Wolbachia vs. Basal (Raw RNA / Voom RNA → Raw WGS / Voom WGS)</td>
+                            
+                              <td><code>wolbachia_raw_rna_vs_basal_rho</code> / <code>wolbachia_voom1406_rna_vs_basal_rho</code> → <code>wolbachia_raw_wgs_vs_basal_rho</code> / <code>wolbachia_voom1406_wgs_vs_basal_rho</code></td>
+                            
+                              <td>+0.5346 / +0.5925 → −0.1260 / +0.0191</td>
+                            
+                              <td>WGS raw p = 0.1159, Voom p = 0.8124 (NS)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Mannheimia vs. Basal (Raw RNA / Voom RNA → Raw WGS / Voom WGS)</td>
+                            
+                              <td><code>mannheimia_raw_rna_vs_basal_rho</code> / <code>mannheimia_voom1406_rna_vs_basal_rho</code> → <code>mannheimia_raw_wgs_vs_basal_rho</code> / <code>mannheimia_voom1406_wgs_vs_basal_rho</code></td>
+                            
+                              <td>+0.5733 / +0.6546 → −0.0935 / +0.0850</td>
+                            
+                              <td>WGS raw p = 0.2439, Voom p = 0.2901 (NS)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Direct RNA-vs-WGS concordance (HPV / Fusobacterium vs. Highlighted 5)</td>
+                            
+                              <td><code>alphapapillomavirus_rna_wgs_rho</code> / <code>fusobacterium_rna_wgs_rho</code> / <code>highlighted5_median_rho</code></td>
+                            
+                              <td>+0.5052 / +0.8153 / −0.0709</td>
+                            
+                              <td>Wolbachia −0.1583 (p = 0.04767); 760 background median +0.0233</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Raw vs. Voom-1406 clustering &amp; distance shift</td>
+                            
+                              <td><code>raw_vs_voom1406_kmeans9_ari</code> / <code>raw_vs_voom1406_mantel_rho</code></td>
+                            
+                              <td>0.1703 / 0.7660</td>
+                            
+                              <td>n = 519 HNSC RNA-Seq tumors across 1,406 genera</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Author Repository Verification</h4>
+<ul><li><strong>Manuscript:</strong> Bard et al., <em>Frontiers in Oncology</em> 12:892207 (2022), DOI <code>10.3389/fonc.2022.892207</code>, PMCID <code>PMC9326399</code> (unretracted).</li><li><strong>Cohort:</strong> N = 691 TCGA-HNSC primary tumor aliquots (519 RNA-Seq across 26 TSS levels; 172 WGS); n = 157 unique paired primary-tumor RNA-Seq/WGS pairs (<strong>157/157</strong> matching sample UUIDs, <strong>0/157</strong> matching aliquot UUIDs, <strong>0/157</strong> matching submitting centers, leaving assay and center differences unresolved), all 157 matched to UCSC Xena <code>HNSC_HiSeqV2.gz</code>.</li><li><strong>Author repo (<code>jebard/multimodal-tcga-hnsc</code>):</strong> <code>scripts/integrate_and_reduce.R</code> L46 passes equal 1/3 kernel weight via <code>Spectrum::Spectrum(list(hnsc_rna,hnsc_meth,hnsc_micro),method = 2,tunekernel = T)</code>; <code>output/B1_B4_DEGS.xlsx</code> has 7,387 rows (<code>KRT14</code> log2FC = +2.04, q = 1.72×10⁻³³; <code>VIM</code> and <code>SNAI2</code> present; <code>TWIST1</code> absent); <code>figs/figure7.pdf</code> retains leftover <em>Lorem ipsum</em> placeholder text alongside log-rank p = 0.038.</li></ul>
+<h4>2. Model Specifications</h4>
+<ul><li><strong>Cross-assay &amp; Basal correlations:</strong> Spearman rank correlation on log2-CPM counts, relative abundances, and exact 1,406-genus <code>Voom-SNM-All-Putative</code> values across n = 157 paired tumors.</li><li><strong>Clustering shift:</strong> <code>StandardScaler</code> + <code>KMeans(n_clusters=9, random_state=42, n_init=10)</code> ARI and pairwise Euclidean Mantel ρ on the exact 1,406 overlapping genera (n = 519 RNA-Seq tumors).</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_04
+uv run --frozen python case_04/reproduce_audit.py
+uv run --frozen python case_04/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Bard et al., Frontiers in Oncology (2022)"
+              data-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_04/case_04_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">135 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "alphapapillomavirus_raw_rna_vs_basal_p": 1.697e-08,
+  "alphapapillomavirus_raw_rna_vs_basal_rho": -0.4314,
+  "alphapapillomavirus_raw_wgs_vs_basal_p": 5.31e-06,
+  "alphapapillomavirus_raw_wgs_vs_basal_rho": -0.3543,
+  "alphapapillomavirus_rel_rna_vs_basal_p": 2.83e-08,
+  "alphapapillomavirus_rel_rna_vs_basal_rho": -0.4253,
+  "alphapapillomavirus_rna_median_reads": 14.0,
+  "alphapapillomavirus_rna_pct_nonzero": 88.5,
+  "alphapapillomavirus_rna_wgs_p": 1.495e-11,
+  "alphapapillomavirus_rna_wgs_rho": 0.5052,
+  "alphapapillomavirus_tss_adj_r2": 0.0932,
+  "alphapapillomavirus_tss_f_stat": 3.13,
+  "alphapapillomavirus_tss_p": 8.804e-07,
+  "alphapapillomavirus_tss_r2": 0.1369,
+  "alphapapillomavirus_voom1406_rna_vs_basal_p": 1.874e-07,
+  "alphapapillomavirus_voom1406_rna_vs_basal_rho": -0.4015,
+  "alphapapillomavirus_voom1406_wgs_vs_basal_p": 8.014e-06,
+  "alphapapillomavirus_voom1406_wgs_vs_basal_rho": -0.3479,
+  "alphapapillomavirus_wgs_median_reads": 2.0,
+  "alphapapillomavirus_wgs_pct_nonzero": 64.3,
+  "b1_b4_deg_count": 7387,
+  "background_median_rho": 0.0233,
+  "background_prevalent_taxa_count": 760,
+  "fig7_has_lorem_placeholder": true,
+  "fig7_has_p038": true,
+  "fusobacterium_rna_median_reads": 33.0,
+  "fusobacterium_rna_pct_nonzero": 100.0,
+  "fusobacterium_rna_wgs_p": 1.299e-38,
+  "fusobacterium_rna_wgs_rho": 0.8153,
+  "fusobacterium_tss_adj_r2": 0.0588,
+  "fusobacterium_tss_f_stat": 2.29,
+  "fusobacterium_tss_p": 0.000422,
+  "fusobacterium_tss_r2": 0.1042,
+  "fusobacterium_wgs_median_reads": 1800.0,
+  "fusobacterium_wgs_pct_nonzero": 100.0,
+  "highlighted5_median_rho": -0.0709,
+  "krt14_log2fc": 2.04,
+  "krt14_p_value": 3.47e-37,
+  "krt14_q_value": 1.72e-33,
+  "lactobacillus_raw_rna_vs_basal_p": 1.522e-11,
+  "lactobacillus_raw_rna_vs_basal_rho": 0.5051,
+  "lactobacillus_raw_wgs_vs_basal_p": 0.1908,
+  "lactobacillus_raw_wgs_vs_basal_rho": -0.105,
+  "lactobacillus_rel_rna_vs_basal_p": 1.856e-13,
+  "lactobacillus_rel_rna_vs_basal_rho": 0.5437,
+  "lactobacillus_rna_median_reads": 1186.0,
+  "lactobacillus_rna_pct_nonzero": 100.0,
+  "lactobacillus_rna_wgs_p": 0.3777,
+  "lactobacillus_rna_wgs_rho": -0.0709,
+  "lactobacillus_tss_adj_r2": 0.1344,
+  "lactobacillus_tss_f_stat": 4.22,
+  "lactobacillus_tss_p": 1.506e-10,
+  "lactobacillus_tss_r2": 0.1762,
+  "lactobacillus_voom1406_rna_vs_basal_p": 3.524e-14,
+  "lactobacillus_voom1406_rna_vs_basal_rho": 0.5571,
+  "lactobacillus_voom1406_wgs_vs_basal_p": 0.1253,
+  "lactobacillus_voom1406_wgs_vs_basal_rho": 0.1228,
+  "lactobacillus_wgs_median_reads": 3160.0,
+  "lactobacillus_wgs_pct_nonzero": 100.0,
+  "mannheimia_raw_rna_vs_basal_p": 4.285e-15,
+  "mannheimia_raw_rna_vs_basal_rho": 0.5733,
+  "mannheimia_raw_wgs_vs_basal_p": 0.2439,
+  "mannheimia_raw_wgs_vs_basal_rho": -0.0935,
+  "mannheimia_rel_rna_vs_basal_p": 3.683e-17,
+  "mannheimia_rel_rna_vs_basal_rho": 0.6068,
+  "mannheimia_rna_median_reads": 96.0,
+  "mannheimia_rna_pct_nonzero": 100.0,
+  "mannheimia_rna_wgs_p": 0.4682,
+  "mannheimia_rna_wgs_rho": -0.0583,
+  "mannheimia_tss_adj_r2": 0.1341,
+  "mannheimia_tss_f_stat": 4.21,
+  "mannheimia_tss_p": 1.612e-10,
+  "mannheimia_tss_r2": 0.1759,
+  "mannheimia_voom1406_rna_vs_basal_p": 1.428e-20,
+  "mannheimia_voom1406_rna_vs_basal_rho": 0.6546,
+  "mannheimia_voom1406_wgs_vs_basal_p": 0.2901,
+  "mannheimia_voom1406_wgs_vs_basal_rho": 0.085,
+  "mannheimia_wgs_median_reads": 69.0,
+  "mannheimia_wgs_pct_nonzero": 100.0,
+  "microvirga_rna_median_reads": 49.0,
+  "microvirga_rna_pct_nonzero": 100.0,
+  "microvirga_rna_wgs_p": 0.7018,
+  "microvirga_rna_wgs_rho": 0.0308,
+  "microvirga_tss_adj_r2": 0.0462,
+  "microvirga_tss_f_stat": 2.0,
+  "microvirga_tss_p": 0.002995,
+  "microvirga_tss_r2": 0.0922,
+  "microvirga_wgs_median_reads": 36.0,
+  "microvirga_wgs_pct_nonzero": 100.0,
+  "n_hnsc_pt_rna": 519,
+  "n_hnsc_pt_total": 691,
+  "n_hnsc_pt_wgs": 172,
+  "n_matched_rna_wgs_pairs": 157,
+  "n_pairs_different_center": 157,
+  "n_tss_levels_rna": 26,
+  "paired_basal_gradient_n": 157,
+  "prosthecomicrobium_rna_median_reads": 3.0,
+  "prosthecomicrobium_rna_pct_nonzero": 82.8,
+  "prosthecomicrobium_rna_wgs_p": 0.03063,
+  "prosthecomicrobium_rna_wgs_rho": -0.1726,
+  "prosthecomicrobium_tss_adj_r2": 0.0147,
+  "prosthecomicrobium_tss_f_stat": 1.31,
+  "prosthecomicrobium_tss_p": 0.1465,
+  "prosthecomicrobium_tss_r2": 0.0622,
+  "prosthecomicrobium_wgs_median_reads": 0.0,
+  "prosthecomicrobium_wgs_pct_nonzero": 27.4,
+  "raw_vs_voom1406_kmeans9_ari": 0.1703,
+  "raw_vs_voom1406_mantel_rho": 0.766,
+  "snai2_in_b1_b4_degs": true,
+  "spectrum_equal_weight_call_found": true,
+  "tot_rna_vs_basal_p": 0.2847,
+  "tot_rna_vs_basal_rho": -0.0859,
+  "twist1_in_b1_b4_degs": false,
+  "vim_in_b1_b4_degs": true,
+  "voom1406_feature_count": 1406,
+  "wolbachia_raw_rna_vs_basal_p": 5.507e-13,
+  "wolbachia_raw_rna_vs_basal_rho": 0.5346,
+  "wolbachia_raw_wgs_vs_basal_p": 0.1159,
+  "wolbachia_raw_wgs_vs_basal_rho": -0.126,
+  "wolbachia_rel_rna_vs_basal_p": 9.254e-15,
+  "wolbachia_rel_rna_vs_basal_rho": 0.5675,
+  "wolbachia_rna_median_reads": 211.0,
+  "wolbachia_rna_pct_nonzero": 100.0,
+  "wolbachia_rna_wgs_p": 0.04767,
+  "wolbachia_rna_wgs_rho": -0.1583,
+  "wolbachia_tss_adj_r2": 0.1086,
+  "wolbachia_tss_f_stat": 3.52,
+  "wolbachia_tss_p": 3.943e-08,
+  "wolbachia_tss_r2": 0.1516,
+  "wolbachia_voom1406_rna_vs_basal_p": 2.966e-16,
+  "wolbachia_voom1406_rna_vs_basal_rho": 0.5925,
+  "wolbachia_voom1406_wgs_vs_basal_p": 0.8124,
+  "wolbachia_voom1406_wgs_vs_basal_rho": 0.0191,
+  "wolbachia_wgs_median_reads": 105.0,
+  "wolbachia_wgs_pct_nonzero": 100.0
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_raw_rna_vs_basal_p 1.697e-08">
+                    <td><code>alphapapillomavirus_raw_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>1.697e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_raw_rna_vs_basal_rho -0.4314">
+                    <td><code>alphapapillomavirus_raw_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>-0.4314</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_raw_wgs_vs_basal_p 5.31e-06">
+                    <td><code>alphapapillomavirus_raw_wgs_vs_basal_p</code></td>
+                    <td class="metric-val"><code>5.31e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_raw_wgs_vs_basal_rho -0.3543">
+                    <td><code>alphapapillomavirus_raw_wgs_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>-0.3543</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_rel_rna_vs_basal_p 2.83e-08">
+                    <td><code>alphapapillomavirus_rel_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>2.83e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_rel_rna_vs_basal_rho -0.4253">
+                    <td><code>alphapapillomavirus_rel_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>-0.4253</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_rna_median_reads 14">
+                    <td><code>alphapapillomavirus_rna_median_reads</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_rna_pct_nonzero 88.5">
+                    <td><code>alphapapillomavirus_rna_pct_nonzero</code></td>
+                    <td class="metric-val"><code>88.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_rna_wgs_p 1.495e-11">
+                    <td><code>alphapapillomavirus_rna_wgs_p</code></td>
+                    <td class="metric-val"><code>1.495e-11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_rna_wgs_rho 0.5052">
+                    <td><code>alphapapillomavirus_rna_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.5052</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_tss_adj_r2 0.0932">
+                    <td><code>alphapapillomavirus_tss_adj_r2</code></td>
+                    <td class="metric-val"><code>0.0932</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_tss_f_stat 3.13">
+                    <td><code>alphapapillomavirus_tss_f_stat</code></td>
+                    <td class="metric-val"><code>3.13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_tss_p 8.804e-07">
+                    <td><code>alphapapillomavirus_tss_p</code></td>
+                    <td class="metric-val"><code>8.804e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_tss_r2 0.1369">
+                    <td><code>alphapapillomavirus_tss_r2</code></td>
+                    <td class="metric-val"><code>0.1369</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_voom1406_rna_vs_basal_p 1.874e-07">
+                    <td><code>alphapapillomavirus_voom1406_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>1.874e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_voom1406_rna_vs_basal_rho -0.4015">
+                    <td><code>alphapapillomavirus_voom1406_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>-0.4015</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_voom1406_wgs_vs_basal_p 8.014e-06">
+                    <td><code>alphapapillomavirus_voom1406_wgs_vs_basal_p</code></td>
+                    <td class="metric-val"><code>8.014e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_voom1406_wgs_vs_basal_rho -0.3479">
+                    <td><code>alphapapillomavirus_voom1406_wgs_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>-0.3479</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_wgs_median_reads 2">
+                    <td><code>alphapapillomavirus_wgs_median_reads</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="alphapapillomavirus_wgs_pct_nonzero 64.3">
+                    <td><code>alphapapillomavirus_wgs_pct_nonzero</code></td>
+                    <td class="metric-val"><code>64.3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="b1_b4_deg_count 7387">
+                    <td><code>b1_b4_deg_count</code></td>
+                    <td class="metric-val"><code>7387</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="background_median_rho 0.0233">
+                    <td><code>background_median_rho</code></td>
+                    <td class="metric-val"><code>0.0233</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="background_prevalent_taxa_count 760">
+                    <td><code>background_prevalent_taxa_count</code></td>
+                    <td class="metric-val"><code>760</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig7_has_lorem_placeholder true">
+                    <td><code>fig7_has_lorem_placeholder</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig7_has_p038 true">
+                    <td><code>fig7_has_p038</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_rna_median_reads 33">
+                    <td><code>fusobacterium_rna_median_reads</code></td>
+                    <td class="metric-val"><code>33</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_rna_pct_nonzero 100">
+                    <td><code>fusobacterium_rna_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_rna_wgs_p 1.299e-38">
+                    <td><code>fusobacterium_rna_wgs_p</code></td>
+                    <td class="metric-val"><code>1.299e-38</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_rna_wgs_rho 0.8153">
+                    <td><code>fusobacterium_rna_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.8153</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_tss_adj_r2 0.0588">
+                    <td><code>fusobacterium_tss_adj_r2</code></td>
+                    <td class="metric-val"><code>0.0588</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_tss_f_stat 2.29">
+                    <td><code>fusobacterium_tss_f_stat</code></td>
+                    <td class="metric-val"><code>2.29</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_tss_p 0.000422">
+                    <td><code>fusobacterium_tss_p</code></td>
+                    <td class="metric-val"><code>0.000422</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_tss_r2 0.1042">
+                    <td><code>fusobacterium_tss_r2</code></td>
+                    <td class="metric-val"><code>0.1042</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_wgs_median_reads 1800">
+                    <td><code>fusobacterium_wgs_median_reads</code></td>
+                    <td class="metric-val"><code>1800</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fusobacterium_wgs_pct_nonzero 100">
+                    <td><code>fusobacterium_wgs_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="highlighted5_median_rho -0.0709">
+                    <td><code>highlighted5_median_rho</code></td>
+                    <td class="metric-val"><code>-0.0709</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="krt14_log2fc 2.04">
+                    <td><code>krt14_log2fc</code></td>
+                    <td class="metric-val"><code>2.04</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="krt14_p_value 3.47e-37">
+                    <td><code>krt14_p_value</code></td>
+                    <td class="metric-val"><code>3.47e-37</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="krt14_q_value 1.72e-33">
+                    <td><code>krt14_q_value</code></td>
+                    <td class="metric-val"><code>1.72e-33</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_raw_rna_vs_basal_p 1.522e-11">
+                    <td><code>lactobacillus_raw_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>1.522e-11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_raw_rna_vs_basal_rho 0.5051">
+                    <td><code>lactobacillus_raw_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.5051</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_raw_wgs_vs_basal_p 0.1908">
+                    <td><code>lactobacillus_raw_wgs_vs_basal_p</code></td>
+                    <td class="metric-val"><code>0.1908</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_raw_wgs_vs_basal_rho -0.105">
+                    <td><code>lactobacillus_raw_wgs_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>-0.105</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_rel_rna_vs_basal_p 1.856e-13">
+                    <td><code>lactobacillus_rel_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>1.856e-13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_rel_rna_vs_basal_rho 0.5437">
+                    <td><code>lactobacillus_rel_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.5437</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_rna_median_reads 1186">
+                    <td><code>lactobacillus_rna_median_reads</code></td>
+                    <td class="metric-val"><code>1186</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_rna_pct_nonzero 100">
+                    <td><code>lactobacillus_rna_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_rna_wgs_p 0.3777">
+                    <td><code>lactobacillus_rna_wgs_p</code></td>
+                    <td class="metric-val"><code>0.3777</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_rna_wgs_rho -0.0709">
+                    <td><code>lactobacillus_rna_wgs_rho</code></td>
+                    <td class="metric-val"><code>-0.0709</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_tss_adj_r2 0.1344">
+                    <td><code>lactobacillus_tss_adj_r2</code></td>
+                    <td class="metric-val"><code>0.1344</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_tss_f_stat 4.22">
+                    <td><code>lactobacillus_tss_f_stat</code></td>
+                    <td class="metric-val"><code>4.22</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_tss_p 1.506e-10">
+                    <td><code>lactobacillus_tss_p</code></td>
+                    <td class="metric-val"><code>1.506e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_tss_r2 0.1762">
+                    <td><code>lactobacillus_tss_r2</code></td>
+                    <td class="metric-val"><code>0.1762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_voom1406_rna_vs_basal_p 3.524e-14">
+                    <td><code>lactobacillus_voom1406_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>3.524e-14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_voom1406_rna_vs_basal_rho 0.5571">
+                    <td><code>lactobacillus_voom1406_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.5571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_voom1406_wgs_vs_basal_p 0.1253">
+                    <td><code>lactobacillus_voom1406_wgs_vs_basal_p</code></td>
+                    <td class="metric-val"><code>0.1253</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_voom1406_wgs_vs_basal_rho 0.1228">
+                    <td><code>lactobacillus_voom1406_wgs_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.1228</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_wgs_median_reads 3160">
+                    <td><code>lactobacillus_wgs_median_reads</code></td>
+                    <td class="metric-val"><code>3160</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lactobacillus_wgs_pct_nonzero 100">
+                    <td><code>lactobacillus_wgs_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_raw_rna_vs_basal_p 4.285e-15">
+                    <td><code>mannheimia_raw_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>4.285e-15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_raw_rna_vs_basal_rho 0.5733">
+                    <td><code>mannheimia_raw_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.5733</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_raw_wgs_vs_basal_p 0.2439">
+                    <td><code>mannheimia_raw_wgs_vs_basal_p</code></td>
+                    <td class="metric-val"><code>0.2439</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_raw_wgs_vs_basal_rho -0.0935">
+                    <td><code>mannheimia_raw_wgs_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>-0.0935</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_rel_rna_vs_basal_p 3.683e-17">
+                    <td><code>mannheimia_rel_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>3.683e-17</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_rel_rna_vs_basal_rho 0.6068">
+                    <td><code>mannheimia_rel_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.6068</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_rna_median_reads 96">
+                    <td><code>mannheimia_rna_median_reads</code></td>
+                    <td class="metric-val"><code>96</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_rna_pct_nonzero 100">
+                    <td><code>mannheimia_rna_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_rna_wgs_p 0.4682">
+                    <td><code>mannheimia_rna_wgs_p</code></td>
+                    <td class="metric-val"><code>0.4682</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_rna_wgs_rho -0.0583">
+                    <td><code>mannheimia_rna_wgs_rho</code></td>
+                    <td class="metric-val"><code>-0.0583</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_tss_adj_r2 0.1341">
+                    <td><code>mannheimia_tss_adj_r2</code></td>
+                    <td class="metric-val"><code>0.1341</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_tss_f_stat 4.21">
+                    <td><code>mannheimia_tss_f_stat</code></td>
+                    <td class="metric-val"><code>4.21</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_tss_p 1.612e-10">
+                    <td><code>mannheimia_tss_p</code></td>
+                    <td class="metric-val"><code>1.612e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_tss_r2 0.1759">
+                    <td><code>mannheimia_tss_r2</code></td>
+                    <td class="metric-val"><code>0.1759</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_voom1406_rna_vs_basal_p 1.428e-20">
+                    <td><code>mannheimia_voom1406_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>1.428e-20</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_voom1406_rna_vs_basal_rho 0.6546">
+                    <td><code>mannheimia_voom1406_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.6546</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_voom1406_wgs_vs_basal_p 0.2901">
+                    <td><code>mannheimia_voom1406_wgs_vs_basal_p</code></td>
+                    <td class="metric-val"><code>0.2901</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_voom1406_wgs_vs_basal_rho 0.085">
+                    <td><code>mannheimia_voom1406_wgs_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.085</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_wgs_median_reads 69">
+                    <td><code>mannheimia_wgs_median_reads</code></td>
+                    <td class="metric-val"><code>69</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mannheimia_wgs_pct_nonzero 100">
+                    <td><code>mannheimia_wgs_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_rna_median_reads 49">
+                    <td><code>microvirga_rna_median_reads</code></td>
+                    <td class="metric-val"><code>49</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_rna_pct_nonzero 100">
+                    <td><code>microvirga_rna_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_rna_wgs_p 0.7018">
+                    <td><code>microvirga_rna_wgs_p</code></td>
+                    <td class="metric-val"><code>0.7018</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_rna_wgs_rho 0.0308">
+                    <td><code>microvirga_rna_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.0308</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_tss_adj_r2 0.0462">
+                    <td><code>microvirga_tss_adj_r2</code></td>
+                    <td class="metric-val"><code>0.0462</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_tss_f_stat 2">
+                    <td><code>microvirga_tss_f_stat</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_tss_p 0.002995">
+                    <td><code>microvirga_tss_p</code></td>
+                    <td class="metric-val"><code>0.002995</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_tss_r2 0.0922">
+                    <td><code>microvirga_tss_r2</code></td>
+                    <td class="metric-val"><code>0.0922</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_wgs_median_reads 36">
+                    <td><code>microvirga_wgs_median_reads</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="microvirga_wgs_pct_nonzero 100">
+                    <td><code>microvirga_wgs_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_hnsc_pt_rna 519">
+                    <td><code>n_hnsc_pt_rna</code></td>
+                    <td class="metric-val"><code>519</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_hnsc_pt_total 691">
+                    <td><code>n_hnsc_pt_total</code></td>
+                    <td class="metric-val"><code>691</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_hnsc_pt_wgs 172">
+                    <td><code>n_hnsc_pt_wgs</code></td>
+                    <td class="metric-val"><code>172</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_matched_rna_wgs_pairs 157">
+                    <td><code>n_matched_rna_wgs_pairs</code></td>
+                    <td class="metric-val"><code>157</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pairs_different_center 157">
+                    <td><code>n_pairs_different_center</code></td>
+                    <td class="metric-val"><code>157</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_tss_levels_rna 26">
+                    <td><code>n_tss_levels_rna</code></td>
+                    <td class="metric-val"><code>26</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_basal_gradient_n 157">
+                    <td><code>paired_basal_gradient_n</code></td>
+                    <td class="metric-val"><code>157</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_rna_median_reads 3">
+                    <td><code>prosthecomicrobium_rna_median_reads</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_rna_pct_nonzero 82.8">
+                    <td><code>prosthecomicrobium_rna_pct_nonzero</code></td>
+                    <td class="metric-val"><code>82.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_rna_wgs_p 0.03063">
+                    <td><code>prosthecomicrobium_rna_wgs_p</code></td>
+                    <td class="metric-val"><code>0.03063</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_rna_wgs_rho -0.1726">
+                    <td><code>prosthecomicrobium_rna_wgs_rho</code></td>
+                    <td class="metric-val"><code>-0.1726</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_tss_adj_r2 0.0147">
+                    <td><code>prosthecomicrobium_tss_adj_r2</code></td>
+                    <td class="metric-val"><code>0.0147</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_tss_f_stat 1.31">
+                    <td><code>prosthecomicrobium_tss_f_stat</code></td>
+                    <td class="metric-val"><code>1.31</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_tss_p 0.1465">
+                    <td><code>prosthecomicrobium_tss_p</code></td>
+                    <td class="metric-val"><code>0.1465</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_tss_r2 0.0622">
+                    <td><code>prosthecomicrobium_tss_r2</code></td>
+                    <td class="metric-val"><code>0.0622</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_wgs_median_reads 0">
+                    <td><code>prosthecomicrobium_wgs_median_reads</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prosthecomicrobium_wgs_pct_nonzero 27.4">
+                    <td><code>prosthecomicrobium_wgs_pct_nonzero</code></td>
+                    <td class="metric-val"><code>27.4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_vs_voom1406_kmeans9_ari 0.1703">
+                    <td><code>raw_vs_voom1406_kmeans9_ari</code></td>
+                    <td class="metric-val"><code>0.1703</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_vs_voom1406_mantel_rho 0.766">
+                    <td><code>raw_vs_voom1406_mantel_rho</code></td>
+                    <td class="metric-val"><code>0.766</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="snai2_in_b1_b4_degs true">
+                    <td><code>snai2_in_b1_b4_degs</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="spectrum_equal_weight_call_found true">
+                    <td><code>spectrum_equal_weight_call_found</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tot_rna_vs_basal_p 0.2847">
+                    <td><code>tot_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>0.2847</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tot_rna_vs_basal_rho -0.0859">
+                    <td><code>tot_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>-0.0859</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="twist1_in_b1_b4_degs false">
+                    <td><code>twist1_in_b1_b4_degs</code></td>
+                    <td class="metric-val"><code>False</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vim_in_b1_b4_degs true">
+                    <td><code>vim_in_b1_b4_degs</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom1406_feature_count 1406">
+                    <td><code>voom1406_feature_count</code></td>
+                    <td class="metric-val"><code>1406</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_raw_rna_vs_basal_p 5.507e-13">
+                    <td><code>wolbachia_raw_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>5.507e-13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_raw_rna_vs_basal_rho 0.5346">
+                    <td><code>wolbachia_raw_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.5346</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_raw_wgs_vs_basal_p 0.1159">
+                    <td><code>wolbachia_raw_wgs_vs_basal_p</code></td>
+                    <td class="metric-val"><code>0.1159</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_raw_wgs_vs_basal_rho -0.126">
+                    <td><code>wolbachia_raw_wgs_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>-0.126</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_rel_rna_vs_basal_p 9.254e-15">
+                    <td><code>wolbachia_rel_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>9.254e-15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_rel_rna_vs_basal_rho 0.5675">
+                    <td><code>wolbachia_rel_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.5675</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_rna_median_reads 211">
+                    <td><code>wolbachia_rna_median_reads</code></td>
+                    <td class="metric-val"><code>211</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_rna_pct_nonzero 100">
+                    <td><code>wolbachia_rna_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_rna_wgs_p 0.04767">
+                    <td><code>wolbachia_rna_wgs_p</code></td>
+                    <td class="metric-val"><code>0.04767</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_rna_wgs_rho -0.1583">
+                    <td><code>wolbachia_rna_wgs_rho</code></td>
+                    <td class="metric-val"><code>-0.1583</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_tss_adj_r2 0.1086">
+                    <td><code>wolbachia_tss_adj_r2</code></td>
+                    <td class="metric-val"><code>0.1086</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_tss_f_stat 3.52">
+                    <td><code>wolbachia_tss_f_stat</code></td>
+                    <td class="metric-val"><code>3.52</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_tss_p 3.943e-08">
+                    <td><code>wolbachia_tss_p</code></td>
+                    <td class="metric-val"><code>3.943e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_tss_r2 0.1516">
+                    <td><code>wolbachia_tss_r2</code></td>
+                    <td class="metric-val"><code>0.1516</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_voom1406_rna_vs_basal_p 2.966e-16">
+                    <td><code>wolbachia_voom1406_rna_vs_basal_p</code></td>
+                    <td class="metric-val"><code>2.966e-16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_voom1406_rna_vs_basal_rho 0.5925">
+                    <td><code>wolbachia_voom1406_rna_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.5925</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_voom1406_wgs_vs_basal_p 0.8124">
+                    <td><code>wolbachia_voom1406_wgs_vs_basal_p</code></td>
+                    <td class="metric-val"><code>0.8124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_voom1406_wgs_vs_basal_rho 0.0191">
+                    <td><code>wolbachia_voom1406_wgs_vs_basal_rho</code></td>
+                    <td class="metric-val"><code>0.0191</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_wgs_median_reads 105">
+                    <td><code>wolbachia_wgs_median_reads</code></td>
+                    <td class="metric-val"><code>105</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wolbachia_wgs_pct_nonzero 100">
+                    <td><code>wolbachia_wgs_pct_nonzero</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_04
+uv run --frozen python case_04/reproduce_audit.py
+git diff -- case_04/audit_metrics.json">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_04
+uv run --frozen python case_04/reproduce_audit.py
+git diff -- case_04/audit_metrics.json</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_04/README.md" target="_blank" rel="noopener"><code>case_04/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_04/reproduce_audit.py" target="_blank" rel="noopener"><code>case_04/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_04/make_figures.py" target="_blank" rel="noopener"><code>case_04/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_04/audit_metrics.json" target="_blank" rel="noopener"><code>case_04/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_04/explore.ipynb" target="_blank" rel="noopener"><code>case_04/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener"><code>case_04/case_04_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Metadata-TCGA-Kraken-17625-Samples.csv</code></td>
+                      <td class="nowrap">10.9 MB</td>
+                      <td><code title="25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701">25661502631b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Metadata-TCGA-Kraken-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code></td>
+                      <td class="nowrap">76.8 MB</td>
+                      <td><code title="4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67">4aa0b7a9b9b5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Raw-Data-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Full-Data.csv</code></td>
+                      <td class="nowrap">535.3 MB</td>
+                      <td><code title="5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122">5598335f7bf4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Full-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">468.6 MB</td>
+                      <td><code title="8c0e3f584cf8600b8fe9a74d83ade6824722c7b0106065b2312905d5941371d1">8c0e3f584cf8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">407.5 MB</td>
+                      <td><code title="81d3b93d7640d51032c9a5f1425cb582968c5790ac674938398215b9e03d0c96">81d3b93d7640&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv</code></td>
+                      <td class="nowrap">373.8 MB</td>
+                      <td><code title="16a66b1f3eb6d75b5fdb97576b271fd3deff85c4bb6675704aa2ceea61b4220d">16a66b1f3eb6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv</code></td>
+                      <td class="nowrap">50.1 MB</td>
+                      <td><code title="d9c04c616d40244867505abcbe1bb0a1701a4268a1840539b8ca8b61883bbac7">d9c04c616d40&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/HNSC_HiSeqV2.gz</code></td>
+                      <td class="nowrap">29.0 MB</td>
+                      <td><code title="ed2b083b327cc1ccb1274b017a9eb1b40ac28fc63b7942b31448e4a6885a596a">ed2b083b327c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.HNSC.sampleMap/HiSeqV2.gz" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/HNSC_clinicalMatrix.tsv</code></td>
+                      <td class="nowrap">668.1 KB</td>
+                      <td><code title="d054a6727060d4d42077352772e1d7778908d2e134fa035ef399e464a9e52bf2">d054a6727060&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.HNSC.sampleMap/HNSC_clinicalMatrix" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/HNSC_survival.txt</code></td>
+                      <td class="nowrap">30.6 KB</td>
+                      <td><code title="78309dc75a56a1e5c781ad3305806f971a330e174049a58be8527a0f24251d49">78309dc75a56&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/survival/HNSC_survival.txt" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/gdc_case_uuid_to_barcode.tsv</code></td>
+                      <td class="nowrap">149.0 KB</td>
+                      <td><code title="7dd2a6a6235d8d63bdb97abfc1970a1424eaa370f57015cdefd8c1753c78608b">7dd2a6a6235d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/cases" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/1_Supplemental_Figures_Reviews.docx.bioc.json</code></td>
+                      <td class="nowrap">5.9 KB</td>
+                      <td><code title="8eade3239f0f027d17e1dfdbf613f4924708ec43752928fcf34e9e7eb5ea3573">8eade3239f0f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC9326399/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/2_Table_1.xlsx.bioc.json</code></td>
+                      <td class="nowrap">1007.1 KB</td>
+                      <td><code title="2865ff1eb750d6ef90077c378294043231a100cda0797184807dd7b655bc6f1f">2865ff1eb750&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC9326399/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/3_Table_2.xlsx.bioc.json</code></td>
+                      <td class="nowrap">2.7 MB</td>
+                      <td><code title="f58e6411744b0eea3429724edc568af349ef53c45e9492c7a0b75174cae06dab">f58e6411744b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC9326399/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/.gitignore</code></td>
+                      <td class="nowrap">71 B</td>
+                      <td><code title="6952713e5543fb579018527f46b83c49fea74351fbf09e66f89cb5b8650384a6">6952713e5543&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/README.md</code></td>
+                      <td class="nowrap">2.4 KB</td>
+                      <td><code title="9b63e5523ab685bc187e1eb63af9e16099c5b3f4880654086204e57c8d55e5ba">9b63e5523ab6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/data/README.txt</code></td>
+                      <td class="nowrap">97 B</td>
+                      <td><code title="557220b2428dedaf546cc98ccca2693a0afee67117878d82a4686a54d7880d66">557220b2428d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/figs/figure1.pdf</code></td>
+                      <td class="nowrap">1.1 MB</td>
+                      <td><code title="79633cabae37d43ec289d90e643089f2a6404eee9cf33c224c6eb0c2aaf5dcfd">79633cabae37&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/figs/figure2.pdf</code></td>
+                      <td class="nowrap">3.2 MB</td>
+                      <td><code title="c26c57e254e8275863f896f5314c0369ec71f202cd91c58faf777aae00aded97">c26c57e254e8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/figs/figure3.pdf</code></td>
+                      <td class="nowrap">4.2 MB</td>
+                      <td><code title="b23741cac4b83b01dc34f106833413c3d860d2ec0e69234e19bca3d15d741e3d">b23741cac4b8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/figs/figure4.pdf</code></td>
+                      <td class="nowrap">6.1 MB</td>
+                      <td><code title="57eb50307b858399f239d15ffdb4b0507a7cd1d768bab3c0d52f16ae4f5f71cd">57eb50307b85&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/figs/figure5.pdf</code></td>
+                      <td class="nowrap">1.2 MB</td>
+                      <td><code title="3eb76e6c84c83e5c55474d21f944c8a9b56349b72ee7ff118871b502e528f5d1">3eb76e6c84c8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/figs/figure6.pdf</code></td>
+                      <td class="nowrap">799.5 KB</td>
+                      <td><code title="5f67ba46074a24b01116a57f2f13ead7a90ba4c8b6bab0d37beaf43bef5cb945">5f67ba46074a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/figs/figure7.pdf</code></td>
+                      <td class="nowrap">635.1 KB</td>
+                      <td><code title="d57f0da59efedbc15aed0a4eb0d94eb4274aefc8f028db872a692fcca08c60ac">d57f0da59efe&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>multimodal-tcga-hnsc/output/B1_B4_DEGS.xlsx</code></td>
+                      <td class="nowrap">519.8 KB</td>
+                      <td><code title="d5c6b7aea690a77c20ee5b0f3db59c75bb72346e8299dfd54d122062f88a65a1">d5c6b7aea690&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jebard/multimodal-tcga-hnsc.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 30 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/poore_2020/case_03/index.html">
+            <span class="pager-dir">&larr; Previous in Poore et al. (2020)</span>
+            <span class="pager-title">case_03 &middot; Shi et al., Microbial Cell (2024)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=poore_2020#registry">All Poore et al. (2020)</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/poore_2020/case_05/index.html">
+            <span class="pager-dir">Next in Poore et al. (2020) &rarr;</span>
+            <span class="pager-title">case_05 &middot; Li et al., iMeta (2023)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Poore et al. (2020) &middot; case_04</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

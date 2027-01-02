@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doebley et al., Nature Communications (2022) (case_03) — Science Buddy Audits</title>
+  <meta name="description" content="Griffin's GC-bias correction across 377 transcription-factor profiles, in-fold scaled breast-cancer ER subtyping, balanced external validation above the 5% tumor-fraction cutoff, and low-coverage cancer detection all hold across adversarial checks, with prostate subtyping unstage">
+  <meta property="og:title" content="Doebley et al., Nature Communications (2022) (case_03) — Science Buddy Audits">
+  <meta property="og:description" content="Griffin's GC-bias correction across 377 transcription-factor profiles, in-fold scaled breast-cancer ER subtyping, balanced external validation above the 5% tumor-fraction cutoff, and low-coverage cancer detection all hold across adversarial checks, with prostate subtyping unstage">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_03/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_03</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-holds">Holds</span>
+        
+          <span class="case-qualifier">Qualified (TF ≥ 0.05; CRPC untested; S14/S8 saved predictions)</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">A framework for clinical cancer subtyping from nucleosome profiling of cell-free DNA</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Doebley et al., Nature Communications (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41467-022-35076-w" target="_blank" rel="noopener">doi:10.1038/s41467-022-35076-w &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9719521/" target="_blank" rel="noopener">PMC9719521 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_03" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_03 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_03/index.html. Auditing DOI: 10.1038/s41467-022-35076-w.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_03%5D%20Feedback%20/%20Right%20of%20Reply%20%28Doebley%20et%20al.%2C%20Nature%20Communications%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">All core audited liquid-biopsy subtyping and cancer-detection claims hold up across independent stress tests.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Bias correction</div>
+                <div class="kpi-value">93%–97% improved</div>
+                
+                  <div class="kpi-sub">Sequencing-bias correction improved two separate error metrics across 377 transcription-factor profiles (351/377 in breast cancer, 365/377 in healthy donors).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Breast subtyping</div>
+                <div class="kpi-value">0.90–0.92 score</div>
+                
+                  <div class="kpi-sub">On a 0–1 ranking scale (0.50 = chance, 1.00 = perfect), hormone-receptor subtyping held up in clean internal checks and balanced external validation.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Cancer detection</div>
+                <div class="kpi-value">0.86–0.94 score</div>
+                
+                  <div class="kpi-sub">Low-coverage blood-test ranking scores reproduced in the multi-cancer cohort (0.941, 423 people) and lung-cancer validation (0.856, 431 people).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>All core claims we audited in this liquid-biopsy study held up under independent stress tests. Throughout this brief, discrimination is reported as a <strong>ranking score</strong> on a <strong>0 to 1 scale</strong>, where <strong>0.50 is chance (coin-flip guessing)</strong>, values <strong>below 0.50</strong> are possible (worse than chance), and <strong>1.00 is perfect</strong> separation. The authors&#x27; sequencing-bias correction improved measurement consistency across nearly all <strong>377 transcription-factor profiles</strong>, hormone-receptor breast cancer subtyping remained strong after moving scaling inside folds and removing a single-class external subgroup, and low-coverage cancer detection reproduced cleanly—with documented caveats below the 5% tumor-DNA cutoff and under cross-study transfer.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (27)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the leakage checks, external validation splits, and transfer controls.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>When cancer cells break down, they release tiny fragments of DNA into the bloodstream. Doctors call this &quot;cell-free DNA,&quot; and analyzing it from a blood draw is known as a liquid biopsy.</p>
+<p>In breast cancer, knowing whether a tumor is estrogen-receptor positive or negative helps doctors choose hormone therapy—normally requiring an invasive tissue biopsy. The researchers behind this study created a software method called <strong>Griffin</strong> to read subtle DNA packaging patterns around transcription-factor binding profiles, correct a common lab sequencing distortion, and predict both <strong>whether a patient has cancer</strong> and <strong>which breast cancer subtype they have</strong> from a blood sample.</p>
+<h4>What was measured and how</h4>
+<p>Inside cells, DNA wraps around tiny protein spools called nucleosomes. Active transcription-factor binding profiles sit unwrapped and leave recognizable coverage dips in how blood DNA fragments align. However, sequencing machines naturally read some chemical letter combinations (rich in G and C) more efficiently than others, blurring those profiles. Griffin estimates and corrects that fragment-length bias before feeding the summary profiles into a classification model.</p>
+<p>Our audit examined the commit-pinned profile matrices and saved validation outputs released by the authors across four datasets:</p>
+<ul><li><strong>377 transcription-factor profiles</strong> tested for sequencing-bias reduction on two distinct metrics: regression error (RMSE) in metastatic breast cancer and scatter (MAD) in healthy blood donors.</li><li><strong>254 discovery blood-sample rows from 139 metastatic breast cancer patients:</strong> models trained on all passing rows of training patients and were scored on the first passing sample per held-out patient across 10 repeats of 5-fold cross-validation.</li><li><strong>71 external breast cancer validation patients</strong> split at the authors&#x27; 5% tumor-DNA cutoff: <strong>36 patients</strong> at or above 5% (with overlapping <strong>22-patient</strong> balanced and <strong>15-patient</strong> independent subsets) and <strong>35 patients</strong> below 5%.</li><li><strong>Low-coverage cancer-detection blood studies:</strong> <strong>423 people</strong> in DELFI internal cross-validation, <strong>287 people</strong> in LUCAS training, and <strong>431 people</strong> (46 cancer cases, 385 controls) in LUCAS validation.</li></ul>
+<p><em>Scope note:</em> Raw patient sequencing files are privacy-protected and not public, and a separate prostate-cancer subtyping section of the paper was not included in this audit.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions explain what we checked and why the results held up:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score / AUROC (0 to 1)</strong></td>
+                          
+                            <td>How often the test gives a higher score to a positive case than to a negative case. Runs from <strong>0 to 1</strong>: <strong>0.50</strong> is chance (a coin flip), values <strong>below 0.50</strong> are possible (worse than chance), <strong>0.90+</strong> indicates strong separation, and <strong>1.00</strong> is perfect.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cell-free DNA (liquid biopsy)</strong></td>
+                          
+                            <td>Short pieces of DNA floating in blood plasma, coming from both normal cells and—when cancer is present—tumor cells.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Tumor fraction</strong></td>
+                          
+                            <td>The percentage of a patient&#x27;s blood DNA that came from the tumor. The authors restrict subtyping to samples at or above a 5% cutoff.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Transcription-factor profile</strong></td>
+                          
+                            <td>An averaged DNA-fragment coverage pattern across thousands of binding sites for one gene-regulating protein—not a single DNA location.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Sequencing bias correction</strong></td>
+                          
+                            <td>Lab machines read DNA segments with certain letter compositions unevenly. Correcting this bias by fragment length reduces technical noise so biological patterns stand out.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Data leakage check</strong></td>
+                          
+                            <td>Testing whether fitting a preprocessing step globally or duplicating patients across inner tuning folds inflates the ranking score.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Single-class cohort check</strong></td>
+                          
+                            <td>If an external test combines clinics and one clinic only sent positive cases, the model could pick up clinic differences. Removing that clinic checks whether the signal remains.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We ran independent stress tests on the authors&#x27; public profile matrices and saved predictions. All four audited pillars held up:</p>
+<ol><li><strong>Sequencing-bias correction improved almost every transcription-factor profile.</strong> Correcting fragment-length GC bias lowered regression error in <strong>93.1% of the 377 profiles (351 of 377)</strong> in breast cancer patients and lowered a separate scatter metric (MAD) in <strong>96.8% (365 of 377)</strong> in healthy donors.</li><li><strong>Breast cancer subtyping changed minimally under scaling and bootstrap checks.</strong> Across the <strong>254 rows from 139 patients</strong>, moving feature scaling inside each training fold changed the ranking score by only <strong>−0.0003</strong> (<strong>0.9013</strong> vs. <strong>0.9016</strong> global). In 40 patient bootstraps, replacing duplicate-row inner tuning with patient-grouped inner folds changed the mean score by <strong>−0.0015</strong> (<strong>0.8834</strong> vs. <strong>0.8849</strong>).</li><li><strong>External validation remained strong after removing a single-class clinic.</strong> Among <strong>36 external patients</strong> at or above 5% tumor DNA, the pooled ranking score was <strong>0.956</strong>, which included a 14-patient clinic with only hormone-receptor-positive cases. Excluding that clinic left <strong>22 balanced patients</strong> and still yielded <strong>0.917</strong> (and <strong>0.821</strong> in the overlapping <strong>15-patient</strong> independent subset). Below the 5% cutoff (<strong>35 patients</strong>), the score fell to <strong>0.394</strong> (worse than chance), supporting caution below the study&#x27;s cutoff.</li><li><strong>Cancer detection reproduced cleanly within studies, with lower cross-study transfer.</strong> Bias correction raised DELFI internal 5×5 validation (<strong>423 people</strong>) by <strong>+0.100</strong> (from <strong>0.841</strong> uncorrected to <strong>0.941</strong> corrected). Training on LUCAS (<strong>287 people</strong>) and testing on LUCAS validation (<strong>431 people</strong>, 46 cancer cases) reached <strong>0.856</strong>—matching the authors&#x27; saved predictions (<strong>0.8558</strong>). Training on DELFI and testing directly on LUCAS (<strong>287 people</strong>) dropped to <strong>0.693</strong>, where both training and test cohorts change and batch differences are a possible explanation.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Griffin&#x27;s core audited claims—correcting sequencing bias across 377 transcription-factor profiles, subtyping breast cancer above the 5% tumor-DNA cutoff, and detecting cancer in DELFI and LUCAS—all held up under independent stress tests.</p>
+<p>Important caveats remain: below the 5% tumor-DNA cutoff the ranking score falls to 0.394 (supporting caution without establishing a biological minimum), cross-study transfer drops to 0.693, and prostate-cancer subtyping was not audited here.</p>
+<p>Our verdict is <strong>Holds</strong> (qualified to the audited breast-cancer and cancer-detection matrices).</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Doebley et al.</em> (<em>Nature Communications</em>, 2022; PMC9719521), which introduces Griffin, a fragment-length GC-bias correction and nucleosome-profiling framework for cell-free DNA (cfDNA) cancer detection and breast cancer estrogen-receptor (ER) subtyping. <em>Scope disclosure:</em> this audit operates on commit-pinned upstream nucleosome feature matrices and saved prediction tables from the authors&#x27; public repository (exact table inventory in Layers 2–3); raw cfDNA BAM files are controlled-access (dbGaP/EGA), castration-resistant prostate cancer (CRPC) subtyping was not re-executed here, and external breast-cancer validation rescores saved predictions.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Griffin Subtyping & Detection Hold Under Stress Tests</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Griffin Subtyping & Detection Hold Under Stress Tests" data-zoom-caption="Core Griffin ranking scores (0–1 scale; 0.50 = chance) replicate across in-fold scaled MBC discovery CV (0.901, n=139), balanced external validation without Bujak (0.917, n=22), DELFI GC-corrected 5×5 CV (0.941, n=423), and LUCAS validation refit (0.856, n=431 with 46 cases; saved S8 predictions = 0.8558)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Griffin Subtyping & Detection Hold Under Stress Tests">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Griffin Subtyping & Detection Hold Under Stress Tests" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Core Griffin ranking scores (0–1 scale; 0.50 = chance) replicate across in-fold scaled MBC discovery CV (0.901, n=139), balanced external validation without Bujak (0.917, n=22), DELFI GC-corrected 5×5 CV (0.941, n=423), and LUCAS validation refit (0.856, n=431 with 46 cases; saved S8 predictions = 0.8558).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically, this study asks whether ultra-low-pass whole-genome sequencing of plasma cfDNA can reliably <strong>(a)</strong> reduce fragment-length GC sequencing bias across 377 transcription-factor profiles, <strong>(b)</strong> classify ER+ versus ER− metastatic breast cancer (MBC) non-invasively at or above a 5% tumor-fraction (TF) cutoff, and <strong>(c)</strong> distinguish cancer patients from healthy controls.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Broad GC-bias reduction across 377 transcription-factor profiles:</strong> Griffin&#x27;s fragment-length GC correction reduces two distinct variability measures—inter-sample regression RMSE in <strong>351 of 377 profiles (93.1%)</strong> in MBC (two-sided Wilcoxon p = 1.0 × 10⁻⁵⁸) and median absolute deviation (MAD) in <strong>365 of 377 profiles (96.8%)</strong> in healthy donors (p = 6.3 × 10⁻⁶²).</li><li><strong>Stable MBC ER subtyping in discovery (254 rows from 139 patients; see Figure 1):</strong> In 10×5-fold patient-grouped CV (training on all passing rows of training patients and scoring first passing samples of test patients), moving feature scaling inside folds shifts AUROC by <strong>−0.0003</strong> (<strong>0.9013</strong> vs. <strong>0.9016</strong> global; saved discovery summary = <strong>0.8994</strong>). Separately, across 40 patient bootstraps, replacing duplicate-row inner CV with patient-grouped inner tuning shifts mean out-of-bag AUROC by <strong>−0.0015</strong> (<strong>0.8834</strong> vs. <strong>0.8849</strong>).</li><li><strong>Balanced external MBC validation at TF ≥ 0.05:</strong> Rescoring external predictions at TF ≥ 0.05 yields pooled AUROC <strong>0.956</strong> (n = 36). Removing the single-class Bujak cohort (14 ER+, 0 ER−) preserves <strong>AUROC 0.917</strong> in the overlapping balanced cohort (n = 22) and <strong>0.821</strong> in the overlapping independent subset (n = 15).</li><li><strong>Cancer detection reproduces within studies:</strong> In 5×5-fold internal CV on DELFI (<strong>n = 423</strong>), GC correction improves AUROC by <strong>+0.100</strong> (<strong>0.941</strong> vs. <strong>0.841</strong> uncorrected; saved summary = <strong>0.946</strong>). Training on LUCAS (<strong>n = 287</strong>) and refitting onto LUCAS validation (<strong>n = 431</strong>, 46 cancer cases) yields <strong>AUROC 0.8558</strong>, matching direct rescoring of the authors&#x27; saved 1–2× LUCAS validation predictions (<strong>0.855844</strong>).</li></ul>
+<h4>3. Documented qualifications and scope boundaries</h4>
+<ul><li><strong>Performance below the 5% tumor-fraction cutoff:</strong> Below TF = 0.05 (<strong>n = 35</strong>), external ER subtyping AUROC falls to <strong>0.394</strong>. This supports caution below the study&#x27;s cutoff without establishing a confirmed biological minimum.</li><li><strong>Regional coverage vs. central nucleosome dip:</strong> In feature ablation, ±1 kb regional mean coverage alone achieves AUROC <strong>0.902</strong>—matching the full 12-feature model—whereas ±30 bp central coverage alone achieves <strong>0.833</strong>, indicating that broader open-chromatin coverage carries substantial predictive weight alongside the central dip.</li><li><strong>Cross-cohort transfer and small ER-loss subgroup:</strong> Training on DELFI (<strong>n = 423</strong>) and evaluating on LUCAS (<strong>n = 287</strong>) yields <strong>AUROC 0.693</strong> versus <strong>0.856</strong> for LUCAS-to-validation; because both training and test cohorts change, batch effects are a possible explanation rather than an established causal mechanism. In the small ER-loss subgroup (<strong>9 ER-loss cases</strong>), binary Fisher comparisons against <strong>41 retained-positive</strong> (p = 0.043) and <strong>40 persistently negative</strong> (p = 3.7 × 10⁻⁴) cases are separate from continuous ranking across <strong>50 known primary-positive pairs</strong> (AUROC <strong>0.721</strong>) and <strong>56 expanded primary-positive cases</strong> (<strong>0.745</strong>).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, Griffin provides a well-supported computational foundation for cfDNA ER subtyping in metastatic breast cancer at TF ≥ 5%, though clinical deployment would require prospective assay-level validation and calibration across centers. For editors, the commit-pinned matrices and saved predictions enabled thorough independent verification of all audited pillars, earning a qualified <strong>Holds</strong> verdict.</p>
+<h4>5. What evidence would extend verification</h4>
+<p>Full end-to-end verification beyond the audited scope would require: (1) auditing the unstaged CRPC subtyping matrices, (2) reproducing feature extraction directly from controlled-access raw cfDNA BAM files, and (3) prospective multi-center evaluation testing domain-adaptation strategies for cross-cohort cancer detection.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Holds'</div>
+                  
+                  <div class="brief-prose"><p>We assign a qualified <strong>Holds</strong> verdict because every core audited claim—GC-bias reduction across 377 transcription-factor profiles (93.1% RMSE / 96.8% MAD, p &lt; 10⁻⁵⁸), in-fold scaled MBC discovery ER subtyping (AUROC 0.9013), balanced external validation without single-class Bujak (AUROC 0.9174, n = 22), and DELFI/LUCAS cancer detection (0.9411 / 0.8558)—survived independent stress tests, with caveats clearly bounded.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the five independent verification checks reproduced offline by <code>case_03/reproduce_audit.py</code> (<code>audit_metrics.json</code>) against commit-pinned matrices and supplementary tables (<code>S3</code>, <code>S5</code>, <code>S6</code>, <code>S8</code>, <code>S13</code>, <code>S14</code>) in <code>adoebley/Griffin_analyses</code> (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Stress Test</th>
+                        
+                          <th scope="col">Cohort / Scope</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Adversarial Control</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>GC Improvement (377 TF Profiles)</strong></td>
+                          
+                            <td>377 TF profiles (<code>S3</code> MBC &amp; <code>S5</code> Healthy)</td>
+                          
+                            <td><strong>93.1%</strong> (351/377) RMSE; <strong>96.8%</strong> (365/377) MAD</td>
+                          
+                            <td>Two-sided Wilcoxon p = <strong>1.0 × 10⁻⁵⁸</strong> / <strong>6.3 × 10⁻⁶²</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>MBC ER Subtyping Sensitivity</strong></td>
+                          
+                            <td>254 rows / 139 patients (<code>S13</code>)</td>
+                          
+                            <td>In-fold CV <strong>0.9013</strong> (global 0.9016, Δ = −0.0003)</td>
+                          
+                            <td>40-draw boot: Grp <strong>0.8834</strong> vs Dup 0.8849 (Δ = −0.0015)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>External Validation (<code>S14</code> Saved)</strong></td>
+                          
+                            <td>Overlapping TF ≥ 0.05 (36 / 22 / 15); TF &lt; 0.05 (35)</td>
+                          
+                            <td>Pooled <strong>0.9564</strong> → No-Bujak <strong>0.9174</strong></td>
+                          
+                            <td>Indep. (n = 15) <strong>0.8214</strong>; TF &lt; 0.05 (n = 35) <strong>0.3939</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>DELFI CV &amp; LUCAS Validation</strong></td>
+                          
+                            <td>DELFI n=423; LUCAS train n=287, val n=431 (46 cases)</td>
+                          
+                            <td>DELFI GC <strong>0.9411</strong> (uncorr <strong>0.8409</strong>)</td>
+                          
+                            <td>LUCAS refit <strong>0.8558</strong> (<code>S8</code> saved <strong>0.8558</strong>); DELFI→LUCAS (n=287) <strong>0.6931</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Feature Ablation &amp; ER-Loss</strong></td>
+                          
+                            <td>±1 kb vs central; 9 loss vs 41 +/+, 40 −/−</td>
+                          
+                            <td>Mean-only <strong>0.9021</strong> vs central <strong>0.8330</strong></td>
+                          
+                            <td>Fisher p = 0.043 / 3.7 × 10⁻⁴; AUROC <strong>0.7209</strong> (n=50) / <strong>0.7447</strong> (n=56)</td>
+                          
+                            <td>Caveat</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Scaling & Bootstrap Sensitivity, GC Correction Gain & Cross-Cohort Shift</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/figures/fig2_layer2_stress_tests.png" data-zoom-title="Figure 2 · Scaling & Bootstrap Sensitivity, GC Correction Gain & Cross-Cohort Shift" data-zoom-caption="Left: Moving feature scaling inside folds shifts MBC discovery CV by −0.0003 (0.9016 → 0.9013), and replacing duplicate-row inner CV with GroupKFold(5) across 40 patient bootstraps shifts mean OOB AUROC by −0.0015 (0.8849 → 0.8834). Right: GC correction boosts DELFI 5×5 CV by +0.100 (0.841 → 0.941, n=423), LUCAS→Validation refit reaches 0.856 (n=431, 46 cases), and DELFI→LUCAS transfer scores 0.693 (n=287)." aria-label="Enlarge figure: Figure 2 · Scaling & Bootstrap Sensitivity, GC Correction Gain & Cross-Cohort Shift">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/figures/fig2_layer2_stress_tests.png" alt="Figure 2 · Scaling & Bootstrap Sensitivity, GC Correction Gain & Cross-Cohort Shift" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Moving feature scaling inside folds shifts MBC discovery CV by −0.0003 (0.9016 → 0.9013), and replacing duplicate-row inner CV with GroupKFold(5) across 40 patient bootstraps shifts mean OOB AUROC by −0.0015 (0.8849 → 0.8834). Right: GC correction boosts DELFI 5×5 CV by +0.100 (0.841 → 0.941, n=423), LUCAS→Validation refit reaches 0.856 (n=431, 46 cases), and DELFI→LUCAS transfer scores 0.693 (n=287).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Fragment-Length GC Bias Correction Across 377 Transcription-Factor Profiles</h4>
+<ul><li><strong>Question answered:</strong> Does Griffin&#x27;s fragment-length GC correction systematically reduce technical variance across 377 transcription-factor binding-site (TFBS) profiles?</li><li><strong>Data used and result:</strong> Using <code>S3_MBC_TFBS_GC_correction.tsv</code> (377 TF profiles in MBC) and <code>S5_HD_MAD_scores.tsv</code> (377 TF profiles in healthy donors), paired two-sided Wilcoxon signed-rank tests (automatic method selection in <code>scipy.stats.wilcoxon</code>) confirm lower regression RMSE in <strong>351/377 profiles (93.10%)</strong> (p = <strong>1.04 × 10⁻⁵⁸</strong>) and lower healthy-donor MAD in <strong>365/377 profiles (96.82%)</strong> (p = <strong>6.28 × 10⁻⁶²</strong>). These two percentages evaluate different variability metrics in different cohorts.</li></ul>
+<h4>2. MBC ER Subtyping Scaling &amp; Bootstrap Sensitivity (254 Rows from 139 Patients)</h4>
+<ul><li><strong>Question answered:</strong> How sensitive is the MBC ER+ vs. ER− discovery AUROC (~0.90) to global feature scaling and patient duplication inside bootstrap inner cross-validation?</li><li><strong>What changed and why it matters:</strong> The discovery matrix contains <strong>254 passing sample rows from 139 unique patients</strong>. In 10 repeats of 5-fold patient-grouped stratified CV (<code>LogisticRegression(class_weight=&#x27;balanced&#x27;, C=0.1)</code>), models train on all passing rows of training patients and evaluate on the first passing sample per test patient. Moving <code>StandardScaler</code> strictly inside each training fold shifts AUROC by <strong>−0.0003</strong> (<strong>0.9013</strong> in-fold vs. <strong>0.9016</strong> global; <code>S13</code> saved summary = <strong>0.8994</strong>, published bootstrap median = <strong>0.8915</strong>). Disabling GC correction lowers in-fold CV AUROC by <strong>−0.0239</strong> to <strong>0.8774</strong>.</li><li><strong>Patient-grouped inner-CV bootstrap test (40 draws):</strong> Separately, across 40 paired patient bootstraps tuning <code>C</code> across <code>[1e-4 .. 100]</code>, we contrasted naive <code>StratifiedKFold(5)</code> on duplicated bootstrap rows against a grouped workflow that deduplicates patients, applies <code>StandardScaler</code> on the unique training patients <em>before</em> inner tuning, tunes <code>C</code> via unweighted <code>GroupKFold(5)</code>, and applies bootstrap multiplicity <code>sample_weight</code> to the <strong>final fit only</strong>. This shifts mean out-of-bag AUROC by <strong>−0.0015</strong> (<strong>0.8834</strong> grouped vs. <strong>0.8849</strong> duplicate). Because scaling occurs before inner tuning and tuning is unweighted, this check bounds duplication optimism without claiming complete elimination of all possible leakage.</li><li><strong>Feature-group ablation:</strong> Restricting the 12-feature model to the 4 ±1 kb <code>mean_coverage</code> features yields AUROC <strong>0.9021</strong>, whereas restricting to the 4 ±30 bp <code>central_coverage</code> features yields <strong>0.8330</strong> (Δ = −0.0691), showing that ±1 kb regional accessibility carries substantial classification signal alongside the central nucleosome dip.</li></ul>
+<h4>3. External MBC Validation &amp; ER-Loss Subgroup (<code>S14</code> and <code>S13</code> Saved Predictions)</h4>
+<ul><li><strong>Question answered:</strong> Does external validation survive removal of the single-class Bujak cohort (14 ER+, 0 ER−), and how does performance behave below 5% tumor fraction?</li><li><strong>What happened:</strong> Filtering <code>S14_MBC_validation_subtyping.tsv</code> to first unique samples per patient at TF ≥ 0.05 yields pooled AUROC <strong>0.9564</strong> (<strong>n = 36</strong>). Within this overlapping validation set, excluding Bujak leaves <strong>n = 22</strong> balanced external patients and preserves <strong>AUROC 0.9174</strong> (Δ = −0.0390), and the overlapping standalone <code>Independent_MBC_cohort</code> (<strong>n = 15</strong>) achieves <strong>0.8214</strong>. Below the 5% cutoff (TF &lt; 0.05, <strong>n = 35</strong>), AUROC drops to <strong>0.3939</strong>, supporting caution below the study&#x27;s eligibility cutoff without establishing a confirmed biological minimum.</li><li><strong>ER-loss binary tests vs. ranking analyses (<code>S13</code>, TF ≥ 0.10):</strong> Binary Fisher&#x27;s exact tests compare predicted ER+ rates for the <strong>9 ER-loss cases</strong> (primary ER+, metastasis ER−) against <strong>41 retained-positive cases</strong> (ER+/+, p = <strong>0.0432</strong>) and <strong>40 persistently negative cases</strong> (ER−/−, p = <strong>3.66 × 10⁻⁴</strong>). Separately, continuous ranking of <code>median_probability_ER+</code> among primary-ER+ patients yields AUROC <strong>0.7209</strong> across <strong>50 known primary-positive pairs</strong> (9 loss + 41 retained-positive) and <strong>0.7447</strong> across <strong>56 expanded primary-positive cases</strong> (including 6 imputed/unknown-metastasis labels).</li></ul>
+<h4>4. Cancer Detection: DELFI Internal CV, LUCAS Validation Refit vs. <code>S8</code>, and Cross-Cohort Transfer</h4>
+<ul><li><strong>Question answered:</strong> Does GC correction boost cancer detection from 1–2× WGS cfDNA, and how do within-study and cross-study evaluations compare?</li><li><strong>What happened:</strong> Using 30,000-site TFBS profiles with in-fold <code>StandardScaler</code>, 80%-variance <code>PCA</code>, and L2 <code>LogisticRegression(C=0.01)</code>, DELFI internal 5×5-fold CV (<strong>n = 423</strong>: 208 cancer, 215 healthy) achieves <strong>AUROC 0.9411</strong> with GC correction (matching saved <code>S6</code> <strong>0.9463</strong>) versus <strong>0.8409</strong> uncorrected (<strong>+0.1002</strong> GC gain). Refitting the model on LUCAS training (<strong>n = 287</strong>) and evaluating on LUCAS validation (<strong>n = 431</strong>, 46 cancer cases, 385 controls) yields <strong>AUROC 0.8558</strong> (<code>c4_lucas_val_auc</code>), independently agreeing with direct scoring of <code>S8_LUCAS_Validation_cohort_predictions.tsv</code> saved 1–2× WGS predictions (<strong>0.855844</strong>, <code>c4_lucas_s8_auc</code>). Training on DELFI (<strong>n = 423</strong>) and evaluating on LUCAS (<strong>n = 287</strong>) yields <strong>0.6931</strong>; because both the training and test cohorts differ from the LUCAS-to-validation comparison, inter-study batch effects are a possible explanation alongside cohort composition differences.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_03/reproduce_audit.py</code> against commit-pinned <code>adoebley/Griffin_analyses</code> tables in <code>data/case_03/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (27 metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Dataset</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Class Balance / Scope</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>GC correction TFBS panels</td>
+                            
+                              <td>377 transcription-factor profiles</td>
+                            
+                              <td>MBC RMSE (<code>S3</code>) &amp; Healthy MAD (<code>S5</code>)</td>
+                            
+                              <td>Two-sided Wilcoxon tests (separate metrics)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>MBC discovery cohort</td>
+                            
+                              <td>254 passing rows / 139 patients</td>
+                            
+                              <td>TF ≥ 0.05; 74 ER+, 65 ER− (first passing)</td>
+                            
+                              <td>In-fold vs. global CV, 40-bootstrap check, feature ablation</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>S14 external validation (TF ≥ 0.05)</td>
+                            
+                              <td>Overlapping: 36 pooled, 22 no-Bujak, 15 indep.</td>
+                            
+                              <td>Bujak had 14 ER+, 0 ER−; no-Bujak 11/11</td>
+                            
+                              <td>Saved-prediction rescoring &amp; single-class sensitivity</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>S14 external validation (TF &lt; 0.05)</td>
+                            
+                              <td>35 patients</td>
+                            
+                              <td>24 ER+, 11 ER− (below study cutoff)</td>
+                            
+                              <td>Supports caution below 5% cutoff (AUROC 0.3939)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>DELFI &amp; LUCAS cancer detection</td>
+                            
+                              <td>DELFI 423; LUCAS train 287; LUCAS val 431</td>
+                            
+                              <td>DELFI 208/215; LUCAS val 46 cases / 385 ctrl</td>
+                            
+                              <td>5×5 DELFI CV, LUCAS→Val refit + S8, DELFI→LUCAS (n=287)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>MBC TFBS GC RMSE improvement</td>
+                            
+                              <td><code>c1_rmse_imp_frac</code> / <code>c1_rmse_p</code></td>
+                            
+                              <td>0.9310 / 1.04 × 10⁻⁵⁸</td>
+                            
+                              <td>351 of 377 TF profiles improved (two-sided Wilcoxon)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Healthy donor GC MAD improvement</td>
+                            
+                              <td><code>c1_mad_imp_frac</code> / <code>c1_mad_p</code></td>
+                            
+                              <td>0.9682 / 6.28 × 10⁻⁶²</td>
+                            
+                              <td>365 of 377 TF profiles improved (two-sided Wilcoxon)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>MBC discovery in-fold vs. global CV</td>
+                            
+                              <td><code>c2_clean_cv_auc</code> / <code>c2_global_cv_auc</code></td>
+                            
+                              <td>0.9013 / 0.9016</td>
+                            
+                              <td>Scaling Δ = −0.0003 (<code>c2_s13_auc</code> = 0.8994, <code>c2_boot_med_auc</code> = 0.8915)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>MBC uncorrected &amp; feature ablation</td>
+                            
+                              <td><code>c2_uncorr_cv_auc</code> / <code>c2_mean_only_auc</code> / <code>c2_cent_only_auc</code></td>
+                            
+                              <td>0.8774 / 0.9021 / 0.8330</td>
+                            
+                              <td>GC gain +0.0239; ±1 kb mean coverage matches 12-feature CV</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>MBC 40-bootstrap dup vs. GroupKFold</td>
+                            
+                              <td><code>c2_boot_dup_auc</code> / <code>c2_boot_grp_auc</code></td>
+                            
+                              <td>0.8849 / 0.8834</td>
+                            
+                              <td>Bootstrap Δ = −0.0015 (scaled before tuning; final-fit weights only)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>S14 external validation (TF ≥ 0.05 &amp; &lt; 0.05)</td>
+                            
+                              <td><code>c3_val_auc_n36</code> → <code>c3_val_nobuj_auc_n22</code></td>
+                            
+                              <td>0.9564 → 0.9174</td>
+                            
+                              <td><code>c3_val_indep_auc_n15</code> = 0.8214; <code>c3_val_lowtf_auc_n35</code> = 0.3939</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>DELFI internal 5×5 CV (n = 423)</td>
+                            
+                              <td><code>c4_delfi_gc_cv_auc</code> / <code>c4_delfi_uncorr_cv_auc</code></td>
+                            
+                              <td>0.9411 / 0.8409</td>
+                            
+                              <td>+0.1002 GC gain (<code>c4_delfi_s6_auc</code> = 0.9463)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LUCAS val refit (n = 431, 46 cases) &amp; S8 saved</td>
+                            
+                              <td><code>c4_lucas_val_auc</code> / <code>c4_lucas_s8_auc</code></td>
+                            
+                              <td>0.8558 / 0.855844</td>
+                            
+                              <td>Refit from LUCAS (n = 287) matches S8 saved 1–2× predictions</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Cross-cohort DELFI → LUCAS (n = 287)</td>
+                            
+                              <td><code>c4_delfi_to_lucas_auc</code></td>
+                            
+                              <td>0.6931</td>
+                            
+                              <td>Both train (DELFI) and test (LUCAS) change; batch shift possible</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>ER-loss Fisher (9 vs 41 +/+, 40 −/−) &amp; ranking</td>
+                            
+                              <td><code>c5_erloss_auc_known</code> / <code>c5_erloss_auc_imp</code></td>
+                            
+                              <td>0.7209 / 0.7447</td>
+                            
+                              <td>Ranking: 50 known / 56 expanded; Fisher <code>c5_erloss_p_pp</code> = 0.0432, <code>c5_erloss_p_mm</code> = 3.66 × 10⁻⁴</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Doebley et al., <em>Nature Communications</em> (2022), DOI <code>10.1038/s41467-022-35076-w</code>, PMCID <code>PMC9719521</code>.</li><li><strong>Deposited repository:</strong> https://github.com/adoebley/Griffin_analyses</li><li><strong>Staged matrices &amp; saved tables:</strong> <code>S3_MBC_TFBS_GC_correction.tsv</code>, <code>S5_HD_MAD_scores.tsv</code>, <code>5e-4_qval_reformatted.txt</code>, <code>uncorrected_5e-4_qval_reformatted.txt</code>, <code>S13_MBC_subtyping.tsv</code>, <code>5e-4_qval.AUC_CI.txt</code>, <code>S14_MBC_validation_subtyping.tsv</code>, <code>S6_DELFI_cohort_predictions.tsv</code>, <code>S8_LUCAS_Validation_cohort_predictions.tsv</code>, <code>30000-sites_reformatted.txt</code>, <code>uncorrected_reformatted.txt</code>, <code>30000-sites_LUCAS_reformatted.txt</code>, and <code>30000-sites_validation_reformatted.txt</code>.</li></ul>
+<h4>2. Model Specifications &amp; Seeds</h4>
+<ul><li><strong>GC-bias paired tests (<code>evaluate_gc_bias_correction</code>):</strong> <code>scipy.stats.wilcoxon(uncorr, gc)</code> (two-sided, automatic method selection) across 377 TF profiles in <code>S3</code> (MBC RMSE) and <code>S5</code> (healthy MAD).</li><li><strong>MBC ER subtyping CV (<code>_eval_mbc_cv</code>):</strong> <code>RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=42)</code> grouped by <code>patient_id</code> over 254 passing rows from 139 patients (training on all passing rows of training patients, evaluating <code>first_passing_sample == 1</code> in test folds), <code>StandardScaler</code> inside each fold, <code>LogisticRegression(class_weight=&#x27;balanced&#x27;, C=0.1, max_iter=500)</code>.</li><li><strong>Paired bootstrap inner-CV check (<code>evaluate_mbc_discovery</code>):</strong> 40 patient-level bootstraps (<code>RandomState(42)</code>) tuning <code>C</code> in <code>[1e-4 .. 100]</code>, contrasting <code>StratifiedKFold(5)</code> on duplicated rows against a grouped path that fits <code>StandardScaler</code> on unique sampled training patients before unweighted <code>GroupKFold(5)</code> tuning and applies <code>sample_weight</code> to the final <code>LogisticRegression</code> fit only.</li><li><strong>DELFI / LUCAS cancer detection (<code>_eval_cd_cv</code>, <code>_eval_cd_xfer</code>, <code>S8</code> rescoring):</strong> In-fold <code>StandardScaler</code> → <code>PCA(n_components=0.80, svd_solver=&#x27;full&#x27;)</code> → <code>LogisticRegression(class_weight=&#x27;balanced&#x27;, C=0.01, max_iter=500)</code>; 5×5-fold CV (<code>random_state=42</code>) on DELFI (n = 423); refit LUCAS (n = 287) → LUCAS Validation (n = 431, 46 cases) (<code>c4_lucas_val_auc</code>) alongside direct scoring of saved <code>S8</code> 1–2× WGS predictions (<code>c4_lucas_s8_auc</code> = 0.855844); and refit DELFI (n = 423) → LUCAS (n = 287) (<code>c4_delfi_to_lucas_auc</code>).</li></ul>
+<h4>3. Reproducible Commands &amp; Unstaged Scope</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_03
+uv run --frozen python case_03/reproduce_audit.py
+uv run --frozen python case_03/make_figures.py</code></pre>
+<ul><li><strong>Unstaged artifacts:</strong> Controlled-access raw cfDNA BAM sequencing files (dbGaP/EGA) and castration-resistant prostate cancer (CRPC) subtyping matrices.</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Doebley et al., Nature Communications (2022)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_03/case_03_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">27 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "c1_mad_imp_frac": 0.9682,
+  "c1_mad_p": 6.2836636954966175e-62,
+  "c1_rmse_imp_frac": 0.931,
+  "c1_rmse_p": 1.044314980441293e-58,
+  "c2_boot_dup_auc": 0.8849,
+  "c2_boot_grp_auc": 0.8834,
+  "c2_boot_med_auc": 0.8915,
+  "c2_cent_only_auc": 0.833,
+  "c2_clean_cv_auc": 0.9013,
+  "c2_global_cv_auc": 0.9016,
+  "c2_mean_only_auc": 0.9021,
+  "c2_s13_auc": 0.8994,
+  "c2_uncorr_cv_auc": 0.8774,
+  "c3_val_auc_n36": 0.9564,
+  "c3_val_indep_auc_n15": 0.8214,
+  "c3_val_lowtf_auc_n35": 0.3939,
+  "c3_val_nobuj_auc_n22": 0.9174,
+  "c4_delfi_gc_cv_auc": 0.9411,
+  "c4_delfi_s6_auc": 0.9463,
+  "c4_delfi_to_lucas_auc": 0.6931,
+  "c4_delfi_uncorr_cv_auc": 0.8409,
+  "c4_lucas_s8_auc": 0.855844,
+  "c4_lucas_val_auc": 0.8558,
+  "c5_erloss_auc_imp": 0.7447,
+  "c5_erloss_auc_known": 0.7209,
+  "c5_erloss_p_mm": 0.0003664235856650288,
+  "c5_erloss_p_pp": 0.04315001350863924
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="c1_mad_imp_frac 0.9682">
+                    <td><code>c1_mad_imp_frac</code></td>
+                    <td class="metric-val"><code>0.9682</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c1_mad_p 6.28366e-62">
+                    <td><code>c1_mad_p</code></td>
+                    <td class="metric-val"><code>6.28366e-62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c1_rmse_imp_frac 0.931">
+                    <td><code>c1_rmse_imp_frac</code></td>
+                    <td class="metric-val"><code>0.931</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c1_rmse_p 1.04431e-58">
+                    <td><code>c1_rmse_p</code></td>
+                    <td class="metric-val"><code>1.04431e-58</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_boot_dup_auc 0.8849">
+                    <td><code>c2_boot_dup_auc</code></td>
+                    <td class="metric-val"><code>0.8849</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_boot_grp_auc 0.8834">
+                    <td><code>c2_boot_grp_auc</code></td>
+                    <td class="metric-val"><code>0.8834</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_boot_med_auc 0.8915">
+                    <td><code>c2_boot_med_auc</code></td>
+                    <td class="metric-val"><code>0.8915</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_cent_only_auc 0.833">
+                    <td><code>c2_cent_only_auc</code></td>
+                    <td class="metric-val"><code>0.833</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_clean_cv_auc 0.9013">
+                    <td><code>c2_clean_cv_auc</code></td>
+                    <td class="metric-val"><code>0.9013</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_global_cv_auc 0.9016">
+                    <td><code>c2_global_cv_auc</code></td>
+                    <td class="metric-val"><code>0.9016</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_mean_only_auc 0.9021">
+                    <td><code>c2_mean_only_auc</code></td>
+                    <td class="metric-val"><code>0.9021</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_s13_auc 0.8994">
+                    <td><code>c2_s13_auc</code></td>
+                    <td class="metric-val"><code>0.8994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_uncorr_cv_auc 0.8774">
+                    <td><code>c2_uncorr_cv_auc</code></td>
+                    <td class="metric-val"><code>0.8774</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c3_val_auc_n36 0.9564">
+                    <td><code>c3_val_auc_n36</code></td>
+                    <td class="metric-val"><code>0.9564</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c3_val_indep_auc_n15 0.8214">
+                    <td><code>c3_val_indep_auc_n15</code></td>
+                    <td class="metric-val"><code>0.8214</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c3_val_lowtf_auc_n35 0.3939">
+                    <td><code>c3_val_lowtf_auc_n35</code></td>
+                    <td class="metric-val"><code>0.3939</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c3_val_nobuj_auc_n22 0.9174">
+                    <td><code>c3_val_nobuj_auc_n22</code></td>
+                    <td class="metric-val"><code>0.9174</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_delfi_gc_cv_auc 0.9411">
+                    <td><code>c4_delfi_gc_cv_auc</code></td>
+                    <td class="metric-val"><code>0.9411</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_delfi_s6_auc 0.9463">
+                    <td><code>c4_delfi_s6_auc</code></td>
+                    <td class="metric-val"><code>0.9463</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_delfi_to_lucas_auc 0.6931">
+                    <td><code>c4_delfi_to_lucas_auc</code></td>
+                    <td class="metric-val"><code>0.6931</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_delfi_uncorr_cv_auc 0.8409">
+                    <td><code>c4_delfi_uncorr_cv_auc</code></td>
+                    <td class="metric-val"><code>0.8409</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_lucas_s8_auc 0.855844">
+                    <td><code>c4_lucas_s8_auc</code></td>
+                    <td class="metric-val"><code>0.855844</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_lucas_val_auc 0.8558">
+                    <td><code>c4_lucas_val_auc</code></td>
+                    <td class="metric-val"><code>0.8558</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_erloss_auc_imp 0.7447">
+                    <td><code>c5_erloss_auc_imp</code></td>
+                    <td class="metric-val"><code>0.7447</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_erloss_auc_known 0.7209">
+                    <td><code>c5_erloss_auc_known</code></td>
+                    <td class="metric-val"><code>0.7209</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_erloss_p_mm 0.000366424">
+                    <td><code>c5_erloss_p_mm</code></td>
+                    <td class="metric-val"><code>0.000366424</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_erloss_p_pp 0.04315">
+                    <td><code>c5_erloss_p_pp</code></td>
+                    <td class="metric-val"><code>0.04315</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_03 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_03 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_03/README.md" target="_blank" rel="noopener"><code>case_03/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_03/reproduce_audit.py" target="_blank" rel="noopener"><code>case_03/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_03/make_figures.py" target="_blank" rel="noopener"><code>case_03/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_03/audit_metrics.json" target="_blank" rel="noopener"><code>case_03/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_03/explore.ipynb" target="_blank" rel="noopener"><code>case_03/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener"><code>case_03/case_03_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_100-200bp_nucleosome_profiling/config/cluster_slurm.yaml</code></td>
+                      <td class="nowrap">762 B</td>
+                      <td><code title="6f208a33f8cef983a240cab29dd16528ebbc10fc64473ed622e975ca9fcec8ac">6f208a33f8ce&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_100-200bp_nucleosome_profiling/config/cluster_slurm.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_100-200bp_nucleosome_profiling/config/config.fred_hutch.yaml</code></td>
+                      <td class="nowrap">3.1 KB</td>
+                      <td><code title="00699e8713fbf1f58220c0b0524421b64c7df52377d33185ccd77d3b1a1f92d9">00699e8713fb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_100-200bp_nucleosome_profiling/config/config.fred_hutch.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_100-200bp_nucleosome_profiling/config/samples.GC.yaml</code></td>
+                      <td class="nowrap">11.0 KB</td>
+                      <td><code title="bf8e2a3c64d249c41d8f19955b960b1c12af899ceb97c112552f7fec0ca973b0">bf8e2a3c64d2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_100-200bp_nucleosome_profiling/config/samples.GC.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_100-200bp_nucleosome_profiling/config/sites.yaml</code></td>
+                      <td class="nowrap">52.1 KB</td>
+                      <td><code title="a31f71137fc4b831b5a9fcd66cf2028f2c342b21cabfa0f0f3face30fc0b4436">a31f71137fc4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_100-200bp_nucleosome_profiling/config/sites.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_100-200bp_nucleosome_profiling/griffin_nucleosome_profiling.fred_hutch.snakefile</code></td>
+                      <td class="nowrap">8.6 KB</td>
+                      <td><code title="523145f6d21d28c05393fff67436e697e3f12a937b037edcea2324e586ff9e34">523145f6d21d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_100-200bp_nucleosome_profiling/griffin_nucleosome_profiling.fred_hutch.snakefile" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_35-100bp_nucleosome_profiling/config/cluster_slurm.yaml</code></td>
+                      <td class="nowrap">762 B</td>
+                      <td><code title="6f208a33f8cef983a240cab29dd16528ebbc10fc64473ed622e975ca9fcec8ac">6f208a33f8ce&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_35-100bp_nucleosome_profiling/config/cluster_slurm.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_35-100bp_nucleosome_profiling/config/config.fred_hutch.yaml</code></td>
+                      <td class="nowrap">3.1 KB</td>
+                      <td><code title="31507f1eef8aa206aa9cd4047d30e0d8f32bc802d288a5fb15b11d9efe2cad07">31507f1eef8a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_35-100bp_nucleosome_profiling/config/config.fred_hutch.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_35-100bp_nucleosome_profiling/config/samples.GC.yaml</code></td>
+                      <td class="nowrap">11.0 KB</td>
+                      <td><code title="bf8e2a3c64d249c41d8f19955b960b1c12af899ceb97c112552f7fec0ca973b0">bf8e2a3c64d2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_35-100bp_nucleosome_profiling/config/samples.GC.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_35-100bp_nucleosome_profiling/config/sites.yaml</code></td>
+                      <td class="nowrap">52.1 KB</td>
+                      <td><code title="a31f71137fc4b831b5a9fcd66cf2028f2c342b21cabfa0f0f3face30fc0b4436">a31f71137fc4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_35-100bp_nucleosome_profiling/config/sites.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/CRPC/TFBS_35-100bp_nucleosome_profiling/griffin_nucleosome_profiling.fred_hutch.snakefile</code></td>
+                      <td class="nowrap">8.6 KB</td>
+                      <td><code title="523145f6d21d28c05393fff67436e697e3f12a937b037edcea2324e586ff9e34">523145f6d21d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/CRPC/TFBS_35-100bp_nucleosome_profiling/griffin_nucleosome_profiling.fred_hutch.snakefile" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_all_fragment_sizes/config/cluster_slurm.yaml</code></td>
+                      <td class="nowrap">762 B</td>
+                      <td><code title="d8936322772e5e4154ed55621c53f4e8605e681482d0ef7be0dcabc4b9d3855d">d8936322772e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_all_fragment_sizes/config/cluster_slurm.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_all_fragment_sizes/config/config.fred_hutch.yaml</code></td>
+                      <td class="nowrap">3.1 KB</td>
+                      <td><code title="aa33077c48befbe9bade956b0a5af4c1350fd3c63ec56503846f8e7f744ca051">aa33077c48be&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_all_fragment_sizes/config/config.fred_hutch.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_all_fragment_sizes/config/samples.GC.yaml</code></td>
+                      <td class="nowrap">124.7 KB</td>
+                      <td><code title="ee81c0d5d0538d24eb5211b6df138903e556dfa9b3032dd8686ffe5afe215dcb">ee81c0d5d053&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_all_fragment_sizes/config/samples.GC.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_all_fragment_sizes/config/sites.yaml</code></td>
+                      <td class="nowrap">671 B</td>
+                      <td><code title="435ee3bb906552378ef9078b975346ed826cbb35ae12f7545908f75eb905382d">435ee3bb9065&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_all_fragment_sizes/config/sites.yaml" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_all_fragment_sizes/griffin_nucleosome_profiling.fred_hutch.snakefile</code></td>
+                      <td class="nowrap">8.6 KB</td>
+                      <td><code title="523145f6d21d28c05393fff67436e697e3f12a937b037edcea2324e586ff9e34">523145f6d21d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_all_fragment_sizes/griffin_nucleosome_profiling.fred_hutch.snakefile" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/correction_test_merged_data/GC_map_corrected_5e-4_qval_reformatted.txt</code></td>
+                      <td class="nowrap">35.8 KB</td>
+                      <td><code title="98ba813b0a4703ca80bb61615f3c2974b10278de4e24ac1c16ff82149801745f">98ba813b0a47&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/correction_test_merged_data/GC_map_corrected_5e-4_qval_reformatted.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/correction_test_merged_data/uncorrected_5e-4_qval_reformatted.txt</code></td>
+                      <td class="nowrap">35.8 KB</td>
+                      <td><code title="54ef14598e0ebc61231f079da7681d9968f976190253095c632b3001ac1a78d6">54ef14598e0e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/correction_test_merged_data/uncorrected_5e-4_qval_reformatted.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.AUC.txt</code></td>
+                      <td class="nowrap">23.5 KB</td>
+                      <td><code title="2f5ee733f575976103dca5ada6ba06408d8b2c8d6e1073204f35111088d6298d">2f5ee733f575&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.AUC.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.AUC_CI.txt</code></td>
+                      <td class="nowrap">117 B</td>
+                      <td><code title="07d470c8ddcb24d6511852559247780a39cea7ce409719de4b161490bdcec513">07d470c8ddcb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.AUC_CI.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.accuracy.txt</code></td>
+                      <td class="nowrap">23.5 KB</td>
+                      <td><code title="7c145533849743e36c87b1655e8e08cd00e209c727bb3825abc0d1d91a1fc605">7c1455338497&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.accuracy.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.accuracy_CI.txt</code></td>
+                      <td class="nowrap">117 B</td>
+                      <td><code title="08bcf3e5cd9acd3a2995cd9d97c6fe805d0d04224c2dc30e05f071ce7eb30957">08bcf3e5cd9a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.accuracy_CI.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.c_values.txt</code></td>
+                      <td class="nowrap">4.3 KB</td>
+                      <td><code title="a273ee905c7069ba16691d3bcb18abf75c99328d0431ba406fc20e7fe3c6da12">a273ee905c70&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.c_values.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.coefs.txt</code></td>
+                      <td class="nowrap">103.2 KB</td>
+                      <td><code title="a18c86edcc3816a797bb7ee8ef759921daa98812c91b95b62d5b72f048263eba">a18c86edcc38&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.coefs.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.probabilities.txt</code></td>
+                      <td class="nowrap">893.4 KB</td>
+                      <td><code title="485259fde921dc483b331274f8fa8f0f243cdb025746eaf3651c553210e31d9e">485259fde921&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_0_FC_logreg_results/0_0_FC.probabilities.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Griffin_analyses/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_5_FC_logreg_results/0_5_FC.AUC.txt</code></td>
+                      <td class="nowrap">23.5 KB</td>
+                      <td><code title="deb69e5c978377834ffe9c0a1abb41f42d803941b521a432e069c24ca8f7b6e8">deb69e5c9783&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/ATAC_nucleosome_profiling/analysis/logreg_results/0_5_FC_logreg_results/0_5_FC.AUC.txt" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 652 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_02/index.html">
+            <span class="pager-dir">&larr; Previous in Clinical ML Biomarkers</span>
+            <span class="pager-title">case_02 &middot; Drexler et al., Nature Medicine (2024)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_04/index.html">
+            <span class="pager-dir">Next in Clinical ML Biomarkers &rarr;</span>
+            <span class="pager-title">case_04 &middot; Chen et al., Nature Communications (2024)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_03</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sinha et al., Cancer Research (2022) (case_17) — Science Buddy Audits</title>
+  <meta name="description" content="A manuscript-aligned reconstruction recovers the published two-feature immune model across 13 OS-analyzable cancer types (from 2,277 treated patients across 14 types), but zero of 31 individual immune markers pass survival multiple-testing adjustment, genuinely nested cross-valid">
+  <meta property="og:title" content="Sinha et al., Cancer Research (2022) (case_17) — Science Buddy Audits">
+  <meta property="og:description" content="A manuscript-aligned reconstruction recovers the published two-feature immune model across 13 OS-analyzable cancer types (from 2,277 treated patients across 14 types), but zero of 31 individual immune markers pass survival multiple-testing adjustment, genuinely nested cross-valid">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_17/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_17/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_17</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Immune Determinants of the Association between Tumor Mutational Burden and Immunotherapy Response across Cancer Types</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Sinha et al., Cancer Research (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1158/0008-5472.CAN-21-2542" target="_blank" rel="noopener">doi:10.1158/0008-5472.CAN-21-2542 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9177633/" target="_blank" rel="noopener">PMC9177633 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_17/case_17_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_17" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_17 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_17/index.html. Auditing DOI: 10.1158/0008-5472.CAN-21-2542.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_17%5D%20Feedback%20/%20Right%20of%20Reply%20%28Sinha%20et%20al.%2C%20Cancer%20Research%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">The published two-feature immune model reproduces internally, but weakens when each test cancer is excluded during marker picking, no individual marker passes survival adjustment, and alternate mutation cutoffs break the pattern.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Fresh-cancer drop</div>
+                <div class="kpi-value">+0.76 to +0.37</div>
+                
+                  <div class="kpi-sub">Excluding each test cancer before picking immune markers cuts the correlation in half and makes predictions worse than guessing the average.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Individual markers</div>
+                <div class="kpi-value">0 of 31 survive</div>
+                
+                  <div class="kpi-sub">When testing each of the 31 immune markers alone across 13 cancer types, none pass multiple-testing adjustment for overall survival.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Mutation cutoffs</div>
+                <div class="kpi-value">Reverses to -0.73</div>
+                
+                  <div class="kpi-sub">Switching from a fixed cutoff of 10 to each cancer's top 20% flips the correlation negative; continuous mutation count is weak (-0.02).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>We reproduced the study&#x27;s internal two-feature immune model across 13 cancer types (from 2,277 treated patients across 14 types) and confirmed it survives fixing a small lung-cancer copy-paste bug. However, when each test cancer is excluded before picking immune markers and fitting the model, performance drops sharply and predictions become worse than guessing the average; separately, 0 of 31 individual immune markers pass multiple-testing adjustment for overall or progression-free survival (2 of 31 for tumor response), and alternative mutation cutoffs reverse or weaken the pattern. These within-treated associations cannot isolate treatment-specific benefit, and a separate five-cancer literature check could not be audited because its data and code were not archived.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (164)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Modern cancer immunotherapy helps a patient&#x27;s own immune system attack tumors. Doctors often look at how many DNA mutations a tumor carries—its <strong>mutation load</strong>—because highly mutated tumors tend to have better survival in some cancers (like melanoma) than in others (like pancreatic or brain cancer). Researchers wanted to know <em>which</em> immune cells inside a tumor explain why mutation load predicts survival strongly in some cancer types and poorly in others.</p>
+<p>Because every patient in this main dataset received immunotherapy, these survival comparisons measure associations <em>within treated patients</em> and cannot by themselves separate treatment-specific benefit from general prognosis.</p>
+<h4>What was measured and how</h4>
+<p>The researchers combined two large public cancer datasets:</p>
+<ul><li><strong>2,277 patients</strong> treated with immunotherapy across <strong>14 cancer types</strong>: <strong>13 cancer types</strong> were analyzable for overall survival (after excluding kidney cancer, where no deaths occurred in the high-mutation group), <strong>12</strong> for progression-free survival, and <strong>11</strong> finite (10 with positive odds ratios) for tumor response.</li><li><strong>31 immune-cell and tumor-environment features</strong> measured from a separate large tumor atlas for each cancer type.</li></ul>
+<p>They ranked all 31 immune features across survival and tumor-response outcomes, picked the top two positive and bottom two negative features, and tested all 15 combinations of those four to find a <strong>two-feature immune model</strong> (a type of inflammatory immune cell plus a type of resting immune-sentinel cell) that best predicted how strongly mutation load tracked survival across the 13 cancer types.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions will help you read the rest of this summary:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Tumor mutation load</strong></td>
+                          
+                            <td>How many DNA spelling changes a tumor carries. The study mainly split patients at a fixed cutoff of 10 or more mutations per unit of DNA.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Out-of-sample (nested) testing</strong></td>
+                          
+                            <td>Holding out one cancer type completely—even during the step that picks which immune features to use—so the model is graded on a genuinely unseen cancer type.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Multiple-testing adjustment</strong></td>
+                          
+                            <td>When you screen 31 immune features across only 13 cancer types, some will look promising purely by chance. Adjustment raises the bar to guard against false alarms.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Explained variance (R-squared)</strong></td>
+                          
+                            <td>A score showing how well predictions match reality compared with simply guessing the average. A negative score means predictions are worse than guessing the average.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Shuffle (permutation) check</strong></td>
+                          
+                            <td>Randomly scrambling which cancer type gets which survival outcome 2,000 times and re-running the exact same feature-picking steps to see how strong a score pure luck can produce.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Unverified external check</strong></td>
+                          
+                            <td>A separate five-cancer check from published trials in the paper whose data and code were not in the public repository, so we could not test it.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We independently rebuilt the full feature-ranking and model-selection workflow from the original public datasets. Four findings stand out:</p>
+<ol><li><strong>The paper&#x27;s internal two-feature model reproduced—and survived a small code fix.</strong> Rebuilding the multi-outcome ranking cleanly recovered all four published immune features and the exact two-feature model (internal rank correlation <strong>+0.76</strong>, explained variance <strong>+0.68</strong> across 13 cancer types). Fixing a small copy-paste mistake in the lung-cancer immune average kept the fixed-pair fit just as strong (<strong>+0.79</strong>), and adjusting for patient age, sex, cancer stage, and treatment year preserved it too.</li><li><strong>No individual immune marker passed multiple-testing adjustment for survival.</strong> Separately from the selected two-feature model, when each of the 31 immune markers was tested individually, <strong>0 of 31</strong> passed the standard false-discovery bar for overall survival (13 cancer types) or progression-free survival (12 cancer types), while <strong>2 of 31</strong> passed for tumor response (10 positive odds ratios, 11 finite for ranking).</li><li><strong>Excluding each test cancer during marker picking cut performance sharply.</strong> In the paper&#x27;s internal check, the four immune features were chosen using all 13 cancer types before holding each cancer out. When we instead excluded each test cancer <em>before</em> picking markers and fitting the model (genuine nested testing across all 13 cancers), rank correlation fell from <strong>+0.76 to +0.37</strong>—no longer statistically reliable—and explained variance turned <strong>negative (−0.18)</strong>, recovering the original pair in only 7 of 13 folds (5 distinct models). Separately, in a 2,000-run random-shuffle check of the <em>non-nested</em> workflow, random chance alone produced a median rank correlation of +0.46—so the non-nested rank score did not clear the 5% chance bar, whereas the non-nested explained-variance score did.</li><li><strong>Alternative mutation cutoffs broke or weakened the relationship.</strong> Switching from the fixed cutoff of 10 mutations to each cancer type&#x27;s top 20% <strong>reversed</strong> the correlation to <strong>−0.73</strong>; using continuous log-transformed mutation counts gave <strong>−0.02</strong> (weak evidence for a relationship, insufficient to claim zero link); on the 7 best-powered cancer types, the top immune marker alone gave <strong>0.00</strong> while the two-feature model gave <strong>+0.57</strong> with negative explained variance (<strong>−0.85</strong>); and recomputing immune averages directly from the atlas weakened the fit to non-significance.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The study&#x27;s internal two-feature immune model reproduces numerically and survives localized clinical adjustments. However, with only 13 cancer types and 31 candidate immune markers, excluding each test cancer during marker picking and fitting fails, 0 of 31 individual markers survive multiple-testing adjustment for survival, within-treated associations cannot isolate treatment-specific benefit, and standard alternative mutation cutoffs reverse or weaken the pattern.</p>
+<p>Our verdict is <strong>Fragile</strong>—noting that a separate five-cancer literature check in the paper could not be audited because its data and code were not publicly archived.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Sinha et al.</em> (<em>Cancer Research</em>, 2022; PMC9177633), a pan-cancer immuno-oncology study combining 2,277 MSK-IMPACT immune-checkpoint-inhibitor (ICI) patients across 14 cancer types (13 analyzable for overall survival, 12 for progression-free survival, 11 finite / 10 positive odds ratios for response) with TCGA immune-infiltration profiles to explain cross-cancer variation in tumor mutational burden (TMB) survival associations. Because all 2,277 patients received ICI therapy, these within-treated associations cannot isolate treatment-specific benefit from general prognosis. <em>Scope disclosure:</em> the MSKCC clinical dataset and TCGA PanImmune tables are publicly staged and fully audited; a separate 5-cancer literature-based validation (Figure 3C) was <strong>not</strong> independently verified because its trial outcomes and code are absent from the staged repository.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Headline Fit Attenuates Under Reconstructed Nested CV & Breaks Under Alternate TMB Cutoffs</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_17/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Headline Fit Attenuates Under Reconstructed Nested CV & Breaks Under Alternate TMB Cutoffs" data-zoom-caption="A manuscript-aligned reconstruction of the multi-endpoint selection recovers M1+RDC (non-nested rho = +0.76) and survives fixing the NSCLC LUAD+LUAD bug (+0.79), but attenuates to rho = +0.37 (nominal p = 0.22, R² = -0.18) under genuinely nested LOOCV and reverses to -0.73 under within-cancer top-20% TMB." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Headline Fit Attenuates Under Reconstructed Nested CV & Breaks Under Alternate TMB Cutoffs">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_17/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Headline Fit Attenuates Under Reconstructed Nested CV & Breaks Under Alternate TMB Cutoffs" loading="lazy">
+                    </button>
+                    
+                      <figcaption>A manuscript-aligned reconstruction of the multi-endpoint selection recovers M1+RDC (non-nested rho = +0.76) and survives fixing the NSCLC LUAD+LUAD bug (+0.79), but attenuates to rho = +0.37 (nominal p = 0.22, R² = -0.18) under genuinely nested LOOCV and reverses to -0.73 under within-cancer top-20% TMB.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically, fixed-cutoff TMB (≥10 mutations/Mb) is an FDA-approved pan-tumor immunotherapy biomarker, yet its survival association varies widely across tumor types. Sinha et al. asked whether tumor-immune microenvironment features—specifically M1 macrophages and resting dendritic cells (RDC)—predict which cancer types show stronger TMB-high survival associations.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Manuscript-aligned reconstruction recovers the published model:</strong> Reconstructing the multi-endpoint ranking across survival and response endpoints recovers all 4 published modulators (tumor purity, M1 macrophages, resting dendritic cells, PD-L1 CPS) and the published two-feature model (M1 + RDC; non-nested LOOCV Spearman <strong>rho = +0.764</strong>, <strong>R² = +0.682</strong> across 13 OS cancers), outperforming the McGrail CD8-neoantigen baseline (rho = −0.099).</li><li><strong>Survives localized bug fix and clinical adjustment:</strong> Repairing a lung-cancer copy-paste bug in the staged immune-matrix script (averaging LUAD with LUSC rather than LUAD with itself) preserves the fixed-pair fit (<strong>rho = +0.791</strong>, R² = +0.654), as do multivariable Cox models adjusting for age, sex, stage, and treatment year (rho = +0.764, R² = +0.585) and an in-sample inverse-variance-weighted meta-regression on −log(HR) (R² = 0.572, p = 0.014; see Figure 1).</li><li><strong>Non-nested permutation R² retains nominal significance:</strong> In a matched 2,000-draw joint-outcome permutation test evaluating the selected <strong>non-nested</strong> model statistics, non-nested R² yields p = 0.0080, while non-nested Spearman rho is non-significant at p = 0.0655.</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Individual-marker multiple testing fails on survival:</strong> Separately from the selected two-feature model, testing each of the 31 immune markers individually yields <strong>0 of 31</strong> passing false-discovery adjustment for overall survival (13 types; M1 q = 0.440) or progression-free survival (12 types; min q = 0.409), with <strong>2 of 31</strong> passing for tumor response (10 positive odds ratios, 11 finite for ranking).</li><li><strong>Genuinely nested cross-validation loses significance and turns R² negative:</strong> Excluding each held-out test cancer simultaneously from all endpoints before repeating feature ranking and model selection inside every fold (13/13 valid folds) drops performance from non-nested rho = +0.764 (R² = +0.682) to <strong>rho = +0.368</strong> (p = 0.216) and <strong>R² = −0.183</strong>, recovering M1 + RDC in only 7 of 13 folds (5 distinct models).</li><li><strong>Signal breaks under alternative TMB definitions, well-powered subsets, and recomputed TCGA means:</strong> Switching to within-cancer top-20% TMB reverses the correlation to <strong>rho = −0.725</strong> (R² = −0.780); continuous log-transformed TMB gives <strong>rho = −0.022</strong> (p = 0.943; weak evidence for a relationship, insufficient to claim zero link); restricting to the 7 well-powered cancers (at least 10 high-TMB patients) yields <strong>M1 alone rho = 0.000</strong> while the <strong>two-feature model gives rho = +0.571</strong> with negative explained variance (<strong>R² = −0.853</strong>); and recomputing TCGA PanImmune means (rho = +0.456, p = 0.117) or leukocyte-scaled absolute abundance (rho = +0.132, p = 0.668) attenuates the model to non-significance.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For oncologists and biomarker developers, the M1 + RDC rule should not be used to guide pan-cancer immunotherapy stratification without prospective validation: its 13-cancer internal fit does not survive nested validation or standard alternative TMB cutoffs, and within-treated survival associations cannot isolate treatment-specific benefit. For editors, the repository should archive the Figure 3C literature-curated dataset and code, fix the lung-cancer script bug, and clearly separate non-nested from nested validation.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Resolving the Fragile verdict requires: (1) archiving and auditing the 5-cancer Figure 3C external clinical-trial validation, and (2) prospective validation—including untreated or randomized comparator arms—across a larger panel of well-powered cancer types using preregistered nested selection and prespecified TMB definitions.</p></div>
+              
+
+              
+                <div class="callout callout-warn">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — With Figure 3C Scope Disclosure</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because although the manuscript-aligned reconstruction recovers all 4 modulators and M1 + RDC (non-nested rho = +0.764, R² = +0.682) and survives the NSCLC bug fix and Cox adjustment, 0/31 features survive OS FDR correction, matched non-nested permutation rho is non-significant (p = 0.0655), genuinely nested LOOCV drops to rho = +0.368 (R² = −0.183), and alternative TMB cutoffs and recomputed TCGA matrices break the signal. The separate 5-cancer literature check (Figure 3C) was not archived and is neither verified nor refuted by the 13-cancer nested-CV audit.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All values below are reproduced deterministically offline by <code>case_17/reproduce_audit.py</code> (<code>audit_metrics.json</code>) on <code>mskcc_combined_updated.csv</code>, <code>immune_factors_response_joo_v2.csv</code>, and TCGA PanImmune <code>mmc2.xlsx</code> (see Figure 2). Non-nested model statistics, genuinely nested validation, and matched selection permutations of the non-nested statistics are reported separately.</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Check</th>
+                        
+                          <th scope="col">Cohort / Design</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Stress Test / Control</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>(A) Reconstructed Non-Nested Model</strong></td>
+                          
+                            <td>12-anal signed rank → 4 → 15 (13 OS)</td>
+                          
+                            <td>Recovers <strong>M1 + RDC</strong>: <strong>rho = +0.7637</strong> (p = 0.0024, <strong>R² = +0.6817</strong>)</td>
+                          
+                            <td>4/4 published modulators &amp; 2/2 model; beats McGrail baseline (rho = −0.0989)</td>
+                          
+                            <td>Reproduced</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>NSCLC Bug Fix &amp; Clinical Adj.</strong></td>
+                          
+                            <td>Fix LUAD+LUSC; Cox Age/Sex/Stg/Yr</td>
+                          
+                            <td>Fixed-NSCLC <strong>rho = +0.7912</strong> (p = 0.0013)</td>
+                          
+                            <td>Adj-Cox <strong>rho = +0.7637</strong>; in-sample IV-WLS −log(HR) <strong>R² = 0.5719</strong> (p = 0.0144)</td>
+                          
+                            <td>Persists</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Individual-Marker BH-FDR (31)</strong></td>
+                          
+                            <td>Separate from 2-feature model: OS (13), PFS (12), ORR (10 pos / 11 fin)</td>
+                          
+                            <td><strong>0 / 31</strong> OS pass FDR &lt; 0.1 (M1 <strong>q = 0.4401</strong>)</td>
+                          
+                            <td>PFS <strong>0 / 31</strong> (min q = 0.4092); ORR <strong>2 / 31</strong> (min q = 0.0905)</td>
+                          
+                            <td>Fails</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>(B) Genuinely Nested LOOCV</strong></td>
+                          
+                            <td>Each test cancer excl. from OS+PFS+ORR (13/13)</td>
+                          
+                            <td><strong>rho = +0.3681</strong> (nominal p = 0.2159), <strong>R² = −0.1827</strong></td>
+                          
+                            <td>Recovers M1+RDC in 7/13 folds (5 models); OS-only sens: rho = −0.1978, R² = −0.7091</td>
+                          
+                            <td>Fails</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>(C) Matched Null (NON-NESTED)</strong></td>
+                          
+                            <td>B = 2,000 joint OS/PFS/ORR perms (14 rows)</td>
+                          
+                            <td>Non-nested <strong>rho p = 0.0655</strong> (130/2k; null med +0.4560, p95 +0.7747)</td>
+                          
+                            <td>Non-nested <strong>R² p = 0.0080</strong> (15/2k; null med −0.0124, p95 +0.4698; NOT nested R²)</td>
+                          
+                            <td>Mixed</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Alternative TMB Definitions</strong></td>
+                          
+                            <td>Top-20% in-cancer; log1p(TMB)</td>
+                          
+                            <td>Top-20% <strong>rho = −0.7253</strong> (R² = −0.7799)</td>
+                          
+                            <td>Continuous log1p(TMB) <strong>rho = −0.0220</strong> (p = 0.9432, R² = −0.3479; weak evidence)</td>
+                          
+                            <td>Fails</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Well-Powered (N = 7) &amp; TCGA Matrices</strong></td>
+                          
+                            <td>n_hi &gt;= 10 (N = 7); PanImmune means/abs</td>
+                          
+                            <td>M1 alone <strong>rho = 0.0000</strong>; 2-feature <strong>rho = +0.5714</strong>, <strong>R² = −0.8528</strong></td>
+                          
+                            <td>TCGA means <strong>rho = +0.4560</strong> (p = 0.117); Abs <strong>rho = +0.1319</strong> (p = 0.668)</td>
+                          
+                            <td>Fails</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Non-Nested Fit & Matched Selection Null vs Nested CV R² Drop & Specification Sensitivity (13 OS Cancers)</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_17/figures/fig2_layer2_selection_and_sensitivity.png" data-zoom-title="Figure 2 · Non-Nested Fit & Matched Selection Null vs Nested CV R² Drop & Specification Sensitivity (13 OS Cancers)" data-zoom-caption="Left (above dotted line): Reconstructed non-nested LOOCV R² (+0.68), covariate-adjusted Cox LOOCV R² (+0.58), and an in-sample weighted fit on −log(HR) (IV-WLS R² = +0.57, separate from cross-validated results), alongside the matched B=2,000 selection null testing the selected NON-NESTED model (null median R² = -0.01, R² p = 0.0080; non-nested rho p = 0.0655). Left (below dotted line): Separately, genuinely nested multi-endpoint LOOCV yields negative out-of-sample R² (-0.18; OS-only sensitivity nested R² = -0.71). Right: Single-marker M1 alone correlations (top: 13 OS types +0.61; 7 well-powered types 0.00) are separated from two-feature M1+RDC model LOOCV predictions (bottom: TCGA means +0.46, absolute abundance +0.13, top-20% TMB -0.73; on the 7 well-powered types, the 2-feature model gives rho = +0.57, R² = -0.85)." aria-label="Enlarge figure: Figure 2 · Non-Nested Fit & Matched Selection Null vs Nested CV R² Drop & Specification Sensitivity (13 OS Cancers)">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_17/figures/fig2_layer2_selection_and_sensitivity.png" alt="Figure 2 · Non-Nested Fit & Matched Selection Null vs Nested CV R² Drop & Specification Sensitivity (13 OS Cancers)" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left (above dotted line): Reconstructed non-nested LOOCV R² (+0.68), covariate-adjusted Cox LOOCV R² (+0.58), and an in-sample weighted fit on −log(HR) (IV-WLS R² = +0.57, separate from cross-validated results), alongside the matched B=2,000 selection null testing the selected NON-NESTED model (null median R² = -0.01, R² p = 0.0080; non-nested rho p = 0.0655). Left (below dotted line): Separately, genuinely nested multi-endpoint LOOCV yields negative out-of-sample R² (-0.18; OS-only sensitivity nested R² = -0.71). Right: Single-marker M1 alone correlations (top: 13 OS types +0.61; 7 well-powered types 0.00) are separated from two-feature M1+RDC model LOOCV predictions (bottom: TCGA means +0.46, absolute abundance +0.13, top-20% TMB -0.73; on the 7 well-powered types, the 2-feature model gives rho = +0.57, R² = -0.85).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Manuscript-Aligned Reconstruction vs. Staged R Scripts</h4>
+<ul><li><strong>Question answered:</strong> Does implementing the manuscript&#x27;s exact multi-endpoint selection procedure without hardcoded indices reproduce the four modulators and two-feature model?</li><li><strong>Method and result:</strong> Across 2,277 ICI-treated MSK-IMPACT patients across 14 cancer types (within-treated survival associations cannot isolate treatment-specific benefit; 13 OS-analyzable excluding <code>KIRC</code> complete separation; 12 PFS-analyzable; 11 finite ORR with 10 strictly positive) and 31 valid non-constant immune features, we implemented the 12 signed correlation analyses (OS/PFS/ORR × all/BH-FDR &lt; 0.1 × Spearman/Pearson) with uniform 12-decimal tie canonicalization. Ranking selects the exact 4 published modulators (Tumor purity, M1 macrophage, Resting dendritic cells, CPS), and exhaustive 15-subset OS LOOCV selects <strong>M1 + RDC</strong> (rho = +0.7637, p = 0.0024, R² = +0.6817). Fixing the <code>s0_Build_Immune_matrix.Rmd</code> L83 copy-paste bug (<code>0.5*LUAD + 0.5*LUAD</code> → <code>0.5*(LUAD + LUSC)</code>) yields fixed-pair rho = +0.7912, and clinical Cox adjustment (<code>Age, Sex, stage, year_in_ici</code>) and an in-sample IV-WLS weighted fit on −log(HR) (R² = 0.5719, p = 0.0144, separate from cross-validated results) preserve the internal fit.</li></ul>
+<h4>2. Separating Non-Nested Fit, Genuinely Nested LOOCV, and Matched Permutations</h4>
+<ul><li><strong>Functional explanation before notation:</strong> Selecting 4 of 31 features and picking the best of 15 models across all 13 cancer types before running leave-one-out scoring leaks information from the held-out cancer type into feature selection. Two distinct checks quantify that optimism: <strong>(B) genuinely nested LOOCV</strong>, which excludes each held-out test cancer from OS, PFS, and ORR <em>simultaneously</em> before re-running every ranking, selection, and fitting step, and <strong>(C) matched joint-outcome permutations</strong>, which permute the 14 cancer-type outcome rows (OS, PFS, ORR) together (B = 2,000, <code>seed = 42</code>) and apply the identical <strong>non-nested</strong> selection pipeline to each null draw.</li><li><strong>Results:</strong> Under genuinely nested LOOCV (13/13 valid folds), performance drops to <strong>rho = +0.3681</strong> (nominal p = 0.2159) and <strong>R² = −0.1827</strong>, recovering M1 + RDC in only 7/13 folds (5 unique models; an OS-only sensitivity drops further to rho = −0.1978, R² = −0.7091). In the matched permutation test of the <strong>non-nested</strong> selected statistics, null draws achieve a median rho of +0.4560 (95th pct +0.7747), making observed non-nested rho = +0.7637 non-significant (p = 0.0655, 130/2,000 exceedances), whereas non-nested R² = +0.6817 retains nominal significance (p = 0.0080, 15/2,000 exceedances; null median −0.0124). All permutation results are 100% invariant across 10, 12, and 14 decimal tie-rounding precisions.</li></ul>
+<h4>3. Specification Stress Tests and Figure 3C Scope Boundary</h4>
+<ul><li><strong>TMB cutoff, power, and immune-matrix sensitivity:</strong> Replacing TMB ≥ 10 with within-cancer top-20% TMB reverses LOOCV correlation to <strong>rho = −0.7253</strong> (R² = −0.7799); continuous <code>log1p(TMB)</code> gives <strong>rho = −0.0220</strong> (p = 0.9432, R² = −0.3479; weak evidence for a relationship, insufficient to claim zero link); restricting to the 7 well-powered cancers (n_hi ≥ 10) yields <strong>M1 alone rho = 0.0000</strong> (p = 1.0000) while the <strong>two-feature model yields rho = +0.5714</strong> with <strong>R² = −0.8528</strong>; and recomputed TCGA PanImmune means (rho = +0.4560, p = 0.1173) or absolute leukocyte-scaled abundance (rho = +0.1319, p = 0.6676) lose significance.</li><li><strong>Unverified external check (Figure 3C):</strong> The paper&#x27;s 5-cancer literature check (MESO, CHOL, PRAD, STAD, CESC; reported rho = 1.00, p = 0.017) is absent from the staged repository and remains unverified; the 13-cancer nested-CV audit does not refute that separate evaluation.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically produced offline by <code>case_17/reproduce_audit.py</code> (<code>audit_metrics.json</code>, 105 keys) against <code>mskcc_combined_updated.csv</code>, <code>immune_factors_response_joo_v2.csv</code>, and TCGA PanImmune <code>1-s2.0-S1074761318301213-mmc2.xlsx</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>MSKCC cohort &amp; analyzable cancers</td>
+                            
+                              <td><code>n_patients_mskcc</code> / <code>n_cancer_types_os_analyzable</code> / <code>n_valid_immune_features</code></td>
+                            
+                              <td>2,277 patients / 13 OS (14 total) / 31 features</td>
+                            
+                              <td>PFS = 12, ORR finite = 11 (10 pos); 7 OS cancers HR &lt; 1 at FDR &lt; 0.1 (<code>PAAD</code> HR &gt; 1, FDR 0.0607)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Reconstructed non-nested model (M1 + RDC)</td>
+                            
+                              <td><code>faithful_obs_loocv_rho</code> / <code>faithful_obs_loocv_r2</code></td>
+                            
+                              <td>+0.7637 / +0.6817 (p = 0.0024)</td>
+                            
+                              <td>4/4 modulators recovered; beats <code>mcgrail_cd8_snvneo_rho</code> = −0.0989 (p = 0.7479)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fixed NSCLC (LUAD+LUSC) &amp; Cox/WLS</td>
+                            
+                              <td><code>fixed2_fix_nsclc_loocv_rho</code> / <code>fixed2_adj_cox_loocv_rho</code> / <code>wls_iv_nloghr_r2</code></td>
+                            
+                              <td>+0.7912 (R² = +0.6543) / +0.7637 (R² = +0.5849) / R² = 0.5719 (p = 0.0144)</td>
+                            
+                              <td>Localized script bug fix and covariate adjustment preserve internal fit</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Univariate BH-FDR multiplicity</td>
+                            
+                              <td><code>os_n_features_fdr_lt01</code> / <code>m1_os_bh_fdr_q</code> / <code>pfs_n_features_fdr_lt01</code> / <code>orr_n_features_fdr_lt01</code></td>
+                            
+                              <td>OS 0/31 (M1 q = 0.4401; min q = 0.1891); PFS 0/31 (min 0.4092); ORR 2/31 (min 0.0905)</td>
+                            
+                              <td>M1 OS rho = +0.6052 (p = 0.0284); RDC rho = −0.3761 (p = 0.2053, q = 0.7073)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Genuinely nested multi-endpoint LOOCV</td>
+                            
+                              <td><code>faithful_nested_loocv_rho</code> / <code>faithful_nested_loocv_p</code> / <code>faithful_nested_loocv_r2</code></td>
+                            
+                              <td>+0.3681 (p = 0.2159) / R² = −0.1827</td>
+                            
+                              <td>13/13 valid folds; M1 + RDC recovered in 7/13 folds (5 unique models)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Matched joint-outcome perm (B = 2,000, non-nested)</td>
+                            
+                              <td><code>faithful_perm2000_matched_rho_p</code> / <code>faithful_perm2000_matched_r2_p</code></td>
+                            
+                              <td>rho p = 0.0655 (130/2,000) / R² p = 0.0080 (15/2,000)</td>
+                            
+                              <td>Null medians: rho +0.4560 (p95 +0.7747), R² −0.0124 (p95 +0.4698); 10/12/14-dec invariant</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>OS-only 31→4→15 sensitivity (quarantined)</td>
+                            
+                              <td><code>os_only_sensitivity_nested_loocv_rho</code> / <code>os_only_sensitivity_nested_loocv_r2</code></td>
+                            
+                              <td>−0.1978 (p = 0.5171) / R² = −0.7091</td>
+                            
+                              <td>Observed OS-only best-15 selects 3 features (rho = +0.9121, R² = +0.7407)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Within-cancer top-20% TMB (2-feature model)</td>
+                            
+                              <td><code>top20_incancer_loocv_rho</code> / <code>top20_incancer_loocv_r2</code></td>
+                            
+                              <td>−0.7253 / R² = −0.7799 (p = 0.0050)</td>
+                            
+                              <td>Fixed TMB &gt;= 10 signal reverses under within-cancer top-20% cutoff</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Continuous log1p(TMB) (2-feature model)</td>
+                            
+                              <td><code>continuous_log1p_tmb_loocv_rho</code> / <code>continuous_log1p_tmb_loocv_r2</code></td>
+                            
+                              <td>−0.0220 / R² = −0.3479 (p = 0.9432)</td>
+                            
+                              <td>Weak evidence for a relationship under continuous TMB (insufficient to claim zero link)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Well-powered subset (n_hi &gt;= 10, N = 7) — M1 alone</td>
+                            
+                              <td><code>well_powered_m1_rho</code> / <code>well_powered_m1_p</code></td>
+                            
+                              <td>0.0000 (p = 1.0000)</td>
+                            
+                              <td>Single-marker M1 macrophage correlation across 7 well-powered cancer types</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Well-powered subset (n_hi &gt;= 10, N = 7) — Two-feature model</td>
+                            
+                              <td><code>well_powered_loocv_rho</code> / <code>well_powered_loocv_r2</code></td>
+                            
+                              <td>+0.5714 / R² = −0.8528</td>
+                            
+                              <td>M1 + RDC two-feature LOOCV on the same 7 well-powered cancer types (separate from M1 alone)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Recomputed TCGA PanImmune matrices (2-feature model)</td>
+                            
+                              <td><code>panimmune_mean_loocv_rho</code> / <code>panimmune_abs_loocv_rho</code></td>
+                            
+                              <td>TCGA mean +0.4560 (p = 0.1173) / Abs +0.1319 (p = 0.6676)</td>
+                            
+                              <td>Attenuates to non-significance under recomputed TCGA PanImmune means and absolute abundance</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts, Cohort Eligibility &amp; Tie-Handling Policy</h4>
+<ul><li><strong>Manuscript:</strong> Sinha et al., <em>Cancer Research</em> (2022), DOI 10.1158/0008-5472.CAN-21-2542, PMCID PMC9177633 (<code>ruppinlab/Immune_determinant_for_power_of_TMB</code>).</li><li><strong>Cohort &amp; endpoint eligibility:</strong> 2,277 MSK-IMPACT ICI patients across 14 cancer types: OS = 13 (excluding <code>KIRC</code> complete separation), PFS = 12 (excluding <code>GBM</code> NA and <code>KIRC</code>), ORR = 11 finite (10 strictly positive; <code>PAAD</code> OR = 0 retained per <code>is.finite</code>). 31 valid non-constant immune features (<code>Hydrophobicity of neoantigen</code> constant 1.4 dropped).</li><li><strong>Uniform tie-handling policy (<code>TIE_DECIMALS = 12</code>):</strong> Computed correlations and mean ranks are rounded to 12 decimals immediately before <code>rankdata(..., method=&#x27;average&#x27;)</code> and <code>mergesort</code> uniformly across observed, nested-fold, and permutation rankings (raw inputs/outcomes never rounded; 15-subset ties broken by <code>COMBOS_15</code> order). Sensitivity across 10, 12, and 14 decimals is 100% invariant (130/2,000 rho exceedances, p = 0.0655; 15/2,000 R² exceedances, p = 0.0080).</li><li><strong>Unverified scope:</strong> Literature-curated external trial data and script for Figure 3C (MESO, CHOL, PRAD, STAD, CESC) are not present in the staged repository.</li></ul>
+<h4>2. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_17
+uv run --frozen python case_17/reproduce_audit.py
+uv run --frozen python case_17/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_17/case_17_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_17/case_17_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_17/case_17_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Sinha et al., Cancer Research (2022)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_17/case_17_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">164 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "continuous_log1p_tmb_loocv_p": 0.9432,
+  "continuous_log1p_tmb_loocv_r2": -0.3479,
+  "continuous_log1p_tmb_loocv_rho": -0.022,
+  "faithful_nested_exact_model_recovery_n": 7,
+  "faithful_nested_failed_folds": 0,
+  "faithful_nested_fold_records": [
+    {
+      "held_out_cancer": "BLCA",
+      "observed_os_tmb_power": 1.5978,
+      "predicted_os_tmb_power": 1.8426,
+      "selected_features": [
+        "M1 macrophage",
+        "PDL1 gene expression",
+        "Resting dendritic cells"
+      ]
+    },
+    {
+      "held_out_cancer": "BRCA",
+      "observed_os_tmb_power": 2.7488,
+      "predicted_os_tmb_power": 2.7661,
+      "selected_features": [
+        "M1 macrophage",
+        "Resting dendritic cells"
+      ]
+    },
+    {
+      "held_out_cancer": "COAD",
+      "observed_os_tmb_power": 2.1335,
+      "predicted_os_tmb_power": 2.2729,
+      "selected_features": [
+        "M1 macrophage",
+        "Resting dendritic cells"
+      ]
+    },
+    {
+      "held_out_cancer": "ESCA",
+      "observed_os_tmb_power": 2.6317,
+      "predicted_os_tmb_power": 1.6037,
+      "selected_features": [
+        "Tumor purity",
+        "M1 macrophage",
+        "CPS"
+      ]
+    },
+    {
+      "held_out_cancer": "GBM",
+      "observed_os_tmb_power": 1.3719,
+      "predicted_os_tmb_power": 1.2924,
+      "selected_features": [
+        "M1 macrophage",
+        "Resting dendritic cells"
+      ]
+    },
+    {
+      "held_out_cancer": "HNSC",
+      "observed_os_tmb_power": 1.7058,
+      "predicted_os_tmb_power": 2.3393,
+      "selected_features": [
+        "M1 macrophage",
+        "Tumor purity"
+      ]
+    },
+    {
+      "held_out_cancer": "LIHC",
+      "observed_os_tmb_power": 2.838,
+      "predicted_os_tmb_power": 2.1264,
+      "selected_features": [
+        "M1 macrophage",
+        "Resting dendritic cells"
+      ]
+    },
+    {
+      "held_out_cancer": "NSCLC",
+      "observed_os_tmb_power": 1.4147,
+      "predicted_os_tmb_power": 1.0604,
+      "selected_features": [
+        "Tumor purity",
+        "M1 macrophage"
+      ]
+    },
+    {
+      "held_out_cancer": "OV",
+      "observed_os_tmb_power": 3.3226,
+      "predicted_os_tmb_power": 2.7453,
+      "selected_features": [
+        "M1 macrophage",
+        "Resting dendritic cells"
+      ]
+    },
+    {
+      "held_out_cancer": "PAAD",
+      "observed_os_tmb_power": 0.2062,
+      "predicted_os_tmb_power": 2.5226,
+      "selected_features": [
+        "CD4+ resting T-cells"
+      ]
+    },
+    {
+      "held_out_cancer": "SARC",
+      "observed_os_tmb_power": 1.8666,
+      "predicted_os_tmb_power": 2.4791,
+      "selected_features": [
+        "M1 macrophage",
+        "Resting dendritic cells"
+      ]
+    },
+    {
+      "held_out_cancer": "SKCM",
+      "observed_os_tmb_power": 1.7446,
+      "predicted_os_tmb_power": 2.7145,
+      "selected_features": [
+        "Tumor purity",
+        "M1 macrophage",
+        "CPS"
+      ]
+    },
+    {
+      "held_out_cancer": "UCEC",
+      "observed_os_tmb_power": 2.4175,
+      "predicted_os_tmb_power": 2.043,
+      "selected_features": [
+        "M1 macrophage",
+        "Resting dendritic cells"
+      ]
+    }
+  ],
+  "faithful_nested_loocv_p": 0.2159,
+  "faithful_nested_loocv_r2": -0.1827,
+  "faithful_nested_loocv_rho": 0.3681,
+  "faithful_nested_split_tie_entries": 104,
+  "faithful_nested_unique_models_n": 5,
+  "faithful_nested_valid_folds": 13,
+  "faithful_obs_loocv_r2": 0.6817,
+  "faithful_obs_loocv_rho": 0.7637,
+  "faithful_obs_n_ranking_analyses": 12,
+  "faithful_obs_selected_model_features": "M1 macrophage; Resting dendritic cells",
+  "faithful_obs_selected_model_k": 2,
+  "faithful_obs_selected_top2_bot2": "Tumor purity; M1 macrophage; Resting dendritic cells; CPS",
+  "faithful_obs_split_tie_entries": 6,
+  "faithful_perm2000_matched_r2_p": 0.008,
+  "faithful_perm2000_matched_rho_p": 0.0655,
+  "faithful_perm2000_n_draws": 2000,
+  "faithful_perm2000_null_median_r2": -0.0124,
+  "faithful_perm2000_null_median_rho": 0.456,
+  "faithful_perm2000_null_p95_r2": 0.4698,
+  "faithful_perm2000_null_p95_rho": 0.7747,
+  "faithful_perm2000_r2_exceedances": 15,
+  "faithful_perm2000_r2_tested_statistic": "selected_non_nested_observed_r2",
+  "faithful_perm2000_rho_exceedances": 130,
+  "faithful_perm2000_rho_tested_statistic": "selected_non_nested_observed_rho",
+  "faithful_perm2000_seed": 42,
+  "faithful_sig_subset_orr_n": 3,
+  "faithful_sig_subset_os_n": 8,
+  "faithful_sig_subset_pfs_n": 4,
+  "faithful_spec_eligibility": "OS=13 (excl KIRC separation); PFS=12 (excl GBM NA, KIRC separation); ORR=11 finite (excl GBM NA, BRCA/KIRC Inf; PAAD OR=0 kept; 10 strictly positive)",
+  "faithful_spec_model_selection": "Exhaustive 15 non-empty subsets of top-2 + bottom-2 features via OLS LOOCV on OS 1/HR maximizing Spearman rho (scores rounded to 12 decimals; deterministic COMBOS_15 order tie-break: smaller k first, then lexicographic)",
+  "faithful_spec_permutation_null": "Joint permutation of 14 cancer-type outcome rows (OS/PFS/ORR effect sizes & p-values together) preserving cross-endpoint dependence & missingness; B=2000, seed=42, boundary-safe exceedance >= obs - 1e-12, exact (exceedances+1)/(B+1), testing selected NON-NESTED observed rho and R²",
+  "faithful_spec_ranking": "Manuscript-aligned reconstruction: 12 signed correlation analyses (OS/PFS/ORR x all/sig x Spearman/Pearson); correlations rounded to 12 decimals before average-rank ties, degenerate NaNs omitted from feature mean, mean ranks rounded to 12 decimals before mergesort tie-break; top-2 + bottom-2 modulators",
+  "faithful_spec_sig_subset": "Per-endpoint BH-FDR < 0.1 (two-sided Cox Wald p for OS/PFS, Fisher exact p for ORR); subsets with <3 cancers skipped",
+  "fixed2_adj_cox_loocv_p": 0.0024,
+  "fixed2_adj_cox_loocv_r2": 0.5849,
+  "fixed2_adj_cox_loocv_rho": 0.7637,
+  "fixed2_author_loocv_p": 0.0024,
+  "fixed2_author_loocv_r2": 0.6817,
+  "fixed2_author_loocv_rho": 0.7637,
+  "fixed2_fix_nsclc_loocv_p": 0.0013,
+  "fixed2_fix_nsclc_loocv_r2": 0.6543,
+  "fixed2_fix_nsclc_loocv_rho": 0.7912,
+  "m1_os_bh_fdr_q": 0.4401,
+  "m1_os_spearman_p": 0.0284,
+  "m1_os_spearman_rho": 0.6052,
+  "mcgrail_cd8_snvneo_p": 0.7479,
+  "mcgrail_cd8_snvneo_rho": -0.0989,
+  "model_selection_tie_breaking_convention": "Strict improvement on round(loocv_rho, 12) over COMBOS_15 order (k=1..4, lexicographic)",
+  "n_cancer_types_orr_analyzable": 10,
+  "n_cancer_types_orr_finite": 11,
+  "n_cancer_types_os_analyzable": 13,
+  "n_cancer_types_pfs_analyzable": 12,
+  "n_cancer_types_total": 14,
+  "n_patients_mskcc": 2277,
+  "n_valid_immune_features": 31,
+  "orr_min_bh_fdr_q": 0.0905,
+  "orr_n_features_fdr_lt01": 2,
+  "os_min_bh_fdr_q": 0.1891,
+  "os_n_features_fdr_lt01": 0,
+  "os_only_sensitivity_nested_loocv_p": 0.5171,
+  "os_only_sensitivity_nested_loocv_r2": -0.7091,
+  "os_only_sensitivity_nested_loocv_rho": -0.1978,
+  "os_only_sensitivity_obs_selected_features": "Tumor purity; CD4+ resting T-cells; M1 macrophage",
+  "os_only_sensitivity_obs_selected_k": 3,
+  "os_only_sensitivity_obs_selected_r2": 0.7407,
+  "os_only_sensitivity_obs_selected_rho": 0.9121,
+  "os_only_sensitivity_perm2000_matched_r2_p": 0.0035,
+  "os_only_sensitivity_perm2000_matched_rho_p": 0.003,
+  "os_only_sensitivity_perm2000_max31_univariate_p": 0.1689,
+  "os_only_sensitivity_perm2000_null_median_r2": 0.08,
+  "os_only_sensitivity_perm2000_null_median_rho": 0.5659,
+  "os_sig_hr_lt1_fdr01_n": 7,
+  "paad_os_fdr": 0.0607,
+  "panimmune_abs_loocv_p": 0.6676,
+  "panimmune_abs_loocv_r2": -0.3358,
+  "panimmune_abs_loocv_rho": 0.1319,
+  "panimmune_mean_loocv_p": 0.1173,
+  "panimmune_mean_loocv_r2": 0.1746,
+  "panimmune_mean_loocv_rho": 0.456,
+  "permutation_exceedance_tolerance": 1e-12,
+  "pfs_min_bh_fdr_q": 0.4092,
+  "pfs_n_features_fdr_lt01": 0,
+  "ranking_tie_breaking_convention": "scipy.stats.rankdata(np.round(corrs, 12), method='average'); np.argsort(-np.round(avg_rank, 12), kind='mergesort')",
+  "rdc_os_bh_fdr_q": 0.7073,
+  "rdc_os_spearman_p": 0.2053,
+  "rdc_os_spearman_rho": -0.3761,
+  "tie_handling_decimals": 12,
+  "tie_handling_policy": "Round computed correlations and mean ranks to 12 decimal places immediately before rankdata(..., method='average') and mergesort, uniformly across observed, nested training-fold, and permutation rankings; raw inputs, outcomes, and predictions are never rounded",
+  "tie_precision_sensitivity": {
+    "decimals_10": {
+      "draws_changed_features_vs_unrounded": 40,
+      "draws_changed_r2_exceedance_vs_unrounded": [],
+      "draws_changed_rho_exceedance_vs_unrounded": [
+        963
+      ],
+      "draws_with_split_ties": 1963,
+      "formerly_split_tie_entries": 19264,
+      "null_median_r2": -0.0124,
+      "null_median_rho": 0.456,
+      "null_p95_r2": 0.4698,
+      "null_p95_rho": 0.7747,
+      "obs_loocv_r2": 0.6817,
+      "obs_loocv_rho": 0.7637,
+      "perm_r2_exceedances": 15,
+      "perm_r2_p": 0.008,
+      "perm_rho_exceedances": 130,
+      "perm_rho_p": 0.0655
+    },
+    "decimals_12": {
+      "draws_changed_features_vs_unrounded": 40,
+      "draws_changed_r2_exceedance_vs_unrounded": [],
+      "draws_changed_rho_exceedance_vs_unrounded": [
+        963
+      ],
+      "draws_with_split_ties": 1963,
+      "formerly_split_tie_entries": 19262,
+      "null_median_r2": -0.0124,
+      "null_median_rho": 0.456,
+      "null_p95_r2": 0.4698,
+      "null_p95_rho": 0.7747,
+      "obs_loocv_r2": 0.6817,
+      "obs_loocv_rho": 0.7637,
+      "perm_r2_exceedances": 15,
+      "perm_r2_p": 0.008,
+      "perm_rho_exceedances": 130,
+      "perm_rho_p": 0.0655
+    },
+    "decimals_14": {
+      "draws_changed_features_vs_unrounded": 40,
+      "draws_changed_r2_exceedance_vs_unrounded": [],
+      "draws_changed_rho_exceedance_vs_unrounded": [
+        963
+      ],
+      "draws_with_split_ties": 1963,
+      "formerly_split_tie_entries": 19180,
+      "null_median_r2": -0.0124,
+      "null_median_rho": 0.456,
+      "null_p95_r2": 0.4698,
+      "null_p95_rho": 0.7747,
+      "obs_loocv_r2": 0.6817,
+      "obs_loocv_rho": 0.7637,
+      "perm_r2_exceedances": 15,
+      "perm_r2_p": 0.008,
+      "perm_rho_exceedances": 130,
+      "perm_rho_p": 0.0655
+    },
+    "unrounded": {
+      "draws_changed_features_vs_unrounded": 0,
+      "draws_changed_r2_exceedance_vs_unrounded": [],
+      "draws_changed_rho_exceedance_vs_unrounded": [],
+      "draws_with_split_ties": 0,
+      "formerly_split_tie_entries": 0,
+      "null_median_r2": -0.0126,
+      "null_median_rho": 0.456,
+      "null_p95_r2": 0.4705,
+      "null_p95_rho": 0.7747,
+      "obs_loocv_r2": 0.6817,
+      "obs_loocv_rho": 0.7637,
+      "perm_r2_exceedances": 15,
+      "perm_r2_p": 0.008,
+      "perm_rho_exceedances": 129,
+      "perm_rho_p": 0.065
+    }
+  },
+  "top20_incancer_loocv_p": 0.005,
+  "top20_incancer_loocv_r2": -0.7799,
+  "top20_incancer_loocv_rho": -0.7253,
+  "well_powered_loocv_r2": -0.8528,
+  "well_powered_loocv_rho": 0.5714,
+  "well_powered_m1_p": 1.0,
+  "well_powered_m1_rho": 0.0,
+  "well_powered_n_cancers": 7,
+  "wls_iv_nloghr_f_p": 0.0144,
+  "wls_iv_nloghr_r2": 0.5719
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="continuous_log1p_tmb_loocv_p 0.9432">
+                    <td><code>continuous_log1p_tmb_loocv_p</code></td>
+                    <td class="metric-val"><code>0.9432</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="continuous_log1p_tmb_loocv_r2 -0.3479">
+                    <td><code>continuous_log1p_tmb_loocv_r2</code></td>
+                    <td class="metric-val"><code>-0.3479</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="continuous_log1p_tmb_loocv_rho -0.022">
+                    <td><code>continuous_log1p_tmb_loocv_rho</code></td>
+                    <td class="metric-val"><code>-0.022</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_nested_exact_model_recovery_n 7">
+                    <td><code>faithful_nested_exact_model_recovery_n</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_nested_failed_folds 0">
+                    <td><code>faithful_nested_failed_folds</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_nested_fold_records [13 items]">
+                    <td><code>faithful_nested_fold_records</code></td>
+                    <td class="metric-val"><code>[13 items]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_nested_loocv_p 0.2159">
+                    <td><code>faithful_nested_loocv_p</code></td>
+                    <td class="metric-val"><code>0.2159</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_nested_loocv_r2 -0.1827">
+                    <td><code>faithful_nested_loocv_r2</code></td>
+                    <td class="metric-val"><code>-0.1827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_nested_loocv_rho 0.3681">
+                    <td><code>faithful_nested_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.3681</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_nested_split_tie_entries 104">
+                    <td><code>faithful_nested_split_tie_entries</code></td>
+                    <td class="metric-val"><code>104</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_nested_unique_models_n 5">
+                    <td><code>faithful_nested_unique_models_n</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_nested_valid_folds 13">
+                    <td><code>faithful_nested_valid_folds</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_obs_loocv_r2 0.6817">
+                    <td><code>faithful_obs_loocv_r2</code></td>
+                    <td class="metric-val"><code>0.6817</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_obs_loocv_rho 0.7637">
+                    <td><code>faithful_obs_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.7637</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_obs_n_ranking_analyses 12">
+                    <td><code>faithful_obs_n_ranking_analyses</code></td>
+                    <td class="metric-val"><code>12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_obs_selected_model_features m1 macrophage; resting dendritic cells">
+                    <td><code>faithful_obs_selected_model_features</code></td>
+                    <td class="metric-val"><code>M1 macrophage; Resting dendritic cells</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_obs_selected_model_k 2">
+                    <td><code>faithful_obs_selected_model_k</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_obs_selected_top2_bot2 tumor purity; m1 macrophage; resting dendritic cells; cps">
+                    <td><code>faithful_obs_selected_top2_bot2</code></td>
+                    <td class="metric-val"><code>Tumor purity; M1 macrophage; Resting dendritic cells; CPS</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_obs_split_tie_entries 6">
+                    <td><code>faithful_obs_split_tie_entries</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_matched_r2_p 0.008">
+                    <td><code>faithful_perm2000_matched_r2_p</code></td>
+                    <td class="metric-val"><code>0.008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_matched_rho_p 0.0655">
+                    <td><code>faithful_perm2000_matched_rho_p</code></td>
+                    <td class="metric-val"><code>0.0655</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_n_draws 2000">
+                    <td><code>faithful_perm2000_n_draws</code></td>
+                    <td class="metric-val"><code>2000</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_null_median_r2 -0.0124">
+                    <td><code>faithful_perm2000_null_median_r2</code></td>
+                    <td class="metric-val"><code>-0.0124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_null_median_rho 0.456">
+                    <td><code>faithful_perm2000_null_median_rho</code></td>
+                    <td class="metric-val"><code>0.456</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_null_p95_r2 0.4698">
+                    <td><code>faithful_perm2000_null_p95_r2</code></td>
+                    <td class="metric-val"><code>0.4698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_null_p95_rho 0.7747">
+                    <td><code>faithful_perm2000_null_p95_rho</code></td>
+                    <td class="metric-val"><code>0.7747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_r2_exceedances 15">
+                    <td><code>faithful_perm2000_r2_exceedances</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_r2_tested_statistic selected_non_nested_observed_r2">
+                    <td><code>faithful_perm2000_r2_tested_statistic</code></td>
+                    <td class="metric-val"><code>selected_non_nested_observed_r2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_rho_exceedances 130">
+                    <td><code>faithful_perm2000_rho_exceedances</code></td>
+                    <td class="metric-val"><code>130</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_rho_tested_statistic selected_non_nested_observed_rho">
+                    <td><code>faithful_perm2000_rho_tested_statistic</code></td>
+                    <td class="metric-val"><code>selected_non_nested_observed_rho</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_perm2000_seed 42">
+                    <td><code>faithful_perm2000_seed</code></td>
+                    <td class="metric-val"><code>42</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_sig_subset_orr_n 3">
+                    <td><code>faithful_sig_subset_orr_n</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_sig_subset_os_n 8">
+                    <td><code>faithful_sig_subset_os_n</code></td>
+                    <td class="metric-val"><code>8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_sig_subset_pfs_n 4">
+                    <td><code>faithful_sig_subset_pfs_n</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_spec_eligibility os=13 (excl kirc separation); pfs=12 (excl gbm na, kirc separation); orr=11 finite (excl gbm na, brca/kirc inf; paad or=0 kept; 10 strictly positive)">
+                    <td><code>faithful_spec_eligibility</code></td>
+                    <td class="metric-val"><code>OS=13 (excl KIRC separation); PFS=12 (excl GBM NA, KIRC separation); ORR=11 finite (excl GBM NA, BRCA/KIRC Inf; PAAD OR=0 kept; 10 strictly positive)</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_spec_model_selection exhaustive 15 non-empty subsets of top-2 + bottom-2 features via ols loocv on os 1/hr maximizing spearman rho (scores rounded to 12 decimals; deterministic combos_15 order tie-break: smaller k first, then lexicographic)">
+                    <td><code>faithful_spec_model_selection</code></td>
+                    <td class="metric-val"><code>Exhaustive 15 non-empty subsets of top-2 + bottom-2 features via OLS LOOCV on OS 1/HR maximizing Spearman rho (scores rounded to 12 decimals; deterministic COMBOS_15 order tie-break: smaller k first, then lexicographic)</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_spec_permutation_null joint permutation of 14 cancer-type outcome rows (os/pfs/orr effect sizes & p-values together) preserving cross-endpoint dependence & missingness; b=2000, seed=42, boundary-safe exceedance >= obs - 1e-12, exact (exceedances+1)/(b+1), testing selected non-nested observed rho and r²">
+                    <td><code>faithful_spec_permutation_null</code></td>
+                    <td class="metric-val"><code>Joint permutation of 14 cancer-type outcome rows (OS/PFS/ORR effect sizes & p-values together) preserving cross-endpoint dependence & missingness; B=2000, seed=42, boundary-safe exceedance >= obs - 1e-12, exact (exceedances+1)/(B+1), testing selected NON-NESTED observed rho and R²</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_spec_ranking manuscript-aligned reconstruction: 12 signed correlation analyses (os/pfs/orr x all/sig x spearman/pearson); correlations rounded to 12 decimals before average-rank ties, degenerate nans omitted from feature mean, mean ranks rounded to 12 decimals before mergesort tie-break; top-2 + bottom-2 modulators">
+                    <td><code>faithful_spec_ranking</code></td>
+                    <td class="metric-val"><code>Manuscript-aligned reconstruction: 12 signed correlation analyses (OS/PFS/ORR x all/sig x Spearman/Pearson); correlations rounded to 12 decimals before average-rank ties, degenerate NaNs omitted from feature mean, mean ranks rounded to 12 decimals before mergesort tie-break; top-2 + bottom-2 modulators</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="faithful_spec_sig_subset per-endpoint bh-fdr < 0.1 (two-sided cox wald p for os/pfs, fisher exact p for orr); subsets with <3 cancers skipped">
+                    <td><code>faithful_spec_sig_subset</code></td>
+                    <td class="metric-val"><code>Per-endpoint BH-FDR < 0.1 (two-sided Cox Wald p for OS/PFS, Fisher exact p for ORR); subsets with <3 cancers skipped</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fixed2_adj_cox_loocv_p 0.0024">
+                    <td><code>fixed2_adj_cox_loocv_p</code></td>
+                    <td class="metric-val"><code>0.0024</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fixed2_adj_cox_loocv_r2 0.5849">
+                    <td><code>fixed2_adj_cox_loocv_r2</code></td>
+                    <td class="metric-val"><code>0.5849</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fixed2_adj_cox_loocv_rho 0.7637">
+                    <td><code>fixed2_adj_cox_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.7637</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fixed2_author_loocv_p 0.0024">
+                    <td><code>fixed2_author_loocv_p</code></td>
+                    <td class="metric-val"><code>0.0024</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fixed2_author_loocv_r2 0.6817">
+                    <td><code>fixed2_author_loocv_r2</code></td>
+                    <td class="metric-val"><code>0.6817</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fixed2_author_loocv_rho 0.7637">
+                    <td><code>fixed2_author_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.7637</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fixed2_fix_nsclc_loocv_p 0.0013">
+                    <td><code>fixed2_fix_nsclc_loocv_p</code></td>
+                    <td class="metric-val"><code>0.0013</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fixed2_fix_nsclc_loocv_r2 0.6543">
+                    <td><code>fixed2_fix_nsclc_loocv_r2</code></td>
+                    <td class="metric-val"><code>0.6543</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fixed2_fix_nsclc_loocv_rho 0.7912">
+                    <td><code>fixed2_fix_nsclc_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.7912</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="m1_os_bh_fdr_q 0.4401">
+                    <td><code>m1_os_bh_fdr_q</code></td>
+                    <td class="metric-val"><code>0.4401</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="m1_os_spearman_p 0.0284">
+                    <td><code>m1_os_spearman_p</code></td>
+                    <td class="metric-val"><code>0.0284</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="m1_os_spearman_rho 0.6052">
+                    <td><code>m1_os_spearman_rho</code></td>
+                    <td class="metric-val"><code>0.6052</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mcgrail_cd8_snvneo_p 0.7479">
+                    <td><code>mcgrail_cd8_snvneo_p</code></td>
+                    <td class="metric-val"><code>0.7479</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mcgrail_cd8_snvneo_rho -0.0989">
+                    <td><code>mcgrail_cd8_snvneo_rho</code></td>
+                    <td class="metric-val"><code>-0.0989</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="model_selection_tie_breaking_convention strict improvement on round(loocv_rho, 12) over combos_15 order (k=1..4, lexicographic)">
+                    <td><code>model_selection_tie_breaking_convention</code></td>
+                    <td class="metric-val"><code>Strict improvement on round(loocv_rho, 12) over COMBOS_15 order (k=1..4, lexicographic)</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_cancer_types_orr_analyzable 10">
+                    <td><code>n_cancer_types_orr_analyzable</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_cancer_types_orr_finite 11">
+                    <td><code>n_cancer_types_orr_finite</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_cancer_types_os_analyzable 13">
+                    <td><code>n_cancer_types_os_analyzable</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_cancer_types_pfs_analyzable 12">
+                    <td><code>n_cancer_types_pfs_analyzable</code></td>
+                    <td class="metric-val"><code>12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_cancer_types_total 14">
+                    <td><code>n_cancer_types_total</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_patients_mskcc 2277">
+                    <td><code>n_patients_mskcc</code></td>
+                    <td class="metric-val"><code>2277</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_valid_immune_features 31">
+                    <td><code>n_valid_immune_features</code></td>
+                    <td class="metric-val"><code>31</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orr_min_bh_fdr_q 0.0905">
+                    <td><code>orr_min_bh_fdr_q</code></td>
+                    <td class="metric-val"><code>0.0905</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orr_n_features_fdr_lt01 2">
+                    <td><code>orr_n_features_fdr_lt01</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_min_bh_fdr_q 0.1891">
+                    <td><code>os_min_bh_fdr_q</code></td>
+                    <td class="metric-val"><code>0.1891</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_n_features_fdr_lt01 0">
+                    <td><code>os_n_features_fdr_lt01</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_nested_loocv_p 0.5171">
+                    <td><code>os_only_sensitivity_nested_loocv_p</code></td>
+                    <td class="metric-val"><code>0.5171</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_nested_loocv_r2 -0.7091">
+                    <td><code>os_only_sensitivity_nested_loocv_r2</code></td>
+                    <td class="metric-val"><code>-0.7091</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_nested_loocv_rho -0.1978">
+                    <td><code>os_only_sensitivity_nested_loocv_rho</code></td>
+                    <td class="metric-val"><code>-0.1978</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_obs_selected_features tumor purity; cd4+ resting t-cells; m1 macrophage">
+                    <td><code>os_only_sensitivity_obs_selected_features</code></td>
+                    <td class="metric-val"><code>Tumor purity; CD4+ resting T-cells; M1 macrophage</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_obs_selected_k 3">
+                    <td><code>os_only_sensitivity_obs_selected_k</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_obs_selected_r2 0.7407">
+                    <td><code>os_only_sensitivity_obs_selected_r2</code></td>
+                    <td class="metric-val"><code>0.7407</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_obs_selected_rho 0.9121">
+                    <td><code>os_only_sensitivity_obs_selected_rho</code></td>
+                    <td class="metric-val"><code>0.9121</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_perm2000_matched_r2_p 0.0035">
+                    <td><code>os_only_sensitivity_perm2000_matched_r2_p</code></td>
+                    <td class="metric-val"><code>0.0035</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_perm2000_matched_rho_p 0.003">
+                    <td><code>os_only_sensitivity_perm2000_matched_rho_p</code></td>
+                    <td class="metric-val"><code>0.003</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_perm2000_max31_univariate_p 0.1689">
+                    <td><code>os_only_sensitivity_perm2000_max31_univariate_p</code></td>
+                    <td class="metric-val"><code>0.1689</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_perm2000_null_median_r2 0.08">
+                    <td><code>os_only_sensitivity_perm2000_null_median_r2</code></td>
+                    <td class="metric-val"><code>0.08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_only_sensitivity_perm2000_null_median_rho 0.5659">
+                    <td><code>os_only_sensitivity_perm2000_null_median_rho</code></td>
+                    <td class="metric-val"><code>0.5659</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="os_sig_hr_lt1_fdr01_n 7">
+                    <td><code>os_sig_hr_lt1_fdr01_n</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paad_os_fdr 0.0607">
+                    <td><code>paad_os_fdr</code></td>
+                    <td class="metric-val"><code>0.0607</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="panimmune_abs_loocv_p 0.6676">
+                    <td><code>panimmune_abs_loocv_p</code></td>
+                    <td class="metric-val"><code>0.6676</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="panimmune_abs_loocv_r2 -0.3358">
+                    <td><code>panimmune_abs_loocv_r2</code></td>
+                    <td class="metric-val"><code>-0.3358</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="panimmune_abs_loocv_rho 0.1319">
+                    <td><code>panimmune_abs_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.1319</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="panimmune_mean_loocv_p 0.1173">
+                    <td><code>panimmune_mean_loocv_p</code></td>
+                    <td class="metric-val"><code>0.1173</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="panimmune_mean_loocv_r2 0.1746">
+                    <td><code>panimmune_mean_loocv_r2</code></td>
+                    <td class="metric-val"><code>0.1746</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="panimmune_mean_loocv_rho 0.456">
+                    <td><code>panimmune_mean_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.456</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="permutation_exceedance_tolerance 1e-12">
+                    <td><code>permutation_exceedance_tolerance</code></td>
+                    <td class="metric-val"><code>1e-12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_min_bh_fdr_q 0.4092">
+                    <td><code>pfs_min_bh_fdr_q</code></td>
+                    <td class="metric-val"><code>0.4092</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_n_features_fdr_lt01 0">
+                    <td><code>pfs_n_features_fdr_lt01</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ranking_tie_breaking_convention scipy.stats.rankdata(np.round(corrs, 12), method='average'); np.argsort(-np.round(avg_rank, 12), kind='mergesort')">
+                    <td><code>ranking_tie_breaking_convention</code></td>
+                    <td class="metric-val"><code>scipy.stats.rankdata(np.round(corrs, 12), method='average'); np.argsort(-np.round(avg_rank, 12), kind='mergesort')</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rdc_os_bh_fdr_q 0.7073">
+                    <td><code>rdc_os_bh_fdr_q</code></td>
+                    <td class="metric-val"><code>0.7073</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rdc_os_spearman_p 0.2053">
+                    <td><code>rdc_os_spearman_p</code></td>
+                    <td class="metric-val"><code>0.2053</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rdc_os_spearman_rho -0.3761">
+                    <td><code>rdc_os_spearman_rho</code></td>
+                    <td class="metric-val"><code>-0.3761</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_handling_decimals 12">
+                    <td><code>tie_handling_decimals</code></td>
+                    <td class="metric-val"><code>12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_handling_policy round computed correlations and mean ranks to 12 decimal places immediately before rankdata(..., method='average') and mergesort, uniformly across observed, nested training-fold, and permutation rankings; raw inputs, outcomes, and predictions are never rounded">
+                    <td><code>tie_handling_policy</code></td>
+                    <td class="metric-val"><code>Round computed correlations and mean ranks to 12 decimal places immediately before rankdata(..., method='average') and mergesort, uniformly across observed, nested training-fold, and permutation rankings; raw inputs, outcomes, and predictions are never rounded</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.draws_changed_features_vs_unrounded 40">
+                    <td><code>tie_precision_sensitivity.decimals_10.draws_changed_features_vs_unrounded</code></td>
+                    <td class="metric-val"><code>40</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.draws_changed_r2_exceedance_vs_unrounded []">
+                    <td><code>tie_precision_sensitivity.decimals_10.draws_changed_r2_exceedance_vs_unrounded</code></td>
+                    <td class="metric-val"><code>[]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.draws_changed_rho_exceedance_vs_unrounded [963]">
+                    <td><code>tie_precision_sensitivity.decimals_10.draws_changed_rho_exceedance_vs_unrounded</code></td>
+                    <td class="metric-val"><code>[963]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.draws_with_split_ties 1963">
+                    <td><code>tie_precision_sensitivity.decimals_10.draws_with_split_ties</code></td>
+                    <td class="metric-val"><code>1963</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.formerly_split_tie_entries 19264">
+                    <td><code>tie_precision_sensitivity.decimals_10.formerly_split_tie_entries</code></td>
+                    <td class="metric-val"><code>19264</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.null_median_r2 -0.0124">
+                    <td><code>tie_precision_sensitivity.decimals_10.null_median_r2</code></td>
+                    <td class="metric-val"><code>-0.0124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.null_median_rho 0.456">
+                    <td><code>tie_precision_sensitivity.decimals_10.null_median_rho</code></td>
+                    <td class="metric-val"><code>0.456</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.null_p95_r2 0.4698">
+                    <td><code>tie_precision_sensitivity.decimals_10.null_p95_r2</code></td>
+                    <td class="metric-val"><code>0.4698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.null_p95_rho 0.7747">
+                    <td><code>tie_precision_sensitivity.decimals_10.null_p95_rho</code></td>
+                    <td class="metric-val"><code>0.7747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.obs_loocv_r2 0.6817">
+                    <td><code>tie_precision_sensitivity.decimals_10.obs_loocv_r2</code></td>
+                    <td class="metric-val"><code>0.6817</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.obs_loocv_rho 0.7637">
+                    <td><code>tie_precision_sensitivity.decimals_10.obs_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.7637</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.perm_r2_exceedances 15">
+                    <td><code>tie_precision_sensitivity.decimals_10.perm_r2_exceedances</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.perm_r2_p 0.008">
+                    <td><code>tie_precision_sensitivity.decimals_10.perm_r2_p</code></td>
+                    <td class="metric-val"><code>0.008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.perm_rho_exceedances 130">
+                    <td><code>tie_precision_sensitivity.decimals_10.perm_rho_exceedances</code></td>
+                    <td class="metric-val"><code>130</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.perm_rho_p 0.0655">
+                    <td><code>tie_precision_sensitivity.decimals_10.perm_rho_p</code></td>
+                    <td class="metric-val"><code>0.0655</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.draws_changed_features_vs_unrounded 40">
+                    <td><code>tie_precision_sensitivity.decimals_12.draws_changed_features_vs_unrounded</code></td>
+                    <td class="metric-val"><code>40</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.draws_changed_r2_exceedance_vs_unrounded []">
+                    <td><code>tie_precision_sensitivity.decimals_12.draws_changed_r2_exceedance_vs_unrounded</code></td>
+                    <td class="metric-val"><code>[]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.draws_changed_rho_exceedance_vs_unrounded [963]">
+                    <td><code>tie_precision_sensitivity.decimals_12.draws_changed_rho_exceedance_vs_unrounded</code></td>
+                    <td class="metric-val"><code>[963]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.draws_with_split_ties 1963">
+                    <td><code>tie_precision_sensitivity.decimals_12.draws_with_split_ties</code></td>
+                    <td class="metric-val"><code>1963</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.formerly_split_tie_entries 19262">
+                    <td><code>tie_precision_sensitivity.decimals_12.formerly_split_tie_entries</code></td>
+                    <td class="metric-val"><code>19262</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.null_median_r2 -0.0124">
+                    <td><code>tie_precision_sensitivity.decimals_12.null_median_r2</code></td>
+                    <td class="metric-val"><code>-0.0124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.null_median_rho 0.456">
+                    <td><code>tie_precision_sensitivity.decimals_12.null_median_rho</code></td>
+                    <td class="metric-val"><code>0.456</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.null_p95_r2 0.4698">
+                    <td><code>tie_precision_sensitivity.decimals_12.null_p95_r2</code></td>
+                    <td class="metric-val"><code>0.4698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.null_p95_rho 0.7747">
+                    <td><code>tie_precision_sensitivity.decimals_12.null_p95_rho</code></td>
+                    <td class="metric-val"><code>0.7747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.obs_loocv_r2 0.6817">
+                    <td><code>tie_precision_sensitivity.decimals_12.obs_loocv_r2</code></td>
+                    <td class="metric-val"><code>0.6817</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.obs_loocv_rho 0.7637">
+                    <td><code>tie_precision_sensitivity.decimals_12.obs_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.7637</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.perm_r2_exceedances 15">
+                    <td><code>tie_precision_sensitivity.decimals_12.perm_r2_exceedances</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.perm_r2_p 0.008">
+                    <td><code>tie_precision_sensitivity.decimals_12.perm_r2_p</code></td>
+                    <td class="metric-val"><code>0.008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.perm_rho_exceedances 130">
+                    <td><code>tie_precision_sensitivity.decimals_12.perm_rho_exceedances</code></td>
+                    <td class="metric-val"><code>130</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.perm_rho_p 0.0655">
+                    <td><code>tie_precision_sensitivity.decimals_12.perm_rho_p</code></td>
+                    <td class="metric-val"><code>0.0655</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.draws_changed_features_vs_unrounded 40">
+                    <td><code>tie_precision_sensitivity.decimals_14.draws_changed_features_vs_unrounded</code></td>
+                    <td class="metric-val"><code>40</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.draws_changed_r2_exceedance_vs_unrounded []">
+                    <td><code>tie_precision_sensitivity.decimals_14.draws_changed_r2_exceedance_vs_unrounded</code></td>
+                    <td class="metric-val"><code>[]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.draws_changed_rho_exceedance_vs_unrounded [963]">
+                    <td><code>tie_precision_sensitivity.decimals_14.draws_changed_rho_exceedance_vs_unrounded</code></td>
+                    <td class="metric-val"><code>[963]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.draws_with_split_ties 1963">
+                    <td><code>tie_precision_sensitivity.decimals_14.draws_with_split_ties</code></td>
+                    <td class="metric-val"><code>1963</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.formerly_split_tie_entries 19180">
+                    <td><code>tie_precision_sensitivity.decimals_14.formerly_split_tie_entries</code></td>
+                    <td class="metric-val"><code>19180</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.null_median_r2 -0.0124">
+                    <td><code>tie_precision_sensitivity.decimals_14.null_median_r2</code></td>
+                    <td class="metric-val"><code>-0.0124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.null_median_rho 0.456">
+                    <td><code>tie_precision_sensitivity.decimals_14.null_median_rho</code></td>
+                    <td class="metric-val"><code>0.456</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.null_p95_r2 0.4698">
+                    <td><code>tie_precision_sensitivity.decimals_14.null_p95_r2</code></td>
+                    <td class="metric-val"><code>0.4698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.null_p95_rho 0.7747">
+                    <td><code>tie_precision_sensitivity.decimals_14.null_p95_rho</code></td>
+                    <td class="metric-val"><code>0.7747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.obs_loocv_r2 0.6817">
+                    <td><code>tie_precision_sensitivity.decimals_14.obs_loocv_r2</code></td>
+                    <td class="metric-val"><code>0.6817</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.obs_loocv_rho 0.7637">
+                    <td><code>tie_precision_sensitivity.decimals_14.obs_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.7637</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.perm_r2_exceedances 15">
+                    <td><code>tie_precision_sensitivity.decimals_14.perm_r2_exceedances</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.perm_r2_p 0.008">
+                    <td><code>tie_precision_sensitivity.decimals_14.perm_r2_p</code></td>
+                    <td class="metric-val"><code>0.008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.perm_rho_exceedances 130">
+                    <td><code>tie_precision_sensitivity.decimals_14.perm_rho_exceedances</code></td>
+                    <td class="metric-val"><code>130</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.perm_rho_p 0.0655">
+                    <td><code>tie_precision_sensitivity.decimals_14.perm_rho_p</code></td>
+                    <td class="metric-val"><code>0.0655</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.draws_changed_features_vs_unrounded 0">
+                    <td><code>tie_precision_sensitivity.unrounded.draws_changed_features_vs_unrounded</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.draws_changed_r2_exceedance_vs_unrounded []">
+                    <td><code>tie_precision_sensitivity.unrounded.draws_changed_r2_exceedance_vs_unrounded</code></td>
+                    <td class="metric-val"><code>[]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.draws_changed_rho_exceedance_vs_unrounded []">
+                    <td><code>tie_precision_sensitivity.unrounded.draws_changed_rho_exceedance_vs_unrounded</code></td>
+                    <td class="metric-val"><code>[]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.draws_with_split_ties 0">
+                    <td><code>tie_precision_sensitivity.unrounded.draws_with_split_ties</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.formerly_split_tie_entries 0">
+                    <td><code>tie_precision_sensitivity.unrounded.formerly_split_tie_entries</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.null_median_r2 -0.0126">
+                    <td><code>tie_precision_sensitivity.unrounded.null_median_r2</code></td>
+                    <td class="metric-val"><code>-0.0126</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.null_median_rho 0.456">
+                    <td><code>tie_precision_sensitivity.unrounded.null_median_rho</code></td>
+                    <td class="metric-val"><code>0.456</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.null_p95_r2 0.4705">
+                    <td><code>tie_precision_sensitivity.unrounded.null_p95_r2</code></td>
+                    <td class="metric-val"><code>0.4705</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.null_p95_rho 0.7747">
+                    <td><code>tie_precision_sensitivity.unrounded.null_p95_rho</code></td>
+                    <td class="metric-val"><code>0.7747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.obs_loocv_r2 0.6817">
+                    <td><code>tie_precision_sensitivity.unrounded.obs_loocv_r2</code></td>
+                    <td class="metric-val"><code>0.6817</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.obs_loocv_rho 0.7637">
+                    <td><code>tie_precision_sensitivity.unrounded.obs_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.7637</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.perm_r2_exceedances 15">
+                    <td><code>tie_precision_sensitivity.unrounded.perm_r2_exceedances</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.perm_r2_p 0.008">
+                    <td><code>tie_precision_sensitivity.unrounded.perm_r2_p</code></td>
+                    <td class="metric-val"><code>0.008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.perm_rho_exceedances 129">
+                    <td><code>tie_precision_sensitivity.unrounded.perm_rho_exceedances</code></td>
+                    <td class="metric-val"><code>129</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.perm_rho_p 0.065">
+                    <td><code>tie_precision_sensitivity.unrounded.perm_rho_p</code></td>
+                    <td class="metric-val"><code>0.065</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="top20_incancer_loocv_p 0.005">
+                    <td><code>top20_incancer_loocv_p</code></td>
+                    <td class="metric-val"><code>0.005</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="top20_incancer_loocv_r2 -0.7799">
+                    <td><code>top20_incancer_loocv_r2</code></td>
+                    <td class="metric-val"><code>-0.7799</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="top20_incancer_loocv_rho -0.7253">
+                    <td><code>top20_incancer_loocv_rho</code></td>
+                    <td class="metric-val"><code>-0.7253</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="well_powered_loocv_r2 -0.8528">
+                    <td><code>well_powered_loocv_r2</code></td>
+                    <td class="metric-val"><code>-0.8528</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="well_powered_loocv_rho 0.5714">
+                    <td><code>well_powered_loocv_rho</code></td>
+                    <td class="metric-val"><code>0.5714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="well_powered_m1_p 1">
+                    <td><code>well_powered_m1_p</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="well_powered_m1_rho 0">
+                    <td><code>well_powered_m1_rho</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="well_powered_n_cancers 7">
+                    <td><code>well_powered_n_cancers</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wls_iv_nloghr_f_p 0.0144">
+                    <td><code>wls_iv_nloghr_f_p</code></td>
+                    <td class="metric-val"><code>0.0144</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wls_iv_nloghr_r2 0.5719">
+                    <td><code>wls_iv_nloghr_r2</code></td>
+                    <td class="metric-val"><code>0.5719</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_17 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_17 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_17/README.md" target="_blank" rel="noopener"><code>case_17/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_17/reproduce_audit.py" target="_blank" rel="noopener"><code>case_17/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_17/make_figures.py" target="_blank" rel="noopener"><code>case_17/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_17/audit_metrics.json" target="_blank" rel="noopener"><code>case_17/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_17/explore.ipynb" target="_blank" rel="noopener"><code>case_17/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_17/case_17_audit_brief.pdf" target="_blank" rel="noopener"><code>case_17/case_17_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/.DS_Store</code></td>
+                      <td class="nowrap">8.0 KB</td>
+                      <td><code title="92374a820f7ff84252feb1cd60ec324495eb6fdb880241620d1d7035512db5d3">92374a820f7f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/.RData</code></td>
+                      <td class="nowrap">346.5 KB</td>
+                      <td><code title="2358a5b0f8156513c21ab0d503d5fb0034be204f85bf0d42d5639c7bb066b65f">2358a5b0f815&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/.Rhistory</code></td>
+                      <td class="nowrap">22.8 KB</td>
+                      <td><code title="47b34b99eb47377dcf486a6409bb74df07abcc739ad8ff0be14a4d9542f6123c">47b34b99eb47&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/README.md</code></td>
+                      <td class="nowrap">4.1 KB</td>
+                      <td><code title="ff5d06a3f27b639cb0d7e7b7719fe37df8f9db28adeb6c963f52067ed2c62ece">ff5d06a3f27b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/.DS_Store</code></td>
+                      <td class="nowrap">6.0 KB</td>
+                      <td><code title="23b81e59e06e5bd9822edc854ebf3a729bce61b050606e5a1c2eca6a92b3a444">23b81e59e06e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/.RData</code></td>
+                      <td class="nowrap">6.4 MB</td>
+                      <td><code title="38b9f9539cc4240a7f46ebdca2d6070f23f66e63693d47d267c230864307536a">38b9f9539cc4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/.Rhistory</code></td>
+                      <td class="nowrap">25.8 KB</td>
+                      <td><code title="98ce2af82cad8bd71188d70b992e04b01e917b7e103524e24b019c53246e515d">98ce2af82cad&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/Additional_analysis.Rmd</code></td>
+                      <td class="nowrap">21.9 KB</td>
+                      <td><code title="9854b567f1cfc893c0e6412f0a94cc13a68f66911aab1a31570be937a54dc5c7">9854b567f1cf&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/Figure2_and_sup_figure_2.Rmd</code></td>
+                      <td class="nowrap">14.3 KB</td>
+                      <td><code title="a6fcda601973069f5919317f877cb4ba4b2f95780f8a5aec6fce984f5cf6c105">a6fcda601973&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/Figure_1_forest_plot_ICI_response.Rmd</code></td>
+                      <td class="nowrap">24.2 KB</td>
+                      <td><code title="fde576a83329697dad60430fa5580c00731c2e8f993a93282c3e18ad3e3c4c5a">fde576a83329&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/Figure_3_mulivariate_model.Rmd</code></td>
+                      <td class="nowrap">11.8 KB</td>
+                      <td><code title="cd36576af9c7be5f4504ccf2822f78ad9cb1dbdf987a515eadbc62dfcb094da0">cd36576af9c7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/Run.sh</code></td>
+                      <td class="nowrap">457 B</td>
+                      <td><code title="6aef8444be0ee69847c918f9b566ad2debff0c61dc7e2751281392a782f8ff78">6aef8444be0e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/s0_Build_Immune_matrix.Rmd</code></td>
+                      <td class="nowrap">4.6 KB</td>
+                      <td><code title="610da034950fed0f3eb5a5b9d11df7ebb39137d5eac05b6e84ad117fb7aedb07">610da034950f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/code/s1_Load_Preprocess_MSKCC.Rmd</code></td>
+                      <td class="nowrap">12.6 KB</td>
+                      <td><code title="2f664a25cca0ccbb72f3a4abd21979863c36ffded00b690e40f9bdf29abfa39f">2f664a25cca0&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/data/.DS_Store</code></td>
+                      <td class="nowrap">6.0 KB</td>
+                      <td><code title="8d2034289f98d02cc5314660563392d900ee016310c6d039365308ad044c51ff">8d2034289f98&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/data/1-s2.0-S1074761318301213-mmc2.xlsx</code></td>
+                      <td class="nowrap">6.2 MB</td>
+                      <td><code title="86fd9fc2b1eacbb8f24a6a382464b33f65d5be727beb4a177780eb4a3dc609c1">86fd9fc2b1ea&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/data/Survival_SupplementalTable_S1_20171025_xena_sp.txt</code></td>
+                      <td class="nowrap">2.3 MB</td>
+                      <td><code title="a5e704158bb5c51cded8a368accd999dfb259d428e88bbb0c4386078c5df9617">a5e704158bb5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo.xlsx</code></td>
+                      <td class="nowrap">17.3 KB</td>
+                      <td><code title="5e168ade462df40f1bda6e6c5b76a63958259700e68908c38380bf1bbd293996">5e168ade462d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo_v2.csv</code></td>
+                      <td class="nowrap">4.4 KB</td>
+                      <td><code title="97fbe3b17d288554651994c6a253a030352c2f31c47cb1356a21295a6e763c0c">97fbe3b17d28&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Immune_determinant_for_power_of_TMB/data/mskcc_combined_updated.csv</code></td>
+                      <td class="nowrap">175.9 KB</td>
+                      <td><code title="274e6c1268e451772d65bf0b091cd0cd1d7584cee935a1750bb61ab1199d3641">274e6c1268e4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_16/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_16 &middot; Tabandeh, Veitch, & Spitschan, npj Biological Timing and Sleep (2026)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_18/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_18 &middot; Beale et al., GigaScience (2021)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_17</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

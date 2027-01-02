@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freeman et al., Cell Reports Medicine (2022) (case_09) — Science Buddy Audits</title>
+  <meta name="description" content="DNA TMBhigh+TCBhigh survival/response and locked MAP4K1+TBX3 overall survival hold cleanly, but Figure4.Rmd refits regression weights in-sample on the 180-patient validation cohort; applying locked weights yields response AUROC 0.577 (2-sided MW p = 0.076; derived 1-sided Bonferr">
+  <meta property="og:title" content="Freeman et al., Cell Reports Medicine (2022) (case_09) — Science Buddy Audits">
+  <meta property="og:description" content="DNA TMBhigh+TCBhigh survival/response and locked MAP4K1+TBX3 overall survival hold cleanly, but Figure4.Rmd refits regression weights in-sample on the 180-patient validation cohort; applying locked weights yields response AUROC 0.577 (2-sided MW p = 0.076; derived 1-sided Bonferr">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_09/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_09</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Combined tumor and immune signals from genomes or transcriptomes predict outcomes of checkpoint inhibition in melanoma</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Freeman et al., Cell Reports Medicine (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1016/j.xcrm.2021.100500" target="_blank" rel="noopener">doi:10.1016/j.xcrm.2021.100500 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8861826/" target="_blank" rel="noopener">PMC8861826 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_09" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_09 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_09/index.html. Auditing DOI: 10.1016/j.xcrm.2021.100500.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_09%5D%20Feedback%20/%20Right%20of%20Reply%20%28Freeman%20et%20al.%2C%20Cell%20Reports%20Medicine%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">The DNA marker and reused RNA survival formula hold, but the published RNA response check re-fits weights on the validation cohort.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">DNA marker</div>
+                <div class="kpi-value">Held (187 cases)</div>
+                
+                  <div class="kpi-sub">High tumor DNA mutations plus high T-cell levels predicted survival even after accounting for study center and sequencing depth.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Reused RNA response</div>
+                <div class="kpi-value">0.61 → 0.58 rank</div>
+                
+                  <div class="kpi-sub">Reusing the discovery formula unchanged (0–1 ranking score; 0.50 = chance) gave 0.58 on 180 patients, missing the chance-guard threshold.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Two genes vs one</div>
+                <div class="kpi-value">0.58 vs 0.61 alone</div>
+                
+                  <div class="kpi-sub">MAP4K1 alone ranked responders at 0.605 vs 0.577 for the reused pair (difference not significant), while negative TBX3 alone was 0.509.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The DNA marker combining high tumor mutation count with high T-cell infiltration held up cleanly in treated melanoma patients and in untreated melanoma controls, and learning a two-gene RNA formula (MAP4K1 + TBX3) on 154 discovery patients and reusing that same formula unchanged—called a locked model—still ranked overall survival in 180 validation patients. However, the authors&#x27; validation analysis re-estimated fresh formula weights directly on the 180 validation patients instead of reusing the discovery formula. On a 0-to-1 ranking score (where 0.50 is coin-flip guessing), reusing the discovery formula unchanged gave 0.58 for tumor response (versus 0.61 when refit), which did not clear the statistical threshold guarding against chance, while MAP4K1 alone scored 0.61 (a non-significant difference).</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (30)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the locked-weight transfer, single-gene ablation, and DNA controls.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Checkpoint-blockade immunotherapy has transformed advanced melanoma care, yet many patients still do not respond. Doctors have long noticed two helpful clues: tumors with many DNA mutations (making them easier for immune cells to spot) and tumors already infiltrated by T cells.</p>
+<p>The authors tested whether <strong>combining</strong> a tumor signal and an immune signal predicts immunotherapy outcomes better than either alone—using two separate approaches:</p>
+<ol><li><strong>A DNA-based test:</strong> Combining high tumor mutation count with high DNA-measured T-cell burden.</li><li><strong>A two-gene RNA test (<code>MAP4K1</code> + <code>TBX3</code>):</strong> Combining one immune-cell gene (<code>MAP4K1</code>) and one tumor-intrinsic gene (<code>TBX3</code>) to predict both survival and tumor shrinkage.</li></ol>
+<h4>What was measured and how</h4>
+<p>We independently audited every public DNA and RNA dataset in the authors&#x27; Zenodo archive:</p>
+<ul><li><strong>Primary DNA cohort:</strong> <strong>187 melanoma patients</strong> (excluding 2 cell-line samples from 189 total) treated with checkpoint blockade, plus <strong>191 of 193 eligible Stage III–IV TCGA melanoma patients</strong> (2 missing survival records) not treated with checkpoint blockade (to check whether the DNA marker also tracks general survival).</li><li><strong>Primary RNA discovery cohort:</strong> <strong>154 melanoma patients</strong> used to learn the two-gene <code>MAP4K1 + TBX3</code> scoring formula.</li><li><strong>Secondary RNA validation cohort:</strong> <strong>180 independent melanoma patients</strong> treated with checkpoint blockade (86 deaths during follow-up and 87 responders), tested for both overall survival and treatment response.</li></ul>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions explain why the DNA half held up while the RNA response validation was fragile:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Tumor mutation count (TMB)</strong></td>
+                          
+                            <td>How many DNA changes a tumor carries. More mutations generally create more abnormal protein flags for the immune system to recognize.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Reusing a learned formula (locked) vs. refitting</strong></td>
+                          
+                            <td>True external validation learns a scoring formula on the first patient group and reuses that exact formula unchanged (locked) on new patients. Re-fitting fresh weights on the new group only checks whether the same genes correlate—not whether the locked formula transfers.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score (0 to 1)</strong></td>
+                          
+                            <td>How often a score ranks a true responder above a non-responder, or ranks longer survivors above shorter survivors (runs from 0 to 1). 0.50 is coin-flip guessing; values below 0.50 are worse than guessing; 0.58–0.61 is modest separation.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Hazard ratio, follow-up &amp; censoring</strong></td>
+                          
+                            <td>A hazard ratio compares the rate of death over follow-up time between two groups while accounting for incomplete observation (censoring, when patients are still alive at last contact). It is a ratio of death rates over time—not a simple relative risk.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>General survival vs. treatment benefit</strong></td>
+                          
+                            <td>Because no patients were randomly assigned to go untreated, these observational cohorts cannot prove a randomized treatment-benefit contrast. Seeing a survival link in 191 untreated TCGA melanoma patients shows a general prognostic signal.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Study-center, depth &amp; chance-guard checks</strong></td>
+                          
+                            <td>Accounting for study center and DNA sequencing depth tests whether lab differences explain the result. Statistical significance is a threshold guarding against chance; because the authors tested 3 RNA models, they used a stricter bar (roughly one-third the usual cutoff).</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We independently re-ran the DNA analyses and compared the authors&#x27; in-sample refitting against reusing the learned discovery formula unchanged on the 180 secondary RNA patients. Four findings stand out:</p>
+<ol><li><strong>The DNA combination (<code>TMBhigh + TCBhigh</code>) held up cleanly.</strong> In the 187 melanoma patients, patients <strong>outside</strong> the double-high group had more than double the rate of death over follow-up compared with double-high patients (<strong>hazard ratio 2.28</strong>), while <strong>double-high</strong> patients had more than twice the odds of tumor response compared with others (<strong>odds ratio 2.19</strong>). For <strong>survival only</strong>, the higher death rate for other patients versus double-high held after accounting for DNA sequencing depth and study center (<strong>hazard ratio 2.21</strong>), after removing 17 samples with zero T-cell reads (<strong>2.26</strong> across 170 patients), and in <strong>191 of 193</strong> untreated TCGA melanoma patients (<strong>1.76</strong>)—showing a general survival signal without a randomized untreated control arm.</li><li><strong>Reusing the learned two-gene RNA formula still ranked overall survival.</strong> Learning the <code>MAP4K1 + TBX3</code> formula on the 154 discovery patients and reusing it unchanged (locked) on the 180 validation patients preserved overall survival ranking (<strong>0.623</strong> locked vs. <strong>0.627</strong> refit).</li><li><strong>The authors&#x27; validation analysis refit weights on the validation set, and the locked response score missed significance.</strong> Re-estimating fresh weights directly on the 180 validation patients gave a response ranking score of <strong>0.609</strong> (which cleared the in-sample chance threshold). Reusing the discovery formula unchanged gave <strong>0.577</strong>, which did not pass the standard two-sided chance threshold or the authors&#x27; stricter 3-model threshold. Those separate tests against coin-flip guessing (0.50) do not directly test the drop from 0.609 to 0.577.</li><li><strong>Single-gene checks did not confirm added response value from <code>TBX3</code>.</strong> On the 180 validation patients, <code>MAP4K1</code> alone scored <strong>0.605</strong>—numerically higher than the locked two-gene pair (<strong>0.577</strong>), though the paired comparison was not statistically significant and does not establish equivalence. Reversed (negative) <code>TBX3</code> alone scored <strong>0.509</strong> (no detectable separation above chance). A secondary candidate gene (<code>AGER</code>) also weakened to non-significance in validation.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The DNA marker combining high tumor mutation count and high T-cell levels held up across survival sensitivity checks, and reusing the learned <code>MAP4K1 + TBX3</code> RNA formula unchanged still ranked overall survival.</p>
+<p>However, the published RNA response check refit fresh weights on the validation cohort; reusing the discovery formula unchanged yielded a modest 0.577 ranking score that missed significance, and single-gene checks did not confirm an added response gain over <code>MAP4K1</code> alone.</p>
+<p>Our verdict is <strong>Fragile</strong>. The DNA and survival signals are solid, while the locked two-gene RNA response claim is not validated.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Freeman et al.</em> (<em>Cell Reports Medicine</em>, 2022; PMC8861826), which proposes combining tumor and immune signals from whole-exome DNA (TMBhigh + TCBhigh) or bulk RNA-seq (MAP4K1 + TBX3) to predict melanoma checkpoint-blockade (CPB) survival and clinical response.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Locked Validation Response Score vs. Refit and Single Genes</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Locked Validation Response Score vs. Refit and Single Genes" data-zoom-caption="Reusing the discovery formula unchanged on n=180 patients yields MAP4K1+TBX3 response AUROC 0.577 (2-sided MW vs. chance p=0.076; derived 1-sided Bonferroni p_adj=0.115) versus 0.609 for in-sample refitting (MW p=0.012; separate MW tests against 0.50 do not test the drop). MAP4K1 alone scores 0.605 (DeLong vs. locked p=0.489, does not establish equivalence); negative TBX3 (-TBX3) alone scores 0.509 (MW p=0.839)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Locked Validation Response Score vs. Refit and Single Genes">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Locked Validation Response Score vs. Refit and Single Genes" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Reusing the discovery formula unchanged on n=180 patients yields MAP4K1+TBX3 response AUROC 0.577 (2-sided MW vs. chance p=0.076; derived 1-sided Bonferroni p_adj=0.115) versus 0.609 for in-sample refitting (MW p=0.012; separate MW tests against 0.50 do not test the drop). MAP4K1 alone scores 0.605 (DeLong vs. locked p=0.489, does not establish equivalence); negative TBX3 (-TBX3) alone scores 0.509 (MW p=0.839).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically, this study asks whether integrating a tumor-intrinsic signal with an immune-infiltration signal improves prediction of both <strong>overall survival (OS)</strong> and <strong>objective response</strong> to immune checkpoint blockade in melanoma, and whether a two-gene RNA signature (MAP4K1 + TBX3) validates out-of-sample in an independent n = 180 cohort.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>DNA TMBhigh + TCBhigh survival and response (n = 187; see Figure 2):</strong> On the primary non-cell-line WES cohort (accounting for follow-up time and censoring, without a randomized untreated control arm), patients <strong>outside</strong> TMBhigh + TCBhigh exhibit higher death hazard (<strong>OS HR = 2.28</strong>, other vs. double-high, log-rank p = <strong>3.6 × 10⁻⁴</strong>), whereas <strong>double-high</strong> patients show higher CPB response odds (<strong>OR = 2.19</strong>, double-high vs. other, Fisher p = <strong>0.028</strong>). For <strong>survival only</strong> (other vs. double-high), results remain consistent after adjusting for aligned sequencing depth and cohort strata (<strong>HR = 2.21</strong>, p = <strong>0.0011</strong>), after excluding 17 zero-TCR-read samples (<strong>HR = 2.26</strong>, N = 170), and in non-CPB TCGA Stage III–IV melanoma (<strong>HR = 1.76</strong>, log-rank p = <strong>0.025</strong>, N = 191 of 193 eligible)—documenting a general prognostic baseline rather than a randomized treatment-benefit contrast.</li><li><strong>Locked-weight MAP4K1 + TBX3 overall survival (n = 180, 86 deaths):</strong> Freezing the discovery-cohort (n = 154) Cox coefficients and applying them directly to the secondary cohort preserves OS concordance (<strong>C = 0.623</strong>, accompanying Cox score-covariate Wald test p = <strong>2.1 × 10⁻⁵</strong>; vs. in-sample refit <strong>C = 0.627</strong>, refit likelihood-ratio test p = <strong>6.2 × 10⁻⁵</strong>; these p-values test Cox model terms rather than C itself).</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>In-sample validation refitting in the published validation script (see Figure 1):</strong> Helper functions in the Figure 4 analysis script refit fresh Cox and logistic regression weights directly on the n = 180 secondary validation cohort (87 responders), yielding in-sample refit response <strong>AUROC 0.609</strong> (in-sample two-sided Mann–Whitney vs. chance p = 0.0121)—testing in-sample gene-pair association rather than locked out-of-sample prediction.</li><li><strong>Locked-weight validation response misses significance and Bonferroni thresholds:</strong> Applying locked discovery logistic-regression weights to the n = 180 cohort yields CPB response <strong>AUROC 0.577</strong>, which is non-significant under two-sided Mann–Whitney testing against chance (<strong>p = 0.0764</strong>) and misses the paper&#x27;s 3-model Bonferroni threshold (0.0167) even under a derived one-sided test (p = 0.0382, Bonferroni adjusted p ≈ 0.115). Note that these separate Mann–Whitney tests against 0.50 do not formally test the AUROC drop from 0.609 to 0.577.</li><li><strong>Unconfirmed incremental response gain over single-gene MAP4K1 and AGER attenuation:</strong> On the secondary cohort, single-gene MAP4K1 alone achieves <strong>AUROC 0.605</strong>—numerically higher than the locked two-gene pair (<strong>0.577</strong>), though the paired DeLong test (<strong>p = 0.489</strong>) is non-significant and does not establish equivalence or inferiority. <strong>Negative</strong> TBX3 (<code>-TBX3</code>) alone shows no detectable separation above chance (<strong>AUROC 0.509</strong>, two-sided MW p = <strong>0.839</strong>). In the secondary MAP4K1 + AGER Cox refit, AGER attenuates to non-significance (<strong>β = +0.098</strong>, p = <strong>0.420</strong>).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, DNA TMB + TCB and immune-cluster/MAP4K1 expression capture reproducible survival biology (including a general prognostic component in non-CPB TCGA melanoma, without a randomized treatment-benefit contrast), but the locked two-gene MAP4K1 + TBX3 RNA model does <strong>not</strong> achieve validated out-of-sample checkpoint-blockade response prediction. For editors, validation figures claiming out-of-sample transfer should freeze discovery weights rather than refitting coefficients on the validation cohort.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Resolving the Fragile verdict requires locked-weight evaluation of MAP4K1 + TBX3 against single-gene MAP4K1 and standard cytolytic/T-cell signatures in an independent prospective melanoma CPB cohort—ideally with randomized or controlled comparators to separate general survival prognosis from treatment-specific response benefit.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because DNA TMBhigh + TCBhigh survival (other vs. double-high HR 2.28, log-rank p = 3.6 × 10⁻⁴; survival-only depth/cohort-adjusted HR 2.21) and response (double-high vs. other OR 2.19, Fisher p = 0.028), as well as locked-weight MAP4K1 + TBX3 overall survival (C = 0.623, Cox score-covariate Wald p = 2.1 × 10⁻⁵), genuinely hold. However, the Figure 4 validation script refits regression weights in-sample on the n = 180 validation cohort; locking discovery weights yields response AUROC 0.577 (two-sided MW p = 0.076, derived one-sided Bonferroni p ≈ 0.115) vs. 0.609 refit and 0.605 for MAP4K1 alone (DeLong p = 0.489, NS).</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the DNA robustness checks, <code>Figure4.Rmd</code> locked-vs-refit transfer audit, and single-gene ablations reproduced offline by <code>case_09/reproduce_audit.py</code> (<code>audit_metrics.json</code>) on Zenodo 5528497 (<code>CPB_melanoma_code</code>; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Audit Check</th>
+                        
+                          <th scope="col">Cohort / Script</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Locked / Ablation Control</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>DNA TMBhigh + TCBhigh</strong></td>
+                          
+                            <td>Primary WES (n = 187)</td>
+                          
+                            <td>OS <strong>HR 2.281</strong> (other vs. hi, lr p = 3.6 × 10⁻⁴); <strong>OR 2.185</strong> (hi vs. other)</td>
+                          
+                            <td>OS-only: depth+coh <strong>HR 2.205</strong>; nonzero TCR <strong>2.260</strong> (170); TCGA <strong>1.757</strong> (191/193)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>RNA MAP4K1+TBX3 OS</strong></td>
+                          
+                            <td>Secondary cohort (n = 180)</td>
+                          
+                            <td>Refit <strong>C = 0.6268</strong> (refit LRT p = 6.2 × 10⁻⁵)</td>
+                          
+                            <td>Locked <strong>C = 0.6228</strong> (Cox score Wald p = 2.1 × 10⁻⁵; tests Cox term, not C)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>RNA MAP4K1+TBX3 Response</strong></td>
+                          
+                            <td><code>Figure4.Rmd</code> defs L1208/1319, calls L1418/1424</td>
+                          
+                            <td>In-sample refit <strong>AUROC 0.6085</strong> (in-sample MW p = 0.0121)</td>
+                          
+                            <td>Locked <strong>AUROC 0.5766</strong> (2-sided MW <strong>p = 0.0764</strong>; 1-sided <strong>p_adj ≈ 0.1146</strong>)</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Single-Gene Ablations</strong></td>
+                          
+                            <td>Secondary cohort (n = 180)</td>
+                          
+                            <td><code>MAP4K1</code> alone <strong>AUROC 0.6054</strong> (DeLong vs. locked p = 0.489, NS)</td>
+                          
+                            <td><code>-TBX3</code> alone <strong>AUROC 0.5088</strong> (MW p = 0.839); <code>AGER</code> β = +0.098 (p = 0.420)</td>
+                          
+                            <td>Inconclusive</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · DNA TMB+TCB Survival Replication & Secondary Cohort OS vs. Response Lock-In</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/figures/fig2_layer2_dna_and_survival.png" data-zoom-title="Figure 2 · DNA TMB+TCB Survival Replication & Secondary Cohort OS vs. Response Lock-In" data-zoom-caption="Left (survival only, other vs. double-high): DNA TMBhigh+TCBhigh OS HR holds across primary (2.28, n=187), nonzero-TCR (2.26, n=170), depth/cohort-adjusted (2.21), and non-CPB TCGA stage III–IV (1.76, n=191 of 193). Right: Locked MAP4K1+TBX3 preserves OS concordance (C=0.623, Cox score-covariate Wald p=2.1e-5 vs. refit C=0.627, LRT p=6.2e-5; tests of Cox terms, not C) while response AUROC is 0.577 locked vs. 0.609 refit." aria-label="Enlarge figure: Figure 2 · DNA TMB+TCB Survival Replication & Secondary Cohort OS vs. Response Lock-In">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/figures/fig2_layer2_dna_and_survival.png" alt="Figure 2 · DNA TMB+TCB Survival Replication & Secondary Cohort OS vs. Response Lock-In" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left (survival only, other vs. double-high): DNA TMBhigh+TCBhigh OS HR holds across primary (2.28, n=187), nonzero-TCR (2.26, n=170), depth/cohort-adjusted (2.21), and non-CPB TCGA stage III–IV (1.76, n=191 of 193). Right: Locked MAP4K1+TBX3 preserves OS concordance (C=0.623, Cox score-covariate Wald p=2.1e-5 vs. refit C=0.627, LRT p=6.2e-5; tests of Cox terms, not C) while response AUROC is 0.577 locked vs. 0.609 refit.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. DNA <code>TMBhigh + TCBhigh</code> Survival, Depth/Cohort Control &amp; TCGA Baseline</h4>
+<ul><li><strong>Question answered:</strong> Does the DNA <code>TMBhigh + TCBhigh</code> survival association (over follow-up with censoring) and response association survive adjustment for sequencing depth, cohort stratification, zero-TCR exclusions, and comparison against non-CPB melanoma?</li><li><strong>What happened:</strong> On the n = 187 non-cell-line WES cohort (TMB alone n = 189: OS HR = 1.5621, log-rank p = 0.0154), death hazard comparing <strong>other patients vs. double-high</strong> is <strong>OS HR = 2.2806</strong> (log-rank p = <strong>0.000364</strong>), whereas CPB response odds comparing <strong>double-high vs. other patients</strong> is <strong>OR = 2.1852</strong> (two-sided Fisher p = <strong>0.028354</strong>). For <strong>survival only</strong> (other vs. double-high), adding <code>log10(aligned reads)</code> and cohort stratification yields <strong>HR = 2.2054</strong> (p = <strong>0.001121</strong>), excluding the <strong>17</strong> zero-TCR-read samples (N = 170) yields <strong>HR = 2.2597</strong>, and non-CPB TCGA Stage III–IV melanoma (N = 191 of 193 eligible; 2 missing OS/event) yields <strong>HR = 1.7568</strong> (log-rank p = <strong>0.024903</strong>)—documenting a general prognostic survival baseline in observational data without a randomized treatment-benefit contrast.</li></ul>
+<h4>2. Locked Discovery Weights vs. In-Sample Refitting in <code>Figure4.Rmd</code></h4>
+<ul><li><strong>Question answered:</strong> What happens when the discovery-cohort (n = 154) <code>MAP4K1 + TBX3</code> coefficients are frozen and applied untouched to the secondary validation cohort (n = 180), instead of refitting new coefficients on n = 180?</li><li><strong>Functional explanation:</strong> Refitting <code>coxph</code> or <code>glm</code> inside the validation cohort (as in <code>Figure4.Rmd</code> helper definitions at lines 1208/1319, called at lines 1418/1424) re-optimizes the gene weights to fit the validation outcomes—testing in-sample association rather than out-of-sample model transfer.</li><li><strong>What happened:</strong> For <strong>overall survival</strong> (86 deaths), locked discovery weights preserve concordance (<strong>C = 0.6228</strong>, accompanying single-covariate Cox score Wald test p = <strong>2.1 × 10⁻⁵</strong> vs. refit <strong>C = 0.6268</strong>, refit likelihood-ratio test p = <strong>6.2 × 10⁻⁵</strong>; both p-values test Cox model terms rather than C itself; secondary immune cluster HR = 0.5585, p = 0.0496). For <strong>CPB response</strong> (87 responders), freezing discovery weights yields <strong>AUROC = 0.5766</strong> (two-sided Mann–Whitney vs. chance <strong>p = 0.076410</strong>; derived one-sided p = 0.0382, Bonferroni across 3 tested models p_adj ≈ <strong>0.1146</strong> &gt; 0.05) versus in-sample refit <strong>AUROC = 0.6085</strong> (in-sample two-sided MW p = <strong>0.012058</strong>). These separate MW tests against chance (0.50) do not directly test the AUROC drop.</li></ul>
+<h4>3. Single-Gene <code>MAP4K1</code>/<code>-TBX3</code> Ablations &amp; Secondary <code>AGER</code> Attenuation</h4>
+<ul><li><strong>Question answered:</strong> Does adding <code>TBX3</code> improve secondary-cohort response discrimination beyond <code>MAP4K1</code> alone, and does <code>AGER</code> retain its effect in the secondary cohort?</li><li><strong>What happened:</strong> Scoring the n = 180 secondary cohort with <code>MAP4K1</code> alone achieves <strong>AUROC = 0.6054</strong>—numerically exceeding the locked two-gene pair (<strong>0.5766</strong>), though the paired two-sided DeLong test (<strong>p = 0.488705</strong>, NS) does not establish equivalence or statistically significant superiority. Meanwhile, <strong>negative</strong> <code>TBX3</code> (<code>-TBX3</code>) alone yields <strong>AUROC = 0.5088</strong> (two-sided MW vs. chance p = <strong>0.838947</strong>), showing no detectable separation above chance, and in the secondary <code>MAP4K1 + AGER</code> Cox refit, <code>AGER</code> attenuates to <strong>β = +0.0983</strong> (p = <strong>0.419972</strong>, non-significant, direction preserved rather than sign-reversed).</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_09/reproduce_audit.py</code> against <code>data/case_09/</code> (<code>CPB_melanoma_code</code> + Zenodo 5528497; SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (30 metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Dataset</th>
+                          
+                            <th scope="col">Source File</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Primary melanoma WES</td>
+                            
+                              <td><code>dna_clin.rds</code></td>
+                            
+                              <td>189 total; 187 non-cell-line; 170 non-zero TCR</td>
+                            
+                              <td><code>TMBhigh + TCBhigh</code> OS HR, response OR, depth+cohort control</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TCGA Stage III–IV non-CPB</td>
+                            
+                              <td><code>Supplementary_Table_3.xlsx</code></td>
+                            
+                              <td>191 of 193 eligible (2 missing OS/event)</td>
+                            
+                              <td>Non-immunotherapy prognostic OS-only baseline check</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Primary RNA discovery</td>
+                            
+                              <td><code>primary_clin.rds</code> + log2TPM</td>
+                            
+                              <td>154 patients</td>
+                            
+                              <td>Fit frozen <code>MAP4K1 + TBX3</code> Cox &amp; Logit weights</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Secondary RNA validation</td>
+                            
+                              <td><code>secondary_clin.rds</code> + log2TPM</td>
+                            
+                              <td>180 patients</td>
+                            
+                              <td>Locked-weight vs. in-sample refit OS/response &amp; ablations</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Primary <code>TMBhigh + TCBhigh</code> OS (n = 187)</td>
+                            
+                              <td><code>dna_tmb_tcb_n187_hr</code> / <code>dna_tmb_tcb_n187_lr_p</code></td>
+                            
+                              <td>2.2806 / 0.000364</td>
+                            
+                              <td>Other vs. double-high; <code>dna_tmb_n189_hr</code> = 1.5621 (p = 0.015381)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Primary <code>TMBhigh + TCBhigh</code> response</td>
+                            
+                              <td><code>dna_tmb_tcb_n187_or</code> / <code>dna_tmb_tcb_n187_fisher_p</code></td>
+                            
+                              <td>2.1852 / 0.028354</td>
+                            
+                              <td>Double-high vs. other patients; two-sided Fisher exact test</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Depth + cohort stratified Cox (OS only)</td>
+                            
+                              <td><code>dna_tmb_tcb_depth_cohort_hr</code> / <code>dna_tmb_tcb_depth_cohort_p</code></td>
+                            
+                              <td>2.2054 / 0.001121</td>
+                            
+                              <td>Other vs. double-high (OS only); <code>log10(aligned reads)</code> + <code>strata=[&#x27;cohort&#x27;]</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Excluding 17 zero-TCR samples (N = 170, OS only)</td>
+                            
+                              <td><code>dna_nonzero_tcr_hr</code> / <code>dna_zero_tcr_n</code></td>
+                            
+                              <td>2.2597 / 17</td>
+                            
+                              <td>Other vs. double-high (OS only) without zero-TCR pseudocounts</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TCGA Stage III–IV non-CPB (N = 191 of 193, OS only)</td>
+                            
+                              <td><code>tcga_stg34_tmb_tcb_hr</code> / <code>tcga_stg34_tmb_tcb_lr_p</code></td>
+                            
+                              <td>1.7568 / 0.024903</td>
+                            
+                              <td>Other vs. double-high (OS only); prognostic baseline without CPB</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Secondary <code>MAP4K1+TBX3</code> OS (refit vs. locked)</td>
+                            
+                              <td><code>rna_sec_mt_refit_c</code> → <code>rna_sec_mt_locked_c</code></td>
+                            
+                              <td>0.6268 → 0.6228</td>
+                            
+                              <td>Refit LRT p = 6.2 × 10⁻⁵; locked Cox score Wald p = 2.1 × 10⁻⁵ (not tests of C); immune HR = 0.5585 (p = 0.0496)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Secondary <code>MAP4K1+TBX3</code> response (refit vs. locked)</td>
+                            
+                              <td><code>rna_sec_mt_refit_auc</code> → <code>rna_sec_mt_locked_auc</code></td>
+                            
+                              <td>0.6085 → 0.5766</td>
+                            
+                              <td>Separate MW vs. chance: refit p = 0.012058, locked 2-sided p = 0.076410 (1-sided Bonferroni p_adj ≈ 0.1146); do not test drop</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Single-gene <code>MAP4K1</code> vs. locked pair</td>
+                            
+                              <td><code>rna_sec_map4k1_only_resp_auc</code> / <code>rna_sec_delong_mt_vs_map4k1_p</code></td>
+                            
+                              <td>0.6054 / 0.488705</td>
+                            
+                              <td>Single-gene <code>MAP4K1</code> numerically exceeds locked 0.5766; DeLong NS (does not establish equivalence)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Negative <code>TBX3</code> (<code>-TBX3</code>) &amp; secondary <code>AGER</code></td>
+                            
+                              <td><code>rna_sec_tbx3_only_resp_auc</code> (<code>rna_sec_tbx3_only_resp_p</code>) / <code>rna_sec_ager_refit_beta</code> (<code>rna_sec_ager_refit_p</code>)</td>
+                            
+                              <td>0.5088 (0.838947) / +0.0983 (0.419972)</td>
+                            
+                              <td><code>-TBX3</code> alone shows no detectable separation above 0.50; <code>AGER</code> attenuates to NS</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Freeman et al., <em>Cell Reports Medicine</em> (2022), DOI <code>10.1016/j.xcrm.2021.100500</code>, PMCID <code>PMC8861826</code>.</li><li><strong>Deposited code &amp; archive:</strong> https://github.com/getzlab/CPB_melanoma_code and Zenodo 5528497.</li><li><strong>Staged files:</strong> <code>figure12_inputs/dna_clin.rds</code>, <code>Supplementary_Table_3.xlsx</code> (sheets <code>2. TCR-Ig_TCB-BCB_DNA</code>, <code>6. TCGA_clinical_and_genomics</code>, <code>7. TCGA_stage3-4_genomics</code>), <code>figure4_inputs/{primary_clin,secondary_clin}.rds</code>, <code>gencode_coding_withentrez.txt</code>, <code>cpb_primary_154_combat_corrected_log2TPM.rds</code>, and <code>val_secondary_180_combat_corrected_log2TPM.rds</code>.</li></ul>
+<h4>2. Model Specifications &amp; Deterministic Methods</h4>
+<ul><li><strong>DNA survival &amp; response (<code>evaluate_dna_tmb_tcb_biomarker</code>):</strong> <code>lifelines.CoxPHFitter</code> (penalizer fallback <code>[0.0, 0.01, 0.1]</code>) and <code>logrank_test</code> compare <strong>other patients vs. <code>TMBhigh + TCBhigh</code></strong> for <strong>overall survival only</strong> (accounting for follow-up and censoring; cohort-median TCB split, global-median TMB split; including depth+cohort adjusted HR 2.2054, nonzero-TCR HR 2.2597 on N = 170, and TCGA HR 1.7568 on N = 191 of 193). Separately, <code>scipy.stats.fisher_exact</code> compares <strong><code>TMBhigh + TCBhigh</code> vs. other patients</strong> for binary CPB response (OR = 2.1852, p = 0.028354).</li><li><strong>Locked vs. refit RNA validation (<code>evaluate_secondary_rna_validation</code>):</strong> Discovery Cox (<code>cp_mt</code>) and Logit (<code>lgp_mt</code>) fitted on primary n = 154 (<code>G_MAP4K1</code>, <code>G_TBX3</code>) and applied untouched to secondary n = 180; contrasted against in-sample secondary refits (<code>cs_mt</code>, <code>lgs_mt</code>) mirroring <code>Figure4.Rmd</code> lines 1208/1319 and 1418/1424. Locked OS C = 0.6228 accompanies a Cox score-covariate Wald test (p = 2.1 × 10⁻⁵) and refit C = 0.6268 accompanies a refit likelihood-ratio test (p = 6.2 × 10⁻⁵), not tests of C itself. Response AUROCs use separate two-sided Mann–Whitney U tests against 0.50 (which do not test the refit-to-locked drop); paired AUROC comparison of locked pair vs. <code>MAP4K1</code> alone uses exact analytical DeLong (<code>delong_p</code>, p = 0.488705, which does not establish equivalence); <code>-TBX3</code> uses negated expression (<code>-G_TBX3</code>).</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_09
+uv run --frozen python case_09/reproduce_audit.py
+uv run --frozen python case_09/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Freeman et al., Cell Reports Medicine (2022)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_09/case_09_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">30 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "dna_nonzero_tcr_hr": 2.2597,
+  "dna_nonzero_tcr_n": 170,
+  "dna_tmb_n189_hr": 1.5621,
+  "dna_tmb_n189_lr_p": 0.015381,
+  "dna_tmb_tcb_depth_cohort_hr": 2.2054,
+  "dna_tmb_tcb_depth_cohort_p": 0.001121,
+  "dna_tmb_tcb_n187_fisher_p": 0.028354,
+  "dna_tmb_tcb_n187_hr": 2.2806,
+  "dna_tmb_tcb_n187_lr_p": 0.000364,
+  "dna_tmb_tcb_n187_or": 2.1852,
+  "dna_zero_tcr_n": 17,
+  "rna_sec_ager_refit_beta": 0.0983,
+  "rna_sec_ager_refit_p": 0.419972,
+  "rna_sec_delong_mt_vs_map4k1_p": 0.488705,
+  "rna_sec_immune_hr": 0.5585,
+  "rna_sec_immune_p": 0.04961,
+  "rna_sec_map4k1_only_resp_auc": 0.6054,
+  "rna_sec_mt_locked_auc": 0.5766,
+  "rna_sec_mt_locked_c": 0.6228,
+  "rna_sec_mt_locked_os_p": 2.1e-05,
+  "rna_sec_mt_locked_resp_p": 0.07641,
+  "rna_sec_mt_refit_auc": 0.6085,
+  "rna_sec_mt_refit_c": 0.6268,
+  "rna_sec_mt_refit_os_p": 6.2e-05,
+  "rna_sec_mt_refit_resp_p": 0.012058,
+  "rna_sec_tbx3_only_resp_auc": 0.5088,
+  "rna_sec_tbx3_only_resp_p": 0.838947,
+  "tcga_stg34_tmb_tcb_hr": 1.7568,
+  "tcga_stg34_tmb_tcb_lr_p": 0.024903,
+  "tcga_stg34_tmb_tcb_n": 191
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="dna_nonzero_tcr_hr 2.2597">
+                    <td><code>dna_nonzero_tcr_hr</code></td>
+                    <td class="metric-val"><code>2.2597</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_nonzero_tcr_n 170">
+                    <td><code>dna_nonzero_tcr_n</code></td>
+                    <td class="metric-val"><code>170</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_tmb_n189_hr 1.5621">
+                    <td><code>dna_tmb_n189_hr</code></td>
+                    <td class="metric-val"><code>1.5621</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_tmb_n189_lr_p 0.015381">
+                    <td><code>dna_tmb_n189_lr_p</code></td>
+                    <td class="metric-val"><code>0.015381</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_tmb_tcb_depth_cohort_hr 2.2054">
+                    <td><code>dna_tmb_tcb_depth_cohort_hr</code></td>
+                    <td class="metric-val"><code>2.2054</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_tmb_tcb_depth_cohort_p 0.001121">
+                    <td><code>dna_tmb_tcb_depth_cohort_p</code></td>
+                    <td class="metric-val"><code>0.001121</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_tmb_tcb_n187_fisher_p 0.028354">
+                    <td><code>dna_tmb_tcb_n187_fisher_p</code></td>
+                    <td class="metric-val"><code>0.028354</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_tmb_tcb_n187_hr 2.2806">
+                    <td><code>dna_tmb_tcb_n187_hr</code></td>
+                    <td class="metric-val"><code>2.2806</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_tmb_tcb_n187_lr_p 0.000364">
+                    <td><code>dna_tmb_tcb_n187_lr_p</code></td>
+                    <td class="metric-val"><code>0.000364</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_tmb_tcb_n187_or 2.1852">
+                    <td><code>dna_tmb_tcb_n187_or</code></td>
+                    <td class="metric-val"><code>2.1852</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dna_zero_tcr_n 17">
+                    <td><code>dna_zero_tcr_n</code></td>
+                    <td class="metric-val"><code>17</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_ager_refit_beta 0.0983">
+                    <td><code>rna_sec_ager_refit_beta</code></td>
+                    <td class="metric-val"><code>0.0983</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_ager_refit_p 0.419972">
+                    <td><code>rna_sec_ager_refit_p</code></td>
+                    <td class="metric-val"><code>0.419972</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_delong_mt_vs_map4k1_p 0.488705">
+                    <td><code>rna_sec_delong_mt_vs_map4k1_p</code></td>
+                    <td class="metric-val"><code>0.488705</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_immune_hr 0.5585">
+                    <td><code>rna_sec_immune_hr</code></td>
+                    <td class="metric-val"><code>0.5585</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_immune_p 0.04961">
+                    <td><code>rna_sec_immune_p</code></td>
+                    <td class="metric-val"><code>0.04961</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_map4k1_only_resp_auc 0.6054">
+                    <td><code>rna_sec_map4k1_only_resp_auc</code></td>
+                    <td class="metric-val"><code>0.6054</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_mt_locked_auc 0.5766">
+                    <td><code>rna_sec_mt_locked_auc</code></td>
+                    <td class="metric-val"><code>0.5766</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_mt_locked_c 0.6228">
+                    <td><code>rna_sec_mt_locked_c</code></td>
+                    <td class="metric-val"><code>0.6228</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_mt_locked_os_p 2.1e-05">
+                    <td><code>rna_sec_mt_locked_os_p</code></td>
+                    <td class="metric-val"><code>2.1e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_mt_locked_resp_p 0.07641">
+                    <td><code>rna_sec_mt_locked_resp_p</code></td>
+                    <td class="metric-val"><code>0.07641</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_mt_refit_auc 0.6085">
+                    <td><code>rna_sec_mt_refit_auc</code></td>
+                    <td class="metric-val"><code>0.6085</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_mt_refit_c 0.6268">
+                    <td><code>rna_sec_mt_refit_c</code></td>
+                    <td class="metric-val"><code>0.6268</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_mt_refit_os_p 6.2e-05">
+                    <td><code>rna_sec_mt_refit_os_p</code></td>
+                    <td class="metric-val"><code>6.2e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_mt_refit_resp_p 0.012058">
+                    <td><code>rna_sec_mt_refit_resp_p</code></td>
+                    <td class="metric-val"><code>0.012058</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_tbx3_only_resp_auc 0.5088">
+                    <td><code>rna_sec_tbx3_only_resp_auc</code></td>
+                    <td class="metric-val"><code>0.5088</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna_sec_tbx3_only_resp_p 0.838947">
+                    <td><code>rna_sec_tbx3_only_resp_p</code></td>
+                    <td class="metric-val"><code>0.838947</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_stg34_tmb_tcb_hr 1.7568">
+                    <td><code>tcga_stg34_tmb_tcb_hr</code></td>
+                    <td class="metric-val"><code>1.7568</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_stg34_tmb_tcb_lr_p 0.024903">
+                    <td><code>tcga_stg34_tmb_tcb_lr_p</code></td>
+                    <td class="metric-val"><code>0.024903</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_stg34_tmb_tcb_n 191">
+                    <td><code>tcga_stg34_tmb_tcb_n</code></td>
+                    <td class="metric-val"><code>191</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_09 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_09 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_09/README.md" target="_blank" rel="noopener"><code>case_09/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_09/reproduce_audit.py" target="_blank" rel="noopener"><code>case_09/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_09/make_figures.py" target="_blank" rel="noopener"><code>case_09/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_09/audit_metrics.json" target="_blank" rel="noopener"><code>case_09/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_09/explore.ipynb" target="_blank" rel="noopener"><code>case_09/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener"><code>case_09/case_09_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/Figure1_2.Rmd</code></td>
+                      <td class="nowrap">108.1 KB</td>
+                      <td><code title="73962007a9c9a591feba5bc64b1b67f0c953779e80a7ca88724a8ce9d1fe5c99">73962007a9c9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/Figure1_2.md</code></td>
+                      <td class="nowrap">163.6 KB</td>
+                      <td><code title="e2f1ec2d4e8383ad3a2b39e9501561d20fa008ab668c44162d15ff310d49cc28">e2f1ec2d4e83&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/Figure3.Rmd</code></td>
+                      <td class="nowrap">33.1 KB</td>
+                      <td><code title="bb022915c853e4d782a29dd57d7e9a7b5ee8d3e7e0744b2d5cf4ee8f5c37f751">bb022915c853&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/Figure3.md</code></td>
+                      <td class="nowrap">42.6 KB</td>
+                      <td><code title="508dd46e3764adbcc3af22ae074b9b7c6b00fa65f6ce7a7e003eb2a01b444ee5">508dd46e3764&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/Figure4.Rmd</code></td>
+                      <td class="nowrap">210.2 KB</td>
+                      <td><code title="05f268aa83783b1338602c2322ed82fb705a4c5e4bd4e9e0ea185f4b7bbc8de7">05f268aa8378&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/Figure4.md</code></td>
+                      <td class="nowrap">250.2 KB</td>
+                      <td><code title="cddba849beb56ab7bd3a33a7ae425c79308632e35b585891f498f9d0a94b5942">cddba849beb5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/LICENSE</code></td>
+                      <td class="nowrap">34.3 KB</td>
+                      <td><code title="3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986">3972dc9744f6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/README.md</code></td>
+                      <td class="nowrap">180 B</td>
+                      <td><code title="9dbee3f2fcd4e80c083b9848eb0f3c9e796d8b232d5bdec2f4a54a29c11974d0">9dbee3f2fcd4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/.gitkeep</code></td>
+                      <td class="nowrap">1 B</td>
+                      <td><code title="01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b">01ba4719c80b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/comb_tcr_tab.rds</code></td>
+                      <td class="nowrap">17.1 KB</td>
+                      <td><code title="45f414b1ef3322c4df9745b9e7394dbfd4f91321e59f8e7689a409ea22f65dba">45f414b1ef33&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/dna_clin.rds</code></td>
+                      <td class="nowrap">9.5 KB</td>
+                      <td><code title="5e366fe8c700b2dc9910140253ee2293341597857ed4477e3500751f41c8e2b5">5e366fe8c700&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/dna_tcb.rds</code></td>
+                      <td class="nowrap">4.3 KB</td>
+                      <td><code title="a2779ae43431409628642a570fe4c9d1c48e9d8bf42cb4278e7d7d55f52064e1">a2779ae43431&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/dna_tcb_prepost.rds</code></td>
+                      <td class="nowrap">3.1 KB</td>
+                      <td><code title="b35a3146f1f49038c6516e4e5a4d7c7e4966f4a0064e68449577880ccde0a747">b35a3146f1f4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/meta2_cpb_singlesample_189.validated_mc3filtered_dnpfix.aggregated.maf.lite.gz</code></td>
+                      <td class="nowrap">4.3 MB</td>
+                      <td><code title="f5520ffcb55b9412a2631496f2c096928f1cac1e8ec2a5d297b0156b55224ee5">f5520ffcb55b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/rna_clin.rds</code></td>
+                      <td class="nowrap">23.9 KB</td>
+                      <td><code title="f200a6d29dbedf30fc10c9a22b54a52e14754e6e1afc4cd0454dc3913878a4a4">f200a6d29dbe&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/rna_tab_outcomes.rds</code></td>
+                      <td class="nowrap">1.9 KB</td>
+                      <td><code title="ab0ea33810203e38c8615084d40870056362626a175bf853ff04c7f8450e0b6d">ab0ea3381020&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/tab_prepost_AB.rds</code></td>
+                      <td class="nowrap">1.9 KB</td>
+                      <td><code title="afdb62f49ce2f3126468dc489d78e6dd7d387999657729af20bdf2c7f790696c">afdb62f49ce2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_inputs/tcga_clin.rds</code></td>
+                      <td class="nowrap">23.9 KB</td>
+                      <td><code title="10436a546d68ba9b2f7c9e4275a83f9dcd5cdb10ede40e23f60bdcd553a6e123">10436a546d68&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_outputs/DNA_prepost_tcr_table.txt</code></td>
+                      <td class="nowrap">17.6 KB</td>
+                      <td><code title="3430337e87e74a78ee7361cfa345129b3c707cb3e32e9d62d5a52f4296d3b1c4">3430337e87e7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_outputs/RNA_prepost_tcr_table.txt</code></td>
+                      <td class="nowrap">13.1 KB</td>
+                      <td><code title="2f8274450f8e9587aafd940411e3a31b86d1a2aa7bb7e618b458f8b52427ff51">2f8274450f8e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_outputs/lof_table.txt.gz</code></td>
+                      <td class="nowrap">40.0 KB</td>
+                      <td><code title="55df33bc4b5ec5b10ec55b9109ff285b8c96948ea3dfe7e8f957769e3c614149">55df33bc4b5e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_outputs/ns_table.txt.gz</code></td>
+                      <td class="nowrap">442.6 KB</td>
+                      <td><code title="babf7b1e3e1cfd1490504d22bf186e75fb07823b62b97d255c275025fc5b814b">babf7b1e3e1c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure12_outputs/skcm_clin_34_table.txt</code></td>
+                      <td class="nowrap">79.0 KB</td>
+                      <td><code title="845b87e8c0e9ce0ce051300546946abfedbc055392c183cda99ad0ed4b3e67b7">845b87e8c0e9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure3_inputs/.gitkeep</code></td>
+                      <td class="nowrap">1 B</td>
+                      <td><code title="01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b">01ba4719c80b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>CPB_melanoma_code-master/figure3_inputs/SKCM.1.markers.txt</code></td>
+                      <td class="nowrap">1.4 KB</td>
+                      <td><code title="d275ad621fac15043b3c2e3ed4ef26d82afe91e79c2e491fff73e621f96d0a6f">d275ad621fac&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 65 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_08/index.html">
+            <span class="pager-dir">&larr; Previous in Clinical ML Biomarkers</span>
+            <span class="pager-title">case_08 &middot; Phillips et al., Nature Communications (2021)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_10/index.html">
+            <span class="pager-dir">Next in Clinical ML Biomarkers &rarr;</span>
+            <span class="pager-title">case_10 &middot; Li et al., Cell Reports Medicine (2023)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_09</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

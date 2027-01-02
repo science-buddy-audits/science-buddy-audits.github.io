@@ -39,19 +39,43 @@
   }
 
   function renderScorecard(summary) {
-    document.getElementById("stat-total").textContent = summary.total_studies;
+    const total = summary.total_studies || 0;
+    const completed = summary.completed_dossiers || 0;
+    const abstained = summary.verdict_counts.abstained || 0;
+
+    document.getElementById("stat-total").textContent = total;
     document.getElementById("stat-holds").textContent = summary.verdict_counts.holds || 0;
     document.getElementById("stat-fragile").textContent = summary.verdict_counts.fragile || 0;
     document.getElementById("stat-invalidated").textContent = summary.verdict_counts.invalidated || 0;
-    document.getElementById("stat-abstained").textContent = summary.verdict_counts.abstained || 0;
+    document.getElementById("stat-abstained").textContent = abstained;
 
     const totalSub = document.getElementById("stat-total-sub");
     if (totalSub && summary.completed_dossiers !== undefined) {
-      totalSub.textContent =
-        summary.completed_dossiers +
-        " dossiers \u00b7 " +
-        (summary.verdict_counts.abstained || 0) +
-        " abstained";
+      totalSub.textContent = completed + " dossiers \u00b7 " + abstained + " abstained";
+    }
+
+    const caption = document.getElementById("scorecard-caption");
+    if (caption) {
+      caption.textContent =
+        "All listed studies across " +
+        summary.cluster_count +
+        " published clusters (" +
+        completed +
+        " completed dossiers, " +
+        abstained +
+        " documented abstentions)";
+    }
+
+    const introSummary = document.getElementById("intro-study-summary");
+    if (introSummary) {
+      introSummary.textContent =
+        "Across " +
+        total +
+        " listed studies (" +
+        completed +
+        " completed dossiers and " +
+        abstained +
+        " documented abstentions), each completed dossier";
     }
   }
 
@@ -158,7 +182,13 @@
       // Study column (row header for screen readers)
       const thStudy = el("th", "col-study");
       thStudy.scope = "row";
-      thStudy.appendChild(el("div", "study-citation", s.citation));
+      const citeDiv = el("div", "study-citation");
+      if (s.case_page_path) {
+        citeDiv.appendChild(link(s.case_page_path, s.citation, false, "Open audit case page for " + studyLabel));
+      } else {
+        citeDiv.textContent = s.citation;
+      }
+      thStudy.appendChild(citeDiv);
       if (s.title) {
         thStudy.appendChild(el("div", "study-title", s.title));
       }
@@ -215,13 +245,17 @@
       const tdLinks = el("td", "col-links");
       tdLinks.setAttribute("data-label", "Dossier");
       const stack = el("div", "links-stack");
-      if (s.dossier_url) {
-        stack.appendChild(link(s.dossier_url, "Dossier \u2197", true, "Open dossier for " + studyLabel));
+      if (s.case_page_path) {
+        stack.appendChild(link(s.case_page_path, "View Case", false, "View case page for " + studyLabel));
       }
-      if (s.pdf_url) {
+      if (s.verdict_category !== "abstained" && s.case_page_path && (s.pdf_pages_url || s.pdf_url)) {
+        stack.appendChild(link(s.case_page_path + "#pdf", "PDF Brief", false, "View PDF brief for " + studyLabel));
+      } else if (s.pdf_url) {
         stack.appendChild(link(s.pdf_url, "PDF Brief \u2197", true, "Open PDF brief for " + studyLabel));
       }
-      if (!s.dossier_url && !s.pdf_url) {
+      if (s.dossier_url) {
+        stack.appendChild(link(s.dossier_url, "GitHub \u2197", true, "Open GitHub dossier for " + studyLabel));
+      } else if (!s.dossier_url && !s.pdf_url) {
         const logUrl = s.abstention_url || s.cluster_repo_url;
         stack.appendChild(link(logUrl, "Abstention log \u2197", true, "Open abstention log for " + studyLabel));
       }
@@ -276,6 +310,12 @@
         opt.textContent = c.short_label + " (" + c.study_count + ")";
         clusterSelect.appendChild(opt);
       });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialCluster = params.get("cluster");
+      if (initialCluster && data.clusters.some(function (c) { return c.cluster_id === initialCluster; })) {
+        clusterSelect.value = initialCluster;
+      }
 
       function applyFilters() {
         const clusterVal = clusterSelect.value;

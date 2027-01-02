@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Li et al., iMeta (2023) (case_05) — Science Buddy Audits</title>
+  <meta name="description" content="105 bacterial genera with zero raw detections in all 77 adrenal tumors rank the Putative cluster labels at AUC 1.000 (73/77 PAM agreement), while raw counts show non-significant survival splits in 14 of 15 clustering specs and drop the fixed 15-genus model to near-chance CV AUC 0">
+  <meta property="og:title" content="Li et al., iMeta (2023) (case_05) — Science Buddy Audits">
+  <meta property="og:description" content="105 bacterial genera with zero raw detections in all 77 adrenal tumors rank the Putative cluster labels at AUC 1.000 (73/77 PAM agreement), while raw counts show non-significant survival splits in 14 of 15 clustering specs and drop the fixed 15-genus model to near-chance CV AUC 0">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/poore_2020/case_05/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=poore_2020#registry">Poore et al. (2020)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_05</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-invalidated">Invalidated</span>
+        
+        
+          
+            <a class="pub-status-link" href="https://doi.org/10.1002/imt2.255" target="_blank" rel="noopener">Expression of Concern (2024) &#8599;</a>
+          
+        
+        
+      </div>
+
+      <h1 class="case-title">Intratumoral Microbiota Is Associated with Prognosis in Patients with Adrenocortical Carcinoma</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Li et al., iMeta (2023)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1002/imt2.102" target="_blank" rel="noopener">doi:10.1002/imt2.102 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10989844/" target="_blank" rel="noopener">PMC10989844 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/commit/85fd547986ecb57e625c625199f12da6bce6aa6f" target="_blank" rel="noopener" class="muted">commit <code>85fd547</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_05" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_05 Audit Dossier in Poore et al. (2020) (commit 85fd547). https://science-buddy-audits.github.io/cases/poore_2020/case_05/index.html. Auditing DOI: 10.1002/imt2.102.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/issues/new?title=%5Bcase_05%5D%20Feedback%20/%20Right%20of%20Reply%20%28Li%20et%20al.%2C%20iMeta%20%282023%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Genera with zero raw detections in all 77 tumors separate the study's clusters, and raw microbial counts show no significant survival separation in 14 of 15 specs.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">105 zero-read columns</div>
+                <div class="kpi-value">1.000 (73/77)</div>
+                
+                  <div class="kpi-sub">Zero-read genera rank Putative labels at 1.000 and match 73/77 labels.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Raw bacterial counts</div>
+                <div class="kpi-value">14 of 15 non-sig.</div>
+                
+                  <div class="kpi-sub">Clustering on raw counts did not yield significant survival separation in 14 of 15 specs.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">15-genus raw check</div>
+                <div class="kpi-value">0.529 (near chance)</div>
+                
+                  <div class="kpi-sub">0–1 ranking (0.50 = chance) drops from 0.833 in-sample to 0.529 raw.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>This adrenal-cancer study (Expression of Concern, 2024) uses adjusted tables from the retracted 2020 microbiome paper to define two survival groups and a 15-genus score (77 patients, 27 deaths). On a <strong>0 to 1 ranking scale</strong> (<strong>0.50 = chance</strong>, <strong>&lt;0.50</strong> possible, <strong>1.00 = perfect</strong>), <strong>105 genera absent from raw read counts</strong> rank Putative labels at <strong>1.000</strong> (73/77 agreement), raw counts did not yield significant survival separation in 14 of 15 clustering specs, and the fixed 15-genus score drops to <strong>0.529</strong> (near chance).</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (92)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Adrenocortical carcinoma is a rare, aggressive adrenal-gland cancer. Researchers asked whether bacteria detected in tumor sequencing data could sort patients into two survival groups and power a <strong>15-bacterium survival score</strong>. The 2023 paper received an Expression of Concern in 2024. Because the authors shared their tables and code, we rebuilt their distance and clustering logic in Python across all <strong>77 patients</strong> to test whether raw microbial counts or a mathematical adjustment shift drove the signal.</p>
+<h4>What was measured and how</h4>
+<p>The computational study analyzed <strong>77 primary adrenal tumors</strong> with <strong>27 recorded deaths</strong> and <strong>50 censored patients</strong> in the primary clinical table (24 deaths in alternate metadata), covering <strong>1,406 microbial genera</strong> plus 5 synthetic controls. Notably, <strong>105 of the 1,406 genera had zero raw detections in all 77 tumors</strong>. Zero raw reads do not prove physical absence, but every patient starts at 0 before adjustment.</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score / ROC AUC (0–1)</strong></td>
+                          
+                            <td>How often a score ranks a death higher than a censored patient (<strong>0.50</strong> = chance, <strong>&lt;0.50</strong> possible, <strong>1.00</strong> = perfect). Scores binary death status, not percent correct or time-specific survival.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Follow-up, deaths &amp; censoring</strong></td>
+                          
+                            <td><strong>27 deaths</strong> occurred; <strong>50 patients</strong> are <em>censored</em> (alive at last follow-up). <strong>Concordance (C-index)</strong> accounts for timing and censoring on the 0–1 scale.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Zero raw detections</strong></td>
+                          
+                            <td>Columns with zero raw reads in all 77 tumors. Zero reads do not prove physical absence, but any post-adjustment variation across patients is purely mathematical.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Clustering &amp; agreement</strong></td>
+                          
+                            <td>Splits patients into two groups by profile similarity. Agreement counts how many of the 77 patients land in the same group (e.g., 73 of 77).</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>In-sample vs. CV (fixed 15)</strong></td>
+                          
+                            <td>Scoring on the same 77 patients inflates results. Cross-validation tests held-out folds, though the 15 genera were already fixed beforehand.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Host subtype &amp; stage</strong></td>
+                          
+                            <td>Established clinical and human-gene features (stage and aggressive C1A subtype) that strongly predict survival without microbial data.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Our Python reconstruction matched <strong>77 of 77</strong> published cluster labels across all five tiers and reproduced the in-sample 15-genus death-status ranking (<strong>0.833</strong> vs. paper 0.83). Four direct tests exposed the root cause:</p>
+<ol><li><strong>105 zero-read columns rank Putative labels perfectly.</strong> Averaging the <strong>105 columns absent from raw read counts</strong> ranked Putative clusters at <strong>1.000</strong> and tracked death status alone (<strong>0.763</strong>). Clipped Bray–Curtis clustering on only those 105 columns agreed with <strong>73/77 (94.8%)</strong> Putative and <strong>71/77 (92.2%)</strong> Plate-Center labels, tracking host sequencing depth and the aggressive C1A subtype.</li><li><strong>Raw bacterial counts did not yield significant separation in almost every clustering test.</strong> Applying the reconstructed distance directly to raw counts did not yield significant survival separation in <strong>14 of 15 (93.3%)</strong> specifications (non-significance does not prove zero effect, but the headline split does not replicate on raw counts).</li><li><strong>The fixed 15-genus score drops to 0.529 on raw-derived cross-validation.</strong> On raw counts, <strong>0/15</strong> genera were significant on presence or median-split survival tests (<strong>1/15</strong> on continuous raw survival). Death-status ranking dropped from <strong>0.833</strong> (adjusted in-sample) to <strong>0.710</strong> (adjusted CV; concordance <strong>0.686</strong>) and <strong>0.529</strong> on raw-derived CV (concordance <strong>0.538</strong>), whereas 50 shuffled-outcome stress tests reselecting top-15 features per shuffle averaged <strong>0.921</strong> (full matrix) and <strong>0.804</strong> (top-35 pool).</li><li><strong>Adjusted cluster associations weaken with wide uncertainty.</strong> Adjusting for the zero-read baseline or Stage + C1A weakened both cluster definitions to non-significance, with wide uncertainty from 27 deaths.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The computational adrenal-cancer clusters and 15-genus score are heavily confounded by a mathematical baseline shift inside zero-read cells of the retracted 2020 dataset. Columns with zero raw detections in all 77 tumors rank the Putative cluster labels at 1.000 (73/77 clustering agreement), raw-count clustering did not yield significant survival separation in 14 of 15 specs, and raw-derived cross-validation of the fixed 15-genus score falls to 0.529 (near chance).</p>
+<p>Our verdict is <strong>Invalidated</strong> for all public TCGA-ACC computational microbiome claims. Note that a separate, non-public hospital tissue-staining cohort (37 patients) in the paper was not audited.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Li et al.</em> (<em>iMeta</em>, 2023; PMC10989844; Expression of Concern 2024, doi:10.1002/imt2.255), which applies unsupervised clustering and survival modeling to Poore et al. (2020) TCGA adrenocortical carcinoma (ACC) Voom-SNM matrices (N = 77 primary tumors; 27 recorded deaths and 50 censored patients in the primary clinical table, versus 24 in alternate metadata) to report two prognostic microbiome subtypes (MS1/MS2) and a 15-genus survival signature (reported AUC = 0.83). <em>Scope disclosure:</em> the separate non-public in-house tissue cohort (n = 37) was not audited.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Cluster-Label Artifact vs. Prognostic Ranking & Shuffled-Outcome Stress Tests</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Cluster-Label Artifact vs. Prognostic Ranking & Shuffled-Outcome Stress Tests" data-zoom-caption="Left: 105 genera with zero raw detections in all 77 tumors rank MS1_Putative perfectly (AUC 1.000) and agree on 73/77 Putative (0.948) and 71/77 Plate-Center (0.922) labels under clipped Bray-Curtis PAM. Right: Binary death-status ROC AUC (27 deaths, 50 censored) for the fixed 15-genus signature drops from 0.833 (adjusted in-sample) to 0.710 (adjusted 10×5 CV) and 0.529 (raw-derived 10×5 CV), while hatched 50-permutation shuffled-outcome in-sample stress tests (reselecting top-15 features per draw) average 0.921 (full matrix) and 0.804 (top-35-variance pool)." aria-label="Enlarge figure: Figure 1 · Cluster-Label Artifact vs. Prognostic Ranking & Shuffled-Outcome Stress Tests">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Cluster-Label Artifact vs. Prognostic Ranking & Shuffled-Outcome Stress Tests" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: 105 genera with zero raw detections in all 77 tumors rank MS1_Putative perfectly (AUC 1.000) and agree on 73/77 Putative (0.948) and 71/77 Plate-Center (0.922) labels under clipped Bray-Curtis PAM. Right: Binary death-status ROC AUC (27 deaths, 50 censored) for the fixed 15-genus signature drops from 0.833 (adjusted in-sample) to 0.710 (adjusted 10×5 CV) and 0.529 (raw-derived 10×5 CV), while hatched 50-permutation shuffled-outcome in-sample stress tests (reselecting top-15 features per draw) average 0.921 (full matrix) and 0.804 (top-35-variance pool).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Do intratumoral microbial read counts define an independent prognostic subtype (MS1 vs. MS2) and a portable 15-genus survival signature in adrenocortical carcinoma, or do these findings depend on Poore et al.&#x27;s Voom-SNM zero-count baseline shift?</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Full Python reconstruction of the published Voom-SNM outputs:</strong> Re-implementing the authors&#x27; distance and PAM k = 2 clustering logic in Python (without executing their original R script) reproduces <strong>77/77 (100%)</strong> of published cluster assignments across all 5 decontamination tiers and reproduces the reported in-sample 15-genus AFT death-status ROC AUC (<strong>0.833</strong> vs. paper 0.83).</li></ul>
+<h4>3. What invalidates the headline claim</h4>
+<ul><li><strong>105 zero-raw-read columns rank MS1_Putative at AUC = 1.000 and match 73/77 labels:</strong> Out of 1,406 microbial genera in the Putative Voom-SNM matrix, <strong>105 (7.5%)</strong> have zero raw Kraken detections across all 77 tumors (zero detections do not establish physical absence, but all 77 raw entries are identically zero). The row mean of those 105 zero-read columns ranks MS1 Putative labels perfectly (<strong>AUC = 1.000</strong>, p = 1.6×10⁻¹²) and ranks death status alone (<strong>AUC = 0.763</strong>, Cox HR = 0.062, p = 1.4×10⁻⁴). Clipped Bray–Curtis PAM strictly on those 105 zero-read columns agrees with <strong>73/77 (94.8%)</strong> Putative labels and <strong>71/77 (92.2%)</strong> Plate-Center labels (OS log-rank p = 0.0005), correlating with host library size (ρ = −0.620) and host C1A subtype (ρ = −0.544) (see Figure 1A).</li><li><strong>Direct raw-count clustering is non-significant across 14 of 15 specifications:</strong> Applying the reconstructed clustering distance directly to raw Kraken counts across 5 taxon subsets × 3 normalizations did not yield significant OS separation (p ≥ 0.05) in <strong>14 of 15 (93.3%)</strong> specifications (non-significance does not prove zero effect, but shows the survival split does not replicate on raw counts).</li><li><strong>15-genus signature attenuates sharply under CV and falls near chance on raw counts:</strong> While 15/15 genera are significant on Voom-PR median splits, <strong>0 of 15</strong> are significant on raw presence (&gt;0) or raw median-split log-rank tests (<strong>1 of 15</strong> on continuous raw Cox), and only 1/15 remains significant after adjusting Voom-PR Cox models for the 105-column zero-read baseline. Because the 15 genera were fixed before splitting, 10×5-fold CV is not independent validation; even so, death-status ROC AUC drops from <strong>0.833</strong> (adjusted in-sample) to <strong>0.710</strong> (adjusted CV; concordance <strong>0.686</strong>) and <strong>0.529</strong> (near chance) on raw-derived CV (concordance <strong>0.538</strong>), whereas 50 shuffled-outcome in-sample stress tests (reselecting top-15 features per shuffle) average <strong>0.921</strong> (full matrix) and <strong>0.804</strong> (top-35-variance pool) (see Figure 1B and Figure 2A).</li><li><strong>Adjusted cluster associations weaken with wide uncertainty:</strong> Adjusting MS1 Plate-Center or MS1 Putative for the tier-matched zero-read baseline or for Stage + host C1A attenuates hazard ratios to statistical non-significance (p = 0.060 to 0.261), with wide uncertainty given only 27 deaths across 77 patients (see Figure 2B).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, the public TCGA-ACC computational analyses do not provide reliable evidence supporting MS1/MS2 clusters or the 15-genus score for prognostic stratification beyond clinical stage and host C1A subtype. For editors at <em>iMeta</em> (which issued an Expression of Concern in 2024), the AUC = 1.000 zero-read ranking and raw-count collapse provide compelling grounds for editorial resolution of the TCGA-ACC computational claims.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Any future prognostic claim for intratumoral microbiota in ACC would need to be established on raw, host-depleted, contamination-controlled counts (never Voom-SNM tables), evaluated under fully nested feature selection and cross-validation, and tested in larger cohorts with sufficient events to estimate incremental value beyond stage and host C1A subtype.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>Across the 77 TCGA-ACC tumors, <strong>105 genera absent from raw read counts</strong> rank MS1_Putative at <strong>AUC = 1.000</strong> (73/77 PAM agreement; 71/77 Plate-Center), raw-count PAM did not yield significant separation in 14/15 specs, the fixed 15-genus signature drops from 0.833 in-sample to 0.710 adjusted CV and <strong>0.529</strong> (near chance) raw-derived CV (0/15 raw split log-rank significant; 1/15 continuous raw Cox), and adjusted Cox associations attenuate to non-significance with wide uncertainty. The separate non-public tissue cohort (n = 37) was not audited.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All checks below are computed in Python directly on the deposited tables (<code>ZhangDengwei/ACC_Project/Tables/</code>) and UCSC Xena TCGA-ACC clinical/RNA data across N = 77 ACC tumors (27 recorded deaths, 50 censored; alternate metadata records 24 deaths; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Check / Model</th>
+                        
+                          <th scope="col">Input Matrix / Design</th>
+                        
+                          <th scope="col">Observed Result</th>
+                        
+                          <th scope="col">Control / Corrected Result</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Python Cluster Reconstruction</strong></td>
+                          
+                            <td>Re-implemented <code>04.R</code> distance across 5 Voom tiers</td>
+                          
+                            <td><strong>77 / 77 (100%)</strong> match all 5 tiers; <code>MS1_PC</code> <strong>HR = 10.40</strong></td>
+                          
+                            <td>Python reconstruction (original R script not executed)</td>
+                          
+                            <td>Reproduces</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>105 Zero-Read Mean (<code>zb_PR</code>)</strong></td>
+                          
+                            <td>Mean of 105 / 1,406 genera (0 raw reads in all 77)</td>
+                          
+                            <td>Ranks <code>MS1_Putative</code> at <strong>AUC = 1.000</strong> (p = 1.6×10⁻¹²)</td>
+                          
+                            <td>Ranks death status alone: <strong>HR = 0.062</strong> (p = 1.4×10⁻⁴, AUC 0.763)</td>
+                          
+                            <td>Zero-read shift</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>PAM k = 2 on 105 Zero-Read Cols</strong></td>
+                          
+                            <td>Clipped Bray-Curtis PAM on 105 zero-read cols</td>
+                          
+                            <td><strong>73/77 (94.8%)</strong> <code>MS1_Putative</code>; <strong>71/77 (92.2%)</strong> <code>MS1_PC</code></td>
+                          
+                            <td>OS log-rank <strong>p = 0.000495</strong></td>
+                          
+                            <td>Zero-read artifact</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Raw Kraken PAM k = 2 (15 Specs)</strong></td>
+                          
+                            <td><code>Raw-ACC.csv</code>, 5 subsets × 3 norms (<code>author_cm_dist</code>)</td>
+                          
+                            <td><strong>14 / 15 (93.3%)</strong> non-sig. (p ≥ 0.05); <code>RAW_PR TSS</code> p = 0.096</td>
+                          
+                            <td>Binary-Jaccard CM: <strong>13 / 15</strong> non-sig. (p = 0.447)</td>
+                          
+                            <td>Non-sig. on raw counts</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Fixed 15-Genus Univariate Tests</strong></td>
+                          
+                            <td>15 genera (<code>Voom-PR</code> vs. <code>Raw</code> &amp; <code>+zb_PR</code>)</td>
+                          
+                            <td>Voom-PR median-split Cox: <strong>15 / 15</strong> sig.</td>
+                          
+                            <td>Raw split LR: <strong>0/15</strong> (&gt;0 &amp; med); cont. raw Cox: <strong>1/15</strong>; <code>+zb_PR</code>: <strong>1/15</strong></td>
+                          
+                            <td>Collapses on raw</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>15-Genus AFT AUC &amp; Concordance</strong></td>
+                          
+                            <td>Fixed 15 features (in-sample vs. 10×5 CV) &amp; 50 shuffles</td>
+                          
+                            <td>Adjusted in-sample <strong>0.8326</strong> → Adjusted CV <strong>0.7096</strong> (C = 0.6857)</td>
+                          
+                            <td>Raw CV <strong>0.5290</strong> (C = <strong>0.5379</strong>); 50-perm reselect: <strong>0.9208</strong> / <strong>0.8037</strong></td>
+                          
+                            <td>Overfit + Voom-bound</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Explicit-Tier Multivariate Cox</strong></td>
+                          
+                            <td><code>MS1_PC</code> (<code>+zb_CR</code>, <code>+zb_PR</code>) &amp; <code>MS1_Putative</code> (<code>+zb_PR</code>), Stage, <code>C1A</code></td>
+                          
+                            <td><code>MS1_PC+Stage</code> HR 6.64 (p = 0.011); site-strat p = 0.002</td>
+                          
+                            <td><code>+zb_CR</code> p = 0.060 (<code>+Stage</code> 0.167); <code>+zb_PR</code> p = 0.091 (<code>+Stage</code> 0.248); <code>+Stage+C1A</code> p = 0.101 / 0.079</td>
+                          
+                            <td>Attenuates (uncertain)</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · 15-Genus Death-Status Ranking & Explicit-Tier MS1_PC Cox Attenuation</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/figures/fig2_layer2_signature_and_cox.png" data-zoom-title="Figure 2 · 15-Genus Death-Status Ranking & Explicit-Tier MS1_PC Cox Attenuation" data-zoom-caption="Left: Hatched 50-permutation shuffled-outcome in-sample stress tests (reselecting top-15 features per draw) average 0.921 (full matrix) and 0.804 (35-candidate pool), compared against fixed-15-feature AFT in-sample (0.833), Voom-PR 10×5 CV (0.710, C=0.686), and raw log-CPM 10×5 CV (0.529, C=0.538; LogReg 0.530). Right: MS1_PC Cox hazard ratios attenuate with wide uncertainty across explicit adjustment tiers (tier-matched zb_CR, zb_PR, Stage, and host C1A)." aria-label="Enlarge figure: Figure 2 · 15-Genus Death-Status Ranking & Explicit-Tier MS1_PC Cox Attenuation">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/figures/fig2_layer2_signature_and_cox.png" alt="Figure 2 · 15-Genus Death-Status Ranking & Explicit-Tier MS1_PC Cox Attenuation" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Hatched 50-permutation shuffled-outcome in-sample stress tests (reselecting top-15 features per draw) average 0.921 (full matrix) and 0.804 (35-candidate pool), compared against fixed-15-feature AFT in-sample (0.833), Voom-PR 10×5 CV (0.710, C=0.686), and raw log-CPM 10×5 CV (0.529, C=0.538; LogReg 0.530). Right: MS1_PC Cox hazard ratios attenuate with wide uncertainty across explicit adjustment tiers (tier-matched zb_CR, zb_PR, Stage, and host C1A).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Why 105 Zero-Read Columns Reproduce the Clustering Signal</h4>
+<ul><li><strong>Mechanism:</strong> In <code>Voom-SNM-Filter-Putative-ACC.csv</code> (1,411 columns = 1,406 microbial genera + 5 synthetic Poore <code>contaminant*</code> spike-ins), <strong>105 microbial genera (7.47%)</strong> have zero raw detections across all 77 ACC tumors. While zero raw reads do not establish physical absence in tissue, every sample begins at an identical raw count of 0 in these columns. Because <code>voom</code> transforms zero counts as <code>log2(0.5 / library_size)</code> before SNM adjustment, each zero-read column inherits a sample-level offset tied to sequencing depth and host transcriptomic composition. Averaging those 105 zero-read columns (<code>zb_PR</code>) yields a scalar that correlates with raw microbial richness (ρ = −0.749), host RNA library size (ρ = −0.620), and the aggressive host <code>C1A</code> subtype (ρ = −0.544), ranking <code>MS1_Putative</code> labels perfectly (<strong>AUC = 1.000</strong>, p = 1.60×10⁻¹²). Clipped Bray–Curtis PAM (k = 2) strictly on those 105 zero-read columns agrees with <strong>73/77 (94.81%)</strong> <code>MS1_Putative</code> labels and <strong>71/77 (92.21%)</strong> <code>MS1_PC</code> labels (OS log-rank p = 0.000495). <em>(On the <code>Most-Stringent</code> tier, <code>zb_SR</code> drops to AUC 0.513, consistent with the artifact scaling with Voom-SNM zero-cell dominance.)</em></li></ul>
+<h4>2. Raw Kraken PAM Grid, Fixed 15-Genus Signature &amp; 50-Permutation Stress Tests</h4>
+<ul><li><strong>Raw PAM grid:</strong> Applying the Python-reconstructed <code>author_cm_dist</code> directly to <code>Raw-ACC.csv</code> across 5 taxon subsets × 3 normalizations produces non-significant OS log-rank splits (p ≥ 0.05) in <strong>14 of 15 (93.33%)</strong> specifications (<code>RAW_PR TSS</code> p = 0.0955); binary-Jaccard distance produces <strong>13 of 15 (86.67%)</strong> null splits (<code>RAW_PR TSS</code> p = 0.4473).</li><li><strong>15-genus univariate checks:</strong> Among the 15 headline genera, <strong>12 of 15</strong> correlate more strongly in magnitude with the zero-read baseline <code>zb_PR</code> (median ρ = <strong>0.731</strong>) than with their own raw <code>log1pCPM</code> abundance (median ρ = <strong>0.557</strong>). On raw counts, <strong>0 of 15</strong> genera are significant on raw presence (&gt;0) log-rank (min p = 0.0895) or raw median-split log-rank (min p = 0.0699), whereas <strong>1 of 15</strong> is significant on continuous raw <code>log1pCPM</code> Cox (median p = 0.758); only <strong>1 of 15</strong> remains significant after adding <code>zb_PR</code> to Voom-PR Cox models (median p = 0.673).</li><li><strong>Fixed-feature CV vs. 50-permutation reselection stress tests:</strong> Because the 15 published genera were selected on the full N = 77 dataset and held fixed before cross-validation splits, 10×5-fold CV is not independent or fully leakage-free validation. Even with fixed features, binary death-status ROC AUC (27 deaths, 50 censored; not time-specific survival) drops from <strong>0.8326</strong> (adjusted Voom-PR in-sample AFT) to <strong>0.7096</strong> (adjusted Voom-PR 10×5 CV AFT; concordance <strong>0.6857</strong>) and <strong>0.5290</strong> on raw <code>log1pCPM</code> 10×5 CV AFT (concordance <strong>0.5379</strong>; Logistic Regression: <strong>0.7186</strong> Voom-PR vs. <strong>0.5301</strong> raw). Separately, in <strong>50 shuffled-outcome in-sample stress tests</strong> that <strong>reselect top-15 features per permutation</strong> using shuffled death status, in-sample AFT AUC averages <strong>0.9208</strong> when screening all 1,411 columns and <strong>0.8037</strong> when screening only the 35 highest-variance columns (see Figure 2A).</li></ul>
+<h4>3. Explicit-Tier Multivariate Cox Attenuation &amp; Scope Boundaries</h4>
+<ul><li><strong>Multivariate Cox:</strong> Although <code>MS1_PC</code> remains significant when adjusted only for clinical stage (HR = 6.64, p = 0.011) or stratified by site (p = 0.002), adding the tier-matched zero-read baseline attenuates <code>MS1_PC</code> (<code>+zb_CR</code>: HR = 5.70, p = 0.060; <code>+zb_CR+Stage</code>: HR = 3.58, p = 0.167; cross-tier <code>+zb_PR</code>: HR = 4.55, p = 0.091; <code>+zb_PR+Stage</code>: HR = 2.94, p = 0.248) and <code>MS1_Putative</code> (<code>+zb_PR</code>: HR = 7.58, p = 0.090; <code>+zb_PR+Stage</code>: HR = 4.01, p = 0.261), as does adjusting for <code>Stage + C1A</code> (N = 76: <code>MS1_PC</code> HR = 3.59, p = 0.101; <code>MS1_Putative</code> HR = 6.34, p = 0.079; see Figure 2B). Because only 27 deaths occurred, these adjusted hazard ratios carry wide uncertainty—demonstrating substantial attenuation rather than proving zero incremental effect.</li><li><strong>Scope boundary:</strong> The paper&#x27;s separate in-house tissue-microarray (TMA) 16S FISH and LPS IHC cohort (n = 37) is not publicly deposited and was not audited.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All 92 computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_05/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using <code>ZhangDengwei/ACC_Project</code> tables and UCSC Xena TCGA-ACC files in <code>data/case_05/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification / Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Python <code>author_cm_dist</code> reconstruction (5 tiers)</td>
+                            
+                              <td><code>author_cm_agree_putative</code> / <code>author_cm_agree_pc</code></td>
+                            
+                              <td>1.0000 / 1.0000</td>
+                            
+                              <td>77/77 match across <code>NR</code>, <code>LR</code>, <code>PC</code>, <code>Putative</code>, <code>SR</code> (Python)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>105 zero-read mean (<code>zb_PR</code>) vs. <code>MS1_Putative</code></td>
+                            
+                              <td><code>zb_pr_auc_vs_ms1_putative</code> / <code>zb_pr_mw_p_vs_ms1_putative</code></td>
+                            
+                              <td>1.000000 / 1.60 × 10⁻¹²</td>
+                            
+                              <td>105/1,406 genera (7.468%) have 0 raw reads in all 77 tumors</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>zb_PR</code> univariate OS ranking &amp; Cox</td>
+                            
+                              <td><code>zb_pr_os_hr</code> / <code>zb_pr_os_cox_p</code> / <code>zb_pr_os_auc</code></td>
+                            
+                              <td>0.061917 / 0.000137 / 0.762963</td>
+                            
+                              <td>Correlates with richness (−0.749), host lib (−0.620), <code>C1A</code> (−0.544)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Clipped Bray-Curtis PAM on 105 zero-read cols</td>
+                            
+                              <td><code>pam_105_absent_genera_agree_ms1_putative</code> / <code>pam_105_absent_genera_agree_ms1_pc</code></td>
+                            
+                              <td>0.948052 / 0.922078</td>
+                            
+                              <td>73/77 Putative, 71/77 Plate-Center; OS log-rank <code>p</code> = 0.000495</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Raw Kraken PAM k = 2 null specs (of 15)</td>
+                            
+                              <td><code>raw_pam_n_null_author_cm_p_ge_005</code> / <code>raw_pam_n_null_binary_jaccard_cm_p_ge_005</code></td>
+                            
+                              <td>14 / 13</td>
+                            
+                              <td>93.33% / 86.67% null (<code>raw_pr_tss_author_cm_logrank_p</code> = 0.095520)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification / Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>15-genus univariate (Voom vs. Raw split vs. Raw Cox)</td>
+                            
+                              <td><code>voom_pr_median_split_cox_sig_count</code> / <code>raw_median_split_logrank_sig_count</code> / <code>raw_log1pcpm_cox_sig_count</code></td>
+                            
+                              <td>15 / 0 / 1</td>
+                            
+                              <td>Raw presence (&gt;0) = 0/15 (min p = 0.0895); Voom+<code>zb_PR</code> = 1/15</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fixed 15-genus AFT AUC (in-sample → CV Voom → CV Raw)</td>
+                            
+                              <td><code>insample_aft_voom_pr_auc</code> → <code>cv_10x5_aft_voom_pr_auc</code> → <code>cv_10x5_aft_raw_lcpm_auc</code></td>
+                            
+                              <td>0.832593 → 0.709630 → 0.528963</td>
+                            
+                              <td>C-index: <code>cv_10x5_aft_voom_pr_c_index</code> = 0.685745, <code>raw</code> = 0.537941</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LogReg 10×5 CV death-status ROC AUC (<code>pr</code> = Putative) &amp; 50-perm reselection</td>
+                            
+                              <td><code>cv_10x5_logreg_voom_pr_auc</code> / <code>cv_10x5_logreg_raw_lcpm_auc</code></td>
+                            
+                              <td>0.718593 / 0.530074</td>
+                            
+                              <td>50-perm reselect: full = 0.920844, 35-cand = 0.803704</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>MS1_PC</code> univariate → <code>+Stage</code> → <code>+zb_CR</code> → <code>+zb_CR+Stage</code></td>
+                            
+                              <td><code>ms1_pc_univariate_hr</code> → <code>ms1_pc_plus_zb_cr_hr</code> → <code>ms1_pc_plus_zb_cr_stage_hr</code></td>
+                            
+                              <td>10.403981 → 5.697746 → 3.578005</td>
+                            
+                              <td>p = 0.001462 → 0.059593 → 0.166901 (<code>+zb_PR+Stage</code> HR 2.939, p = 0.248)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>MS1_PC</code> + Stage + <code>C1A</code> (N = 76)</td>
+                            
+                              <td><code>ms1_pc_plus_stage_c1a_hr</code> / <code>ms1_pc_plus_stage_c1a_p</code></td>
+                            
+                              <td>3.592289 / 0.101305</td>
+                            
+                              <td><code>MS1_Putative</code> + Stage + <code>C1A</code>: HR 6.341782, p = 0.078886</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Cohort Accounting</h4>
+<ul><li><strong>Manuscript:</strong> Li et al., <em>iMeta</em> 2(3):e102 (2023), DOI <code>10.1002/imt2.102</code>, PMCID <code>PMC10989844</code>; Expression of Concern (2024), DOI <code>10.1002/imt2.255</code>.</li><li><strong>Deposited repository:</strong> <code>ZhangDengwei/ACC_Project</code> (<code>Tables/</code> and <code>00.Data/ACC_clinic.tsv</code>) plus UCSC Xena <code>ACC_survival.txt</code>.</li><li><strong>Cohort:</strong> N = 77 primary TCGA-ACC tumors with 27 OS death events and 50 censored patients in <code>ACC_clinic.tsv</code> / UCSC Xena (24 deaths in alternate <code>metadata_77_ACC.csv</code>; N = 76 with <code>C1A</code> subtype annotation). <code>Voom-SNM-Filter-Putative-ACC.csv</code> contains 1,411 columns (1,406 microbial genera + 5 Poore synthetic <code>contaminant*</code> spike-ins), of which 105 microbial genera have exact 0 raw reads in all 77 tumors. The separate 37-patient tissue-staining cohort (TMA 16S FISH / LPS IHC) is not publicly deposited and is outside audit scope.</li></ul>
+<h4>2. Model Specifications &amp; Solver Reconciliation</h4>
+<ul><li><strong>Python clustering reconstruction:</strong> Exact PAM k = 2 (<code>_exact_pam_k2</code>) using Python-implemented <code>author_cm_dist</code> (matching <code>Unspervised_clustering.csv</code> 77/77 across all 5 tiers: <code>NR</code>, <code>LR</code>, <code>PC</code>, <code>Putative</code>, <code>SR</code>, without executing the authors&#x27; R script <code>04.R</code>) and binary-Jaccard <code>cm_dist</code> across 15 raw-count specs (5 subsets × 3 normalizations).</li><li><strong>Survival, CV &amp; permutation stress tests:</strong> <code>lifelines.CoxPHFitter(penalizer=0.0)</code> with fallback <code>0.01/0.1</code>; <code>LogNormalAFTFitter</code> (in-sample <code>penalizer=0.0</code>, 10×5 <code>StratifiedKFold</code> CV seeds 0..9 <code>penalizer=0.1</code> on the fixed 15 genera; binary death-status ROC AUC and Harrell&#x27;s C-index); <code>LogisticRegression(C=1.0, max_iter=500)</code>; 50-permutation in-sample AFT stress test (<code>np.random.default_rng(123)</code>) reselecting top-15 features per draw from all 1,411 columns or from the 35 highest-variance columns.</li><li><strong>Environment reconciliation (<code>cv_10x5_logreg_voom_pr_auc</code>):</strong> Here <code>cv_10x5_logreg_voom_pr_auc</code> is the mean binary death-status <strong>ROC AUROC</strong> across 10 repeats of 5-fold CV, where <code>pr</code> refers to <strong>Putative</strong> processing (not precision-recall). Under the locked publication environment (<code>scikit-learn==1.7.0</code>, <code>scipy==1.16.0</code>, <code>numpy==2.4.6</code>, single-threaded BLAS), <code>LogisticRegression(C=1.0, max_iter=500)</code> deterministically yields <strong>0.718593</strong> (differing from the earlier Dec 28 archive value 0.718741 by −0.000148). Note that SciPy 1.16.0&#x27;s L-BFGS-B still calls compiled <code>_lbfgsb.setulb</code>, and while a −0.000148 net delta is numerically consistent with 2 of 13,500 pair credits across 10 repeats × 27 deaths × 50 censored patients, neither exact changed pairs nor a specific solver-version cause has been isolated. All other 91 metrics match identically.</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_05
+uv run --frozen python case_05/reproduce_audit.py
+uv run --frozen python case_05/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Li et al., iMeta (2023)"
+              data-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_05/case_05_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">92 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "author_cm_agree_lr": 1.0,
+  "author_cm_agree_nr": 1.0,
+  "author_cm_agree_pc": 1.0,
+  "author_cm_agree_putative": 1.0,
+  "author_cm_agree_sr": 1.0,
+  "cv_10x5_aft_raw_lcpm_auc": 0.528963,
+  "cv_10x5_aft_raw_lcpm_c_index": 0.537941,
+  "cv_10x5_aft_voom_pr_auc": 0.70963,
+  "cv_10x5_aft_voom_pr_c_index": 0.685745,
+  "cv_10x5_logreg_raw_lcpm_auc": 0.530074,
+  "cv_10x5_logreg_voom_pr_auc": 0.718593,
+  "insample_aft_voom_pr_auc": 0.832593,
+  "median_spearman_voom_vs_raw_lcpm": 0.55723,
+  "median_spearman_voom_vs_zb_pr": 0.731006,
+  "ms1_pc_logrank_p": 7.9e-05,
+  "ms1_pc_n": 48,
+  "ms1_pc_plus_stage_c1a_hr": 3.592289,
+  "ms1_pc_plus_stage_c1a_n": 76,
+  "ms1_pc_plus_stage_c1a_p": 0.101305,
+  "ms1_pc_plus_stage_hr": 6.636018,
+  "ms1_pc_plus_stage_n": 77,
+  "ms1_pc_plus_stage_p": 0.011262,
+  "ms1_pc_plus_zb_cr_hr": 5.697746,
+  "ms1_pc_plus_zb_cr_n": 77,
+  "ms1_pc_plus_zb_cr_p": 0.059593,
+  "ms1_pc_plus_zb_cr_stage_hr": 3.578005,
+  "ms1_pc_plus_zb_cr_stage_n": 77,
+  "ms1_pc_plus_zb_cr_stage_p": 0.166901,
+  "ms1_pc_plus_zb_pr_hr": 4.551224,
+  "ms1_pc_plus_zb_pr_n": 77,
+  "ms1_pc_plus_zb_pr_p": 0.091368,
+  "ms1_pc_plus_zb_pr_stage_hr": 2.939234,
+  "ms1_pc_plus_zb_pr_stage_n": 77,
+  "ms1_pc_plus_zb_pr_stage_p": 0.248304,
+  "ms1_pc_site_strat_hr": 9.86072,
+  "ms1_pc_site_strat_n": 77,
+  "ms1_pc_site_strat_p": 0.00198,
+  "ms1_pc_univariate_cox_p": 0.001462,
+  "ms1_pc_univariate_hr": 10.403981,
+  "ms1_put_plus_stage_c1a_hr": 6.341782,
+  "ms1_put_plus_stage_c1a_n": 76,
+  "ms1_put_plus_stage_c1a_p": 0.078886,
+  "ms1_put_plus_zb_pr_hr": 7.576715,
+  "ms1_put_plus_zb_pr_n": 77,
+  "ms1_put_plus_zb_pr_p": 0.090173,
+  "ms1_put_plus_zb_pr_stage_hr": 4.007522,
+  "ms1_put_plus_zb_pr_stage_n": 77,
+  "ms1_put_plus_zb_pr_stage_p": 0.260589,
+  "ms1_putative_n": 52,
+  "ms1_putative_univariate_cox_p": 0.004787,
+  "ms1_putative_univariate_hr": 17.816047,
+  "ms2_pc_n": 29,
+  "ms2_putative_n": 25,
+  "n_100pct_zero_raw_genera_in_putative": 105,
+  "n_acc": 77,
+  "n_os_events": 27,
+  "n_os_events_metadata77": 24,
+  "pam_105_absent_genera_agree_ms1_pc": 0.922078,
+  "pam_105_absent_genera_agree_ms1_putative": 0.948052,
+  "pam_105_absent_genera_os_logrank_p": 0.000495,
+  "pct_100pct_zero_of_microbial_genera": 7.467994,
+  "pct_100pct_zero_of_total_columns": 7.441531,
+  "perm_null_50_insample_aft_35cand_top15_auc": 0.803704,
+  "perm_null_50_insample_aft_full_top15_auc": 0.920844,
+  "putative_microbial_genera": 1406,
+  "putative_synthetic_spike_ins": 5,
+  "putative_total_columns": 1411,
+  "raw_log1pcpm_cox_sig_count": 1,
+  "raw_log1pcpm_median_p": 0.758279,
+  "raw_median_split_logrank_min_p": 0.06994,
+  "raw_median_split_logrank_sig_count": 0,
+  "raw_pam_n_null_author_cm_p_ge_005": 14,
+  "raw_pam_n_null_binary_jaccard_cm_p_ge_005": 13,
+  "raw_pam_n_specs": 15,
+  "raw_pam_prop_null_author_cm": 0.933333,
+  "raw_pam_prop_null_binary_jaccard_cm": 0.866667,
+  "raw_pr_tss_author_cm_logrank_p": 0.09552,
+  "raw_pr_tss_logrank_p": 0.447317,
+  "raw_presence_gt0_logrank_min_p": 0.089488,
+  "raw_presence_gt0_logrank_sig_count": 0,
+  "voom_pr_adj_zb_pr_cox_sig_count": 1,
+  "voom_pr_adj_zb_pr_median_p": 0.673107,
+  "voom_pr_median_split_cox_sig_count": 15,
+  "zb_pr_auc_vs_ms1_putative": 1.0,
+  "zb_pr_mw_p_vs_ms1_putative": 1.598906e-12,
+  "zb_pr_os_auc": 0.762963,
+  "zb_pr_os_cox_p": 0.000137,
+  "zb_pr_os_hr": 0.061917,
+  "zb_pr_spearman_c1a": -0.544035,
+  "zb_pr_spearman_host_lib": -0.619854,
+  "zb_pr_spearman_raw_richness": -0.749159,
+  "zb_sr_auc_vs_ms1_sr": 0.512534
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="author_cm_agree_lr 1">
+                    <td><code>author_cm_agree_lr</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_cm_agree_nr 1">
+                    <td><code>author_cm_agree_nr</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_cm_agree_pc 1">
+                    <td><code>author_cm_agree_pc</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_cm_agree_putative 1">
+                    <td><code>author_cm_agree_putative</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_cm_agree_sr 1">
+                    <td><code>author_cm_agree_sr</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cv_10x5_aft_raw_lcpm_auc 0.528963">
+                    <td><code>cv_10x5_aft_raw_lcpm_auc</code></td>
+                    <td class="metric-val"><code>0.528963</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cv_10x5_aft_raw_lcpm_c_index 0.537941">
+                    <td><code>cv_10x5_aft_raw_lcpm_c_index</code></td>
+                    <td class="metric-val"><code>0.537941</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cv_10x5_aft_voom_pr_auc 0.70963">
+                    <td><code>cv_10x5_aft_voom_pr_auc</code></td>
+                    <td class="metric-val"><code>0.70963</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cv_10x5_aft_voom_pr_c_index 0.685745">
+                    <td><code>cv_10x5_aft_voom_pr_c_index</code></td>
+                    <td class="metric-val"><code>0.685745</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cv_10x5_logreg_raw_lcpm_auc 0.530074">
+                    <td><code>cv_10x5_logreg_raw_lcpm_auc</code></td>
+                    <td class="metric-val"><code>0.530074</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cv_10x5_logreg_voom_pr_auc 0.718593">
+                    <td><code>cv_10x5_logreg_voom_pr_auc</code></td>
+                    <td class="metric-val"><code>0.718593</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="insample_aft_voom_pr_auc 0.832593">
+                    <td><code>insample_aft_voom_pr_auc</code></td>
+                    <td class="metric-val"><code>0.832593</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="median_spearman_voom_vs_raw_lcpm 0.55723">
+                    <td><code>median_spearman_voom_vs_raw_lcpm</code></td>
+                    <td class="metric-val"><code>0.55723</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="median_spearman_voom_vs_zb_pr 0.731006">
+                    <td><code>median_spearman_voom_vs_zb_pr</code></td>
+                    <td class="metric-val"><code>0.731006</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_logrank_p 7.9e-05">
+                    <td><code>ms1_pc_logrank_p</code></td>
+                    <td class="metric-val"><code>7.9e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_n 48">
+                    <td><code>ms1_pc_n</code></td>
+                    <td class="metric-val"><code>48</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_stage_c1a_hr 3.59229">
+                    <td><code>ms1_pc_plus_stage_c1a_hr</code></td>
+                    <td class="metric-val"><code>3.59229</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_stage_c1a_n 76">
+                    <td><code>ms1_pc_plus_stage_c1a_n</code></td>
+                    <td class="metric-val"><code>76</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_stage_c1a_p 0.101305">
+                    <td><code>ms1_pc_plus_stage_c1a_p</code></td>
+                    <td class="metric-val"><code>0.101305</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_stage_hr 6.63602">
+                    <td><code>ms1_pc_plus_stage_hr</code></td>
+                    <td class="metric-val"><code>6.63602</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_stage_n 77">
+                    <td><code>ms1_pc_plus_stage_n</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_stage_p 0.011262">
+                    <td><code>ms1_pc_plus_stage_p</code></td>
+                    <td class="metric-val"><code>0.011262</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_cr_hr 5.69775">
+                    <td><code>ms1_pc_plus_zb_cr_hr</code></td>
+                    <td class="metric-val"><code>5.69775</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_cr_n 77">
+                    <td><code>ms1_pc_plus_zb_cr_n</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_cr_p 0.059593">
+                    <td><code>ms1_pc_plus_zb_cr_p</code></td>
+                    <td class="metric-val"><code>0.059593</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_cr_stage_hr 3.57801">
+                    <td><code>ms1_pc_plus_zb_cr_stage_hr</code></td>
+                    <td class="metric-val"><code>3.57801</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_cr_stage_n 77">
+                    <td><code>ms1_pc_plus_zb_cr_stage_n</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_cr_stage_p 0.166901">
+                    <td><code>ms1_pc_plus_zb_cr_stage_p</code></td>
+                    <td class="metric-val"><code>0.166901</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_pr_hr 4.55122">
+                    <td><code>ms1_pc_plus_zb_pr_hr</code></td>
+                    <td class="metric-val"><code>4.55122</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_pr_n 77">
+                    <td><code>ms1_pc_plus_zb_pr_n</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_pr_p 0.091368">
+                    <td><code>ms1_pc_plus_zb_pr_p</code></td>
+                    <td class="metric-val"><code>0.091368</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_pr_stage_hr 2.93923">
+                    <td><code>ms1_pc_plus_zb_pr_stage_hr</code></td>
+                    <td class="metric-val"><code>2.93923</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_pr_stage_n 77">
+                    <td><code>ms1_pc_plus_zb_pr_stage_n</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_plus_zb_pr_stage_p 0.248304">
+                    <td><code>ms1_pc_plus_zb_pr_stage_p</code></td>
+                    <td class="metric-val"><code>0.248304</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_site_strat_hr 9.86072">
+                    <td><code>ms1_pc_site_strat_hr</code></td>
+                    <td class="metric-val"><code>9.86072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_site_strat_n 77">
+                    <td><code>ms1_pc_site_strat_n</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_site_strat_p 0.00198">
+                    <td><code>ms1_pc_site_strat_p</code></td>
+                    <td class="metric-val"><code>0.00198</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_univariate_cox_p 0.001462">
+                    <td><code>ms1_pc_univariate_cox_p</code></td>
+                    <td class="metric-val"><code>0.001462</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_pc_univariate_hr 10.404">
+                    <td><code>ms1_pc_univariate_hr</code></td>
+                    <td class="metric-val"><code>10.404</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_put_plus_stage_c1a_hr 6.34178">
+                    <td><code>ms1_put_plus_stage_c1a_hr</code></td>
+                    <td class="metric-val"><code>6.34178</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_put_plus_stage_c1a_n 76">
+                    <td><code>ms1_put_plus_stage_c1a_n</code></td>
+                    <td class="metric-val"><code>76</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_put_plus_stage_c1a_p 0.078886">
+                    <td><code>ms1_put_plus_stage_c1a_p</code></td>
+                    <td class="metric-val"><code>0.078886</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_put_plus_zb_pr_hr 7.57672">
+                    <td><code>ms1_put_plus_zb_pr_hr</code></td>
+                    <td class="metric-val"><code>7.57672</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_put_plus_zb_pr_n 77">
+                    <td><code>ms1_put_plus_zb_pr_n</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_put_plus_zb_pr_p 0.090173">
+                    <td><code>ms1_put_plus_zb_pr_p</code></td>
+                    <td class="metric-val"><code>0.090173</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_put_plus_zb_pr_stage_hr 4.00752">
+                    <td><code>ms1_put_plus_zb_pr_stage_hr</code></td>
+                    <td class="metric-val"><code>4.00752</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_put_plus_zb_pr_stage_n 77">
+                    <td><code>ms1_put_plus_zb_pr_stage_n</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_put_plus_zb_pr_stage_p 0.260589">
+                    <td><code>ms1_put_plus_zb_pr_stage_p</code></td>
+                    <td class="metric-val"><code>0.260589</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_putative_n 52">
+                    <td><code>ms1_putative_n</code></td>
+                    <td class="metric-val"><code>52</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_putative_univariate_cox_p 0.004787">
+                    <td><code>ms1_putative_univariate_cox_p</code></td>
+                    <td class="metric-val"><code>0.004787</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms1_putative_univariate_hr 17.816">
+                    <td><code>ms1_putative_univariate_hr</code></td>
+                    <td class="metric-val"><code>17.816</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms2_pc_n 29">
+                    <td><code>ms2_pc_n</code></td>
+                    <td class="metric-val"><code>29</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ms2_putative_n 25">
+                    <td><code>ms2_putative_n</code></td>
+                    <td class="metric-val"><code>25</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_100pct_zero_raw_genera_in_putative 105">
+                    <td><code>n_100pct_zero_raw_genera_in_putative</code></td>
+                    <td class="metric-val"><code>105</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_acc 77">
+                    <td><code>n_acc</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_os_events 27">
+                    <td><code>n_os_events</code></td>
+                    <td class="metric-val"><code>27</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_os_events_metadata77 24">
+                    <td><code>n_os_events_metadata77</code></td>
+                    <td class="metric-val"><code>24</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pam_105_absent_genera_agree_ms1_pc 0.922078">
+                    <td><code>pam_105_absent_genera_agree_ms1_pc</code></td>
+                    <td class="metric-val"><code>0.922078</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pam_105_absent_genera_agree_ms1_putative 0.948052">
+                    <td><code>pam_105_absent_genera_agree_ms1_putative</code></td>
+                    <td class="metric-val"><code>0.948052</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pam_105_absent_genera_os_logrank_p 0.000495">
+                    <td><code>pam_105_absent_genera_os_logrank_p</code></td>
+                    <td class="metric-val"><code>0.000495</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pct_100pct_zero_of_microbial_genera 7.46799">
+                    <td><code>pct_100pct_zero_of_microbial_genera</code></td>
+                    <td class="metric-val"><code>7.46799</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pct_100pct_zero_of_total_columns 7.44153">
+                    <td><code>pct_100pct_zero_of_total_columns</code></td>
+                    <td class="metric-val"><code>7.44153</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_null_50_insample_aft_35cand_top15_auc 0.803704">
+                    <td><code>perm_null_50_insample_aft_35cand_top15_auc</code></td>
+                    <td class="metric-val"><code>0.803704</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_null_50_insample_aft_full_top15_auc 0.920844">
+                    <td><code>perm_null_50_insample_aft_full_top15_auc</code></td>
+                    <td class="metric-val"><code>0.920844</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="putative_microbial_genera 1406">
+                    <td><code>putative_microbial_genera</code></td>
+                    <td class="metric-val"><code>1406</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="putative_synthetic_spike_ins 5">
+                    <td><code>putative_synthetic_spike_ins</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="putative_total_columns 1411">
+                    <td><code>putative_total_columns</code></td>
+                    <td class="metric-val"><code>1411</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_log1pcpm_cox_sig_count 1">
+                    <td><code>raw_log1pcpm_cox_sig_count</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_log1pcpm_median_p 0.758279">
+                    <td><code>raw_log1pcpm_median_p</code></td>
+                    <td class="metric-val"><code>0.758279</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_median_split_logrank_min_p 0.06994">
+                    <td><code>raw_median_split_logrank_min_p</code></td>
+                    <td class="metric-val"><code>0.06994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_median_split_logrank_sig_count 0">
+                    <td><code>raw_median_split_logrank_sig_count</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_pam_n_null_author_cm_p_ge_005 14">
+                    <td><code>raw_pam_n_null_author_cm_p_ge_005</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_pam_n_null_binary_jaccard_cm_p_ge_005 13">
+                    <td><code>raw_pam_n_null_binary_jaccard_cm_p_ge_005</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_pam_n_specs 15">
+                    <td><code>raw_pam_n_specs</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_pam_prop_null_author_cm 0.933333">
+                    <td><code>raw_pam_prop_null_author_cm</code></td>
+                    <td class="metric-val"><code>0.933333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_pam_prop_null_binary_jaccard_cm 0.866667">
+                    <td><code>raw_pam_prop_null_binary_jaccard_cm</code></td>
+                    <td class="metric-val"><code>0.866667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_pr_tss_author_cm_logrank_p 0.09552">
+                    <td><code>raw_pr_tss_author_cm_logrank_p</code></td>
+                    <td class="metric-val"><code>0.09552</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_pr_tss_logrank_p 0.447317">
+                    <td><code>raw_pr_tss_logrank_p</code></td>
+                    <td class="metric-val"><code>0.447317</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_presence_gt0_logrank_min_p 0.089488">
+                    <td><code>raw_presence_gt0_logrank_min_p</code></td>
+                    <td class="metric-val"><code>0.089488</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_presence_gt0_logrank_sig_count 0">
+                    <td><code>raw_presence_gt0_logrank_sig_count</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_pr_adj_zb_pr_cox_sig_count 1">
+                    <td><code>voom_pr_adj_zb_pr_cox_sig_count</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_pr_adj_zb_pr_median_p 0.673107">
+                    <td><code>voom_pr_adj_zb_pr_median_p</code></td>
+                    <td class="metric-val"><code>0.673107</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_pr_median_split_cox_sig_count 15">
+                    <td><code>voom_pr_median_split_cox_sig_count</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="zb_pr_auc_vs_ms1_putative 1">
+                    <td><code>zb_pr_auc_vs_ms1_putative</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="zb_pr_mw_p_vs_ms1_putative 1.59891e-12">
+                    <td><code>zb_pr_mw_p_vs_ms1_putative</code></td>
+                    <td class="metric-val"><code>1.59891e-12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="zb_pr_os_auc 0.762963">
+                    <td><code>zb_pr_os_auc</code></td>
+                    <td class="metric-val"><code>0.762963</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="zb_pr_os_cox_p 0.000137">
+                    <td><code>zb_pr_os_cox_p</code></td>
+                    <td class="metric-val"><code>0.000137</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="zb_pr_os_hr 0.061917">
+                    <td><code>zb_pr_os_hr</code></td>
+                    <td class="metric-val"><code>0.061917</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="zb_pr_spearman_c1a -0.544035">
+                    <td><code>zb_pr_spearman_c1a</code></td>
+                    <td class="metric-val"><code>-0.544035</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="zb_pr_spearman_host_lib -0.619854">
+                    <td><code>zb_pr_spearman_host_lib</code></td>
+                    <td class="metric-val"><code>-0.619854</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="zb_pr_spearman_raw_richness -0.749159">
+                    <td><code>zb_pr_spearman_raw_richness</code></td>
+                    <td class="metric-val"><code>-0.749159</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="zb_sr_auc_vs_ms1_sr 0.512534">
+                    <td><code>zb_sr_auc_vs_ms1_sr</code></td>
+                    <td class="metric-val"><code>0.512534</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_05
+uv run --frozen python case_05/reproduce_audit.py
+git diff -- case_05/audit_metrics.json">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_05
+uv run --frozen python case_05/reproduce_audit.py
+git diff -- case_05/audit_metrics.json</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_05/README.md" target="_blank" rel="noopener"><code>case_05/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_05/reproduce_audit.py" target="_blank" rel="noopener"><code>case_05/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_05/make_figures.py" target="_blank" rel="noopener"><code>case_05/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_05/audit_metrics.json" target="_blank" rel="noopener"><code>case_05/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_05/explore.ipynb" target="_blank" rel="noopener"><code>case_05/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener"><code>case_05/case_05_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Metadata-TCGA-Kraken-17625-Samples.csv</code></td>
+                      <td class="nowrap">10.9 MB</td>
+                      <td><code title="25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701">25661502631b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Metadata-TCGA-Kraken-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code></td>
+                      <td class="nowrap">76.8 MB</td>
+                      <td><code title="4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67">4aa0b7a9b9b5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Raw-Data-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Full-Data.csv</code></td>
+                      <td class="nowrap">535.3 MB</td>
+                      <td><code title="5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122">5598335f7bf4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Full-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">468.6 MB</td>
+                      <td><code title="8c0e3f584cf8600b8fe9a74d83ade6824722c7b0106065b2312905d5941371d1">8c0e3f584cf8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">407.5 MB</td>
+                      <td><code title="81d3b93d7640d51032c9a5f1425cb582968c5790ac674938398215b9e03d0c96">81d3b93d7640&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv</code></td>
+                      <td class="nowrap">373.8 MB</td>
+                      <td><code title="16a66b1f3eb6d75b5fdb97576b271fd3deff85c4bb6675704aa2ceea61b4220d">16a66b1f3eb6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv</code></td>
+                      <td class="nowrap">50.1 MB</td>
+                      <td><code title="d9c04c616d40244867505abcbe1bb0a1701a4268a1840539b8ca8b61883bbac7">d9c04c616d40&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/ACC_HiSeqV2.gz</code></td>
+                      <td class="nowrap">4.0 MB</td>
+                      <td><code title="07c95b2017f3c9fb0535f1b450ae3fd963741d02dfa7929cbd35de806641b5a4">07c95b2017f3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.ACC.sampleMap/HiSeqV2.gz" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/ACC_clinicalMatrix.tsv</code></td>
+                      <td class="nowrap">105.8 KB</td>
+                      <td><code title="250b8b108630189b831c1ac9576f76fc6ed18dcb0e4985af57469e13338333d6">250b8b108630&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.ACC.sampleMap/ACC_clinicalMatrix" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/ACC_survival.txt</code></td>
+                      <td class="nowrap">4.9 KB</td>
+                      <td><code title="cb3a0db6af9488bcddba69055ad9659534095b6cde534488b19a28de588fc8ef">cb3a0db6af94&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/survival/ACC_survival.txt" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/1_IMT2-2-e102-s001.xlsx.bioc.json</code></td>
+                      <td class="nowrap">370.3 KB</td>
+                      <td><code title="74ee12c6b9cdb39f890a5f5d961e2a95264438176190cb72b6ae3ff3b50df56c">74ee12c6b9cd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10989844/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/2_IMT2-2-e102-s002.docx.bioc.json</code></td>
+                      <td class="nowrap">11.3 KB</td>
+                      <td><code title="08fd5eddb0c10769bc16b3d7fcb02927b949e7b980bdbaca39aaa82ca39747ba">08fd5eddb0c1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10989844/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/00.Data/ACC_77_meta.txt</code></td>
+                      <td class="nowrap">53.5 KB</td>
+                      <td><code title="88a7bb872e930e40a018b8897a760802955d51791c99822e7f12d84d95df5df4">88a7bb872e93&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/00.Data/ACC_clinic.csv</code></td>
+                      <td class="nowrap">10.1 KB</td>
+                      <td><code title="67b0b27ca149ba7d85833921242a0349bf972c556cda0848b41c650f2d5b3790">67b0b27ca149&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/00.Data/ACC_clinic.tsv</code></td>
+                      <td class="nowrap">75.9 KB</td>
+                      <td><code title="2c11d76ae1a216d94d4eb8fe3cc3f86e9ad892cca7b69668d08451cc680e7d73">2c11d76ae1a2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/00.Data/ACC_mutect2.csv</code></td>
+                      <td class="nowrap">16.7 MB</td>
+                      <td><code title="5478e66421574facae439589d7503583327787f437ba36fbeaf191ed054d93b6">5478e6642157&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/00.Data/Metadata-TCGA-Kraken-17625-Samples.csv</code></td>
+                      <td class="nowrap">9.8 MB</td>
+                      <td><code title="c617c7dc493ce05302c594d1ccb8dfc31734ed1fe63f15d37df4ad8e235484c2">c617c7dc493c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/00.Data/README.md</code></td>
+                      <td class="nowrap">1.8 KB</td>
+                      <td><code title="55c179e4e944167d8a3c2b9cd0344d6165c7c51b61be912e408409d59ad470c1">55c179e4e944&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/00.Data/TCGA-ACC.cnv.gistic.tsv</code></td>
+                      <td class="nowrap">3.4 MB</td>
+                      <td><code title="55902516fb97ca7b869d189b40fc6c000c67358246a55a9bb99384063d62eecb">55902516fb97&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/00.Data/gsva_immune_cells.csv</code></td>
+                      <td class="nowrap">27.6 KB</td>
+                      <td><code title="e8d5d8d4fb578b590f981086b58b7fd591a3a965665b37e84cf0fe06a66fcf42">e8d5d8d4fb57&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/00.Data/immune_signature_annotation.txt</code></td>
+                      <td class="nowrap">7.0 KB</td>
+                      <td><code title="82fc33e56d0f364a27df0b2bd1173df5a7fb6860501095bc397692c444feef4a">82fc33e56d0f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/01.Comparison-ACC-PCPG/01.Comparison-ACC-PCPG.Rmd</code></td>
+                      <td class="nowrap">21.8 KB</td>
+                      <td><code title="909455201a8a0250d7ef1b492de9026d4f1d900f378c8e6c659c3d92b9f7bc32">909455201a8a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/01.Comparison-ACC-PCPG/01.Comparison-ACC-PCPG.html</code></td>
+                      <td class="nowrap">3.3 MB</td>
+                      <td><code title="43670316ca37ecdee4eb0058f04f36d9a06e7eeaa424ae51eaf7cb4474b39ae6">43670316ca37&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/01.Comparison-ACC-PCPG/README.md</code></td>
+                      <td class="nowrap">296 B</td>
+                      <td><code title="942f702fcf60a95ed8bb78abd6b9f45537e1b38ebfc73d52ffe8c5bd91bca031">942f702fcf60&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ACC_Project/02.Comparison_WGS_RNA-Seq/02.Comparison_WGS_RNA-Seq.Rmd</code></td>
+                      <td class="nowrap">14.6 KB</td>
+                      <td><code title="2ff81b7a90dd058a7a85f604b1a9cb089c77f7ffa606eb3196c20f227a312dc8">2ff81b7a90dd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/ZhangDengwei/ACC_Project.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 485 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/poore_2020/case_04/index.html">
+            <span class="pager-dir">&larr; Previous in Poore et al. (2020)</span>
+            <span class="pager-title">case_04 &middot; Bard et al., Frontiers in Oncology (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=poore_2020#registry">All Poore et al. (2020)</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/poore_2020/case_06/index.html">
+            <span class="pager-dir">Next in Poore et al. (2020) &rarr;</span>
+            <span class="pager-title">case_06 &middot; Zhou et al., Journal of Translational Medicine (2023)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Poore et al. (2020) &middot; case_05</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

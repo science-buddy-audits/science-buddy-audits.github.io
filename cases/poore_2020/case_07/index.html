@@ -1,0 +1,1904 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhou et al., Microbiology Spectrum (2023) (case_07) — Science Buddy Audits</title>
+  <meta name="description" content="In Python reconstructions on overlapping 3-year cohorts (DFI N=105, PFI N=182), pre-split selection lets shuffled labels score 0.856 while training-fold selection drops to 0.587; 34 noise variables reach 0.82–0.97 fitted survival AUROCs before falling to 0.44–0.52 held-out; and n">
+  <meta property="og:title" content="Zhou et al., Microbiology Spectrum (2023) (case_07) — Science Buddy Audits">
+  <meta property="og:description" content="In Python reconstructions on overlapping 3-year cohorts (DFI N=105, PFI N=182), pre-split selection lets shuffled labels score 0.856 while training-fold selection drops to 0.587; 34 noise variables reach 0.82–0.97 fitted survival AUROCs before falling to 0.44–0.52 held-out; and n">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/poore_2020/case_07/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=poore_2020#registry">Poore et al. (2020)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_07</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-invalidated">Invalidated</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Intratumoral Microbiota-Host Interactions Shape the Variability of Lung Adenocarcinoma and Lung Squamous Cell Carcinoma in Recurrence and Metastasis</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Zhou et al., Microbiology Spectrum (2023)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1128/spectrum.03738-22" target="_blank" rel="noopener">doi:10.1128/spectrum.03738-22 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10269859/" target="_blank" rel="noopener">PMC10269859 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/commit/85fd547986ecb57e625c625199f12da6bce6aa6f" target="_blank" rel="noopener" class="muted">commit <code>85fd547</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_07" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_07 Audit Dossier in Poore et al. (2020) (commit 85fd547). https://science-buddy-audits.github.io/cases/poore_2020/case_07/index.html. Auditing DOI: 10.1128/spectrum.03738-22.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/issues/new?title=%5Bcase_07%5D%20Feedback%20/%20Right%20of%20Reply%20%28Zhou%20et%20al.%2C%20Microbiology%20Spectrum%20%282023%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Picking features before splitting lets shuffled labels score 0.86, 34 random numbers mimic 4-year survival scores on fitted patients, and held-out checks fall near chance.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Shuffled-label check</div>
+                <div class="kpi-value">0.86 on shuffled</div>
+                
+                  <div class="kpi-sub">Choosing features before splitting let shuffled labels score 0.86; training-only selection fell to 0.59.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">34 random numbers</div>
+                <div class="kpi-value">0.82–0.97 → chance</div>
+                
+                  <div class="kpi-sub">34 random numbers scored 0.82–0.97 on fitted patients across 3 outcomes, then 0.44–0.52 held out.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Recurrence microbes</div>
+                <div class="kpi-value">0 after correction</div>
+                
+                  <div class="kpi-sub">No microbes passed multiple-testing adjustment, and no richness or gene-microbe link was detected.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>This unretracted lung-cancer study combines tumor genes and microbes from the 2020 dataset into a 34-feature (34 measured input variables) recurrence classifier (a prediction model separating recurring from non-recurring patients) and 4-year survival models. On a <strong>0 to 1 pairwise ranking scale</strong> (<strong>0.50 = chance</strong>, <strong>&lt;0.50</strong> possible reversed ordering, <strong>1.00 = perfect</strong>), code review and Python reconstructions show picking features before splitting lets shuffled labels score <strong>0.86</strong> (vs. <strong>0.59</strong> when selected inside training folds), 34 random numbers score <strong>0.82–0.97</strong> on fitted survival data before falling to <strong>0.44–0.52</strong> held out, and no recurrence microbial difference was detected.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (124)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Lung squamous cell carcinoma often returns after surgery. Researchers combined tumor genes with bacterial counts from the retracted 2020 cancer-microbiome dataset to test whether tumor microbes differ when cancer returns, align with human genes, and power a <strong>34-feature signature</strong> (34 measured input variables: 27 genes + 7 microbes) inside a recurrence <strong>classifier</strong> (a prediction model separating patients whose cancer returns from those who stay recurrence-free) and 4-year survival models.</p>
+<h4>What was measured and how</h4>
+<p>We linked <strong>429 of 488</strong> public lung squamous cell tumors to follow-up and gene records (distinct from a <strong>421/422</strong> adenocarcinoma validation check). Using a <strong>1,095-day (3-year) rule</strong>—event by day 1,095 vs. event-free with ≥1,095 days of follow-up (excluding later events and shorter follow-up)—we built two overlapping cohorts: <strong>disease-free (105 unique people: 36 events, 69 non-events)</strong> and <strong>progression-free (182 unique people: 92 events, 90 non-events)</strong>, all eligible for 5,000-read subsampling, and inspected the authors&#x27; scripts.</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Pairwise ranking (0–1)</strong></td>
+                          
+                            <td>How often a score ranks an event higher than a non-event (<strong>0.50</strong> = chance, <strong>&lt;0.50</strong> = reversed order possible, <strong>1.00</strong> = perfect). Below 0.50 on small data does not prove systematic reversal.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Follow-up &amp; censoring</strong></td>
+                          
+                            <td>Patients are tracked over time. Someone event-free at last checkup is <em>censored</em>—known event-free up to that day, not after.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Pre-split selection</strong></td>
+                          
+                            <td>Picking the &#x27;best&#x27; 34 variables across all patients <em>before</em> holding out test patients, which can make even shuffled labels score high.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>34 variables, few events</strong></td>
+                          
+                            <td>Fitting 34 survival variables on only 14–36 events lets even 34 random numbers fit the same patients tightly while failing held out.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Richness &amp; depth</strong></td>
+                          
+                            <td>Number of bacterial groups detected. More total reads turn up more rare taxa, so we also equalized to 5,000 reads per tumor.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Code review and Python reconstruction stress tests exposed three weaknesses alongside one baseline pattern that held up:</p>
+<ol><li><strong>Pre-split selection lets shuffled labels score 0.86.</strong> The authors&#x27; classification script merges pre-existing tables <em>before</em> 5-fold CV (without showing a selector). In our Python reconstruction, global selection scored <strong>0.84</strong> on real labels and <strong>0.86</strong> across 20 <strong>shuffled-label</strong> runs in the 105-person cohort (<strong>0.72</strong> / <strong>0.79</strong> in the 182-person cohort). Confining selection to training folds dropped the score to <strong>0.59</strong> (<strong>0.57</strong>), and the <strong>19 available features</strong> scored <strong>0.38</strong> (<strong>0.54</strong>).</li><li><strong>34 random numbers mimic 4-year survival on fitted patients.</strong> The authors&#x27; survival script fits and scores 34 variables on the same patients. In our Python penalized-Cox reconstruction on the 105-person cohort (25 deaths, 14 cancer-specific deaths, 36 recurrences), <strong>34 random numbers</strong> scored <strong>0.82–0.97</strong> fitted (comparable to 0.89–0.94), then <strong>0.44–0.52</strong> held out; the 19 available features scored <strong>0.38–0.53</strong> held out.</li><li><strong>No recurrence microbial difference or gene-microbe link was detected.</strong> Richness did not differ significantly before or after 5,000-read sampling (raw richness tracked depth), no gene-microbe link was detected, and <strong>0 microbes</strong> passed multiple-testing adjustment (none detected, not proof of absence).</li><li><strong>One baseline tumor-type difference held up.</strong> Across 985 lung tumors, raw bacterial richness was higher in squamous cell than adenocarcinoma (median 650 vs. 615 genera).</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Our Python reconstruction and stress tests show that pre-split feature selection and 34-variable survival overfitting can generate scores near the paper&#x27;s headline numbers from shuffled labels and random noise, whereas training-fold selection and held-out survival tests fall near chance. No significant recurrence microbial difference or gene-microbe link was detected.</p>
+<p>Our verdict is <strong>Invalidated</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Zhou et al.</em> (<em>Microbiology Spectrum</em>, 2023; PMC10269859; unretracted), which combines TCGA lung squamous cell carcinoma (LUSC) RNA-Seq with Poore et al. (2020) Kraken tumor microbiome tables (N = 110 reported: 41 recurrence/metastasis [RM], 69 non-RM) to report lower RM bacterial richness, significant host–microbe coupling, a 34-feature classifier (34RMSig, 5-fold CV AUROC = 0.81), and 4-year survival AUROCs of 0.89–0.94.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Shuffled Labels Score 0.856 Under Global Pre-Selection</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Shuffled Labels Score 0.856 Under Global Pre-Selection" data-zoom-caption="In our Python reconstruction on the 105-patient DFI-3yr cohort, picking features across all patients before splitting lets 20 shuffled-label stress runs (hatched) average AUROC 0.856 (vs. real-label global selection 0.835). Restricting selection to training folds drops AUROC to 0.587, and the 19 available published features score 0.375." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Shuffled Labels Score 0.856 Under Global Pre-Selection">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Shuffled Labels Score 0.856 Under Global Pre-Selection" loading="lazy">
+                    </button>
+                    
+                      <figcaption>In our Python reconstruction on the 105-patient DFI-3yr cohort, picking features across all patients before splitting lets 20 shuffled-label stress runs (hatched) average AUROC 0.856 (vs. real-label global selection 0.835). Restricting selection to training folds drops AUROC to 0.587, and the 19 available published features score 0.375.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Do intratumoral microbes and the proposed 34-feature gene-microbe signature (34RMSig) generalize to predict 3-year recurrence and 4-year survival in LUSC, or do held-out performance and ecological checks fail to support those claims while reconstruction stress tests show how leakage and overparameterization inflate scores?</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Baseline LUSC vs. LUAD richness difference:</strong> Across all 985 TCGA lung primary tumors, raw genus richness is genuinely higher in LUSC than LUAD (median 649.5 vs. 615.0, p = 1.64×10⁻¹⁵).</li></ul>
+<h4>3. What invalidates the headline claim</h4>
+<ul><li><strong>Global pre-selection stress tests score 0.856 on shuffled labels while training-fold selection drops to 0.587:</strong> The authors&#x27; deposited classification script merges pre-existing gene and microbe tables prior to 5-fold stratified CV and does not show how those tables were screened. In our Python reconstruction across two overlapping 3-year cohorts—<code>DFI</code> (105 unique people: 36 events, 69 non-events) and <code>PFI</code> (182 unique people: 92 events, 90 non-events), each defined by event ≤ 1,095 days vs. event-free follow-up ≥ 1,095 days (later events excluded)—global pre-CV selection scores <strong>0.835</strong> (DFI) and <strong>0.716</strong> (PFI) on real labels and <strong>0.856</strong> / <strong>0.786</strong> across <strong>20 shuffled-label permutations</strong> (see Figure 1). Moving selection inside each training fold drops AUROC to <strong>0.587</strong> (DFI) and <strong>0.566</strong> (PFI), while the 19 available 34RMSig features (12 genes + 7 taxa) score <strong>0.375</strong> (DFI; a below-chance point estimate, not proof of systematic reversal) and <strong>0.536</strong> (PFI).</li><li><strong>34 Gaussian noise variables reach 0.819–0.973 fitted 4-year survival AUROCs before falling to 0.445–0.518 held-out:</strong> The authors&#x27; deposited survival script fits a 34-variable Cox model and scores its 4-year survival discrimination in-sample on the same patients (see Layers 2–3 for exact R package calls). In our Python penalized-Cox reconstruction (10 Gaussian matrices per endpoint, custom 4-year KM calculation) on the DFI-defined cohort—OS 104/25 events (EPV 0.74), DSS 98/14 (EPV 0.41), DFI 105/36 (EPV 1.06)—<strong>34 Gaussian noise variables</strong> average fitted 4-year AUROCs of <strong>0.857 (OS)</strong>, <strong>0.973 (DSS)</strong>, and <strong>0.819 (DFI)</strong> (exploratory optimized log-rank p &lt; 10⁻¹⁰) before falling to <strong>0.445 / 0.518 / 0.464</strong> held-out (see Figure 2). Separately, the 19 available 34RMSig features score <strong>0.528 (OS, log-rank p = 0.639)</strong>, <strong>0.406 (DSS)</strong>, and <strong>0.381 (DFI)</strong> held-out.</li><li><strong>No recurrence richness difference, host–microbe coupling, or FDR-adjusted taxa were detected:</strong> Unrarefied and 5,000-read multinomial-sampled richness showed no significant RM difference across either cohort (p = 0.383–0.831; raw richness tracked sequencing depth, r = 0.375). Mantel coupling (999 permutations) was non-significant across Raw, Voom-SNM, and Clean matrices (p = 0.164–0.587), and <strong>0 discoveries</strong> passed BH-FDR &lt; 0.05 (and 0 in LUAD DFI-3yr, N = 140)—none detected, without proving physical absence.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, 34RMSig does not show held-out predictive or prognostic validity in linked TCGA-LUSC data. For editors at <em>Microbiology Spectrum</em>, the absence of pre-CV screening code, the stress-test inflation under pre-split selection and 34-variable Cox fitting, and the failure of training-fold, held-out, and ecological checks invalidate the paper&#x27;s central recurrence and survival claims.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Credible LUSC recurrence signatures require archiving complete raw-to-model code with all feature screening confined inside training folds, regularized low-dimensional survival models evaluated strictly on held-out and external cohorts, and host-depleted microbial quantification.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Invalidated' (With Data-Availability Disclosure)</div>
+                  
+                  <div class="brief-prose"><p>In our Python reconstructions, pre-split selection inflates shuffled labels to 0.856 while training-fold selection drops to 0.587 and available 19 features score 0.375; 34 noise variables reach 0.819–0.973 fitted 4-year KM AUROCs before falling to 0.445–0.518 held-out (available 19 features held-out: 0.381–0.528); and no RM richness difference, Mantel coupling, or BH-FDR &lt; 0.05 taxa were detected. <em>Availability note:</em> 15 of the 27 published 34RMSig genes (1 miRNA + 14 GENCODE lncRNAs/pseudogenes) are absent from legacy UCSC Xena LUSC HiSeqV2, so our subset check evaluates the 12 available genes plus all 7 taxa.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All checks below are computed offline on linked TCGA-LUSC primary tumors across two alternative, overlapping 3-year endpoint cohorts—<code>DFI3y</code> (105 unique people: 36 events, 69 non-events) and <code>PFI3y</code> (182 unique people: 92 events, 90 non-events), all eligible for 5,000-read subsampling—defined by event ≤ 1,095 days vs. event-free follow-up ≥ 1,095 days (later events excluded), alongside inspection of <code>xfchow/gene_microbiota_interaction</code> (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Check</th>
+                        
+                          <th scope="col">Paper Claim</th>
+                        
+                          <th scope="col">LUSC DFI3y (N = 105)</th>
+                        
+                          <th scope="col">LUSC PFI3y (N = 182)</th>
+                        
+                          <th scope="col">Assessment</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>RF Reconstruction (Global vs. Train-Fold)</strong></td>
+                          
+                            <td>5-fold CV AUC = 0.81 (<code>34RMSig</code>)</td>
+                          
+                            <td>Global <strong>0.835</strong>; Train-fold <strong>0.587</strong>; Pub19 <strong>0.375</strong></td>
+                          
+                            <td>Global <strong>0.716</strong>; Train-fold <strong>0.566</strong>; Pub19 <strong>0.536</strong></td>
+                          
+                            <td>Drops sharply inside training folds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Shuffled-Label Global Stress (20x)</strong></td>
+                          
+                            <td>Signal above chance</td>
+                          
+                            <td>20-perm shuffled: <strong>AUROC = 0.856</strong></td>
+                          
+                            <td>20-perm shuffled: <strong>AUROC = 0.786</strong></td>
+                          
+                            <td>Global pre-selection inflates noise</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>34-Noise Penalized Cox OS (4y KM)</strong></td>
+                          
+                            <td>OS 4y AUC = 0.913, P &lt; 0.001</td>
+                          
+                            <td>Fitted <strong>0.857</strong> (expl. p = 6.8×10⁻¹³); Held-out <strong>0.445</strong></td>
+                          
+                            <td>Fitted <strong>0.713</strong> (expl. p = 3.7×10⁻⁸); Held-out <strong>0.445</strong></td>
+                          
+                            <td>EPV 0.74 (DFI3y) / 2.41 (PFI3y)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>34-Noise Cox DSS / DFI (4y KM)</strong></td>
+                          
+                            <td>DSS 0.944, DFI 0.894</td>
+                          
+                            <td>DSS <strong>0.973 → 0.518</strong>; DFI <strong>0.819 → 0.464</strong></td>
+                          
+                            <td>DSS <strong>0.778 → 0.504</strong>; DFI <strong>0.822 → 0.470</strong></td>
+                          
+                            <td>Noise fits high, held-out near 0.50</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Pub19 Penalized Cox Held-Out (4y KM)</strong></td>
+                          
+                            <td>Strong survival stratification</td>
+                          
+                            <td>OS <strong>0.528</strong> (p = 0.639); DSS <strong>0.406</strong>; DFI <strong>0.381</strong></td>
+                          
+                            <td>OS <strong>0.519</strong> (p = 0.821); DSS <strong>0.537</strong>; DFI <strong>0.366</strong></td>
+                          
+                            <td>No held-out survival signal detected</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>RM vs. non-RM Richness &amp; Taxa</strong></td>
+                          
+                            <td>Lower RM richness; diff. taxa</td>
+                          
+                            <td>Unrare 0.504; 5k-draw <strong>0.826</strong>; <strong>0 FDR</strong></td>
+                          
+                            <td>Unrare 0.831; 5k-draw <strong>0.383</strong>; <strong>0 FDR</strong></td>
+                          
+                            <td>None detected; tracks depth (r = 0.375)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Host–Microbe Mantel (999 perms)</strong></td>
+                          
+                            <td>Procrustes P = 0.004</td>
+                          
+                            <td>Raw 0.046 (0.231); Voom <strong>0.015</strong> (0.413); Clean <strong>−0.012</strong> (0.587)</td>
+                          
+                            <td>Raw 0.046 (0.164); Voom <strong>0.011</strong> (0.392); Clean <strong>−0.010</strong> (0.563)</td>
+                          
+                            <td>None detected across 3 matrices</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Overall LUAD vs. LUSC Richness</strong></td>
+                          
+                            <td>LUSC richness &gt; LUAD</td>
+                          
+                            <td>All N = 985 PT: LUSC 649.5 vs. LUAD 615.0</td>
+                          
+                            <td><strong>p = 1.64 × 10⁻¹⁵</strong> (reproduces)</td>
+                          
+                            <td>Baseline subtype difference holds</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Feature-Selection Audit (DFI/PFI) & Penalized Cox 4-Year Survival (DFI-3yr)</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/figures/fig2_layer2_preselection_and_cox_overfit.png" data-zoom-title="Figure 2 · Feature-Selection Audit (DFI/PFI) & Penalized Cox 4-Year Survival (DFI-3yr)" data-zoom-caption="Left: Global pre-selection inflates 20 shuffled-label runs (hatched) to 0.856 (DFI-3yr) and 0.786 (PFI-3yr), whereas training-fold selection drops to 0.587 / 0.566 and available Pub-19 scores 0.375 / 0.536. Right: On DFI-3yr (OS 104/25, DSS 98/14, DFI 105/36), 34 Gaussian noise variables average 0.86 / 0.97 / 0.82 fitted but 0.44 / 0.52 / 0.46 held-out; separately, available Pub-19 held-out scores are 0.53 / 0.41 / 0.38." aria-label="Enlarge figure: Figure 2 · Feature-Selection Audit (DFI/PFI) & Penalized Cox 4-Year Survival (DFI-3yr)">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/figures/fig2_layer2_preselection_and_cox_overfit.png" alt="Figure 2 · Feature-Selection Audit (DFI/PFI) & Penalized Cox 4-Year Survival (DFI-3yr)" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Global pre-selection inflates 20 shuffled-label runs (hatched) to 0.856 (DFI-3yr) and 0.786 (PFI-3yr), whereas training-fold selection drops to 0.587 / 0.566 and available Pub-19 scores 0.375 / 0.536. Right: On DFI-3yr (OS 104/25, DSS 98/14, DFI 105/36), 34 Gaussian noise variables average 0.86 / 0.97 / 0.82 fitted but 0.44 / 0.52 / 0.46 held-out; separately, available Pub-19 held-out scores are 0.53 / 0.41 / 0.38.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Cohort Linkage &amp; Author Code vs. Audit Reconstruction</h4>
+<ul><li><strong>Linkage &amp; 1,095-day selection:</strong> Combining Poore <code>filename</code> TCGA barcodes with a clinical-signature TSS matcher links <strong>429 of 488</strong> LUSC primary tumors to UCSC Xena <code>LUSC_HiSeqV2</code> and survival (distinct from the separate <strong>421/422 = 99.76%</strong> LUAD validation check against GDC UUIDs). Applying the 1,095-day rule (event ≤ 1,095d vs. event-free ≥ 1,095d; excluding later events and shorter-follow-up censored cases) produces two overlapping endpoint cohorts: <code>DFI3y</code> (105 unique people: 36 RM, 69 non-RM) and <code>PFI3y</code> (182 unique people: 92 RM, 90 non-RM), all eligible for 5,000-read subsampling.</li><li><strong>Deposited scripts vs. reconstruction:</strong> Static inspection of <code>xfchow/gene_microbiota_interaction</code> shows <code>RM_classification.py</code> merges pre-existing <code>LUSC_fpkm.csv</code> and <code>LUSC_microbe.csv</code> before 5-fold <code>StratifiedKFold</code>, without demonstrating execution of any feature selector. <code>Survival_analysis.R</code> runs R <code>coxph</code> → <code>cox.zph</code> → <code>survivalROC(method=&#x27;KM&#x27;)</code> in-sample with an in-sample Youden cutpoint. Separately, <em>Shewanella</em> and <em>Shewanellaceae</em> are perfectly collinear (Spearman r = 1.000). Because the authors&#x27; full upstream preprocessing is unarchived, our Python classifiers and survival models are reconstructions and stress tests rather than definitive proof of a single causal mechanism behind the paper&#x27;s numbers.</li></ul>
+<h4>2. Classification Reconstruction &amp; Penalized Cox Survival Stress Tests</h4>
+<ul><li><strong>Classification:</strong> Our Python reconstruction applies a global variance filter (<code>var &gt; 1e-6</code> genes, <code>var &gt; 0</code> microbes), then compares global vs. training-fold top-27 gene + top-7 microbe Welch-t ranking before 5-fold Random Forest CV. Global selection yields <strong>0.835</strong> (<code>DFI3y</code>) and <strong>0.716</strong> (<code>PFI3y</code>) on real labels, while <strong>20 shuffled-label permutations</strong> average <strong>0.856</strong> and <strong>0.786</strong>. Restricting ranking to each training fold drops AUROC to <strong>0.587</strong> (<code>DFI3y</code>) and <strong>0.566</strong> (<code>PFI3y</code>), and the 19 available <code>34RMSig</code> features (12 genes + 7 taxa) score <strong>0.375</strong> (below-chance point estimate, not proof of systematic reversal) and <strong>0.536</strong> (see Figure 2A).</li><li><strong>Survival:</strong> Unlike R <code>Survival_analysis.R</code>, our audit uses a Python penalized Cox reconstruction (<code>CoxPHFitter(penalizer=1e-3)</code>), 10 Gaussian noise matrices per endpoint, and a custom 4-year KM calculation (<code>predict_time = 1460</code> days). On <code>DFI3y</code> (OS 104/25 events, DSS 98/14, DFI 105/36), 34 Gaussian noise variables average <strong>0.857 (OS)</strong>, <strong>0.973 (DSS)</strong>, and <strong>0.819 (DFI)</strong> fitted (exploratory optimized log-rank p &lt; 10⁻¹⁰) before falling to <strong>0.445 / 0.518 / 0.464</strong> held-out. Separately, <code>pub19</code> held-out scores are <strong>0.528 (OS, p = 0.639)</strong>, <strong>0.406 (DSS)</strong>, and <strong>0.381 (DFI)</strong> (see Figure 2B). On the full <code>PFI3y</code> set (different event counts: OS 181/82, DSS 157/51, DFI 105/36), noise fitted scores are 0.713 / 0.778 / 0.822 vs. held-out 0.445 / 0.504 / 0.470, and <code>pub19</code> held-out OS is <strong>0.519</strong> (p = 0.821).</li></ul>
+<h4>3. Ecological Comparisons &amp; Scope Boundaries</h4>
+<ul><li><strong>No significant RM microbial signal detected:</strong> Neither unrarefied richness nor 5,000-read multinomial sampling with replacement differed significantly between RM and non-RM (p = 0.383–0.831; raw richness tracked sequencing depth, r = 0.375, p = 9.54×10⁻¹⁸). Across 999-permutation Mantel tests on Raw, Voom-SNM, and Clean matrices (p = 0.164–0.587) and BH-FDR multiple-testing adjustment across 1,411–1,795 taxa (0 discoveries), no significant associations were detected (none detected does not prove physical absence).</li><li><strong>Scope boundary:</strong> Legacy UCSC Xena <code>LUSC_HiSeqV2</code> omits 15 non-coding/miRNA entries from the paper&#x27;s 27-gene list (12 available genes + 7 taxa form <code>pub19</code>), so <code>pub19</code> tests that available 19-feature subset whereas the 34-noise Cox model tests 34-variable dimensionality.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All 124 computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_07/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using unmodified Poore Kraken matrices, UCSC Xena <code>LUSC_HiSeqV2</code> / <code>LUSC_survival.txt</code>, and <code>xfchow/gene_microbiota_interaction</code> in <code>data/case_07/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Model Component</th>
+                          
+                            <th scope="col">Unit &amp; Denominator</th>
+                          
+                            <th scope="col">Metric Key(s)</th>
+                          
+                            <th scope="col">Analytical Role</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>LUSC 3-year disease-free (<code>DFI3y</code>)</td>
+                            
+                              <td>105 unique people (36 events ≤1,095d, 69 event-free ≥1,095d; all ≥5k reads)</td>
+                            
+                              <td><code>dfi3y_n</code>, <code>dfi3y_n_rm</code>, <code>dfi3y_n_non_rm</code></td>
+                            
+                              <td>Primary recurrence reconstruction, richness, &amp; Mantel checks</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LUSC 3-year progression-free (<code>PFI3y</code>)</td>
+                            
+                              <td>182 unique people (92 events ≤1,095d, 90 event-free ≥1,095d; all ≥5k reads)</td>
+                            
+                              <td><code>pfi3y_n</code>, <code>pfi3y_n_rm</code>, <code>pfi3y_n_non_rm</code></td>
+                            
+                              <td>Alternative overlapping progression-endpoint cohort</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Penalized Cox survival (<code>DFI3y</code> vs. <code>PFI3y</code>)</td>
+                            
+                              <td>DFI3y: OS 104/25, DSS 98/14, DFI 105/36; PFI3y: OS 181/82, DSS 157/51, DFI 105/36</td>
+                            
+                              <td><code>dfi3y_cox_os_n</code>, <code>dfi3y_cox_os_events</code>, <code>pfi3y_cox_os_events</code>, <code>pfi3y_cox_dss_events</code></td>
+                            
+                              <td>Separate scoring denominators for <code>pub19</code> (19 feats) vs. <code>noise34</code> (34 feats)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Available <code>34RMSig</code> subset (<code>pub19</code>)</td>
+                            
+                              <td>12 available genes (10 HGNC + 2 hg19 aliases) + 7/7 published microbial taxa</td>
+                            
+                              <td><code>available_published_34rmsig_genes</code>, <code>available_published_34rmsig_taxa</code></td>
+                            
+                              <td>Fixed-19 5-fold CV &amp; held-out Cox benchmark on Xena <code>LUSC_HiSeqV2</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Author GitHub static code audit</td>
+                            
+                              <td><code>RM_classification.py</code> (pre-merged CSVs) + <code>Survival_analysis.R</code> (R <code>coxph</code>+<code>survivalROC</code>)</td>
+                            
+                              <td><code>code_rm_clf_loads_prefiltered_before_cv</code>, <code>code_survival_r_uses_insample_coxph_survivalroc</code></td>
+                            
+                              <td>Distinguishes deposited scripts from Python audit reconstructions</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key (DFI3y / PFI3y)</th>
+                          
+                            <th scope="col">DFI3y Value</th>
+                          
+                            <th scope="col">PFI3y Value</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>RF global pre-selection AUC</td>
+                            
+                              <td><code>dfi3y_ml_leaky_global_preselect_auc</code> / <code>pfi3y_ml_leaky_global_preselect_auc</code></td>
+                            
+                              <td>0.835263</td>
+                            
+                              <td>0.716455</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>RF 20-perm shuffled-label stress AUC</td>
+                            
+                              <td><code>dfi3y_ml_random_label_20perm_leaky_auc</code> / <code>pfi3y_ml_random_label_20perm_leaky_auc</code></td>
+                            
+                              <td>0.855888</td>
+                            
+                              <td>0.785629</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>RF training-fold selection 5-fold AUC</td>
+                            
+                              <td><code>dfi3y_ml_strict_nested_5fold_auc</code> / <code>pfi3y_ml_strict_nested_5fold_auc</code></td>
+                            
+                              <td>0.586970</td>
+                            
+                              <td>0.566049</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>RF available <code>pub19</code> 5-fold CV AUC</td>
+                            
+                              <td><code>dfi3y_ml_available_pub19_5fold_auc</code> / <code>pfi3y_ml_available_pub19_5fold_auc</code></td>
+                            
+                              <td>0.375491</td>
+                            
+                              <td>0.536062</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>34-noise OS 4y KM AUC (fitted → held-out)</td>
+                            
+                              <td><code>dfi3y_cox_os_noise34_insample_4yr_km_auc</code> → <code>dfi3y_cox_os_noise34_oof_4yr_km_auc</code> / <code>pfi3y_cox_os_noise34_insample_4yr_km_auc</code> → <code>pfi3y_cox_os_noise34_oof_4yr_km_auc</code></td>
+                            
+                              <td>0.857492 → 0.444934</td>
+                            
+                              <td>0.713036 → 0.445331</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>34-noise DSS / DFI 4y KM (fitted → held-out)</td>
+                            
+                              <td><code>dfi3y_cox_dss_noise34_insample_4yr_km_auc</code> → <code>dfi3y_cox_dss_noise34_oof_4yr_km_auc</code>; <code>dfi3y_cox_dfi_noise34_insample_4yr_km_auc</code> → <code>dfi3y_cox_dfi_noise34_oof_4yr_km_auc</code></td>
+                            
+                              <td>DSS 0.972670 → 0.517935; DFI 0.819143 → 0.464452</td>
+                            
+                              <td>DSS 0.778196 → 0.504252; DFI 0.821899 → 0.470273</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>pub19</code> OS / DSS / DFI 4y KM (held-out)</td>
+                            
+                              <td><code>dfi3y_cox_os_pub19_oof_4yr_km_auc</code> / <code>dfi3y_cox_dss_pub19_oof_4yr_km_auc</code> / <code>dfi3y_cox_dfi_pub19_oof_4yr_km_auc</code></td>
+                            
+                              <td>0.527758 / 0.406031 / 0.380837</td>
+                            
+                              <td>0.519155 / 0.537025 / 0.366064</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Host–microbe Mantel r (Raw / Voom / Clean)</td>
+                            
+                              <td><code>dfi3y_mantel_raw_r</code> / <code>dfi3y_mantel_voom_r</code> / <code>dfi3y_mantel_clean_r</code> (PFI3y: <code>pfi3y_mantel_raw_r</code> / <code>pfi3y_mantel_voom_r</code> / <code>pfi3y_mantel_clean_r</code>)</td>
+                            
+                              <td>0.046 / 0.015 / −0.012</td>
+                            
+                              <td>0.046 / 0.011 / −0.010</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>BH-FDR &lt; 0.05 discoveries (Raw / Voom / Clean)</td>
+                            
+                              <td><code>dfi3y_taxa_bh_fdr_lt_005_raw</code> / <code>dfi3y_taxa_bh_fdr_lt_005_voom</code> / <code>dfi3y_taxa_bh_fdr_lt_005_clean</code> (PFI3y: <code>pfi3y_taxa_bh_fdr_lt_005_raw</code> / <code>pfi3y_taxa_bh_fdr_lt_005_voom</code> / <code>pfi3y_taxa_bh_fdr_lt_005_clean</code>)</td>
+                            
+                              <td>0 / 0 / 0</td>
+                            
+                              <td>0 / 0 / 0</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Cohort Accounting</h4>
+<ul><li><strong>Manuscript:</strong> Zhou et al., <em>Microbiology Spectrum</em> 11(3):e03738-22 (2023), DOI <code>10.1128/spectrum.03738-22</code>, PMCID <code>PMC10269859</code> (unretracted).</li><li><strong>Cohort linkage &amp; selection rule:</strong> 429/488 TCGA-LUSC primary tumors linked via filename barcodes + clinical-signature TSS map (distinct from the 421/422 = 99.76% LUAD validation against GDC UUIDs). Endpoint selection requires event ≤ 1,095 days or event-free follow-up ≥ 1,095 days (later events and shorter-follow-up censored cases excluded), yielding the current overlapping cohorts <code>DFI3y</code> (N = 105: 36 RM, 69 non-RM) and <code>PFI3y</code> (N = 182: 92 RM, 90 non-RM), all eligible for 5,000-read subsampling (distinct from historical benchmark cohorts of N = 82 and N = 154; all metrics here use the current 105 / 182 cohorts); N = 985 total LUAD+LUSC primary tumors; LUAD <code>DFI3y</code> N = 140.</li><li><strong><code>pub19</code> vs. <code>noise34</code> models:</strong> <code>pub19</code> uses the 12 available <code>34RMSig</code> genes (10 HGNC + hg19 aliases <code>TMEM146</code>=<code>CATSPERD</code>, <code>C17orf108</code>=<code>LINC00675</code>) plus all 7/7 published microbial taxa (19 features total). Separately, <code>noise34</code> draws 10 independent 34-column N(0,1) matrices (<code>seed=2024</code>) per endpoint to stress-test 34-variable dimensionality.</li></ul>
+<h4>2. Model Specifications</h4>
+<ul><li><strong>RF classification reconstruction:</strong> Global variance filter (<code>var &gt; 1e-6</code> genes, <code>var &gt; 0</code> microbes), followed by <code>RandomForestClassifier(n_estimators=100, random_state=18)</code> (80 trees for 20-perm shuffled-label stress, <code>seed=123</code>) under 5-fold <code>StratifiedKFold(shuffle=True, random_state=44)</code>, comparing global vs. training-fold top-27 gene + top-7 microbe selection and fixed <code>pub19</code> (distinct from deposited <code>RM_classification.py</code>, which merges pre-existing CSVs without showing a selector).</li><li><strong>Penalized Cox survival reconstruction:</strong> Python <code>CoxPHFitter(penalizer=1e-3)</code> with in-fold standardization (distinct from R <code>Survival_analysis.R</code>&#x27;s <code>coxph</code> + <code>cox.zph</code> + <code>survivalROC</code>), evaluated via custom 4-year KM ROC (<code>_survival_roc_km</code>, <code>predict_time=1460.0</code>) both fitted and 5-fold held-out (OOF) for <code>pub19</code> and 10× <code>noise34</code> across OS, DSS, and DFI. Optimized Youden-cutpoint log-rank p-values are exploratory.</li><li><strong>Ecological checks:</strong> Unrarefied &amp; 5,000-read multinomial sampling with replacement (<code>seed=42</code>) Mann-Whitney U richness, 999-permutation Spearman Mantel tests (<code>seed=42</code>) on Raw/Voom/Clean matrices, and BH-FDR across 1,411–1,795 taxa.</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_07
+uv run --frozen python case_07/reproduce_audit.py
+uv run --frozen python case_07/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Zhou et al., Microbiology Spectrum (2023)"
+              data-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_07/case_07_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">124 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "available_published_34rmsig_genes": 12,
+  "available_published_34rmsig_taxa": 7,
+  "code_rm_clf_has_kfold_or_cv": true,
+  "code_rm_clf_loads_prefiltered_before_cv": true,
+  "code_survival_r_uses_insample_coxph_survivalroc": true,
+  "dfi3y_cox_dfi_epv_34": 1.058824,
+  "dfi3y_cox_dfi_events": 36,
+  "dfi3y_cox_dfi_n": 105,
+  "dfi3y_cox_dfi_noise34_insample_4yr_km_auc": 0.819143,
+  "dfi3y_cox_dfi_noise34_median_opt_logrank_p": 3.432126512823136e-11,
+  "dfi3y_cox_dfi_noise34_oof_4yr_km_auc": 0.464452,
+  "dfi3y_cox_dfi_pub19_insample_4yr_km_auc": 0.705515,
+  "dfi3y_cox_dfi_pub19_oof_4yr_km_auc": 0.380837,
+  "dfi3y_cox_dfi_pub19_oof_c_index": 0.38548,
+  "dfi3y_cox_dfi_pub19_oof_logrank_p": 0.056077,
+  "dfi3y_cox_dss_epv_34": 0.411765,
+  "dfi3y_cox_dss_events": 14,
+  "dfi3y_cox_dss_n": 98,
+  "dfi3y_cox_dss_noise34_insample_4yr_km_auc": 0.97267,
+  "dfi3y_cox_dss_noise34_median_opt_logrank_p": 2.174419791274314e-19,
+  "dfi3y_cox_dss_noise34_oof_4yr_km_auc": 0.517935,
+  "dfi3y_cox_dss_pub19_insample_4yr_km_auc": 0.82271,
+  "dfi3y_cox_dss_pub19_oof_4yr_km_auc": 0.406031,
+  "dfi3y_cox_dss_pub19_oof_c_index": 0.427773,
+  "dfi3y_cox_dss_pub19_oof_logrank_p": 0.603265,
+  "dfi3y_cox_os_epv_34": 0.735294,
+  "dfi3y_cox_os_events": 25,
+  "dfi3y_cox_os_n": 104,
+  "dfi3y_cox_os_noise34_insample_4yr_km_auc": 0.857492,
+  "dfi3y_cox_os_noise34_median_opt_logrank_p": 6.823573140106526e-13,
+  "dfi3y_cox_os_noise34_oof_4yr_km_auc": 0.444934,
+  "dfi3y_cox_os_pub19_insample_4yr_km_auc": 0.761778,
+  "dfi3y_cox_os_pub19_oof_4yr_km_auc": 0.527758,
+  "dfi3y_cox_os_pub19_oof_c_index": 0.512931,
+  "dfi3y_cox_os_pub19_oof_logrank_p": 0.639295,
+  "dfi3y_mantel_clean_p": 0.587,
+  "dfi3y_mantel_clean_r": -0.011941,
+  "dfi3y_mantel_raw_p": 0.231,
+  "dfi3y_mantel_raw_r": 0.046145,
+  "dfi3y_mantel_voom_p": 0.413,
+  "dfi3y_mantel_voom_r": 0.014738,
+  "dfi3y_ml_available_pub19_5fold_auc": 0.375491,
+  "dfi3y_ml_leaky_global_preselect_auc": 0.835263,
+  "dfi3y_ml_random_label_20perm_leaky_auc": 0.855888,
+  "dfi3y_ml_strict_nested_5fold_auc": 0.58697,
+  "dfi3y_n": 105,
+  "dfi3y_n_non_rm": 69,
+  "dfi3y_n_rm": 36,
+  "dfi3y_rarefied_5000_richness_mwu_p": 0.826302,
+  "dfi3y_richness_non_rm_median": 651.0,
+  "dfi3y_richness_rm_median": 685.5,
+  "dfi3y_taxa_bh_fdr_lt_005_clean": 0,
+  "dfi3y_taxa_bh_fdr_lt_005_raw": 0,
+  "dfi3y_taxa_bh_fdr_lt_005_voom": 0,
+  "dfi3y_taxa_tested_clean": 1411,
+  "dfi3y_taxa_tested_raw": 1722,
+  "dfi3y_taxa_tested_voom": 1795,
+  "dfi3y_unrarefied_richness_mwu_p": 0.503904,
+  "luad_clinical_sig_vs_gdc_exact_matches": 421,
+  "luad_clinical_sig_vs_gdc_total": 422,
+  "luad_dfi3y_n": 140,
+  "luad_dfi3y_raw_taxa_bh_fdr_lt_005": 0,
+  "luad_median_richness": 615.0,
+  "luad_vs_lusc_richness_mwu_p": 1.6398989269207377e-15,
+  "lusc_lib_size_vs_richness_p": 9.542671464786838e-18,
+  "lusc_lib_size_vs_richness_spearman_r": 0.375062,
+  "lusc_median_richness": 649.5,
+  "lusc_primary_tumor_cases_linked": 429,
+  "lusc_primary_tumor_cases_total": 488,
+  "n_primary_tumors_luad_lusc": 985,
+  "pfi3y_cox_dfi_epv_34": 1.058824,
+  "pfi3y_cox_dfi_events": 36,
+  "pfi3y_cox_dfi_n": 105,
+  "pfi3y_cox_dfi_noise34_insample_4yr_km_auc": 0.821899,
+  "pfi3y_cox_dfi_noise34_median_opt_logrank_p": 3.954191007696991e-11,
+  "pfi3y_cox_dfi_noise34_oof_4yr_km_auc": 0.470273,
+  "pfi3y_cox_dfi_pub19_insample_4yr_km_auc": 0.706017,
+  "pfi3y_cox_dfi_pub19_oof_4yr_km_auc": 0.366064,
+  "pfi3y_cox_dfi_pub19_oof_c_index": 0.381201,
+  "pfi3y_cox_dfi_pub19_oof_logrank_p": 0.018439,
+  "pfi3y_cox_dss_epv_34": 1.5,
+  "pfi3y_cox_dss_events": 51,
+  "pfi3y_cox_dss_n": 157,
+  "pfi3y_cox_dss_noise34_insample_4yr_km_auc": 0.778196,
+  "pfi3y_cox_dss_noise34_median_opt_logrank_p": 3.0008480036840187e-09,
+  "pfi3y_cox_dss_noise34_oof_4yr_km_auc": 0.504252,
+  "pfi3y_cox_dss_pub19_insample_4yr_km_auc": 0.692252,
+  "pfi3y_cox_dss_pub19_oof_4yr_km_auc": 0.537025,
+  "pfi3y_cox_dss_pub19_oof_c_index": 0.55088,
+  "pfi3y_cox_dss_pub19_oof_logrank_p": 0.278463,
+  "pfi3y_cox_os_epv_34": 2.411765,
+  "pfi3y_cox_os_events": 82,
+  "pfi3y_cox_os_n": 181,
+  "pfi3y_cox_os_noise34_insample_4yr_km_auc": 0.713036,
+  "pfi3y_cox_os_noise34_median_opt_logrank_p": 3.7150898052590575e-08,
+  "pfi3y_cox_os_noise34_oof_4yr_km_auc": 0.445331,
+  "pfi3y_cox_os_pub19_insample_4yr_km_auc": 0.656182,
+  "pfi3y_cox_os_pub19_oof_4yr_km_auc": 0.519155,
+  "pfi3y_cox_os_pub19_oof_c_index": 0.536273,
+  "pfi3y_cox_os_pub19_oof_logrank_p": 0.82106,
+  "pfi3y_mantel_clean_p": 0.563,
+  "pfi3y_mantel_clean_r": -0.009845,
+  "pfi3y_mantel_raw_p": 0.164,
+  "pfi3y_mantel_raw_r": 0.046307,
+  "pfi3y_mantel_voom_p": 0.392,
+  "pfi3y_mantel_voom_r": 0.010989,
+  "pfi3y_ml_available_pub19_5fold_auc": 0.536062,
+  "pfi3y_ml_leaky_global_preselect_auc": 0.716455,
+  "pfi3y_ml_random_label_20perm_leaky_auc": 0.785629,
+  "pfi3y_ml_strict_nested_5fold_auc": 0.566049,
+  "pfi3y_n": 182,
+  "pfi3y_n_non_rm": 90,
+  "pfi3y_n_rm": 92,
+  "pfi3y_rarefied_5000_richness_mwu_p": 0.382932,
+  "pfi3y_richness_non_rm_median": 654.5,
+  "pfi3y_richness_rm_median": 677.5,
+  "pfi3y_taxa_bh_fdr_lt_005_clean": 0,
+  "pfi3y_taxa_bh_fdr_lt_005_raw": 0,
+  "pfi3y_taxa_bh_fdr_lt_005_voom": 0,
+  "pfi3y_taxa_tested_clean": 1411,
+  "pfi3y_taxa_tested_raw": 1745,
+  "pfi3y_taxa_tested_voom": 1795,
+  "pfi3y_unrarefied_richness_mwu_p": 0.830641,
+  "shewanella_vs_shewanellaceae_spearman_r": 1.0
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="available_published_34rmsig_genes 12">
+                    <td><code>available_published_34rmsig_genes</code></td>
+                    <td class="metric-val"><code>12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="available_published_34rmsig_taxa 7">
+                    <td><code>available_published_34rmsig_taxa</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_rm_clf_has_kfold_or_cv true">
+                    <td><code>code_rm_clf_has_kfold_or_cv</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_rm_clf_loads_prefiltered_before_cv true">
+                    <td><code>code_rm_clf_loads_prefiltered_before_cv</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_survival_r_uses_insample_coxph_survivalroc true">
+                    <td><code>code_survival_r_uses_insample_coxph_survivalroc</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_epv_34 1.05882">
+                    <td><code>dfi3y_cox_dfi_epv_34</code></td>
+                    <td class="metric-val"><code>1.05882</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_events 36">
+                    <td><code>dfi3y_cox_dfi_events</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_n 105">
+                    <td><code>dfi3y_cox_dfi_n</code></td>
+                    <td class="metric-val"><code>105</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_noise34_insample_4yr_km_auc 0.819143">
+                    <td><code>dfi3y_cox_dfi_noise34_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.819143</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_noise34_median_opt_logrank_p 3.43213e-11">
+                    <td><code>dfi3y_cox_dfi_noise34_median_opt_logrank_p</code></td>
+                    <td class="metric-val"><code>3.43213e-11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_noise34_oof_4yr_km_auc 0.464452">
+                    <td><code>dfi3y_cox_dfi_noise34_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.464452</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_pub19_insample_4yr_km_auc 0.705515">
+                    <td><code>dfi3y_cox_dfi_pub19_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.705515</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_pub19_oof_4yr_km_auc 0.380837">
+                    <td><code>dfi3y_cox_dfi_pub19_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.380837</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_pub19_oof_c_index 0.38548">
+                    <td><code>dfi3y_cox_dfi_pub19_oof_c_index</code></td>
+                    <td class="metric-val"><code>0.38548</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dfi_pub19_oof_logrank_p 0.056077">
+                    <td><code>dfi3y_cox_dfi_pub19_oof_logrank_p</code></td>
+                    <td class="metric-val"><code>0.056077</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_epv_34 0.411765">
+                    <td><code>dfi3y_cox_dss_epv_34</code></td>
+                    <td class="metric-val"><code>0.411765</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_events 14">
+                    <td><code>dfi3y_cox_dss_events</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_n 98">
+                    <td><code>dfi3y_cox_dss_n</code></td>
+                    <td class="metric-val"><code>98</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_noise34_insample_4yr_km_auc 0.97267">
+                    <td><code>dfi3y_cox_dss_noise34_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.97267</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_noise34_median_opt_logrank_p 2.17442e-19">
+                    <td><code>dfi3y_cox_dss_noise34_median_opt_logrank_p</code></td>
+                    <td class="metric-val"><code>2.17442e-19</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_noise34_oof_4yr_km_auc 0.517935">
+                    <td><code>dfi3y_cox_dss_noise34_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.517935</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_pub19_insample_4yr_km_auc 0.82271">
+                    <td><code>dfi3y_cox_dss_pub19_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.82271</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_pub19_oof_4yr_km_auc 0.406031">
+                    <td><code>dfi3y_cox_dss_pub19_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.406031</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_pub19_oof_c_index 0.427773">
+                    <td><code>dfi3y_cox_dss_pub19_oof_c_index</code></td>
+                    <td class="metric-val"><code>0.427773</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_dss_pub19_oof_logrank_p 0.603265">
+                    <td><code>dfi3y_cox_dss_pub19_oof_logrank_p</code></td>
+                    <td class="metric-val"><code>0.603265</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_epv_34 0.735294">
+                    <td><code>dfi3y_cox_os_epv_34</code></td>
+                    <td class="metric-val"><code>0.735294</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_events 25">
+                    <td><code>dfi3y_cox_os_events</code></td>
+                    <td class="metric-val"><code>25</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_n 104">
+                    <td><code>dfi3y_cox_os_n</code></td>
+                    <td class="metric-val"><code>104</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_noise34_insample_4yr_km_auc 0.857492">
+                    <td><code>dfi3y_cox_os_noise34_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.857492</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_noise34_median_opt_logrank_p 6.82357e-13">
+                    <td><code>dfi3y_cox_os_noise34_median_opt_logrank_p</code></td>
+                    <td class="metric-val"><code>6.82357e-13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_noise34_oof_4yr_km_auc 0.444934">
+                    <td><code>dfi3y_cox_os_noise34_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.444934</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_pub19_insample_4yr_km_auc 0.761778">
+                    <td><code>dfi3y_cox_os_pub19_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.761778</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_pub19_oof_4yr_km_auc 0.527758">
+                    <td><code>dfi3y_cox_os_pub19_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.527758</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_pub19_oof_c_index 0.512931">
+                    <td><code>dfi3y_cox_os_pub19_oof_c_index</code></td>
+                    <td class="metric-val"><code>0.512931</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_cox_os_pub19_oof_logrank_p 0.639295">
+                    <td><code>dfi3y_cox_os_pub19_oof_logrank_p</code></td>
+                    <td class="metric-val"><code>0.639295</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_mantel_clean_p 0.587">
+                    <td><code>dfi3y_mantel_clean_p</code></td>
+                    <td class="metric-val"><code>0.587</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_mantel_clean_r -0.011941">
+                    <td><code>dfi3y_mantel_clean_r</code></td>
+                    <td class="metric-val"><code>-0.011941</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_mantel_raw_p 0.231">
+                    <td><code>dfi3y_mantel_raw_p</code></td>
+                    <td class="metric-val"><code>0.231</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_mantel_raw_r 0.046145">
+                    <td><code>dfi3y_mantel_raw_r</code></td>
+                    <td class="metric-val"><code>0.046145</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_mantel_voom_p 0.413">
+                    <td><code>dfi3y_mantel_voom_p</code></td>
+                    <td class="metric-val"><code>0.413</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_mantel_voom_r 0.014738">
+                    <td><code>dfi3y_mantel_voom_r</code></td>
+                    <td class="metric-val"><code>0.014738</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_ml_available_pub19_5fold_auc 0.375491">
+                    <td><code>dfi3y_ml_available_pub19_5fold_auc</code></td>
+                    <td class="metric-val"><code>0.375491</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_ml_leaky_global_preselect_auc 0.835263">
+                    <td><code>dfi3y_ml_leaky_global_preselect_auc</code></td>
+                    <td class="metric-val"><code>0.835263</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_ml_random_label_20perm_leaky_auc 0.855888">
+                    <td><code>dfi3y_ml_random_label_20perm_leaky_auc</code></td>
+                    <td class="metric-val"><code>0.855888</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_ml_strict_nested_5fold_auc 0.58697">
+                    <td><code>dfi3y_ml_strict_nested_5fold_auc</code></td>
+                    <td class="metric-val"><code>0.58697</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_n 105">
+                    <td><code>dfi3y_n</code></td>
+                    <td class="metric-val"><code>105</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_n_non_rm 69">
+                    <td><code>dfi3y_n_non_rm</code></td>
+                    <td class="metric-val"><code>69</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_n_rm 36">
+                    <td><code>dfi3y_n_rm</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_rarefied_5000_richness_mwu_p 0.826302">
+                    <td><code>dfi3y_rarefied_5000_richness_mwu_p</code></td>
+                    <td class="metric-val"><code>0.826302</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_richness_non_rm_median 651">
+                    <td><code>dfi3y_richness_non_rm_median</code></td>
+                    <td class="metric-val"><code>651</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_richness_rm_median 685.5">
+                    <td><code>dfi3y_richness_rm_median</code></td>
+                    <td class="metric-val"><code>685.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_taxa_bh_fdr_lt_005_clean 0">
+                    <td><code>dfi3y_taxa_bh_fdr_lt_005_clean</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_taxa_bh_fdr_lt_005_raw 0">
+                    <td><code>dfi3y_taxa_bh_fdr_lt_005_raw</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_taxa_bh_fdr_lt_005_voom 0">
+                    <td><code>dfi3y_taxa_bh_fdr_lt_005_voom</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_taxa_tested_clean 1411">
+                    <td><code>dfi3y_taxa_tested_clean</code></td>
+                    <td class="metric-val"><code>1411</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_taxa_tested_raw 1722">
+                    <td><code>dfi3y_taxa_tested_raw</code></td>
+                    <td class="metric-val"><code>1722</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_taxa_tested_voom 1795">
+                    <td><code>dfi3y_taxa_tested_voom</code></td>
+                    <td class="metric-val"><code>1795</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dfi3y_unrarefied_richness_mwu_p 0.503904">
+                    <td><code>dfi3y_unrarefied_richness_mwu_p</code></td>
+                    <td class="metric-val"><code>0.503904</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_clinical_sig_vs_gdc_exact_matches 421">
+                    <td><code>luad_clinical_sig_vs_gdc_exact_matches</code></td>
+                    <td class="metric-val"><code>421</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_clinical_sig_vs_gdc_total 422">
+                    <td><code>luad_clinical_sig_vs_gdc_total</code></td>
+                    <td class="metric-val"><code>422</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_dfi3y_n 140">
+                    <td><code>luad_dfi3y_n</code></td>
+                    <td class="metric-val"><code>140</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_dfi3y_raw_taxa_bh_fdr_lt_005 0">
+                    <td><code>luad_dfi3y_raw_taxa_bh_fdr_lt_005</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_median_richness 615">
+                    <td><code>luad_median_richness</code></td>
+                    <td class="metric-val"><code>615</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_vs_lusc_richness_mwu_p 1.6399e-15">
+                    <td><code>luad_vs_lusc_richness_mwu_p</code></td>
+                    <td class="metric-val"><code>1.6399e-15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lusc_lib_size_vs_richness_p 9.54267e-18">
+                    <td><code>lusc_lib_size_vs_richness_p</code></td>
+                    <td class="metric-val"><code>9.54267e-18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lusc_lib_size_vs_richness_spearman_r 0.375062">
+                    <td><code>lusc_lib_size_vs_richness_spearman_r</code></td>
+                    <td class="metric-val"><code>0.375062</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lusc_median_richness 649.5">
+                    <td><code>lusc_median_richness</code></td>
+                    <td class="metric-val"><code>649.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lusc_primary_tumor_cases_linked 429">
+                    <td><code>lusc_primary_tumor_cases_linked</code></td>
+                    <td class="metric-val"><code>429</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lusc_primary_tumor_cases_total 488">
+                    <td><code>lusc_primary_tumor_cases_total</code></td>
+                    <td class="metric-val"><code>488</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_primary_tumors_luad_lusc 985">
+                    <td><code>n_primary_tumors_luad_lusc</code></td>
+                    <td class="metric-val"><code>985</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_epv_34 1.05882">
+                    <td><code>pfi3y_cox_dfi_epv_34</code></td>
+                    <td class="metric-val"><code>1.05882</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_events 36">
+                    <td><code>pfi3y_cox_dfi_events</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_n 105">
+                    <td><code>pfi3y_cox_dfi_n</code></td>
+                    <td class="metric-val"><code>105</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_noise34_insample_4yr_km_auc 0.821899">
+                    <td><code>pfi3y_cox_dfi_noise34_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.821899</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_noise34_median_opt_logrank_p 3.95419e-11">
+                    <td><code>pfi3y_cox_dfi_noise34_median_opt_logrank_p</code></td>
+                    <td class="metric-val"><code>3.95419e-11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_noise34_oof_4yr_km_auc 0.470273">
+                    <td><code>pfi3y_cox_dfi_noise34_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.470273</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_pub19_insample_4yr_km_auc 0.706017">
+                    <td><code>pfi3y_cox_dfi_pub19_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.706017</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_pub19_oof_4yr_km_auc 0.366064">
+                    <td><code>pfi3y_cox_dfi_pub19_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.366064</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_pub19_oof_c_index 0.381201">
+                    <td><code>pfi3y_cox_dfi_pub19_oof_c_index</code></td>
+                    <td class="metric-val"><code>0.381201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dfi_pub19_oof_logrank_p 0.018439">
+                    <td><code>pfi3y_cox_dfi_pub19_oof_logrank_p</code></td>
+                    <td class="metric-val"><code>0.018439</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_epv_34 1.5">
+                    <td><code>pfi3y_cox_dss_epv_34</code></td>
+                    <td class="metric-val"><code>1.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_events 51">
+                    <td><code>pfi3y_cox_dss_events</code></td>
+                    <td class="metric-val"><code>51</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_n 157">
+                    <td><code>pfi3y_cox_dss_n</code></td>
+                    <td class="metric-val"><code>157</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_noise34_insample_4yr_km_auc 0.778196">
+                    <td><code>pfi3y_cox_dss_noise34_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.778196</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_noise34_median_opt_logrank_p 3.00085e-09">
+                    <td><code>pfi3y_cox_dss_noise34_median_opt_logrank_p</code></td>
+                    <td class="metric-val"><code>3.00085e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_noise34_oof_4yr_km_auc 0.504252">
+                    <td><code>pfi3y_cox_dss_noise34_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.504252</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_pub19_insample_4yr_km_auc 0.692252">
+                    <td><code>pfi3y_cox_dss_pub19_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.692252</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_pub19_oof_4yr_km_auc 0.537025">
+                    <td><code>pfi3y_cox_dss_pub19_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.537025</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_pub19_oof_c_index 0.55088">
+                    <td><code>pfi3y_cox_dss_pub19_oof_c_index</code></td>
+                    <td class="metric-val"><code>0.55088</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_dss_pub19_oof_logrank_p 0.278463">
+                    <td><code>pfi3y_cox_dss_pub19_oof_logrank_p</code></td>
+                    <td class="metric-val"><code>0.278463</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_epv_34 2.41176">
+                    <td><code>pfi3y_cox_os_epv_34</code></td>
+                    <td class="metric-val"><code>2.41176</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_events 82">
+                    <td><code>pfi3y_cox_os_events</code></td>
+                    <td class="metric-val"><code>82</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_n 181">
+                    <td><code>pfi3y_cox_os_n</code></td>
+                    <td class="metric-val"><code>181</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_noise34_insample_4yr_km_auc 0.713036">
+                    <td><code>pfi3y_cox_os_noise34_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.713036</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_noise34_median_opt_logrank_p 3.71509e-08">
+                    <td><code>pfi3y_cox_os_noise34_median_opt_logrank_p</code></td>
+                    <td class="metric-val"><code>3.71509e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_noise34_oof_4yr_km_auc 0.445331">
+                    <td><code>pfi3y_cox_os_noise34_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.445331</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_pub19_insample_4yr_km_auc 0.656182">
+                    <td><code>pfi3y_cox_os_pub19_insample_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.656182</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_pub19_oof_4yr_km_auc 0.519155">
+                    <td><code>pfi3y_cox_os_pub19_oof_4yr_km_auc</code></td>
+                    <td class="metric-val"><code>0.519155</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_pub19_oof_c_index 0.536273">
+                    <td><code>pfi3y_cox_os_pub19_oof_c_index</code></td>
+                    <td class="metric-val"><code>0.536273</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_cox_os_pub19_oof_logrank_p 0.82106">
+                    <td><code>pfi3y_cox_os_pub19_oof_logrank_p</code></td>
+                    <td class="metric-val"><code>0.82106</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_mantel_clean_p 0.563">
+                    <td><code>pfi3y_mantel_clean_p</code></td>
+                    <td class="metric-val"><code>0.563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_mantel_clean_r -0.009845">
+                    <td><code>pfi3y_mantel_clean_r</code></td>
+                    <td class="metric-val"><code>-0.009845</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_mantel_raw_p 0.164">
+                    <td><code>pfi3y_mantel_raw_p</code></td>
+                    <td class="metric-val"><code>0.164</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_mantel_raw_r 0.046307">
+                    <td><code>pfi3y_mantel_raw_r</code></td>
+                    <td class="metric-val"><code>0.046307</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_mantel_voom_p 0.392">
+                    <td><code>pfi3y_mantel_voom_p</code></td>
+                    <td class="metric-val"><code>0.392</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_mantel_voom_r 0.010989">
+                    <td><code>pfi3y_mantel_voom_r</code></td>
+                    <td class="metric-val"><code>0.010989</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_ml_available_pub19_5fold_auc 0.536062">
+                    <td><code>pfi3y_ml_available_pub19_5fold_auc</code></td>
+                    <td class="metric-val"><code>0.536062</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_ml_leaky_global_preselect_auc 0.716455">
+                    <td><code>pfi3y_ml_leaky_global_preselect_auc</code></td>
+                    <td class="metric-val"><code>0.716455</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_ml_random_label_20perm_leaky_auc 0.785629">
+                    <td><code>pfi3y_ml_random_label_20perm_leaky_auc</code></td>
+                    <td class="metric-val"><code>0.785629</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_ml_strict_nested_5fold_auc 0.566049">
+                    <td><code>pfi3y_ml_strict_nested_5fold_auc</code></td>
+                    <td class="metric-val"><code>0.566049</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_n 182">
+                    <td><code>pfi3y_n</code></td>
+                    <td class="metric-val"><code>182</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_n_non_rm 90">
+                    <td><code>pfi3y_n_non_rm</code></td>
+                    <td class="metric-val"><code>90</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_n_rm 92">
+                    <td><code>pfi3y_n_rm</code></td>
+                    <td class="metric-val"><code>92</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_rarefied_5000_richness_mwu_p 0.382932">
+                    <td><code>pfi3y_rarefied_5000_richness_mwu_p</code></td>
+                    <td class="metric-val"><code>0.382932</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_richness_non_rm_median 654.5">
+                    <td><code>pfi3y_richness_non_rm_median</code></td>
+                    <td class="metric-val"><code>654.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_richness_rm_median 677.5">
+                    <td><code>pfi3y_richness_rm_median</code></td>
+                    <td class="metric-val"><code>677.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_taxa_bh_fdr_lt_005_clean 0">
+                    <td><code>pfi3y_taxa_bh_fdr_lt_005_clean</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_taxa_bh_fdr_lt_005_raw 0">
+                    <td><code>pfi3y_taxa_bh_fdr_lt_005_raw</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_taxa_bh_fdr_lt_005_voom 0">
+                    <td><code>pfi3y_taxa_bh_fdr_lt_005_voom</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_taxa_tested_clean 1411">
+                    <td><code>pfi3y_taxa_tested_clean</code></td>
+                    <td class="metric-val"><code>1411</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_taxa_tested_raw 1745">
+                    <td><code>pfi3y_taxa_tested_raw</code></td>
+                    <td class="metric-val"><code>1745</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_taxa_tested_voom 1795">
+                    <td><code>pfi3y_taxa_tested_voom</code></td>
+                    <td class="metric-val"><code>1795</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfi3y_unrarefied_richness_mwu_p 0.830641">
+                    <td><code>pfi3y_unrarefied_richness_mwu_p</code></td>
+                    <td class="metric-val"><code>0.830641</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shewanella_vs_shewanellaceae_spearman_r 1">
+                    <td><code>shewanella_vs_shewanellaceae_spearman_r</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_07
+uv run --frozen python case_07/reproduce_audit.py
+git diff -- case_07/audit_metrics.json">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_07
+uv run --frozen python case_07/reproduce_audit.py
+git diff -- case_07/audit_metrics.json</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_07/README.md" target="_blank" rel="noopener"><code>case_07/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_07/reproduce_audit.py" target="_blank" rel="noopener"><code>case_07/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_07/make_figures.py" target="_blank" rel="noopener"><code>case_07/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_07/audit_metrics.json" target="_blank" rel="noopener"><code>case_07/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_07/explore.ipynb" target="_blank" rel="noopener"><code>case_07/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener"><code>case_07/case_07_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Metadata-TCGA-Kraken-17625-Samples.csv</code></td>
+                      <td class="nowrap">10.9 MB</td>
+                      <td><code title="25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701">25661502631b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Metadata-TCGA-Kraken-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code></td>
+                      <td class="nowrap">76.8 MB</td>
+                      <td><code title="4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67">4aa0b7a9b9b5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Raw-Data-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Full-Data.csv</code></td>
+                      <td class="nowrap">535.3 MB</td>
+                      <td><code title="5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122">5598335f7bf4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Full-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">468.6 MB</td>
+                      <td><code title="8c0e3f584cf8600b8fe9a74d83ade6824722c7b0106065b2312905d5941371d1">8c0e3f584cf8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">407.5 MB</td>
+                      <td><code title="81d3b93d7640d51032c9a5f1425cb582968c5790ac674938398215b9e03d0c96">81d3b93d7640&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv</code></td>
+                      <td class="nowrap">373.8 MB</td>
+                      <td><code title="16a66b1f3eb6d75b5fdb97576b271fd3deff85c4bb6675704aa2ceea61b4220d">16a66b1f3eb6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv</code></td>
+                      <td class="nowrap">50.1 MB</td>
+                      <td><code title="d9c04c616d40244867505abcbe1bb0a1701a4268a1840539b8ca8b61883bbac7">d9c04c616d40&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/LUAD_HiSeqV2.gz</code></td>
+                      <td class="nowrap">29.5 MB</td>
+                      <td><code title="5432e5a67fc4c4fd6ca22f76f18494756f0e8409a8969df3157935f39947aa00">5432e5a67fc4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.LUAD.sampleMap/HiSeqV2.gz" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/LUAD_clinicalMatrix.tsv</code></td>
+                      <td class="nowrap">693.5 KB</td>
+                      <td><code title="0e7a7fa7773a44326d2270160201b059c50c8a0c75359359a8639772497db59a">0e7a7fa7773a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.LUAD.sampleMap/LUAD_clinicalMatrix" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/LUAD_survival.txt</code></td>
+                      <td class="nowrap">33.2 KB</td>
+                      <td><code title="224589c8088c56804e871d91062259afabfab6ceebab952c3837e6209d78e115">224589c8088c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/survival/LUAD_survival.txt" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/LUSC_HiSeqV2.gz</code></td>
+                      <td class="nowrap">28.6 MB</td>
+                      <td><code title="baa2b486d38cb68be6921b72dd798dd71a08a560ce3d4b5e690aa8c2a77bfa0d">baa2b486d38c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.LUSC.sampleMap/HiSeqV2.gz" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/LUSC_clinicalMatrix.tsv</code></td>
+                      <td class="nowrap">590.7 KB</td>
+                      <td><code title="9afa946e9136a2d6848da0897fea3a1cfbc8cad1f4cf9a52b3d00e2781c84a2f">9afa946e9136&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.LUSC.sampleMap/LUSC_clinicalMatrix" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/LUSC_survival.txt</code></td>
+                      <td class="nowrap">26.1 KB</td>
+                      <td><code title="7e780f441940cdaf68d1195eced19ab6de461f1b91ac3cb0735b761b261a250d">7e780f441940&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/survival/LUSC_survival.txt" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/gdc_case_uuid_to_barcode.tsv</code></td>
+                      <td class="nowrap">149.0 KB</td>
+                      <td><code title="7dd2a6a6235d8d63bdb97abfc1970a1424eaa370f57015cdefd8c1753c78608b">7dd2a6a6235d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/cases" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/1_spectrum.03738-22-s0001.pdf.bioc.json</code></td>
+                      <td class="nowrap">843 B</td>
+                      <td><code title="3773f6be1fb08e13ef93fc106fb8eaa181671cec5439e4fd0836330511b73008">3773f6be1fb0&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10269859/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gene_microbiota_interaction/Procrustes_analysis.R</code></td>
+                      <td class="nowrap">2.5 KB</td>
+                      <td><code title="e7017e1164d87dbd390ff50b41f94daf9285e054850273397127d40572bd7510">e7017e1164d8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xfchow/gene_microbiota_interaction.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gene_microbiota_interaction/README.md</code></td>
+                      <td class="nowrap">2.0 KB</td>
+                      <td><code title="c8778a7e552b3c0ec7d034d5617d51ee8a0c6b60eafe341d4393e9362accb3a0">c8778a7e552b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xfchow/gene_microbiota_interaction.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gene_microbiota_interaction/RM_classification.py</code></td>
+                      <td class="nowrap">5.5 KB</td>
+                      <td><code title="a421154268373921c0786ee19cf003170b9c0c77fd59ede60fff36308ab214ae">a42115426837&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xfchow/gene_microbiota_interaction.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gene_microbiota_interaction/Spearman_correlation_analysis.py</code></td>
+                      <td class="nowrap">1.0 KB</td>
+                      <td><code title="981ce61955bde630f13cf2ee042f89d52b80fa279c91212eb9a23be19a008868">981ce61955bd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xfchow/gene_microbiota_interaction.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gene_microbiota_interaction/Survival_analysis.R</code></td>
+                      <td class="nowrap">4.6 KB</td>
+                      <td><code title="41075e88e49a751c6328db00a87a8fef3cdbab2b1bbef4e1921c137cb6a0ac6c">41075e88e49a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xfchow/gene_microbiota_interaction.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gene_microbiota_interaction/collection_microbiota_at_all_levels.py</code></td>
+                      <td class="nowrap">2.7 KB</td>
+                      <td><code title="8e27bdf6ea16b8ed638b045e8ce6d9d125fe0a8280c8c9ed691a994551e54247">8e27bdf6ea16&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xfchow/gene_microbiota_interaction.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gene_microbiota_interaction/diversity_analysis.R</code></td>
+                      <td class="nowrap">5.8 KB</td>
+                      <td><code title="8d1782e19d23c511adabf7e9911d467ca0e7d69d3d11e72c24798a108e27c2a7">8d1782e19d23&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xfchow/gene_microbiota_interaction.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/poore_2020/case_06/index.html">
+            <span class="pager-dir">&larr; Previous in Poore et al. (2020)</span>
+            <span class="pager-title">case_06 &middot; Zhou et al., Journal of Translational Medicine (2023)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=poore_2020#registry">All Poore et al. (2020)</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/poore_2020/case_08/index.html">
+            <span class="pager-dir">Next in Poore et al. (2020) &rarr;</span>
+            <span class="pager-title">case_08 &middot; Xu et al., Frontiers in Microbiology (2023)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Poore et al. (2020) &middot; case_07</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

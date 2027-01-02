@@ -24,7 +24,7 @@
     <section class="intro">
       <h1>Independent Computational Reproducibility Audits</h1>
       <p class="lead">
-        Science Buddy Audits publishes deterministic, independently executable computational audits of published biomedical and machine-learning studies. Across 32 listed studies (29 completed dossiers and 3 documented abstentions), each completed dossier includes a replay script, SHA-256 data manifest, and 3-layer brief so anyone can rerun the documented checks after downloading verified inputs.
+        Science Buddy Audits publishes deterministic, independently executable computational audits of published biomedical and machine-learning studies. <span id="intro-study-summary">Across all published clusters, each completed dossier</span> includes a replay script, SHA-256 data manifest, and 4-layer brief so anyone can rerun the documented checks after downloading verified inputs.
       </p>
       <p class="meta-note">
         We test whether selected headline quantitative claims hold up under basic methodological hygiene and publish both failures and <a href="methodology.html#calibration">calibration outcomes on expected-robust studies</a>. Computational fragility is not an allegation of misconduct; see our <a href="methodology.html">Methodology</a> and <a href="corrections.html">Right of Reply</a> policy.
@@ -32,12 +32,12 @@
     </section>
 
     <section class="scorecard-wrap" aria-label="All-studies summary counts">
-      <p class="scorecard-caption">All listed studies across published clusters (29 completed dossiers, 3 documented abstentions)</p>
+      <p class="scorecard-caption" id="scorecard-caption">All listed studies across published clusters</p>
       <div class="scorecard">
         <div class="stat-card">
           <span class="stat-value" id="stat-total">&mdash;</span>
           <span class="stat-label">Studies Listed</span>
-          <span class="stat-sub" id="stat-total-sub">29 dossiers &middot; 3 abstained</span>
+          <span class="stat-sub" id="stat-total-sub">&nbsp;</span>
         </div>
         <div class="stat-card">
           <span class="stat-value stat-holds" id="stat-holds">&mdash;</span>
@@ -61,7 +61,7 @@
 
     <section class="section">
       <h2>Audit Clusters</h2>
-      <p class="section-sub">Each cluster is published as a standalone GitHub repository with pinned dependencies, a deterministic data fetcher, and 3-layer audit briefs. Selecting &ldquo;Filter table&rdquo; selects that cluster while resetting other filters.</p>
+      <p class="section-sub">Each cluster is published as a standalone GitHub repository with pinned dependencies, a deterministic data fetcher, and 4-layer audit briefs. Selecting &ldquo;Filter table&rdquo; selects that cluster while resetting other filters.</p>
       <div id="clusters-list" class="cluster-grid"></div>
     </section>
 

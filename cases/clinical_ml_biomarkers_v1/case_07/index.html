@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lehmann et al., Nature Communications (2021) (case_07) — Science Buddy Audits</title>
+  <meta name="description" content="Mesenchymal TNBC immune-cold biology (49/54 vs 55/129; 183 tumors) and cell-line PRC2-inhibitor HLA-B induction (9/9 contrasts, mean log2FC +3.5703) hold cleanly, but DepMap/PDTX vulnerability screens yield 0 BH-FDR < 0.05 hits (with CRISPR below its 50-shuffle null mean), bulk C">
+  <meta property="og:title" content="Lehmann et al., Nature Communications (2021) (case_07) — Science Buddy Audits">
+  <meta property="og:description" content="Mesenchymal TNBC immune-cold biology (49/54 vs 55/129; 183 tumors) and cell-line PRC2-inhibitor HLA-B induction (9/9 contrasts, mean log2FC +3.5703) hold cleanly, but DepMap/PDTX vulnerability screens yield 0 BH-FDR < 0.05 hits (with CRISPR below its 50-shuffle null mean), bulk C">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_07/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_07</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Multi-omics analysis identifies therapeutic vulnerabilities in triple-negative breast cancer subtypes</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Lehmann et al., Nature Communications (2021)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41467-021-26502-6" target="_blank" rel="noopener">doi:10.1038/s41467-021-26502-6 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8560912/" target="_blank" rel="noopener">PMC8560912 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_07" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_07 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_07/index.html. Auditing DOI: 10.1038/s41467-021-26502-6.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_07%5D%20Feedback%20/%20Right%20of%20Reply%20%28Lehmann%20et%20al.%2C%20Nature%20Communications%20%282021%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">One breast-cancer subtype is genuinely immune-poor and lab drug tests switch an immune-visibility gene on, but large vulnerability screens fail false-alarm checks and three public files contain verified errors.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Core tumor & lab finding</div>
+                <div class="kpi-value">49/54 immune-poor</div>
+                
+                  <div class="kpi-sub">One tumor subtype was strongly immune-poor, and all 9 lab drug tests turned an immune-visibility gene back on.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Large target screens</div>
+                <div class="kpi-value">0 hits at 5% filter</div>
+                
+                  <div class="kpi-sub">Zero subtype-specific targets survived a standard 5% false-alarm filter across gene-disabling and mouse-tumor screens.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Public code & data bugs</div>
+                <div class="kpi-value">3 verified errors</div>
+                
+                  <div class="kpi-sub">A survival script doubled patient rows, two protein-binding files swapped labels, and a summary table duplicated a gene column.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The paper&#x27;s core biological observations held up in our checked inputs: one triple-negative breast cancer subtype is strongly depleted of immune cells (49 of 54 tumors vs. 55 of 129 in other subtypes), and three gene-switch-blocking drugs consistently raised activity of an immune-visibility gene across all 9 tests in pure dish-grown cancer cells (though gene activity alone does not prove restored immune attack). However, the broader claims of subtype-specific drug and gene targets do not survive standard 5% false-alarm filtering, bulk biopsy differences shrink and lose statistical significance after accounting for the immune-cell share of each biopsy, and three concrete code and file errors affect the public survival, protein-binding, and gene-table files.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (40)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the screen permutation checks, immune-cell adjustments, and bug proofs.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Triple-negative breast cancer is not a single uniform disease. Doctors and scientists group these tumors into four distinct <strong>tumor subtypes</strong> based on which genes are active inside them. One of these subtypes (called the <strong>M subtype</strong>) tends to contain very few immune cells.</p>
+<p>In this widely cited study, the authors combined patient tumor measurements, large gene-disabling screens, and laboratory drug experiments to ask two questions: <strong>(1)</strong> whether each tumor subtype has its own unique weak spots for targeted drugs, and <strong>(2)</strong> whether drugs that turn silenced genes back on can increase immune-visibility gene activity in the immune-poor M subtype.</p>
+<h4>What was measured and how</h4>
+<p>We independently re-ran the checks on the public datasets and analysis scripts staged from the authors&#x27; repository (wet-lab experiments, mouse immune studies, and controlled-access external cohorts were not publicly staged and lie outside this audit):</p>
+<ul><li><strong>Patient tumor records:</strong> Immune-cell classification in <strong>183 tumors</strong>, DNA loss records for an immune-related gene in <strong>167 tumors</strong>, and <strong>time to worsening</strong> (how long patients went before cancer returned or worsened) in <strong>178 patients</strong> with complete clinical records (<strong>31 worsening events</strong>).</li><li><strong>Bulk biopsy gene activity:</strong> Measurements of <strong>gene activity</strong> (how strongly genes are turned on or off) in <strong>27 whole-tumor biopsies</strong>, which mix cancer cells with nearby immune cells.</li><li><strong>Laboratory models &amp; target screens:</strong> Two gene-disabling screens in dish-grown cancer cell lines (<strong>14 lines</strong> in one screen and <strong>32 lines</strong> in a second), drug tests in <strong>9 mouse-grown patient tumor models</strong>, and <strong>9 pure cell-line drug tests</strong> (3 cell lines treated with 3 drugs each), plus accompanying protein-binding and gene-activity summary files.</li></ul>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday concepts explain why the core tumor and dish-grown cell findings held up while the broad target lists and three public files did not:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Tumor subtypes</strong></td>
+                          
+                            <td>Biologically distinct groups within the same cancer type. Different subtypes have different patterns of active genes and may respond differently to treatment.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Tumor vs. immune-cell mixture</strong></td>
+                          
+                            <td>A whole-tumor biopsy mixes cancer cells together with nearby immune cells. If a biopsy has fewer immune cells, immune-related genes can look lower overall even if the cancer cells themselves did not change as much.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Gene activity &amp; immune visibility</strong></td>
+                          
+                            <td>Gene activity measures how strongly a cell turns specific genes on or off. Immune-visibility genes act like surface signposts that help immune cells spot cancer cells—though higher gene activity in a dish does not by itself prove restored immune attack.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Laboratory models</strong></td>
+                          
+                            <td>Cancer cells grown in plastic dishes (pure cancer cells, with no immune cells mixed in) or small pieces of patient tumors grown in mice to test drugs outside the patient.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Time to worsening</strong></td>
+                          
+                            <td>How long a patient goes after treatment before the cancer returns or worsens. Comparing subtypes accurately requires counting each patient once and defining a clear comparison group.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>False-alarm filtering &amp; label shuffling</strong></td>
+                          
+                            <td>When testing thousands of genes or drugs at once, many look promising by chance. Standard 5% false-alarm filtering screens out coincidences; shuffling subtype labels 50 times checks how many unadjusted hits appear by chance in the 14-line screen.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Our audit separated solid core biology from fragile large-scale target lists and three public file errors:</p>
+<ol><li><strong>Immune-poor biology and pure cell-line drug activation held up.</strong> Among <strong>183</strong> patient tumors, <strong>49 of 54 (90.7%)</strong> in the M subtype were immune-poor compared with <strong>55 of 129 (42.6%)</strong> in other subtypes, and DNA loss of a key immune-signpost helper gene appeared in <strong>14 of 46 (30.4%)</strong> M-subtype tumors vs. <strong>4 of 121 (3.3%)</strong> others (<strong>167</strong> total). In pure dish-grown cancer cells (free of immune-cell mixing), all <strong>9 of 9</strong> drug-by-line tests raised activity of a key immune-visibility gene (more than 11-fold on average)—though gene activity alone cannot prove restored immunity.</li><li><strong>Large target screens yielded zero hits under a standard 5% false-alarm filter.</strong> In the <strong>14-line</strong> gene-disabling screen, <strong>2,245</strong> unadjusted hits were fewer than the <strong>3,235.7</strong> average across <strong>50 random label shuffles</strong> (only this 14-line screen was shuffled), with <strong>0</strong> hits passing a 10% filter. In the <strong>32-line</strong> screen, <strong>3,346</strong> unadjusted hits left <strong>3</strong> at 10% and <strong>0</strong> at 5%, and the <strong>9</strong> mouse-grown tumor models yielded <strong>0</strong> drug hits at 5%. Zero discoveries at 5% mean the screens lack statistical support for subtype targets, though they do not prove every signal is pure noise.</li><li><strong>Bulk biopsy differences shrank and became uncertain after accounting for immune-cell mixtures.</strong> In <strong>27</strong> whole-tumor biopsies, M-subtype tumors initially appeared lower in immune-visibility gene activity, but after adjusting for a 9-gene measure of immune-cell abundance, the estimated gaps shrank and no longer met standard statistical significance—showing attenuation and uncertainty rather than proving the effect is zero or purely an artifact.</li><li><strong>Three verified errors affect the public scripts and files.</strong> First, the time-to-worsening script stacked all <strong>178</strong> patients twice into <strong>356</strong> rows to compare each subtype against a combined group containing copies of the same patients; removing the duplication and switching to a clean one-subtype-versus-all-others comparison changed one subtype&#x27;s risk score from <strong>1.87</strong> to <strong>2.30</strong>. Second, two protein-binding data files had <strong>100% swapped</strong> internal treatment labels. Third, a published gene-activity table copied one immune-visibility gene&#x27;s column identically into its neighbor (<strong>100% identical</strong>).</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The M subtype of triple-negative breast cancer is genuinely immune-poor (49/54 tumors), and the tested drugs reliably switch on an immune-visibility gene inside pure dish-grown cancer cells (9/9 tests)—though gene activity alone does not demonstrate restored immune attack.</p>
+<p>However, the paper&#x27;s broad lists of subtype-specific gene and drug targets yield zero hits at a standard 5% false-alarm threshold, bulk biopsy differences attenuate and lose statistical significance after immune-cell adjustment, and three public files contain verified errors.</p>
+<p>Our verdict is <strong>Fragile</strong>. The core cell-line gene activation and immune-poor tumor biology hold, while the broad target screens and affected public files need correction.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Lehmann et al.</em> (<em>Nature Communications</em>, 2021; PMC8560912), a widely cited multi-omic study mapping therapeutic vulnerabilities across four triple-negative breast cancer (TNBC) subtypes (BL1, BL2, M [mesenchymal], LAR). <em>Scope disclosure:</em> wet-lab assays, 4T1 mouse experiments (Fig. 6g–l), and controlled-access METABRIC/MET500/raw GDC HM450 and ATAC datasets are unstaged; all checks execute directly on the checked public TCGA, GISTIC2, CPTAC bulk RNA-seq, DepMap CRISPR/RNAi, PDTX xenograft, and cell-line files staged from <code>TransBioInfoLab/TNBC_analysis</code>.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Subtype Vulnerability Screens: 0 Hits Pass BH-FDR < 0.05 (CRISPR Below 50-Shuffle Mean)</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Subtype Vulnerability Screens: 0 Hits Pass BH-FDR < 0.05 (CRISPR Below 50-Shuffle Mean)" data-zoom-caption="Across 14 DepMap CRISPR lines, 2,245 nominal p<0.05 hits (within-subtype tests, union across 4 subtypes) fall below the 50-shuffle mean (3,235.7; only CRISPR was shuffled) with 0 hits at BH-FDR < 0.10. Across 32 RNAi lines (3,346 nominal; 3 at 10% FDR) and 9 PDTX models, combined BH-FDR < 0.05 hits equal 0 (explicitly summing CRISPR, RNAi, and PDTX). Zero 5% discoveries show lack of FDR-controlled support rather than proving noise dominance." aria-label="Enlarge figure: Figure 1 · Subtype Vulnerability Screens: 0 Hits Pass BH-FDR < 0.05 (CRISPR Below 50-Shuffle Mean)">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Subtype Vulnerability Screens: 0 Hits Pass BH-FDR < 0.05 (CRISPR Below 50-Shuffle Mean)" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Across 14 DepMap CRISPR lines, 2,245 nominal p<0.05 hits (within-subtype tests, union across 4 subtypes) fall below the 50-shuffle mean (3,235.7; only CRISPR was shuffled) with 0 hits at BH-FDR < 0.10. Across 32 RNAi lines (3,346 nominal; 3 at 10% FDR) and 9 PDTX models, combined BH-FDR < 0.05 hits equal 0 (explicitly summing CRISPR, RNAi, and PDTX). Zero 5% discoveries show lack of FDR-controlled support rather than proving noise dominance.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically and translationally, the paper asks <strong>(a)</strong> whether mesenchymal (M) TNBC tumors exhibit an immune-cold phenotype linked to epigenetic (PRC2/EZH2) MHC-I silencing that is reversible by PRC2 inhibitors, and <strong>(b)</strong> whether DepMap gene-dependency (CRISPR/RNAi) and patient-derived tumor xenograft (PDTX) drug screens identify robust subtype-specific therapeutic vulnerabilities across the four TNBC subtypes.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Robust mesenchymal immune-cold biology and B2M deletions:</strong> In TCGA TNBC, mesenchymal tumors are strongly immune-cold (<strong>49/54 = 90.7%</strong> TIME ID+MR vs. <strong>55/129 = 42.6%</strong> non-M across <strong>183</strong> tumors; Fisher p = <strong>4.0 × 10⁻¹⁰</strong>; xCell ImmuneScore r = <strong>−0.638</strong>, p = <strong>2.6 × 10⁻²²</strong>), with enriched GISTIC2 B2M deletions (<strong>14/46 = 30.4%</strong> vs. <strong>4/121 = 3.3%</strong> across <strong>167</strong> tumors; Fisher p = <strong>3.6 × 10⁻⁶</strong>).</li><li><strong>Cell-intrinsic PRC2-inhibitor transcriptional induction (see Figure 2B):</strong> Across all <strong>9/9</strong> nominal drug-by-line contrasts (3 mesenchymal cell lines: BT549, CAL120, CAL51 × 3 PRC2 inhibitors: TAZ, CPI-1205, MAK-683), <code>HLA-B</code> is significantly upregulated (mean log2FC <strong>+3.5703</strong>, all 9 contrasts two-sided t-test p &lt; 0.05; minimum 20 μM viability 53.9%–65.3%). Separately, among differentially expressed genes selected at <strong>adjusted p &lt; 0.05 and |logFC| &gt; 1.5</strong>, the share upregulated is <strong>1,434/1,528 (93.9%)</strong> in BT549, <strong>1,070/1,188 (90.1%)</strong> in CAL120, and <strong>1,420/1,468 (96.7%)</strong> in CAL51. <em>Caveat:</em> cell-line gene expression alone cannot demonstrate restored anti-tumor immunity.</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>DepMap and PDTX subtype-vulnerability screens fail multiplicity control (see Figure 1):</strong> Using within-subtype Benjamini–Hochberg (BH) adjustment followed by union across the four subtypes, the <strong>14-line</strong> DepMap CRISPR scan yields <strong>2,245</strong> nominal p &lt; 0.05 hits—fewer than the <strong>3,235.7</strong> (<strong>3,236</strong>) mean over <strong>50</strong> random label shuffles (<strong>only CRISPR underwent the 50-shuffle comparison</strong>)—and <strong>0 hits at BH-FDR &lt; 0.10</strong> (hence 0 at 5%). Across <strong>32</strong> DepMap RNAi lines, <strong>3,346</strong> nominal hits yield <strong>3 hits at 10% FDR</strong> and <strong>0 at 5% FDR</strong>, and <strong>9</strong> PDTX xenograft models yield <strong>0 drug-subtype hits at 5% FDR</strong>. Zero 5% discoveries show that the screens lack FDR-controlled support, though they do not establish noise dominance.</li><li><strong>Bulk CPTAC MHC-I associations attenuate and lose significance after immune-cell proxy adjustment (see Figure 2A):</strong> In <strong>27</strong> bulk CPTAC TNBC RNA-seq tumors (9 M-subtype), adding a 9-gene leukocyte-infiltration proxy attenuates binary-M <code>HLA-A</code> from β = <strong>−0.6597</strong> to <strong>−0.2181</strong> (adjusted p = <strong>0.5096</strong>, displayed as <strong>0.510</strong>) and <code>TAP1</code> from <strong>−1.2381</strong> to <strong>−0.6707</strong> (adjusted p = <strong>0.0765</strong>), while continuous-M regressions for <code>HLA-A</code>, <code>B2M</code>, <code>TAP2</code>, and <code>NLRC5</code> shift from unadjusted p ≤ <strong>0.0075</strong> to adjusted p ≥ <strong>0.1533</strong> (<strong>0.153</strong>). Attenuation and lost significance in 27 bulk tumors create substantial uncertainty but do not prove confounding or eliminate tumor-intrinsic expression differences.</li><li><strong>Three verified repository code and artifact defects:</strong> (1) On <strong>178</strong> complete TCGA survival patients (<strong>31</strong> PFI events), the author script concatenates the cohort twice (<strong>356 rows</strong>) to compare each subtype against an overlapping &quot;TNBC all&quot; reference—yielding BL2 hazard ratio (HR) = <strong>1.866</strong> (p = 0.1102) versus <strong>2.296</strong> (p = <strong>0.0522</strong>, displayed as <strong>0.052</strong>) in a deduplicated <strong>178-row</strong> one-versus-rest BL2 model; because switching from duplicated aggregate-reference to one-versus-rest changes <strong>both the contrast and row duplication</strong>, the HR shift should not be attributed solely to duplication. (2) Two <code>CAL51</code> ChIP-seq peak BED files have <strong>100%</strong> swapped internal treatment labels (<code>DMSO</code> vs. <code>TAZ</code>). (3) The published HLA heatmap table duplicates <code>HLA-B</code> identically into <code>HLA-C</code> (<strong>100%</strong> match).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For translational researchers, PRC2 inhibition for <code>HLA-B</code> transcriptional induction in mesenchymal TNBC cell lines retains solid cell-intrinsic support (without proving restored immunity from expression alone), whereas the DepMap/PDTX subtype-vulnerability catalogs should <strong>not</strong> be treated as FDR-validated target lists. For editors, the repository warrants an erratum correcting the 356-row duplicated Cox script, swapped <code>CAL51</code> ChIP-seq peak IDs, and duplicated <code>HLA-B</code>/<code>HLA-C</code> heatmap column.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Resolving the Fragile verdict requires: (1) larger powered TNBC cell-line/PDTX cohorts with formal FDR control before claiming subtype-specific vulnerabilities, (2) single-cell or spatially resolved tumor-intrinsic MHC-I profiling in patient biopsies alongside functional immune-killing validation, and (3) corrected repository files with verified ChIP-seq peak provenance.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because core mesenchymal immune-cold phenotypes (49/54 = 90.7% vs. 55/129; 183 tumors), B2M deletions (14/46 vs. 4/121; 167 tumors), and cell-intrinsic PRC2-inhibitor HLA-B induction (9/9 contrasts, mean log2FC +3.5703) genuinely hold. However, DepMap CRISPR/RNAi and PDTX vulnerability screens yield 0 BH-FDR &lt; 0.05 hits, bulk CPTAC MHC-I associations attenuate and lose significance after 9-gene leukocyte-proxy adjustment (HLA-A p = 0.5096; cont-M p ≥ 0.1533), and three repository code/data defects affect survival, ChIP-seq, and heatmap files.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the five independent verification checks reproduced offline by <code>case_07/reproduce_audit.py</code> (<code>audit_metrics.json</code>) against checked public files from <code>TransBioInfoLab/TNBC_analysis</code> (see Figures 1 and 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Audit Check</th>
+                        
+                          <th scope="col">Dataset / Denominator</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Control / Bug Detail</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>M Immune-Cold &amp; B2M Deletions</strong></td>
+                          
+                            <td>TIME (N = 183); GISTIC2 (N = 167)</td>
+                          
+                            <td>Cold <strong>49/54 (90.7%)</strong> vs <strong>55/129</strong>; B2M <strong>14/46</strong> vs <strong>4/121</strong></td>
+                          
+                            <td>xCell r = <strong>−0.6381</strong> (p = 2.6 × 10⁻²²); B2M p = 3.6 × 10⁻⁶</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>PRC2i Cell-Line Induction</strong></td>
+                          
+                            <td>3 lines × 3 drugs (<strong>9/9</strong> <code>HLA-B</code>); DE rule</td>
+                          
+                            <td><code>HLA-B</code> mean <strong>+3.5703</strong> (9/9 p &lt; 0.05)</td>
+                          
+                            <td>Selected DE up: BT549 1,434/1,528, CAL120 1,070/1,188, CAL51 1,420/1,468</td>
+                          
+                            <td>Holds*</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>DepMap CRISPR &amp; RNAi Screens</strong></td>
+                          
+                            <td>14 CRISPR lines; 32 RNAi lines</td>
+                          
+                            <td>CRISPR <strong>2,245</strong> raw → <strong>0</strong> FDR &lt; 0.10; RNAi <strong>3,346</strong> → <strong>3</strong> (&lt; 0.10), <strong>0</strong> (&lt; 0.05)</td>
+                          
+                            <td>50-shuffle null (CRISPR only) mean = <strong>3,235.7</strong>; within-subtype BH union</td>
+                          
+                            <td>No 5% Hits</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>PDTX Drug Screen</strong></td>
+                          
+                            <td>9 xenograft models × drugs</td>
+                          
+                            <td><strong>0</strong> drug-subtype hits at BH-FDR &lt; 0.05</td>
+                          
+                            <td>Within-subtype BH across drugs; no 50-shuffle run</td>
+                          
+                            <td>No 5% Hits</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>CPTAC Bulk MHC-I RNA-seq</strong></td>
+                          
+                            <td>27 bulk tumors (9 M-subtype)</td>
+                          
+                            <td><code>HLA-A</code> β <strong>−0.6597 → −0.2181</strong> (p = <strong>0.5096</strong>)</td>
+                          
+                            <td><code>TAP1</code> <strong>−1.2381 → −0.6707</strong> (p = <strong>0.0765</strong>); cont-M p ≥ <strong>0.1533</strong></td>
+                          
+                            <td>Attenuated</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Repo Code &amp; Artifact Defects</strong></td>
+                          
+                            <td>178 PFI patients (31 events); BEDs; heatmap</td>
+                          
+                            <td>356-row BL2 HR <strong>1.866</strong> vs 178-row 1-vs-rest <strong>2.296</strong> (p = <strong>0.0522</strong>)</td>
+                          
+                            <td><code>CAL51</code> BED swap (<strong>1.0</strong>); <code>HLA-B==HLA-C</code> (<strong>1.0</strong>)</td>
+                          
+                            <td>Code Bugs</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · CPTAC Leukocyte-Proxy Attenuation vs. Cell-Line PRC2i Gene Upregulation</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/figures/fig2_layer2_cptac_and_prc2.png" data-zoom-title="Figure 2 · CPTAC Leukocyte-Proxy Attenuation vs. Cell-Line PRC2i Gene Upregulation" data-zoom-caption="Left: In 27 bulk CPTAC tumors, adding a 9-gene leukocyte proxy attenuates binary-M HLA-A (−0.6597 to −0.2181, p=0.5096) and TAP1 (−1.2381 to −0.6707, p=0.0765); attenuation and lost significance do not prove confounding. Right: Among cell-line DE genes selected at adj. p<0.05 and |logFC|>1.5, upregulated shares are BT549 1,434/1,528 (93.9%), CAL120 1,070/1,188 (90.1%), and CAL51 1,420/1,468 (96.7%); separately, 9/9 nominal HLA-B drug-by-line contrasts increase (mean log2FC +3.5703), though expression alone does not prove restored immunity." aria-label="Enlarge figure: Figure 2 · CPTAC Leukocyte-Proxy Attenuation vs. Cell-Line PRC2i Gene Upregulation">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/figures/fig2_layer2_cptac_and_prc2.png" alt="Figure 2 · CPTAC Leukocyte-Proxy Attenuation vs. Cell-Line PRC2i Gene Upregulation" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: In 27 bulk CPTAC tumors, adding a 9-gene leukocyte proxy attenuates binary-M HLA-A (−0.6597 to −0.2181, p=0.5096) and TAP1 (−1.2381 to −0.6707, p=0.0765); attenuation and lost significance do not prove confounding. Right: Among cell-line DE genes selected at adj. p<0.05 and |logFC|>1.5, upregulated shares are BT549 1,434/1,528 (93.9%), CAL120 1,070/1,188 (90.1%), and CAL51 1,420/1,468 (96.7%); separately, 9/9 nominal HLA-B drug-by-line contrasts increase (mean log2FC +3.5703), though expression alone does not prove restored immunity.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Mesenchymal Immune-Cold Biology, GISTIC2 Deletions &amp; Cell-Line PRC2 Induction</h4>
+<ul><li><strong>Question answered:</strong> Do the foundational mesenchymal immune-cold phenotype, B2M deletions, and cell-intrinsic PRC2-inhibitor transcriptional responses reproduce cleanly from the staged matrices?</li><li><strong>What happened:</strong> In TCGA TNBC (<strong>183</strong> tumors with <code>TIME_CLASS</code>), <strong>49/54 (90.74%)</strong> of <code>M</code> tumors fall into immune-depleted/margin-restricted (<code>ID</code>/<code>MR</code>) classes vs. <strong>55/129 (42.6%)</strong> of non-M tumors (Fisher exact p = 4.00 × 10⁻¹⁰), and the continuous <code>M</code> centroid correlates negatively with <code>xCell_ImmuneScore</code> (r = −0.6381, p = 2.57 × 10⁻²²). In GISTIC2 (<strong>167</strong> tumors), <code>B2M</code> deletions (&lt; −0.7) occur in <strong>14/46 (30.43%)</strong> of <code>M</code> tumors vs. <strong>4/121 (3.3%)</strong> of non-M tumors (Fisher p = 3.56 × 10⁻⁶).</li><li><strong>Separating <code>HLA-B</code> contrasts from Figure 2B&#x27;s selected-gene percentages:</strong> In pure <code>BT549</code>, <code>CAL120</code>, and <code>CAL51</code> cell lines treated with <code>TAZ</code>, <code>CPI-1205</code>, and <code>MAK-683</code>, <strong>9/9</strong> nominal drug-by-line contrasts significantly upregulate <code>HLA-B</code> (mean log2FC <strong>+3.5703</strong>, all two-sided t-test p &lt; 0.05; minimum 20 μM viability 53.9%–65.3%). Separately, applying the differential-expression selection rule <strong>adjusted p &lt; 0.05 and |logFC| &gt; 1.5</strong> (plotted in Figure 2B) shows upregulated shares of <strong>1,434/1,528 (93.85%)</strong> in <code>BT549</code>, <strong>1,070/1,188 (90.07%)</strong> in <code>CAL120</code>, and <strong>1,420/1,468 (96.73%)</strong> in <code>CAL51</code>. <em>Holds</em> with scope note: cell-line gene expression alone cannot demonstrate restored anti-tumor immunity.</li></ul>
+<h4>2. DepMap CRISPR/RNAi &amp; PDTX Multiplicity and Permutation Null Audit</h4>
+<ul><li><strong>Question answered:</strong> Do the reported subtype-specific gene dependencies (DepMap) and drug sensitivities (PDTX) survive Benjamini–Hochberg (BH) FDR control, and how does the CRISPR screen compare against random label shuffles?</li><li><strong>Procedure &amp; results:</strong> For each gene screen, two-sided Pearson correlation t-tests are run against the four TNBC centroids (<code>BL1</code>, <code>BL2</code>, <code>M</code>, <code>LAR</code>), BH adjustment is applied <strong>within each subtype</strong>, and gene hits are counted as the <strong>union across the four subtypes</strong>. Across <strong>14</strong> DepMap CRISPR TNBC lines, <strong>2,245</strong> genes reach nominal p &lt; 0.05, compared with a mean of <strong>3,235.7</strong> across <strong>50</strong> random shuffles of the 14 line labels (<strong>only CRISPR underwent the 50-shuffle comparison</strong>), and <strong>0 genes</strong> pass BH-FDR &lt; 0.10 (hence 0 at 5%). Across <strong>32</strong> DepMap RNAi lines, <strong>3,346</strong> nominal hits leave <strong>3</strong> at 10% FDR and <strong>0</strong> at 5% FDR. Across <strong>9</strong> PDTX xenograft models, within-subtype BH adjustment of logit-AUC drug regressions yields <strong>0 hits</strong> at 5% FDR. Zero 5% discoveries show that the screens lack FDR-controlled support, though they do not establish that the underlying data are dominated by noise.</li></ul>
+<h4>3. CPTAC Bulk RNA-seq Immune-Cell Proxy Adjustment (n = 27)</h4>
+<ul><li><strong>Question answered:</strong> How sensitive are bulk CPTAC MHC-I expression associations in mesenchymal tumors to adjusting for immune-cell abundance?</li><li><strong>Functional explanation:</strong> Because leukocytes express abundant MHC-I transcripts, bulk RNA-seq mixes cancer-cell and immune-cell expression. Adding a 9-gene leukocyte-infiltration proxy (<code>PTPRC</code>, <code>CD3E</code>, <code>CD3D</code>, <code>CD2</code>, <code>CD8A</code>, <code>CD19</code>, <code>CD14</code>, <code>MS4A1</code>, <code>CD68</code>) into OLS regressions tests sensitivity to tissue composition.</li><li><strong>What happened:</strong> In <strong>27</strong> bulk CPTAC tumors (9 M-subtype), adding the 9-gene proxy attenuates binary-M <code>HLA-A</code> from β = <strong>−0.6597</strong> to <strong>−0.2181</strong> (adjusted p = <strong>0.5096</strong>) and <code>TAP1</code> from <strong>−1.2381</strong> to <strong>−0.6707</strong> (adjusted p = <strong>0.0765</strong>). For the continuous <code>M</code> centroid, all four core genes (<code>HLA-A</code>, <code>B2M</code>, <code>TAP2</code>, <code>NLRC5</code>) move from unadjusted p ≤ <strong>0.0075</strong> to adjusted p ≥ <strong>0.1533</strong>. This attenuation and loss of statistical significance in 27 bulk tumors introduces uncertainty but does not prove confounding or eliminate tumor-intrinsic expression differences.</li></ul>
+<h4>4. Three Verified Repository Code &amp; Artifact Defects</h4>
+<ul><li><strong>Duplicated 356-row vs. deduplicated 178-row Cox model:</strong> On <strong>178</strong> complete TCGA PFI patients (<strong>31</strong> events), the author survival script concatenates the cohort with a duplicate copy labeled <code>&#x27;TNBC all&#x27;</code> (<strong>356 rows</strong>), yielding BL2 HR = <strong>1.866</strong> (p = 0.1102; BL1 HR 0.811, TIME SR HR 0.587). Fitting a deduplicated <strong>178-row</strong> one-versus-rest BL2 model yields HR = <strong>2.296</strong> (p = <strong>0.0522</strong>). Because the two models differ in <strong>both the contrast</strong> (aggregate <code>&#x27;TNBC all&#x27;</code> reference vs. one-versus-rest) <strong>and row duplication</strong>, the full HR change should not be attributed to duplication alone. Separately, TMB 10-year PFI truncation (<code>tmb_over10y_events</code> = 0) reproduces <code>tmb_all_p</code> = 0.0083 and <code>tmb_bl1_p</code> = 0.0211.</li><li><strong>Swapped <code>CAL51</code> ChIP-seq BED labels &amp; duplicated heatmap column:</strong> Every peak ID (100%) in <code>CAL51_H3K27_DMSOvTAZ_peaks.filtered.bed</code> contains <code>&#x27;TAZvDMSO&#x27;</code> and vice versa (<code>cal51_chip_swap_d2t</code> = 1.0, <code>cal51_chip_swap_t2d</code> = 1.0), and in <code>NLRC5_HLA_heat.csv</code>, <code>HLA-B</code> and <code>HLA-C</code> are 100% identical (<code>heatmap_hlab_eq_hlac</code> = 1.0).</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_07/reproduce_audit.py</code> against <code>data/case_07/</code> (<code>TransBioInfoLab/TNBC_analysis</code>; SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (40 metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Dataset</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Subgroups / Endpoints</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>TCGA TNBC <code>TIME_CLASS</code></td>
+                            
+                              <td>183 tumors (54 M; 129 non-M)</td>
+                            
+                              <td>Immune-cold (<code>ID</code>+<code>MR</code>): 49/54 vs 55/129</td>
+                            
+                              <td>Immune-cold Fisher test &amp; xCell Pearson r</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TCGA GISTIC2 <code>B2M</code> CNV</td>
+                            
+                              <td>167 tumors (46 M; 121 non-M)</td>
+                            
+                              <td><code>B2M</code> deletion (&lt; −0.7): 14/46 vs 4/121</td>
+                            
+                              <td>Subtyped copy-number deletion Fisher test</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TCGA TNBC PFI survival</td>
+                            
+                              <td>178 complete patients (31 events)</td>
+                            
+                              <td>4 subtypes (<code>BL1</code>, <code>BL2</code>, <code>M</code>, <code>LAR</code>)</td>
+                            
+                              <td>356-row duplicated aggregate-ref vs 178-row 1-vs-rest BL2 Cox</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>CPTAC bulk RNA-seq</td>
+                            
+                              <td>27 TNBC tumors (9 M-subtype)</td>
+                            
+                              <td>Binary &amp; continuous <code>M</code> + 9-gene leukocyte proxy</td>
+                            
+                              <td>Unadjusted vs. leukocyte-proxy-adjusted MHC-I OLS</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>DepMap CRISPR &amp; RNAi screens</td>
+                            
+                              <td>14 CRISPR lines; 32 RNAi lines</td>
+                            
+                              <td>Within-subtype BH union; 50-perm null (CRISPR only)</td>
+                            
+                              <td>Multiplicity &amp; permutation-null audit</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>PDTX drug screen</td>
+                            
+                              <td>9 xenograft models × drugs</td>
+                            
+                              <td>Logit-AUC regression × 4 subtypes (within-subtype BH)</td>
+                            
+                              <td>BH-FDR &lt; 0.05 drug-sensitivity audit</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>PRC2 cell-line experiments</td>
+                            
+                              <td>9 contrasts (3 lines × 3 drugs)</td>
+                            
+                              <td><code>BT549</code>, <code>CAL120</code>, <code>CAL51</code> × <code>TAZ</code>, <code>CPI</code>, <code>MAK</code></td>
+                            
+                              <td>Nominal <code>HLA-B</code> log2FC; DE up % (adj. p &lt; 0.05, |logFC| &gt; 1.5); BED/heatmap</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Mesenchymal immune-cold &amp; xCell</td>
+                            
+                              <td><code>time_m_cold_prop</code> / <code>tcga_xcell_r</code></td>
+                            
+                              <td>0.9074 / −0.6381</td>
+                            
+                              <td>49/54 vs 55/129 (183); <code>time_p</code> = 4.00 × 10⁻¹⁰; <code>tcga_xcell_p</code> = 2.57 × 10⁻²²</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>GISTIC2 <code>B2M</code> deletion in M</td>
+                            
+                              <td><code>gistic_b2m_m_prop</code> / <code>gistic_b2m_p</code></td>
+                            
+                              <td>0.3043 / 3.56 × 10⁻⁶</td>
+                            
+                              <td>14/46 vs 4/121 (167 tumors); enriched <code>B2M</code> deletions in M</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>PRC2i <code>HLA-B</code> induction &amp; DE up %</td>
+                            
+                              <td><code>prc2_hlab_mean_log2fc</code> / <code>prc2_hlab_sig_9</code></td>
+                            
+                              <td>3.5703 / 9</td>
+                            
+                              <td>9/9 nominal <code>HLA-B</code> p &lt; 0.05; selected DE up: BT549 1,434/1,528 (0.9385), CAL120 1,070/1,188 (0.9007), CAL51 1,420/1,468 (0.9673)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>DepMap CRISPR raw vs. perm &amp; FDR</td>
+                            
+                              <td><code>depmap_crispr_raw</code> / <code>depmap_crispr_perm50_mean</code> / <code>depmap_crispr_fdr10</code></td>
+                            
+                              <td>2,245 / 3,235.7 / 0</td>
+                            
+                              <td>14 lines; 50-shuffle null (CRISPR only); 0 pass within-subtype BH union &lt; 0.10</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>DepMap RNAi &amp; PDTX FDR</td>
+                            
+                              <td><code>depmap_rnai_raw</code> / <code>depmap_rnai_fdr10</code> / <code>depmap_rnai_fdr05</code> / <code>pdtx_fdr05</code></td>
+                            
+                              <td>3,346 / 3 / 0 / 0</td>
+                            
+                              <td>32 RNAi lines &amp; 9 PDTX models; 0 hits at BH-FDR &lt; 0.05</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>CPTAC binary-M <code>HLA-A</code> adjustment</td>
+                            
+                              <td><code>cptac_hlaa_unadj_beta</code> → <code>cptac_hlaa_adj_beta</code> (<code>cptac_hlaa_adj_p</code>)</td>
+                            
+                              <td>−0.6597 → −0.2181 (0.5096)</td>
+                            
+                              <td>Attenuates and loses significance after 9-gene leukocyte proxy (n = 27)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>CPTAC binary-M <code>TAP1</code> &amp; cont-M panel</td>
+                            
+                              <td><code>cptac_tap1_adj_p</code> / <code>cptac_cont_m_unadj_max_p</code> → <code>cptac_cont_m_adj_min_p</code></td>
+                            
+                              <td>0.0765 / 0.0075 → 0.1533</td>
+                            
+                              <td><code>cptac_tap1_unadj_beta</code> = −1.2381 → −0.6707 (attenuation, not proof of zero effect)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Duplicated vs. deduplicated BL2 Cox</td>
+                            
+                              <td><code>cox_dup_bl2_hr</code> vs. <code>cox_prop_bl2_hr</code> (<code>cox_prop_bl2_p</code>)</td>
+                            
+                              <td>1.866 vs. 2.296 (0.0522)</td>
+                            
+                              <td>178 patients (31 events): 356-row <code>&#x27;TNBC all&#x27;</code> ref vs 178-row 1-vs-rest (changes contrast + duplication)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>ChIP BED swap &amp; heatmap duplication</td>
+                            
+                              <td><code>cal51_chip_swap_d2t</code> / <code>cal51_chip_swap_t2d</code> / <code>heatmap_hlab_eq_hlac</code></td>
+                            
+                              <td>1.0 / 1.0 / 1.0</td>
+                            
+                              <td>100% BED peak-ID swap; 100% <code>HLA-B</code> == <code>HLA-C</code> column match</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TMB 10-year PFI check</td>
+                            
+                              <td><code>tmb_all_p</code> / <code>tmb_bl1_p</code> / <code>tmb_over10y_events</code></td>
+                            
+                              <td>0.008321 / 0.021123 / 0</td>
+                            
+                              <td>Zero PFI events after 10 years</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Lehmann et al., <em>Nature Communications</em> (2021), DOI <code>10.1038/s41467-021-26502-6</code>, PMCID <code>PMC8560912</code>.</li><li><strong>Deposited repository:</strong> https://github.com/TransBioInfoLab/TNBC_analysis (Zenodo 5517463).</li><li><strong>Staged files:</strong> <code>Table_S2_TNBCsubtype clinical information and signatures.xlsx</code>, <code>GISTIC/*all_data_by_genes*</code>, <code>DE_anno_{CAL51,CAL120,BT549}.csv</code>, <code>{TAZ,CPI,MAK}_drug.csv</code>, <code>M_centroid_RNAseq_testing.csv.gz</code>, <code>CPTAC prospective revised.xlsx</code>, <code>TNBCtype_screen_V2.csv</code>, <code>depmap_RNAi_TNBC.csv</code>, <code>sgRNA_gene_effect_TNBC.csv</code>, <code>PDTX/{DrugResponsesAUCModels,PDTX_models_result}.csv</code>, <code>NLRC5_HLA_heat.csv</code>, and <code>CAL51_H3K27_{DMSOvTAZ,TAZvDMSO}_peaks.filtered.bed</code>.</li></ul>
+<h4>2. Model Specifications &amp; Seeds</h4>
+<ul><li><strong>DepMap scan (<code>_depmap_scan</code>):</strong> Exact Pearson correlation two-sided t-tests across all 4 subtype centroids (<code>BL1</code>, <code>BL2</code>, <code>M</code>, <code>LAR</code>) with within-subtype BH-FDR adjustment and union across subtypes; 50-permutation null (<code>np.random.default_rng(42)</code>) is run on CRISPR only (14 lines).</li><li><strong>CPTAC leukocyte-proxy adjustment:</strong> <code>statsmodels.api.OLS</code> regressing <code>HLA-A</code>, <code>B2M</code>, <code>TAP1</code>, <code>TAP2</code>, <code>NLRC5</code> on binary or continuous <code>M</code> plus the mean expression of 9 canonical leukocyte markers (<code>PTPRC</code>, <code>CD3E</code>, <code>CD3D</code>, <code>CD2</code>, <code>CD8A</code>, <code>CD19</code>, <code>CD14</code>, <code>MS4A1</code>, <code>CD68</code>).</li><li><strong>Survival models:</strong> <code>lifelines.CoxPHFitter(penalizer=0.0)</code> contrasting the 356-row duplicated aggregate-reference (<code>&#x27;TNBC all&#x27;</code>) table against the 178-row deduplicated one-versus-rest BL2 model adjusted for <code>Age</code> and <code>Stage_num</code> (changing both contrast and duplication).</li></ul>
+<h4>3. Reproducible Commands &amp; Unstaged Scope</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_07
+uv run --frozen python case_07/reproduce_audit.py
+uv run --frozen python case_07/make_figures.py</code></pre>
+<ul><li><strong>Unstaged artifacts:</strong> Wet-lab assays, 4T1 mouse experiments (Fig. 6g–l), and controlled-access METABRIC, MET500, and raw GDC HM450/ATAC datasets.</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Lehmann et al., Nature Communications (2021)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_07/case_07_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">40 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "cal51_chip_swap_d2t": 1.0,
+  "cal51_chip_swap_t2d": 1.0,
+  "cox_dup_bl1_hr": 0.811,
+  "cox_dup_bl2_hr": 1.866,
+  "cox_dup_sr_hr": 0.587,
+  "cox_prop_bl2_hr": 2.296,
+  "cox_prop_bl2_p": 0.0522,
+  "cptac_cont_m_adj_min_p": 0.1533,
+  "cptac_cont_m_unadj_max_p": 0.0075,
+  "cptac_hlaa_adj_beta": -0.2181,
+  "cptac_hlaa_adj_p": 0.5096,
+  "cptac_hlaa_unadj_beta": -0.6597,
+  "cptac_tap1_adj_beta": -0.6707,
+  "cptac_tap1_adj_p": 0.0765,
+  "cptac_tap1_unadj_beta": -1.2381,
+  "depmap_crispr_fdr10": 0,
+  "depmap_crispr_perm50_mean": 3235.7,
+  "depmap_crispr_raw": 2245,
+  "depmap_rnai_fdr05": 0,
+  "depmap_rnai_fdr10": 3,
+  "depmap_rnai_raw": 3346,
+  "gistic_b2m_m_prop": 0.3043,
+  "gistic_b2m_p": 3.5560977741835443e-06,
+  "heatmap_hlab_eq_hlac": 1.0,
+  "pdtx_fdr05": 0,
+  "prc2_de_up_pct_bt549": 0.9385,
+  "prc2_de_up_pct_cal120": 0.9007,
+  "prc2_de_up_pct_cal51": 0.9673,
+  "prc2_hlab_mean_log2fc": 3.5703,
+  "prc2_hlab_sig_9": 9,
+  "tcga_xcell_p": 2.573806745735059e-22,
+  "tcga_xcell_r": -0.6381,
+  "time_m_cold_prop": 0.9074,
+  "time_p": 4.000441133812117e-10,
+  "tmb_all_p": 0.008321,
+  "tmb_bl1_p": 0.021123,
+  "tmb_over10y_events": 0,
+  "viab_min_20uM_pct_cpi": 53.9,
+  "viab_min_20uM_pct_mak": 55.5,
+  "viab_min_20uM_pct_taz": 65.3
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="cal51_chip_swap_d2t 1">
+                    <td><code>cal51_chip_swap_d2t</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cal51_chip_swap_t2d 1">
+                    <td><code>cal51_chip_swap_t2d</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_dup_bl1_hr 0.811">
+                    <td><code>cox_dup_bl1_hr</code></td>
+                    <td class="metric-val"><code>0.811</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_dup_bl2_hr 1.866">
+                    <td><code>cox_dup_bl2_hr</code></td>
+                    <td class="metric-val"><code>1.866</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_dup_sr_hr 0.587">
+                    <td><code>cox_dup_sr_hr</code></td>
+                    <td class="metric-val"><code>0.587</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_prop_bl2_hr 2.296">
+                    <td><code>cox_prop_bl2_hr</code></td>
+                    <td class="metric-val"><code>2.296</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_prop_bl2_p 0.0522">
+                    <td><code>cox_prop_bl2_p</code></td>
+                    <td class="metric-val"><code>0.0522</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cptac_cont_m_adj_min_p 0.1533">
+                    <td><code>cptac_cont_m_adj_min_p</code></td>
+                    <td class="metric-val"><code>0.1533</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cptac_cont_m_unadj_max_p 0.0075">
+                    <td><code>cptac_cont_m_unadj_max_p</code></td>
+                    <td class="metric-val"><code>0.0075</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cptac_hlaa_adj_beta -0.2181">
+                    <td><code>cptac_hlaa_adj_beta</code></td>
+                    <td class="metric-val"><code>-0.2181</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cptac_hlaa_adj_p 0.5096">
+                    <td><code>cptac_hlaa_adj_p</code></td>
+                    <td class="metric-val"><code>0.5096</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cptac_hlaa_unadj_beta -0.6597">
+                    <td><code>cptac_hlaa_unadj_beta</code></td>
+                    <td class="metric-val"><code>-0.6597</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cptac_tap1_adj_beta -0.6707">
+                    <td><code>cptac_tap1_adj_beta</code></td>
+                    <td class="metric-val"><code>-0.6707</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cptac_tap1_adj_p 0.0765">
+                    <td><code>cptac_tap1_adj_p</code></td>
+                    <td class="metric-val"><code>0.0765</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cptac_tap1_unadj_beta -1.2381">
+                    <td><code>cptac_tap1_unadj_beta</code></td>
+                    <td class="metric-val"><code>-1.2381</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="depmap_crispr_fdr10 0">
+                    <td><code>depmap_crispr_fdr10</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="depmap_crispr_perm50_mean 3235.7">
+                    <td><code>depmap_crispr_perm50_mean</code></td>
+                    <td class="metric-val"><code>3235.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="depmap_crispr_raw 2245">
+                    <td><code>depmap_crispr_raw</code></td>
+                    <td class="metric-val"><code>2245</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="depmap_rnai_fdr05 0">
+                    <td><code>depmap_rnai_fdr05</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="depmap_rnai_fdr10 3">
+                    <td><code>depmap_rnai_fdr10</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="depmap_rnai_raw 3346">
+                    <td><code>depmap_rnai_raw</code></td>
+                    <td class="metric-val"><code>3346</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gistic_b2m_m_prop 0.3043">
+                    <td><code>gistic_b2m_m_prop</code></td>
+                    <td class="metric-val"><code>0.3043</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gistic_b2m_p 3.5561e-06">
+                    <td><code>gistic_b2m_p</code></td>
+                    <td class="metric-val"><code>3.5561e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="heatmap_hlab_eq_hlac 1">
+                    <td><code>heatmap_hlab_eq_hlac</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pdtx_fdr05 0">
+                    <td><code>pdtx_fdr05</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prc2_de_up_pct_bt549 0.9385">
+                    <td><code>prc2_de_up_pct_bt549</code></td>
+                    <td class="metric-val"><code>0.9385</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prc2_de_up_pct_cal120 0.9007">
+                    <td><code>prc2_de_up_pct_cal120</code></td>
+                    <td class="metric-val"><code>0.9007</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prc2_de_up_pct_cal51 0.9673">
+                    <td><code>prc2_de_up_pct_cal51</code></td>
+                    <td class="metric-val"><code>0.9673</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prc2_hlab_mean_log2fc 3.5703">
+                    <td><code>prc2_hlab_mean_log2fc</code></td>
+                    <td class="metric-val"><code>3.5703</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prc2_hlab_sig_9 9">
+                    <td><code>prc2_hlab_sig_9</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_xcell_p 2.57381e-22">
+                    <td><code>tcga_xcell_p</code></td>
+                    <td class="metric-val"><code>2.57381e-22</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_xcell_r -0.6381">
+                    <td><code>tcga_xcell_r</code></td>
+                    <td class="metric-val"><code>-0.6381</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="time_m_cold_prop 0.9074">
+                    <td><code>time_m_cold_prop</code></td>
+                    <td class="metric-val"><code>0.9074</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="time_p 4.00044e-10">
+                    <td><code>time_p</code></td>
+                    <td class="metric-val"><code>4.00044e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tmb_all_p 0.008321">
+                    <td><code>tmb_all_p</code></td>
+                    <td class="metric-val"><code>0.008321</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tmb_bl1_p 0.021123">
+                    <td><code>tmb_bl1_p</code></td>
+                    <td class="metric-val"><code>0.021123</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tmb_over10y_events 0">
+                    <td><code>tmb_over10y_events</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="viab_min_20um_pct_cpi 53.9">
+                    <td><code>viab_min_20uM_pct_cpi</code></td>
+                    <td class="metric-val"><code>53.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="viab_min_20um_pct_mak 55.5">
+                    <td><code>viab_min_20uM_pct_mak</code></td>
+                    <td class="metric-val"><code>55.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="viab_min_20um_pct_taz 65.3">
+                    <td><code>viab_min_20uM_pct_taz</code></td>
+                    <td class="metric-val"><code>65.3</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_07 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_07 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_07/README.md" target="_blank" rel="noopener"><code>case_07/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_07/reproduce_audit.py" target="_blank" rel="noopener"><code>case_07/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_07/make_figures.py" target="_blank" rel="noopener"><code>case_07/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_07/audit_metrics.json" target="_blank" rel="noopener"><code>case_07/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_07/explore.ipynb" target="_blank" rel="noopener"><code>case_07/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener"><code>case_07/case_07_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/01_data_download.R</code></td>
+                      <td class="nowrap">24.7 KB</td>
+                      <td><code title="ca787ca419571c70354450ed494566b8d259a3172a5bbb173e40971dff333d67">ca787ca41957&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/README.md</code></td>
+                      <td class="nowrap">9.5 KB</td>
+                      <td><code title="15aeea332b7208f4ca5b6b516ba110b01115011a34aba4dc395f47757a09efa8">15aeea332b72&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/CPTAC/CPTAC_heatmap_figure2A.R</code></td>
+                      <td class="nowrap">12.6 KB</td>
+                      <td><code title="93725eed794f0965e6de4b3d695aae794b36a04f0ab41dbf375a6fe5ede8e068">93725eed794f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/CPTAC/Pathway_genes_analysis_results_ballon_plot_figure2_b_c_d_e.R</code></td>
+                      <td class="nowrap">6.9 KB</td>
+                      <td><code title="9476ba9bd05cbdf9327888a76f9bfe465a407cad6581d730f565bd4ddf7c607f">9476ba9bd05c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/CPTAC/figureS6C_cptac_heatmap_rna_prot_phospo.R</code></td>
+                      <td class="nowrap">16.1 KB</td>
+                      <td><code title="22b80eb4fd940cef56fff7a9ac881b1fbedbcac19770bba9af01d4ea1846d51a">22b80eb4fd94&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/ChIP_seq/ChiP_annot_peak_figure6B.R</code></td>
+                      <td class="nowrap">5.4 KB</td>
+                      <td><code title="ae0f2bef33f80309ada817d5b87d55a23cf4aabccef2e82d5e121fe69b887aa7">ae0f2bef33f8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/GDSC/Pharmacologic_dependency_figure_3C.R</code></td>
+                      <td class="nowrap">4.1 KB</td>
+                      <td><code title="bc59722767cd669b2c4ab9d663f5d55c726e28fdccb74bbcffd3da8b0bba11b1">bc59722767cd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/MET500_METABRIC/MET500_METABRIC_heatmap_S4F.R</code></td>
+                      <td class="nowrap">12.2 KB</td>
+                      <td><code title="d1428e79255358665c449edb4d48e72c168654c45a4235aa5fb4881eb6f20c4e">d1428e792553&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/MET500_METABRIC/metabric_survival_S4C_S4D.R</code></td>
+                      <td class="nowrap">3.9 KB</td>
+                      <td><code title="189200f755e9e6384d7ca89c97b91681523ef1217b3061bac8156d0fb11def2b">189200f755e9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/PDTX/PDTX_drug_dependancy_figure_3D.R</code></td>
+                      <td class="nowrap">4.1 KB</td>
+                      <td><code title="f9ad2833e5bb53a14ea4b461dd21e487541e37cb9f22773f57ce293dbd53e6cd">f9ad2833e5bb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/PDTX/pdtx_analysis.R</code></td>
+                      <td class="nowrap">3.7 KB</td>
+                      <td><code title="428ca60190a47f544be3ea5a366d1f8be85a2edadc68215382cc96252aa7e19b">428ca60190a4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/CNV/CNVplot.R</code></td>
+                      <td class="nowrap">8.8 KB</td>
+                      <td><code title="28ed0ed629a8a44b24fd158fbe96bc4f5f8c7cb7a175f0766fe3c766467dae3c">28ed0ed629a8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/CNV/VisualizeCNplot.R</code></td>
+                      <td class="nowrap">16.9 KB</td>
+                      <td><code title="cb2bb47e21e4bc1c283ddb23ff1b1bb3015b8a270e841e8c079599f84fb96de7">cb2bb47e21e4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/DNA_methylation/DMRbarplot.R</code></td>
+                      <td class="nowrap">3.3 KB</td>
+                      <td><code title="d1f9b4beec2b8ac4d6d34654255f3dc7065aafc1d54de6c7ce879dafeb9adf70">d1f9b4beec2b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/DNA_methylation/TCGA_methylation_centroid.R</code></td>
+                      <td class="nowrap">4.5 KB</td>
+                      <td><code title="81dd6d521d94a8dc27b2e4bb5337adbd41db21cf8fe2c18f9bc2d56a946c3ec2">81dd6d521d94&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/DNA_methylation/TCGA_methylation_centroid_barplot_Number_of_diff_cpgs_fig4B.R</code></td>
+                      <td class="nowrap">3.2 KB</td>
+                      <td><code title="c71ceceece5c1a9c15e76133835da16517629e46b283a2d6dbbcbb5519555ec9">c71ceceece5c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/DNA_methylation/TCGA_methylation_centroid_barplot_perc_Cpg_pie_chart_figure4C_4D.R</code></td>
+                      <td class="nowrap">5.1 KB</td>
+                      <td><code title="e3842c86b4e3f558a7907b7201a70ac256e0a7398416f15ce49c4457c93c40d3">e3842c86b4e3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/DNAm_and_RNA_seq/ELMER_analysis_figure_S8d.R</code></td>
+                      <td class="nowrap">12.4 KB</td>
+                      <td><code title="3517390773181f6392a6fd0bd91265fd84fb5e0ea5911795660e5247a8210745">351739077318&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/DNAm_and_RNA_seq/Starburst_plot_CpG_promtoer_avg_vs_RNA_exp.R</code></td>
+                      <td class="nowrap">4.5 KB</td>
+                      <td><code title="d15f07682363167e0b0c093a0e18a7cafd40d54c78874219090c30b3550e1b5b">d15f07682363&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/TCGA_heatmap_RNA_protein_mutation_CNV_figure_1B.R</code></td>
+                      <td class="nowrap">26.9 KB</td>
+                      <td><code title="c887cd37acd6a25e959099140d3fa1dfbe94a495dddad130f1aef9425cb344f7">c887cd37acd6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/clinical/Time_class_barplot_figure_1D.R</code></td>
+                      <td class="nowrap">2.6 KB</td>
+                      <td><code title="b8612d4cebaa9b4ca6f8cf7c58ec91a4f798b831319d75d32c93b3fea8e8e532">b8612d4cebaa&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/clinical/xcell_immune_score_barplot_S4E.R</code></td>
+                      <td class="nowrap">3.5 KB</td>
+                      <td><code title="83f56cdd7ca4a3c083c5918f063241aefd6167852d63c879805abf8f365ea969">83f56cdd7ca4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/mutation/Distribution_mutation_signatures_S5D.R</code></td>
+                      <td class="nowrap">2.4 KB</td>
+                      <td><code title="94a62185fcda117f797c8be16ca7af794c427c97ecabd55556dd42d39fd209e2">94a62185fcda&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/mutation/TCGA_beeswarm_S5E.R</code></td>
+                      <td class="nowrap">2.5 KB</td>
+                      <td><code title="9c81e0e5c92f275f003ac0a90f2e9d460991f50d62f1d6f7f26e6c21c5cac8b2">9c81e0e5c92f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TNBC_analysis/analysis/TCGA/mutation/TCGA_mutation_burden_survival_S5A_S5C.R</code></td>
+                      <td class="nowrap">4.5 KB</td>
+                      <td><code title="91ef15a2e93c17b88471e6f19ef5c71b0242a8f2bc26316db4a4f70a35160988">91ef15a2e93c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/TransBioInfoLab/TNBC_analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 111 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_06/index.html">
+            <span class="pager-dir">&larr; Previous in Clinical ML Biomarkers</span>
+            <span class="pager-title">case_06 &middot; Denkert et al., Cell Reports Medicine (2024)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_08/index.html">
+            <span class="pager-dir">Next in Clinical ML Biomarkers &rarr;</span>
+            <span class="pager-title">case_08 &middot; Phillips et al., Nature Communications (2021)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_07</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

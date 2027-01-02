@@ -1,0 +1,2571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mallick et al., PLOS Computational Biology (2021) (case_03) — Science Buddy Audits</title>
+  <meta name="description" content="MaAsLin 2's mixed-effects advantage over competitors and canonical bowel-disease hits replicate, but its default longitudinal error rate exceeds 5% in most simulation cells, a highlighted Bacteroides ovatus result has an inverted sign, and discovery counts shift sharply under alt">
+  <meta property="og:title" content="Mallick et al., PLOS Computational Biology (2021) (case_03) — Science Buddy Audits">
+  <meta property="og:description" content="MaAsLin 2's mixed-effects advantage over competitors and canonical bowel-disease hits replicate, but its default longitudinal error rate exceeds 5% in most simulation cells, a highlighted Bacteroides ovatus result has an inverted sign, and discovery counts shift sharply under alt">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_03/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_03/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_03</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Multivariable association discovery in population-scale meta-omics studies</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Mallick et al., PLOS Computational Biology (2021)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1371/journal.pcbi.1009442" target="_blank" rel="noopener">doi:10.1371/journal.pcbi.1009442 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8714082/" target="_blank" rel="noopener">PMC8714082 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_03" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_03 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_03/index.html. Auditing DOI: 10.1371/journal.pcbi.1009442.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_03%5D%20Feedback%20/%20Right%20of%20Reply%20%28Mallick%20et%20al.%2C%20PLOS%20Computational%20Biology%20%282021%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Core software advantages held up, but four specific claims about error rates, a highlighted species, and result stability did not.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Simulation error</div>
+                <div class="kpi-value">34/48 settings</div>
+                
+                  <div class="kpi-sub">Exceeded the 5% false-discovery target in 34 of 48 multivariable repeat-visit settings, though still beating rival tools.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Named species</div>
+                <div class="kpi-value">Opposite direction</div>
+                
+                  <div class="kpi-sub">A highlighted gut bacterium reported as increased in flare-ups actually decreased in every model checked.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Diagnosis hits</div>
+                <div class="kpi-value">40 down to 9</div>
+                
+                  <div class="kpi-sub">Changing how multiple comparisons are adjusted cut bowel-disease diagnosis discoveries by more than three-quarters.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The MaAsLin 2 software genuinely outperformed rival tools on repeated-visit microbiome data and reproduced classic inflammatory bowel disease patterns. However, four concrete claims did not hold up: default false-discovery rates still exceeded the 5% target in most longitudinal simulations, a highlighted bacterial finding pointed in the opposite direction, one validation shuffle test was uninformative, and disease discovery counts shifted sharply under standard modeling alternatives.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (232)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Scientists studying the human gut often link bacteria to diseases, diets, or medications while tracking the same volunteers over many months. Because repeated stool samples from one person naturally resemble each other, ordinary statistical tools can report too many false alarms. Mallick and colleagues built <strong>MaAsLin 2</strong> to handle repeated patient visits and multiple traits at once, evaluating it on simulated microbiome datasets and an inflammatory bowel disease study. We applied independent checks without assuming in advance whether each claim would pass.</p>
+<h4>What was measured and how</h4>
+<p>We checked two public datasets from the authors&#x27; own files:</p>
+<ul><li><strong>Simulated benchmark tables:</strong> Three repeated-visit simulation grids (48 to 60 scenarios each) comparing MaAsLin 2 against competing tools on false-discovery rates.</li><li><strong>Real-world bowel disease study:</strong> <strong>1,576 stool samples</strong> from <strong>124 people</strong> (averaging ~13 visits each) across <strong>5 medical centers</strong>, tracking <strong>87 bacterial species</strong> alongside diagnosis, flare-ups, antibiotics, and age.</li></ul>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Repeated-visit (mixed) model</strong></td>
+                          
+                            <td>A statistical method that recognizes when multiple stool samples come from the same person, rather than treating every sample as an independent stranger.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>False discovery rate</strong></td>
+                          
+                            <td>Among all bacterial links a tool flags as &quot;real,&quot; the share that are actually false alarms. Scientists typically aim to keep this at or below 5%.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Direction of effect (sign)</strong></td>
+                          
+                            <td>Whether a bacterium becomes more abundant (positive / increase) or less abundant (negative / decrease) during a disease flare-up.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Multiple-comparison adjustment</strong></td>
+                          
+                            <td>When you test hundreds of bacteria and traits at once, random luck creates false hits. Adjusting for multiple tests raises the bar—and combining all traits into one giant pool versus adjusting each trait separately can change how many hits survive.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Label-shuffle test</strong></td>
+                          
+                            <td>A sanity check that randomly scrambles patient labels to erase real biology. A trustworthy tool should produce very few false alarms on scrambled data—as long as the scrambling respects repeated visits from the same person.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Overlap score (0% to 100%)</strong></td>
+                          
+                            <td>How closely two different versions of an analysis agree on the final list of flagged bacteria. 100% means the exact same list; 0% means no overlap.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<ol><li><strong>Core strengths genuinely held up.</strong> MaAsLin 2 had far fewer false discoveries than competing tools in repeated-visit simulations, held false alarms at <strong>3.7%</strong> (<strong>22 of 600</strong> tests, versus <strong>313 of 600</strong> or <strong>52%</strong> for a simpler tool without repeated-visit tracking) in a targeted whole-person label-shuffle check, and reproduced known gut-bacteria shifts during flare-ups.</li><li><strong>Default settings still exceeded the 5% false-discovery goal in most simulations.</strong> Even while beating competitors, the default setting exceeded 5% in <strong>34 of 48 multivariable repeated-visit settings</strong> (<strong>70.8%</strong>, averaging <strong>8.0%</strong>, up to <strong>25%</strong>) and <strong>45 of 60</strong> (<strong>75%</strong>) to <strong>48 of 60</strong> (<strong>80%</strong>) single-variable settings (averaging <strong>13% to 18%</strong>).</li><li><strong>A highlighted bacterial discovery pointed in the opposite direction.</strong> The paper singled out <em>Bacteroides ovatus</em> as significantly <em>increased</em> during flare-ups, yet in every model we ran—and in the authors&#x27; own saved reference output—it <strong>decreased</strong> during flare-ups and appeared in far fewer flare-up samples.</li><li><strong>Disease-linked bacteria counts changed sharply under reasonable alternatives.</strong> MaAsLin 2 pools all traits into one multiple-comparison adjustment; adjusting diagnosis separately cut flagged species from <strong>40 down to 9</strong> (and from <strong>22 down to 6</strong> when hospital site was modeled directly), while an alternative scaling dropped diagnosis-plus-flare-up overlap to <strong>42%</strong>.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>MaAsLin 2 is a useful tool that clearly improves on older methods for repeated-visit microbiome studies, and its well-known bowel-disease findings held up.</p>
+<p>However, users should not assume its default setting strictly holds false discoveries below 5% in repeated-visit data, and four specific claims in the paper—including the direction of a highlighted bacterial finding—did not hold up under independent verification.</p>
+<p>Our verdict is <strong>Fragile</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Mallick et al.</em> (<em>PLOS Computational Biology</em>, 2021), which introduced MaAsLin 2, one of the most widely used multivariable association tools in microbiome research. The study was audited directly against the authors&#x27; public package outputs and supplementary longitudinal simulation tables. <em>Scope disclosure:</em> all public inflammatory bowel disease taxonomy and metadata tables, reference R outputs, and the three supplementary longitudinal simulation grids were available and audited offline.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: MaAsLin 2 Beats Rival Tools Yet Exceeds the 0.05 Target</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_03/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: MaAsLin 2 Beats Rival Tools Yet Exceeds the 0.05 Target" data-zoom-caption="MaAsLin 2's default longitudinal model has much lower false discovery rate (0.080 across 48 multivariable settings) than zero-inflated beta (0.556 across 25 settings) and compound-Poisson rivals (0.628 across 40 settings), yet still exceeds the nominal 0.05 target in 34 of 48 multivariable settings (70.8%) and 45–48 of 60 univariate settings (mean 0.132–0.180)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: MaAsLin 2 Beats Rival Tools Yet Exceeds the 0.05 Target">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_03/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: MaAsLin 2 Beats Rival Tools Yet Exceeds the 0.05 Target" loading="lazy">
+                    </button>
+                    
+                      <figcaption>MaAsLin 2's default longitudinal model has much lower false discovery rate (0.080 across 48 multivariable settings) than zero-inflated beta (0.556 across 25 settings) and compound-Poisson rivals (0.628 across 40 settings), yet still exceeds the nominal 0.05 target in 34 of 48 multivariable settings (70.8%) and 45–48 of 60 univariate settings (mean 0.132–0.180).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Population-scale meta-omics studies frequently combine repeated longitudinal sampling across multiple recruitment sites with correlated host covariates (diagnosis, dysbiosis, antibiotics, age). Mallick et al. claimed that MaAsLin 2&#x27;s default log-transformed linear mixed model controls false discoveries at nominal 0.05 levels while preserving power, and demonstrated its utility by discovering both canonical and novel inflammatory bowel disease associations in a cohort of 1,576 samples from 124 subjects across 5 clinical sites.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Clear comparative advantage over zero-inflated and compound-Poisson rivals:</strong> Across all three author-supplied longitudinal simulation grids, MaAsLin 2&#x27;s default model substantially outperforms zero-inflated beta and compound-Poisson rivals in false discovery rate (in the multivariable grid: mean FDR 0.080 across 48 default-model settings vs. 0.556 across 25 zero-inflated beta settings and 0.628 across 40 compound-Poisson settings; Welch p = 1.04 × 10⁻⁸ comparing the default model against zero-inflated beta only, with unequal grid coverage; see Figure 1).</li><li><strong>Subject-block shuffle check favors mixed-effects modeling:</strong> When time-invariant diagnosis labels are permuted at the subject level across the 124 subjects (where median within-subject correlation is high, intraclass correlation 0.651, design effect 8.63), the random-intercept mixed model yields <strong>22/600</strong> (<strong>3.7%</strong>) nominal rejections whereas naive ordinary least squares without subject random effects inflates to <strong>313/600</strong> (<strong>52.2%</strong>). Because this check spans 15 species × 20 permutations × 2 diagnosis contrasts, it supports a limited comparative check rather than a general calibration guarantee.</li><li><strong>Canonical dysbiosis associations and R parity:</strong> Our nested site-plus-subject mixed-model implementation reproduces the authors&#x27; R reference output coefficients at Pearson <strong>r = 0.999986</strong> (207 matched contrasts) and cleanly recovers canonical Crohn&#x27;s dysbiosis shifts (<em>Faecalibacterium prausnitzii</em> depleted, β = −5.431; <em>Escherichia coli</em> enriched, β = +2.361).</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Default longitudinal FDR systematically exceeds 0.05:</strong> In the authors&#x27; multivariable longitudinal benchmark (48 settings), the default model exceeds the nominal 0.05 target in <strong>34 of 48 settings</strong> (<strong>70.8%</strong>, mean <strong>0.080</strong>, one-sided p = 0.00024, reaching <strong>0.238</strong> at 200 subjects and large effect size). In the two univariate longitudinal grids (60 settings each), mean FDR reaches <strong>0.180</strong> (<strong>45 of 60</strong> settings &gt; 0.05; max 0.580) and <strong>0.132</strong> (<strong>48 of 60</strong> &gt; 0.05; max 0.408). By contrast, centered log-ratio scaling stays below 0.05 mean FDR across all three grids (0.044–0.050).</li><li><strong>Inverted sign on the highlighted <em>Bacteroides ovatus</em> finding:</strong> The manuscript highlights a significant <em>increase</em> in <em>B. ovatus</em> in ulcerative colitis and Crohn&#x27;s disease dysbiosis. In fact, <em>B. ovatus</em> is <strong>strongly negative</strong> in every model tested—default nested site-plus-subject mixed model (Crohn&#x27;s β = −2.885, q = 8.0 × 10⁻¹⁷; ulcerative colitis β = −1.811, q = 1.9 × 10⁻⁴), centered log-ratio mixed model (−1.203 and −0.756), subject-only mixed model (−2.885 and −1.811), and the authors&#x27; own R reference output (−0.0228 and −0.0399)—matching raw prevalence drops from 91% to 46% in Crohn&#x27;s dysbiosis and from 91% to 57% in ulcerative colitis dysbiosis.</li><li><strong>Non-diagnostic unrestricted row-permutation check:</strong> The paper&#x27;s supplementary permutation check scrambles metadata rows freely across samples, which destroys within-subject correlation so thoroughly that even naive regression passes at 4.5% false-positive rate. Only subject-block permutation diagnoses repeated-measures inflation.</li><li><strong>Sharp discovery sensitivity to pooled multiple-testing adjustment and normalization:</strong> Because MaAsLin 2 pools all covariates into one Benjamini–Hochberg family, switching to diagnosis-only adjustment cuts default diagnosis hits from <strong>40 to 9</strong> (and from <strong>22 to 6</strong> when modeling recruitment site as a fixed effect with collection order). Switching from default total-sum log scaling to centered log-ratio scaling yields a diagnosis-plus-dysbiosis feature–term Jaccard overlap of only <strong>0.424</strong> (see Figure 2).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For biomedical researchers using MaAsLin 2, the tool remains a practical improvement over naive regression or unstable zero-inflated models, but users should be aware that its default setting does not strictly hold FDR ≤ 0.05 in longitudinal settings and that pooled multiple-testing adjustment across heterogeneous covariates can inflate diagnosis hit counts. For editors, the <em>B. ovatus</em> sign reversal warrants a published erratum or correction.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Publishing a formal correction for the <em>B. ovatus</em> direction of effect, documenting the pooled vs. per-covariate multiple-testing behavior explicitly for users, and clarifying that compositional centered log-ratio scaling (rather than default total-sum log scaling) achieved &lt; 0.05 mean FDR in longitudinal simulation grids would resolve the four identified fragilities.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because MaAsLin 2&#x27;s core mixed-effects advantages over rival longitudinal models and naive regression—along with canonical bowel-disease dysbiosis associations—genuinely hold on the original data, while four specific quantitative claims (nominal 0.05 longitudinal FDR control, the <em>B. ovatus</em> increase, row-permutation diagnosticity, and discovery stability) do not survive direct verification.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All computed benchmarks below are reproduced offline by <code>case_03/reproduce_audit.py</code> (<code>audit_metrics.json</code>) directly on <code>biobakery/Maaslin2</code> and the authors&#x27; published SparseDOSSA longitudinal simulation tables (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Check / Benchmark</th>
+                        
+                          <th scope="col">Published Claim</th>
+                        
+                          <th scope="col">Reconstructed Audit Result</th>
+                        
+                          <th scope="col">Comparator / Sensitivity</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Canonical HMP2 Dysbiosis</strong></td>
+                          
+                            <td><em>F. prausnitzii</em> ↓, <em>E. coli</em> ↑</td>
+                          
+                            <td><em>F. prausnitzii</em> β = −5.431; <em>E. coli</em> +2.361</td>
+                          
+                            <td>Matches R <code>expected_results_run1</code> (r = 0.999986)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>SparseDOSSA <code>s010</code> Multivariable</strong></td>
+                          
+                            <td>Controls FDR at 0.05</td>
+                          
+                            <td><code>LM.TSS.LOG</code> mean <strong>0.0800</strong> (34/48 &gt; 0.05; max 0.2534)</td>
+                          
+                            <td><code>ZIB</code> (<strong>0.5564</strong>, 25 cells) &amp; <code>CPLM</code> (<strong>0.6276</strong>, 40 cells); <code>LM.CLR</code> <strong>0.0473</strong></td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>SparseDOSSA <code>s008</code> / <code>s009</code> Univariate</strong></td>
+                          
+                            <td>Slight univariate inflation</td>
+                          
+                            <td>Mean <strong>0.1798 / 0.1318</strong> (45/60 &amp; 48/60 &gt; 0.05; max 0.5796)</td>
+                          
+                            <td><code>ZIB</code> 0.3368 / 0.2457; <code>LM.CLR</code> <strong>0.0498 / 0.0438</strong></td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong><em>B. ovatus</em> in UC/CD Dysbiosis</strong></td>
+                          
+                            <td>Significant <strong>increase</strong></td>
+                          
+                            <td>M1 <strong>−2.885 (CD) / −1.811 (UC)</strong>; CLR <strong>−1.203 / −0.756</strong></td>
+                          
+                            <td>Author R <code>expected_results_run1</code>: <strong>−0.0228 / −0.0399</strong></td>
+                          
+                            <td>Sign flip</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>HMP2 Multiverse &amp; Pooled BH</strong></td>
+                          
+                            <td>Robust HMP2 discoveries</td>
+                          
+                            <td>M1 diagnosis hits: <strong>40 pooled → 9 unpooled</strong></td>
+                          
+                            <td>Site FE: <strong>22 → 6</strong> (Jaccard 0.842); CLR <strong>37 → 11</strong> (Jaccard <strong>0.424</strong>)</td>
+                          
+                            <td>Sensitive</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Subject-Block Permutations</strong></td>
+                          
+                            <td>Type I error calibrated</td>
+                          
+                            <td>LMM <strong>22/600 (0.0367)</strong> vs. naive OLS <strong>313/600 (0.5217)</strong></td>
+                          
+                            <td>Unrestricted row-perm passes naive OLS at <strong>0.0450</strong> (limited check)</td>
+                          
+                            <td>Mixed</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · B. ovatus Sign Reversal & HMP2 Diagnosis Discovery Sensitivity</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_03/figures/fig2_layer2_bovatus_and_multiverse.png" data-zoom-title="Figure 2 · B. ovatus Sign Reversal & HMP2 Diagnosis Discovery Sensitivity" data-zoom-caption="Left: B. ovatus (described in text as increased in UC/CD dysbiosis) is negative across every model including the authors' own R expected_results_run1. Right: Under the nested site+subject LMM, HMP2 diagnosis hits drop sharply from pooled to unpooled BH across M1 (40 → 9), M6 site fixed effects (22 → 6), M8 global pseudocount (39 → 10), and M11 CLR normalization (37 → 11)." aria-label="Enlarge figure: Figure 2 · B. ovatus Sign Reversal & HMP2 Diagnosis Discovery Sensitivity">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_03/figures/fig2_layer2_bovatus_and_multiverse.png" alt="Figure 2 · B. ovatus Sign Reversal & HMP2 Diagnosis Discovery Sensitivity" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: B. ovatus (described in text as increased in UC/CD dysbiosis) is negative across every model including the authors' own R expected_results_run1. Right: Under the nested site+subject LMM, HMP2 diagnosis hits drop sharply from pooled to unpooled BH across M1 (40 → 9), M6 site fixed effects (22 → 6), M8 global pseudocount (39 → 10), and M11 CLR normalization (37 → 11).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Longitudinal SparseDOSSA Simulation Grids (<code>s008</code>, <code>s009</code>, <code>s010</code>)</h4>
+<ul><li><strong>Question answered:</strong> Does MaAsLin 2&#x27;s default longitudinal model (<code>LM.TSS.LOG</code>) control empirical FDR at the nominal 0.05 threshold across the authors&#x27; own published simulation grids?</li><li><strong>What we checked and found:</strong> Parsing the three BioC JSON supplementary tables (<code>s008</code> univariate-1 with 60 <code>LM.TSS.LOG</code> cells, <code>s009</code> univariate-2 with 60 cells, <code>s010</code> multivariable with 48 <code>LM.TSS.LOG</code> cells) confirms two simultaneous truths. First, <code>LM.TSS.LOG</code> strongly outperforms zero-inflated beta (<code>ZIB</code>) and compound-Poisson (<code>CPLM</code>) models in <code>s010</code>: mean FDR is 0.0800 across 48 default-model cells vs. 0.5564 across 25 <code>ZIB</code> cells and 0.6276 across 40 <code>CPLM</code> cells (Welch p = 1.039 × 10⁻⁸ compares <code>LM.TSS.LOG</code> against <code>ZIB</code> only, with unequal grid coverage across methods). Second, <code>LM.TSS.LOG</code> systematically exceeds the nominal 0.05 target: <strong>34 of 48</strong> (<strong>70.8%</strong>) <code>s010</code> cells exceed 0.05 (one-sided p = 0.00024; reaching <strong>0.2385</strong> at <code>nSubjects = 200, effectSize = 10</code>), and <strong>45 of 60</strong> (<strong>75.0%</strong>) to <strong>48 of 60</strong> (<strong>80.0%</strong>) of <code>s008</code>–<code>s009</code> cells exceed 0.05 (mean <strong>0.1798</strong> and <strong>0.1318</strong>; max <strong>0.5796</strong> and <strong>0.4076</strong>). Notably, <code>LM.CLR</code> controls mean FDR below 0.05 across all three grids (0.0498, 0.0438, 0.0473), indicating that the inflation arises from compositional total-sum scaling (<code>TSS+LOG</code>) rather than linear mixed modeling itself.</li></ul>
+<h4>2. R Parity Verification and the <em>Bacteroides ovatus</em> Sign Reversal</h4>
+<ul><li><strong>Question answered:</strong> Does our nested site+subject REML implementation faithfully match the authors&#x27; R package output, and what is the true direction of <em>Bacteroides ovatus</em> in IBD dysbiosis?</li><li><strong>Method and result:</strong> In HMP2 (N = 1,576 complete-case samples across 124 subjects and 5 sites), every subject is strictly nested within a single recruitment site (max = 1 site/subject). Re-running the package&#x27;s <code>TSS+AST</code> test specification with nested site+subject random intercepts matches the authors&#x27; shipped <code>expected_results_run1.tsv</code> across all 207 matched contrasts at Pearson <strong>r = 0.999986</strong>. In that exact reference file, <em>B. ovatus</em> has negative coefficients for both CD dysbiosis (−0.0228) and UC dysbiosis (−0.0399). Under default <code>TSS+LOG</code> (<code>M1</code>), <em>B. ovatus</em> is strongly depleted in CD dysbiosis (<strong>β = −2.8847</strong>, p = 7.95 × 10⁻¹⁹) and UC dysbiosis (<strong>β = −1.8112</strong>, p = 1.71 × 10⁻⁵), and remains negative under <code>CLR</code> (−1.2033 / −0.7558) and subject-only LMM (−2.8847 / −1.8112). Raw prevalence confirms the direction: <em>B. ovatus</em> drops from <strong>90.8%</strong> in non-dysbiotic CD to <strong>45.5%</strong> in dysbiotic CD, and from <strong>90.7%</strong> to <strong>56.9%</strong> in UC. The manuscript prose stating an increase is inverted.</li></ul>
+<h4>3. Pooled Benjamini–Hochberg Adjustment and HMP2 Multiverse Sensitivity</h4>
+<ul><li><strong>Question answered:</strong> How stable are the HMP2 inflammatory bowel disease discoveries across alternative multiple-testing scopes, random-effect structures, and normalizations?</li><li><strong>Functional mechanism:</strong> At <code>fit.R</code> line 334, MaAsLin 2 applies <code>p.adjust(paras$pval, method = correction)</code> once across all fixed-effect coefficients pooled together (605 finite tests in <code>M1</code>). Because strongly significant dysbiosis contrasts populate the top of the pooled p-value ranking, they pull down the BH-adjusted q-values of weaker diagnosis contrasts. Separating BH adjustment to diagnosis contrasts alone (174 tests) cuts <code>M1</code> diagnosis hits (q ≤ 0.25) from <strong>40 down to 9</strong>. Modeling recruitment site as a fixed effect and adding collection index (<code>M6</code>) drops pooled diagnosis hits from <strong>40 to 22</strong> (unpooled <strong>6</strong>, diagnosis+dysbiosis feature–term Jaccard vs. M1 = <strong>0.8418</strong>). Omitting the site random intercept (<code>M1_subjonly</code>) raises pooled diagnosis hits to <strong>51</strong> (unpooled <strong>28</strong>, Jaccard = <strong>0.9063</strong>), while global pseudocount (<code>M8</code>) yields <strong>39</strong> pooled / <strong>10</strong> unpooled hits (Jaccard = <strong>0.9176</strong>). Switching normalization from <code>TSS+LOG</code> to <code>CLR</code> (<code>M11</code>) yields <strong>37</strong> pooled / <strong>11</strong> unpooled diagnosis hits and substantially reshuffles the discovered diagnosis+dysbiosis feature–term pairs (Jaccard = <strong>0.4239</strong>). Collapsing to 124 subject-level means (<code>SubjMean_OLS_N124</code>) yields <strong>0</strong> diagnosis hits.</li></ul>
+<h4>4. Exact-REML ICC and Permutation Negative Controls</h4>
+<ul><li><strong>Question answered:</strong> How strong is within-subject clustering in HMP2, and which permutation schemes actually test repeated-measures calibration?</li><li><strong>Result:</strong> Across the 87 filtered species in 124 subjects (mean <strong>12.71</strong> visits/subject), median intraclass correlation is <strong>0.6513</strong> (range 0.0636–0.8858), yielding a design effect of <strong>8.63</strong>. Across 600 dependent diagnosis tests per scheme (15 prevalence-stratified species × 20 permutations × 2 diagnosis contrasts): (1) <strong>unrestricted row permutation</strong> (matching paper Fig. S13) destroys repeated-measures structure so both RI-LMM (0.0500) and naive OLS (0.0450) appear calibrated; (2) <strong>subject-block permutation</strong> (preserving subject clustering for time-invariant diagnosis) cleanly separates RI-LMM (<strong>22/600</strong>, <strong>0.0367</strong>) from severely inflated naive OLS (<strong>313/600</strong>, <strong>0.5217</strong>); and (3) <strong>within-subject permutation</strong> (shuffling time-varying dysbiosis/antibiotics within subjects) leaves real diagnosis effects intact (0.1667 LMM, 0.6717 OLS). Because the permutation check evaluates 15 species × 20 draws × 2 contrasts, it serves as a targeted comparative check rather than a general calibration guarantee.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed audit metrics below are deterministically produced offline by <code>uv run --frozen python case_03/reproduce_audit.py</code> against <code>data/case_03/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (232 flat metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Dataset / Grid</th>
+                          
+                            <th scope="col">Source File</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>SparseDOSSA <code>s008</code> / <code>s009</code> / <code>s010</code></td>
+                            
+                              <td><code>supplements/*.bioc.json</code></td>
+                            
+                              <td>60 / 60 / 48 <code>LM.TSS.LOG</code> cells</td>
+                            
+                              <td>Longitudinal FDR &amp; sensitivity audit</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>HMP2 IBDMDB complete cases</td>
+                            
+                              <td><code>HMP2_metadata.tsv</code>, <code>HMP2_taxonomy.tsv</code></td>
+                            
+                              <td>1,576 samples; 124 people; 5 sites; 87 species</td>
+                            
+                              <td>R parity, <em>B. ovatus</em> check, multiverse &amp; BH</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>HMP2 subject-level means</td>
+                            
+                              <td>Aggregated HMP2</td>
+                            
+                              <td>124 unique people (mean 12.71 visits/person)</td>
+                            
+                              <td>Cross-sectional OLS sensitivity (<code>SubjMean_OLS</code>)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>HMP2 permutation controls</td>
+                            
+                              <td>Synthetic shuffles (<code>default_rng(123)</code>)</td>
+                            
+                              <td>600 diagnosis tests per scheme (3 schemes)</td>
+                            
+                              <td>RI-LMM vs. naive OLS Type I error calibration</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>s010</code> multivariable <code>LM.TSS.LOG</code> FDR</td>
+                            
+                              <td><code>sim_s010_multiv_lmt_fdr_mean</code></td>
+                            
+                              <td>0.080039</td>
+                            
+                              <td>70.83% &gt; 0.05 (p = 0.000240); max 0.253427; <code>n200_e10</code> = 0.238470</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>s010</code> comparators (<code>ZIB</code> / <code>CPLM</code> / <code>LM.CLR</code>)</td>
+                            
+                              <td><code>sim_s010_multiv_zib_fdr_mean</code></td>
+                            
+                              <td>0.556410</td>
+                            
+                              <td>ZIB (25 cells) vs. <code>LM.TSS.LOG</code> (48 cells) Welch p = 1.039e-08; <code>CPLM</code> = 0.627571 (40 cells); <code>LM.CLR</code> = 0.047293</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>s008</code> / <code>s009</code> univariate <code>LM.TSS.LOG</code> FDR</td>
+                            
+                              <td><code>sim_s008_univ1_lmt_fdr_mean</code> / <code>sim_s009_univ2_lmt_fdr_mean</code></td>
+                            
+                              <td>0.179750 / 0.131771</td>
+                            
+                              <td>75.0% / 80.0% &gt; 0.05; max 0.579577 / 0.407610</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>R <code>expected_results_run1</code> parity</td>
+                            
+                              <td><code>r1_coef_r</code></td>
+                            
+                              <td>0.999986</td>
+                            
+                              <td>N = 207 matched contrasts; <em>B. ovatus</em> <code>bov_r1_cd</code> = −0.022754, <code>bov_r1_uc</code> = −0.039862</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><em>B. ovatus</em> M1 CD / UC dysbiosis</td>
+                            
+                              <td><code>hmp2_bovatus_m1_cd_beta</code> / <code>hmp2_bovatus_m1_uc_beta</code></td>
+                            
+                              <td>−2.884685 / −1.811181</td>
+                            
+                              <td>CD p = 7.95e-19, UC p = 1.71e-05; CLR −1.203257 / −0.755819</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Canonical <em>F. prausnitzii</em> / <em>E. coli</em> CD</td>
+                            
+                              <td><code>hmp2_fprau_dysb_cd_beta</code> / <code>hmp2_ecoli_dysb_cd_beta</code></td>
+                            
+                              <td>−5.431357 / +2.361263</td>
+                            
+                              <td>Both replicate cleanly (p = 3.02e-80 and 2.44e-08)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>M1 diagnosis hits (pooled → unpooled BH)</td>
+                            
+                              <td><code>mv_m1_diag_pool_q25</code> / <code>mv_m1_diag_unp_q25</code></td>
+                            
+                              <td>40 → 9</td>
+                            
+                              <td>Pooled denom 605 vs. diagnosis denom 174; <code>M1_subjonly</code> 51 → 28</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>M6 (site FE), M8 (global PC) &amp; M11 (CLR)</td>
+                            
+                              <td><code>mv_m6_diag_pool_q25</code> / <code>mv_m11_jaccard_vs_m1</code></td>
+                            
+                              <td>22 / 0.423868</td>
+                            
+                              <td>M6 unpooled = 6 (Jaccard 0.841808); M8 = 39 pooled / 10 unpooled (Jaccard 0.917582); M11 = 37 pooled / 11 unpooled (all q≤0.25 = 238, denom 605)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>HMP2 median ICC &amp; design effect</td>
+                            
+                              <td><code>med_icc</code> / <code>deff</code></td>
+                            
+                              <td>0.651340 / 8.626985</td>
+                            
+                              <td>Range 0.063586–0.885820 across 87 species (mean 12.71 visits/subject)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Subject-block permutation FPR (LMM vs. OLS)</td>
+                            
+                              <td><code>perm_subject_block_lmm_diag_fpr</code> / <code>perm_subject_block_ols_diag_fpr</code></td>
+                            
+                              <td>0.036667 / 0.521667</td>
+                            
+                              <td>600 tests; unrestricted row-perm LMM 0.050000 vs. OLS 0.045000</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Mallick et al., <em>PLOS Computational Biology</em> (2021), DOI <code>10.1371/journal.pcbi.1009442</code>, PMCID <code>PMC8714082</code>.</li><li><strong>Deposited code &amp; data:</strong> <code>biobakery/Maaslin2</code> (<code>inst/extdata/HMP2_metadata.tsv</code>, <code>HMP2_taxonomy.tsv</code>, <code>tests/testthat/expected_results_run1.tsv</code>, <code>R/fit.R</code>) and supplementary BioC JSON tables <code>8_pcbi.1009442.s008.xlsx.bioc.json</code>, <code>9_pcbi.1009442.s009.xlsx.bioc.json</code>, and <code>10_pcbi.1009442.s010.xlsx.bioc.json</code>.</li></ul>
+<h4>2. Model Specifications &amp; Fit Diagnostics</h4>
+<ul><li><strong>Nested REML LMM (<code>_fit_lmm</code>):</strong> <code>statsmodels.formula.api.mixedlm</code> with <code>groups=site</code>, <code>re_formula=&#x27;1&#x27;</code>, <code>vc_formula={&#x27;subject&#x27;: &#x27;0 + C(subject)&#x27;}</code> (<code>k_re=1, k_vc=1</code>), deterministic optimizer fallback <code>lbfgs → powell → nm</code>. For each feature, the loop ranks candidate fits by <code>(converged and n_bad_p == 0, -n_bad_p, converged)</code> and retains the best fit—so a nonconverged fit can still be retained when no optimizer converges cleanly—and excludes rows with missing/nonfinite p-values from the Benjamini–Hochberg family denominator (<code>qval = NaN</code>, matching R <code>p.adjust</code>). All metrics and figures are reconciled to the deterministic single-threaded active environment (Python 3.11.11, NumPy 2.4.6, SciPy 1.16.0, statsmodels 0.15.0; no isolated library cause assumed for prior-environment differences).</li><li><strong>Per-specification diagnostics (87 filtered species, prevalence &gt; 10%):</strong> <code>M1</code> converged 86/87 (1 nonconverged, 11 Powell fallbacks, 29 boundary/singular, 4 missing-p rows excluded from pooled BH denom 605); <code>M1_subjonly</code> converged 87/87 (0 fallbacks, 0 missing-p, denom 609); <code>M4</code> converged 87/87 (6 Powell fallbacks, 36 boundary/singular, 9 missing-p rows, pooled denom 339 / diag denom 170); <code>M6</code> converged 87/87 (0 fallbacks, 0 missing-p, denom 1,044); <code>M8</code> converged 87/87 (9 Powell fallbacks, 34 boundary/singular, 6 missing-p rows, denom 603); <code>M11</code> (<code>CLR</code>) converged 86/87 (1 nonconverged, 8 Powell fallbacks, 43 boundary/singular, 4 missing-p rows, denom 605); <code>R1</code> (<code>TSS+AST</code>, unstandardized) converged 86/87 (7 Powell fallbacks, 12 missing-p rows, denom 597).</li><li><strong>Permutation RNG (<code>np.random.default_rng(123)</code>):</strong> Exact-REML vectorized RI-LMM across 15 prevalence-stratified species × 20 permutations × 2 diagnosis contrasts (600 dependent tests per scheme; a targeted comparative check, not a general calibration guarantee).</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_03
+uv run --frozen python case_03/reproduce_audit.py
+uv run --frozen python case_03/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Mallick et al., PLOS Computational Biology (2021)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_03/case_03_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">232 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "bov_r1_cd": -0.022754,
+  "bov_r1_uc": -0.039862,
+  "deff": 8.626985,
+  "hmp2_bovatus_cd_no_prev": 0.907942,
+  "hmp2_bovatus_cd_yes_prev": 0.455056,
+  "hmp2_bovatus_clr_cd_beta": -1.203257,
+  "hmp2_bovatus_clr_uc_beta": -0.755819,
+  "hmp2_bovatus_m1_cd_beta": -2.884685,
+  "hmp2_bovatus_m1_cd_p": 7.95199e-19,
+  "hmp2_bovatus_m1_cd_q": 8.01826e-17,
+  "hmp2_bovatus_m1_subjonly_cd_beta": -2.884668,
+  "hmp2_bovatus_m1_subjonly_uc_beta": -1.811175,
+  "hmp2_bovatus_m1_uc_beta": -1.811181,
+  "hmp2_bovatus_m1_uc_p": 1.7071e-05,
+  "hmp2_bovatus_m1_uc_q": 0.000191258,
+  "hmp2_bovatus_uc_no_prev": 0.906736,
+  "hmp2_bovatus_uc_yes_prev": 0.568627,
+  "hmp2_ecoli_dysb_cd_beta": 2.361263,
+  "hmp2_ecoli_dysb_cd_p": 2.44455e-08,
+  "hmp2_ecoli_dysb_cd_q": 4.92985e-07,
+  "hmp2_fprau_dysb_cd_beta": -5.431357,
+  "hmp2_fprau_dysb_cd_p": 3.02117e-80,
+  "hmp2_fprau_dysb_cd_q": 1.82781e-77,
+  "hmp2_max_sites_per_subject": 1,
+  "hmp2_n_sites": 5,
+  "hmp2_n_species": 87,
+  "hmp2_n_subjects": 124,
+  "max_icc": 0.88582,
+  "mean_visits_per_subject": 12.709677,
+  "med_icc": 0.65134,
+  "min_icc": 0.063586,
+  "mv_m11_all_q25": 238,
+  "mv_m11_attempted": 87,
+  "mv_m11_bh_diag_unp_denom": 174,
+  "mv_m11_bh_pooled_denom": 605,
+  "mv_m11_boundary_singular": 43,
+  "mv_m11_converged": 86,
+  "mv_m11_diag_pool_q25": 37,
+  "mv_m11_diag_unp_q25": 11,
+  "mv_m11_exceptions": 0,
+  "mv_m11_failed_feats": 0,
+  "mv_m11_fallback_nm": 0,
+  "mv_m11_fallback_powell": 8,
+  "mv_m11_fallback_total": 8,
+  "mv_m11_fitted": 87,
+  "mv_m11_ibd_q25": 170,
+  "mv_m11_jaccard_vs_m1": 0.423868,
+  "mv_m11_missing_p_feats": 4,
+  "mv_m11_missing_p_rows": 4,
+  "mv_m11_n": 1576,
+  "mv_m11_nonconverged": 1,
+  "mv_m1_all_q25": 234,
+  "mv_m1_attempted": 87,
+  "mv_m1_bh_diag_unp_denom": 174,
+  "mv_m1_bh_pooled_denom": 605,
+  "mv_m1_boundary_singular": 29,
+  "mv_m1_converged": 86,
+  "mv_m1_diag_pool_q25": 40,
+  "mv_m1_diag_unp_q25": 9,
+  "mv_m1_exceptions": 0,
+  "mv_m1_failed_feats": 0,
+  "mv_m1_fallback_nm": 0,
+  "mv_m1_fallback_powell": 11,
+  "mv_m1_fallback_total": 11,
+  "mv_m1_fitted": 87,
+  "mv_m1_ibd_q25": 176,
+  "mv_m1_jaccard_vs_m1": 1.0,
+  "mv_m1_missing_p_feats": 4,
+  "mv_m1_missing_p_rows": 4,
+  "mv_m1_n": 1576,
+  "mv_m1_nonconverged": 1,
+  "mv_m1_subjonly_all_q25": 255,
+  "mv_m1_subjonly_attempted": 87,
+  "mv_m1_subjonly_bh_diag_unp_denom": 174,
+  "mv_m1_subjonly_bh_pooled_denom": 609,
+  "mv_m1_subjonly_boundary_singular": 23,
+  "mv_m1_subjonly_converged": 87,
+  "mv_m1_subjonly_diag_pool_q25": 51,
+  "mv_m1_subjonly_diag_unp_q25": 28,
+  "mv_m1_subjonly_exceptions": 0,
+  "mv_m1_subjonly_failed_feats": 0,
+  "mv_m1_subjonly_fallback_nm": 0,
+  "mv_m1_subjonly_fallback_powell": 0,
+  "mv_m1_subjonly_fallback_total": 0,
+  "mv_m1_subjonly_fitted": 87,
+  "mv_m1_subjonly_ibd_q25": 190,
+  "mv_m1_subjonly_jaccard_vs_m1": 0.90625,
+  "mv_m1_subjonly_missing_p_feats": 0,
+  "mv_m1_subjonly_missing_p_rows": 0,
+  "mv_m1_subjonly_n": 1576,
+  "mv_m1_subjonly_nonconverged": 0,
+  "mv_m4_all_q25": 81,
+  "mv_m4_attempted": 87,
+  "mv_m4_bh_diag_unp_denom": 170,
+  "mv_m4_bh_pooled_denom": 339,
+  "mv_m4_boundary_singular": 36,
+  "mv_m4_converged": 87,
+  "mv_m4_diag_pool_q25": 32,
+  "mv_m4_diag_unp_q25": 26,
+  "mv_m4_exceptions": 0,
+  "mv_m4_failed_feats": 0,
+  "mv_m4_fallback_nm": 0,
+  "mv_m4_fallback_powell": 6,
+  "mv_m4_fallback_total": 6,
+  "mv_m4_fitted": 87,
+  "mv_m4_ibd_q25": 32,
+  "mv_m4_missing_p_feats": 5,
+  "mv_m4_missing_p_rows": 9,
+  "mv_m4_n": 1576,
+  "mv_m4_nonconverged": 0,
+  "mv_m6_all_q25": 292,
+  "mv_m6_attempted": 87,
+  "mv_m6_bh_diag_unp_denom": 174,
+  "mv_m6_bh_pooled_denom": 1044,
+  "mv_m6_boundary_singular": 22,
+  "mv_m6_converged": 87,
+  "mv_m6_diag_pool_q25": 22,
+  "mv_m6_diag_unp_q25": 6,
+  "mv_m6_exceptions": 0,
+  "mv_m6_failed_feats": 0,
+  "mv_m6_fallback_nm": 0,
+  "mv_m6_fallback_powell": 0,
+  "mv_m6_fallback_total": 0,
+  "mv_m6_fitted": 87,
+  "mv_m6_ibd_q25": 150,
+  "mv_m6_jaccard_vs_m1": 0.841808,
+  "mv_m6_missing_p_feats": 0,
+  "mv_m6_missing_p_rows": 0,
+  "mv_m6_n": 1576,
+  "mv_m6_nonconverged": 0,
+  "mv_m8_all_q25": 230,
+  "mv_m8_attempted": 87,
+  "mv_m8_bh_diag_unp_denom": 172,
+  "mv_m8_bh_pooled_denom": 603,
+  "mv_m8_boundary_singular": 34,
+  "mv_m8_converged": 87,
+  "mv_m8_diag_pool_q25": 39,
+  "mv_m8_diag_unp_q25": 10,
+  "mv_m8_exceptions": 0,
+  "mv_m8_failed_feats": 0,
+  "mv_m8_fallback_nm": 0,
+  "mv_m8_fallback_powell": 9,
+  "mv_m8_fallback_total": 9,
+  "mv_m8_fitted": 87,
+  "mv_m8_ibd_q25": 173,
+  "mv_m8_jaccard_vs_m1": 0.917582,
+  "mv_m8_missing_p_feats": 4,
+  "mv_m8_missing_p_rows": 6,
+  "mv_m8_n": 1576,
+  "mv_m8_nonconverged": 0,
+  "mv_subjmean_all_q25": 1,
+  "mv_subjmean_diag_pool_q25": 0,
+  "mv_subjmean_diag_unp_q25": 0,
+  "mv_subjmean_ibd_q25": 0,
+  "mv_subjmean_n": 124,
+  "perm_subject_block_lmm_diag_fpr": 0.036667,
+  "perm_subject_block_lmm_dysb_fpr": 0.866667,
+  "perm_subject_block_n_diag_tests": 600,
+  "perm_subject_block_ols_diag_fpr": 0.521667,
+  "perm_unrestricted_row_lmm_diag_fpr": 0.05,
+  "perm_unrestricted_row_lmm_dysb_fpr": 0.046667,
+  "perm_unrestricted_row_n_diag_tests": 600,
+  "perm_unrestricted_row_ols_diag_fpr": 0.045,
+  "perm_within_subject_lmm_diag_fpr": 0.166667,
+  "perm_within_subject_lmm_dysb_fpr": 0.203333,
+  "perm_within_subject_n_diag_tests": 600,
+  "perm_within_subject_ols_diag_fpr": 0.671667,
+  "r1_attempted": 87,
+  "r1_bh_diag_unp_denom": 172,
+  "r1_bh_pooled_denom": 597,
+  "r1_boundary_singular": 87,
+  "r1_coef_p": 0.0,
+  "r1_coef_r": 0.999986,
+  "r1_converged": 86,
+  "r1_exceptions": 0,
+  "r1_failed_feats": 0,
+  "r1_fallback_nm": 0,
+  "r1_fallback_powell": 7,
+  "r1_fallback_total": 7,
+  "r1_fitted": 87,
+  "r1_missing_p_feats": 10,
+  "r1_missing_p_rows": 12,
+  "r1_n_matched": 207,
+  "r1_nonconverged": 1,
+  "sim_s008_univ1_cplm_fdr_mean": 0.368875,
+  "sim_s008_univ1_lmclr_fdr_mean": 0.049838,
+  "sim_s008_univ1_lmlog_fdr_mean": 0.046013,
+  "sim_s008_univ1_lmlog_sens": 0.016894,
+  "sim_s008_univ1_lmt_fdr_max": 0.579577,
+  "sim_s008_univ1_lmt_fdr_mean": 0.17975,
+  "sim_s008_univ1_lmt_fdr_med": 0.127698,
+  "sim_s008_univ1_lmt_fdr_n200_e10": 0.553955,
+  "sim_s008_univ1_lmt_n": 60,
+  "sim_s008_univ1_lmt_p_gt05": 2.81156e-08,
+  "sim_s008_univ1_lmt_pct_gt05": 0.75,
+  "sim_s008_univ1_lmt_pct_gt10": 0.533333,
+  "sim_s008_univ1_lmt_sens": 0.573588,
+  "sim_s008_univ1_p_zib_vs_lmt": 1.24897e-06,
+  "sim_s008_univ1_zib_fdr_mean": 0.336827,
+  "sim_s008_univ1_zib_n": 56,
+  "sim_s009_univ2_cplm_fdr_mean": 0.338279,
+  "sim_s009_univ2_lmclr_fdr_mean": 0.043823,
+  "sim_s009_univ2_lmlog_fdr_mean": 0.038486,
+  "sim_s009_univ2_lmlog_sens": 0.04706,
+  "sim_s009_univ2_lmt_fdr_max": 0.40761,
+  "sim_s009_univ2_lmt_fdr_mean": 0.131771,
+  "sim_s009_univ2_lmt_fdr_med": 0.095951,
+  "sim_s009_univ2_lmt_fdr_n200_e10": 0.390337,
+  "sim_s009_univ2_lmt_n": 60,
+  "sim_s009_univ2_lmt_p_gt05": 4.68362e-08,
+  "sim_s009_univ2_lmt_pct_gt05": 0.8,
+  "sim_s009_univ2_lmt_pct_gt10": 0.483333,
+  "sim_s009_univ2_lmt_sens": 0.473282,
+  "sim_s009_univ2_p_zib_vs_lmt": 4.35015e-07,
+  "sim_s009_univ2_zib_fdr_mean": 0.245723,
+  "sim_s009_univ2_zib_n": 54,
+  "sim_s010_multiv_cplm_fdr_mean": 0.627571,
+  "sim_s010_multiv_lmclr_fdr_mean": 0.047293,
+  "sim_s010_multiv_lmlog_fdr_mean": 0.047734,
+  "sim_s010_multiv_lmlog_sens": 0.007204,
+  "sim_s010_multiv_lmt_fdr_max": 0.253427,
+  "sim_s010_multiv_lmt_fdr_mean": 0.080039,
+  "sim_s010_multiv_lmt_fdr_med": 0.061508,
+  "sim_s010_multiv_lmt_fdr_n200_e10": 0.23847,
+  "sim_s010_multiv_lmt_n": 48,
+  "sim_s010_multiv_lmt_p_gt05": 0.000240301,
+  "sim_s010_multiv_lmt_pct_gt05": 0.708333,
+  "sim_s010_multiv_lmt_pct_gt10": 0.208333,
+  "sim_s010_multiv_lmt_sens": 0.315889,
+  "sim_s010_multiv_p_zib_vs_lmt": 1.03915e-08,
+  "sim_s010_multiv_zib_fdr_mean": 0.55641,
+  "sim_s010_multiv_zib_n": 25
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="bov_r1_cd -0.022754">
+                    <td><code>bov_r1_cd</code></td>
+                    <td class="metric-val"><code>-0.022754</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bov_r1_uc -0.039862">
+                    <td><code>bov_r1_uc</code></td>
+                    <td class="metric-val"><code>-0.039862</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="deff 8.62698">
+                    <td><code>deff</code></td>
+                    <td class="metric-val"><code>8.62698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_cd_no_prev 0.907942">
+                    <td><code>hmp2_bovatus_cd_no_prev</code></td>
+                    <td class="metric-val"><code>0.907942</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_cd_yes_prev 0.455056">
+                    <td><code>hmp2_bovatus_cd_yes_prev</code></td>
+                    <td class="metric-val"><code>0.455056</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_clr_cd_beta -1.20326">
+                    <td><code>hmp2_bovatus_clr_cd_beta</code></td>
+                    <td class="metric-val"><code>-1.20326</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_clr_uc_beta -0.755819">
+                    <td><code>hmp2_bovatus_clr_uc_beta</code></td>
+                    <td class="metric-val"><code>-0.755819</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_m1_cd_beta -2.88469">
+                    <td><code>hmp2_bovatus_m1_cd_beta</code></td>
+                    <td class="metric-val"><code>-2.88469</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_m1_cd_p 7.95199e-19">
+                    <td><code>hmp2_bovatus_m1_cd_p</code></td>
+                    <td class="metric-val"><code>7.95199e-19</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_m1_cd_q 8.01826e-17">
+                    <td><code>hmp2_bovatus_m1_cd_q</code></td>
+                    <td class="metric-val"><code>8.01826e-17</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_m1_subjonly_cd_beta -2.88467">
+                    <td><code>hmp2_bovatus_m1_subjonly_cd_beta</code></td>
+                    <td class="metric-val"><code>-2.88467</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_m1_subjonly_uc_beta -1.81117">
+                    <td><code>hmp2_bovatus_m1_subjonly_uc_beta</code></td>
+                    <td class="metric-val"><code>-1.81117</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_m1_uc_beta -1.81118">
+                    <td><code>hmp2_bovatus_m1_uc_beta</code></td>
+                    <td class="metric-val"><code>-1.81118</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_m1_uc_p 1.7071e-05">
+                    <td><code>hmp2_bovatus_m1_uc_p</code></td>
+                    <td class="metric-val"><code>1.7071e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_m1_uc_q 0.000191258">
+                    <td><code>hmp2_bovatus_m1_uc_q</code></td>
+                    <td class="metric-val"><code>0.000191258</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_uc_no_prev 0.906736">
+                    <td><code>hmp2_bovatus_uc_no_prev</code></td>
+                    <td class="metric-val"><code>0.906736</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_bovatus_uc_yes_prev 0.568627">
+                    <td><code>hmp2_bovatus_uc_yes_prev</code></td>
+                    <td class="metric-val"><code>0.568627</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_ecoli_dysb_cd_beta 2.36126">
+                    <td><code>hmp2_ecoli_dysb_cd_beta</code></td>
+                    <td class="metric-val"><code>2.36126</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_ecoli_dysb_cd_p 2.44455e-08">
+                    <td><code>hmp2_ecoli_dysb_cd_p</code></td>
+                    <td class="metric-val"><code>2.44455e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_ecoli_dysb_cd_q 4.92985e-07">
+                    <td><code>hmp2_ecoli_dysb_cd_q</code></td>
+                    <td class="metric-val"><code>4.92985e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_fprau_dysb_cd_beta -5.43136">
+                    <td><code>hmp2_fprau_dysb_cd_beta</code></td>
+                    <td class="metric-val"><code>-5.43136</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_fprau_dysb_cd_p 3.02117e-80">
+                    <td><code>hmp2_fprau_dysb_cd_p</code></td>
+                    <td class="metric-val"><code>3.02117e-80</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_fprau_dysb_cd_q 1.82781e-77">
+                    <td><code>hmp2_fprau_dysb_cd_q</code></td>
+                    <td class="metric-val"><code>1.82781e-77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_max_sites_per_subject 1">
+                    <td><code>hmp2_max_sites_per_subject</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_n_sites 5">
+                    <td><code>hmp2_n_sites</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_n_species 87">
+                    <td><code>hmp2_n_species</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hmp2_n_subjects 124">
+                    <td><code>hmp2_n_subjects</code></td>
+                    <td class="metric-val"><code>124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="max_icc 0.88582">
+                    <td><code>max_icc</code></td>
+                    <td class="metric-val"><code>0.88582</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mean_visits_per_subject 12.7097">
+                    <td><code>mean_visits_per_subject</code></td>
+                    <td class="metric-val"><code>12.7097</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="med_icc 0.65134">
+                    <td><code>med_icc</code></td>
+                    <td class="metric-val"><code>0.65134</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="min_icc 0.063586">
+                    <td><code>min_icc</code></td>
+                    <td class="metric-val"><code>0.063586</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_all_q25 238">
+                    <td><code>mv_m11_all_q25</code></td>
+                    <td class="metric-val"><code>238</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_attempted 87">
+                    <td><code>mv_m11_attempted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_bh_diag_unp_denom 174">
+                    <td><code>mv_m11_bh_diag_unp_denom</code></td>
+                    <td class="metric-val"><code>174</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_bh_pooled_denom 605">
+                    <td><code>mv_m11_bh_pooled_denom</code></td>
+                    <td class="metric-val"><code>605</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_boundary_singular 43">
+                    <td><code>mv_m11_boundary_singular</code></td>
+                    <td class="metric-val"><code>43</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_converged 86">
+                    <td><code>mv_m11_converged</code></td>
+                    <td class="metric-val"><code>86</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_diag_pool_q25 37">
+                    <td><code>mv_m11_diag_pool_q25</code></td>
+                    <td class="metric-val"><code>37</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_diag_unp_q25 11">
+                    <td><code>mv_m11_diag_unp_q25</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_exceptions 0">
+                    <td><code>mv_m11_exceptions</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_failed_feats 0">
+                    <td><code>mv_m11_failed_feats</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_fallback_nm 0">
+                    <td><code>mv_m11_fallback_nm</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_fallback_powell 8">
+                    <td><code>mv_m11_fallback_powell</code></td>
+                    <td class="metric-val"><code>8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_fallback_total 8">
+                    <td><code>mv_m11_fallback_total</code></td>
+                    <td class="metric-val"><code>8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_fitted 87">
+                    <td><code>mv_m11_fitted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_ibd_q25 170">
+                    <td><code>mv_m11_ibd_q25</code></td>
+                    <td class="metric-val"><code>170</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_jaccard_vs_m1 0.423868">
+                    <td><code>mv_m11_jaccard_vs_m1</code></td>
+                    <td class="metric-val"><code>0.423868</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_missing_p_feats 4">
+                    <td><code>mv_m11_missing_p_feats</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_missing_p_rows 4">
+                    <td><code>mv_m11_missing_p_rows</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_n 1576">
+                    <td><code>mv_m11_n</code></td>
+                    <td class="metric-val"><code>1576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m11_nonconverged 1">
+                    <td><code>mv_m11_nonconverged</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_all_q25 234">
+                    <td><code>mv_m1_all_q25</code></td>
+                    <td class="metric-val"><code>234</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_attempted 87">
+                    <td><code>mv_m1_attempted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_bh_diag_unp_denom 174">
+                    <td><code>mv_m1_bh_diag_unp_denom</code></td>
+                    <td class="metric-val"><code>174</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_bh_pooled_denom 605">
+                    <td><code>mv_m1_bh_pooled_denom</code></td>
+                    <td class="metric-val"><code>605</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_boundary_singular 29">
+                    <td><code>mv_m1_boundary_singular</code></td>
+                    <td class="metric-val"><code>29</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_converged 86">
+                    <td><code>mv_m1_converged</code></td>
+                    <td class="metric-val"><code>86</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_diag_pool_q25 40">
+                    <td><code>mv_m1_diag_pool_q25</code></td>
+                    <td class="metric-val"><code>40</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_diag_unp_q25 9">
+                    <td><code>mv_m1_diag_unp_q25</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_exceptions 0">
+                    <td><code>mv_m1_exceptions</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_failed_feats 0">
+                    <td><code>mv_m1_failed_feats</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_fallback_nm 0">
+                    <td><code>mv_m1_fallback_nm</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_fallback_powell 11">
+                    <td><code>mv_m1_fallback_powell</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_fallback_total 11">
+                    <td><code>mv_m1_fallback_total</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_fitted 87">
+                    <td><code>mv_m1_fitted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_ibd_q25 176">
+                    <td><code>mv_m1_ibd_q25</code></td>
+                    <td class="metric-val"><code>176</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_jaccard_vs_m1 1">
+                    <td><code>mv_m1_jaccard_vs_m1</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_missing_p_feats 4">
+                    <td><code>mv_m1_missing_p_feats</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_missing_p_rows 4">
+                    <td><code>mv_m1_missing_p_rows</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_n 1576">
+                    <td><code>mv_m1_n</code></td>
+                    <td class="metric-val"><code>1576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_nonconverged 1">
+                    <td><code>mv_m1_nonconverged</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_all_q25 255">
+                    <td><code>mv_m1_subjonly_all_q25</code></td>
+                    <td class="metric-val"><code>255</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_attempted 87">
+                    <td><code>mv_m1_subjonly_attempted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_bh_diag_unp_denom 174">
+                    <td><code>mv_m1_subjonly_bh_diag_unp_denom</code></td>
+                    <td class="metric-val"><code>174</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_bh_pooled_denom 609">
+                    <td><code>mv_m1_subjonly_bh_pooled_denom</code></td>
+                    <td class="metric-val"><code>609</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_boundary_singular 23">
+                    <td><code>mv_m1_subjonly_boundary_singular</code></td>
+                    <td class="metric-val"><code>23</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_converged 87">
+                    <td><code>mv_m1_subjonly_converged</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_diag_pool_q25 51">
+                    <td><code>mv_m1_subjonly_diag_pool_q25</code></td>
+                    <td class="metric-val"><code>51</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_diag_unp_q25 28">
+                    <td><code>mv_m1_subjonly_diag_unp_q25</code></td>
+                    <td class="metric-val"><code>28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_exceptions 0">
+                    <td><code>mv_m1_subjonly_exceptions</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_failed_feats 0">
+                    <td><code>mv_m1_subjonly_failed_feats</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_fallback_nm 0">
+                    <td><code>mv_m1_subjonly_fallback_nm</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_fallback_powell 0">
+                    <td><code>mv_m1_subjonly_fallback_powell</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_fallback_total 0">
+                    <td><code>mv_m1_subjonly_fallback_total</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_fitted 87">
+                    <td><code>mv_m1_subjonly_fitted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_ibd_q25 190">
+                    <td><code>mv_m1_subjonly_ibd_q25</code></td>
+                    <td class="metric-val"><code>190</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_jaccard_vs_m1 0.90625">
+                    <td><code>mv_m1_subjonly_jaccard_vs_m1</code></td>
+                    <td class="metric-val"><code>0.90625</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_missing_p_feats 0">
+                    <td><code>mv_m1_subjonly_missing_p_feats</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_missing_p_rows 0">
+                    <td><code>mv_m1_subjonly_missing_p_rows</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_n 1576">
+                    <td><code>mv_m1_subjonly_n</code></td>
+                    <td class="metric-val"><code>1576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m1_subjonly_nonconverged 0">
+                    <td><code>mv_m1_subjonly_nonconverged</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_all_q25 81">
+                    <td><code>mv_m4_all_q25</code></td>
+                    <td class="metric-val"><code>81</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_attempted 87">
+                    <td><code>mv_m4_attempted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_bh_diag_unp_denom 170">
+                    <td><code>mv_m4_bh_diag_unp_denom</code></td>
+                    <td class="metric-val"><code>170</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_bh_pooled_denom 339">
+                    <td><code>mv_m4_bh_pooled_denom</code></td>
+                    <td class="metric-val"><code>339</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_boundary_singular 36">
+                    <td><code>mv_m4_boundary_singular</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_converged 87">
+                    <td><code>mv_m4_converged</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_diag_pool_q25 32">
+                    <td><code>mv_m4_diag_pool_q25</code></td>
+                    <td class="metric-val"><code>32</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_diag_unp_q25 26">
+                    <td><code>mv_m4_diag_unp_q25</code></td>
+                    <td class="metric-val"><code>26</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_exceptions 0">
+                    <td><code>mv_m4_exceptions</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_failed_feats 0">
+                    <td><code>mv_m4_failed_feats</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_fallback_nm 0">
+                    <td><code>mv_m4_fallback_nm</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_fallback_powell 6">
+                    <td><code>mv_m4_fallback_powell</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_fallback_total 6">
+                    <td><code>mv_m4_fallback_total</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_fitted 87">
+                    <td><code>mv_m4_fitted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_ibd_q25 32">
+                    <td><code>mv_m4_ibd_q25</code></td>
+                    <td class="metric-val"><code>32</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_missing_p_feats 5">
+                    <td><code>mv_m4_missing_p_feats</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_missing_p_rows 9">
+                    <td><code>mv_m4_missing_p_rows</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_n 1576">
+                    <td><code>mv_m4_n</code></td>
+                    <td class="metric-val"><code>1576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m4_nonconverged 0">
+                    <td><code>mv_m4_nonconverged</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_all_q25 292">
+                    <td><code>mv_m6_all_q25</code></td>
+                    <td class="metric-val"><code>292</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_attempted 87">
+                    <td><code>mv_m6_attempted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_bh_diag_unp_denom 174">
+                    <td><code>mv_m6_bh_diag_unp_denom</code></td>
+                    <td class="metric-val"><code>174</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_bh_pooled_denom 1044">
+                    <td><code>mv_m6_bh_pooled_denom</code></td>
+                    <td class="metric-val"><code>1044</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_boundary_singular 22">
+                    <td><code>mv_m6_boundary_singular</code></td>
+                    <td class="metric-val"><code>22</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_converged 87">
+                    <td><code>mv_m6_converged</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_diag_pool_q25 22">
+                    <td><code>mv_m6_diag_pool_q25</code></td>
+                    <td class="metric-val"><code>22</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_diag_unp_q25 6">
+                    <td><code>mv_m6_diag_unp_q25</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_exceptions 0">
+                    <td><code>mv_m6_exceptions</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_failed_feats 0">
+                    <td><code>mv_m6_failed_feats</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_fallback_nm 0">
+                    <td><code>mv_m6_fallback_nm</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_fallback_powell 0">
+                    <td><code>mv_m6_fallback_powell</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_fallback_total 0">
+                    <td><code>mv_m6_fallback_total</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_fitted 87">
+                    <td><code>mv_m6_fitted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_ibd_q25 150">
+                    <td><code>mv_m6_ibd_q25</code></td>
+                    <td class="metric-val"><code>150</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_jaccard_vs_m1 0.841808">
+                    <td><code>mv_m6_jaccard_vs_m1</code></td>
+                    <td class="metric-val"><code>0.841808</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_missing_p_feats 0">
+                    <td><code>mv_m6_missing_p_feats</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_missing_p_rows 0">
+                    <td><code>mv_m6_missing_p_rows</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_n 1576">
+                    <td><code>mv_m6_n</code></td>
+                    <td class="metric-val"><code>1576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m6_nonconverged 0">
+                    <td><code>mv_m6_nonconverged</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_all_q25 230">
+                    <td><code>mv_m8_all_q25</code></td>
+                    <td class="metric-val"><code>230</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_attempted 87">
+                    <td><code>mv_m8_attempted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_bh_diag_unp_denom 172">
+                    <td><code>mv_m8_bh_diag_unp_denom</code></td>
+                    <td class="metric-val"><code>172</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_bh_pooled_denom 603">
+                    <td><code>mv_m8_bh_pooled_denom</code></td>
+                    <td class="metric-val"><code>603</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_boundary_singular 34">
+                    <td><code>mv_m8_boundary_singular</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_converged 87">
+                    <td><code>mv_m8_converged</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_diag_pool_q25 39">
+                    <td><code>mv_m8_diag_pool_q25</code></td>
+                    <td class="metric-val"><code>39</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_diag_unp_q25 10">
+                    <td><code>mv_m8_diag_unp_q25</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_exceptions 0">
+                    <td><code>mv_m8_exceptions</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_failed_feats 0">
+                    <td><code>mv_m8_failed_feats</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_fallback_nm 0">
+                    <td><code>mv_m8_fallback_nm</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_fallback_powell 9">
+                    <td><code>mv_m8_fallback_powell</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_fallback_total 9">
+                    <td><code>mv_m8_fallback_total</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_fitted 87">
+                    <td><code>mv_m8_fitted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_ibd_q25 173">
+                    <td><code>mv_m8_ibd_q25</code></td>
+                    <td class="metric-val"><code>173</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_jaccard_vs_m1 0.917582">
+                    <td><code>mv_m8_jaccard_vs_m1</code></td>
+                    <td class="metric-val"><code>0.917582</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_missing_p_feats 4">
+                    <td><code>mv_m8_missing_p_feats</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_missing_p_rows 6">
+                    <td><code>mv_m8_missing_p_rows</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_n 1576">
+                    <td><code>mv_m8_n</code></td>
+                    <td class="metric-val"><code>1576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_m8_nonconverged 0">
+                    <td><code>mv_m8_nonconverged</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_subjmean_all_q25 1">
+                    <td><code>mv_subjmean_all_q25</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_subjmean_diag_pool_q25 0">
+                    <td><code>mv_subjmean_diag_pool_q25</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_subjmean_diag_unp_q25 0">
+                    <td><code>mv_subjmean_diag_unp_q25</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_subjmean_ibd_q25 0">
+                    <td><code>mv_subjmean_ibd_q25</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mv_subjmean_n 124">
+                    <td><code>mv_subjmean_n</code></td>
+                    <td class="metric-val"><code>124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_subject_block_lmm_diag_fpr 0.036667">
+                    <td><code>perm_subject_block_lmm_diag_fpr</code></td>
+                    <td class="metric-val"><code>0.036667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_subject_block_lmm_dysb_fpr 0.866667">
+                    <td><code>perm_subject_block_lmm_dysb_fpr</code></td>
+                    <td class="metric-val"><code>0.866667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_subject_block_n_diag_tests 600">
+                    <td><code>perm_subject_block_n_diag_tests</code></td>
+                    <td class="metric-val"><code>600</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_subject_block_ols_diag_fpr 0.521667">
+                    <td><code>perm_subject_block_ols_diag_fpr</code></td>
+                    <td class="metric-val"><code>0.521667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_unrestricted_row_lmm_diag_fpr 0.05">
+                    <td><code>perm_unrestricted_row_lmm_diag_fpr</code></td>
+                    <td class="metric-val"><code>0.05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_unrestricted_row_lmm_dysb_fpr 0.046667">
+                    <td><code>perm_unrestricted_row_lmm_dysb_fpr</code></td>
+                    <td class="metric-val"><code>0.046667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_unrestricted_row_n_diag_tests 600">
+                    <td><code>perm_unrestricted_row_n_diag_tests</code></td>
+                    <td class="metric-val"><code>600</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_unrestricted_row_ols_diag_fpr 0.045">
+                    <td><code>perm_unrestricted_row_ols_diag_fpr</code></td>
+                    <td class="metric-val"><code>0.045</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_within_subject_lmm_diag_fpr 0.166667">
+                    <td><code>perm_within_subject_lmm_diag_fpr</code></td>
+                    <td class="metric-val"><code>0.166667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_within_subject_lmm_dysb_fpr 0.203333">
+                    <td><code>perm_within_subject_lmm_dysb_fpr</code></td>
+                    <td class="metric-val"><code>0.203333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_within_subject_n_diag_tests 600">
+                    <td><code>perm_within_subject_n_diag_tests</code></td>
+                    <td class="metric-val"><code>600</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_within_subject_ols_diag_fpr 0.671667">
+                    <td><code>perm_within_subject_ols_diag_fpr</code></td>
+                    <td class="metric-val"><code>0.671667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_attempted 87">
+                    <td><code>r1_attempted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_bh_diag_unp_denom 172">
+                    <td><code>r1_bh_diag_unp_denom</code></td>
+                    <td class="metric-val"><code>172</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_bh_pooled_denom 597">
+                    <td><code>r1_bh_pooled_denom</code></td>
+                    <td class="metric-val"><code>597</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_boundary_singular 87">
+                    <td><code>r1_boundary_singular</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_coef_p 0">
+                    <td><code>r1_coef_p</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_coef_r 0.999986">
+                    <td><code>r1_coef_r</code></td>
+                    <td class="metric-val"><code>0.999986</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_converged 86">
+                    <td><code>r1_converged</code></td>
+                    <td class="metric-val"><code>86</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_exceptions 0">
+                    <td><code>r1_exceptions</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_failed_feats 0">
+                    <td><code>r1_failed_feats</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_fallback_nm 0">
+                    <td><code>r1_fallback_nm</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_fallback_powell 7">
+                    <td><code>r1_fallback_powell</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_fallback_total 7">
+                    <td><code>r1_fallback_total</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_fitted 87">
+                    <td><code>r1_fitted</code></td>
+                    <td class="metric-val"><code>87</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_missing_p_feats 10">
+                    <td><code>r1_missing_p_feats</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_missing_p_rows 12">
+                    <td><code>r1_missing_p_rows</code></td>
+                    <td class="metric-val"><code>12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_n_matched 207">
+                    <td><code>r1_n_matched</code></td>
+                    <td class="metric-val"><code>207</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r1_nonconverged 1">
+                    <td><code>r1_nonconverged</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_cplm_fdr_mean 0.368875">
+                    <td><code>sim_s008_univ1_cplm_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.368875</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmclr_fdr_mean 0.049838">
+                    <td><code>sim_s008_univ1_lmclr_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.049838</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmlog_fdr_mean 0.046013">
+                    <td><code>sim_s008_univ1_lmlog_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.046013</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmlog_sens 0.016894">
+                    <td><code>sim_s008_univ1_lmlog_sens</code></td>
+                    <td class="metric-val"><code>0.016894</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmt_fdr_max 0.579577">
+                    <td><code>sim_s008_univ1_lmt_fdr_max</code></td>
+                    <td class="metric-val"><code>0.579577</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmt_fdr_mean 0.17975">
+                    <td><code>sim_s008_univ1_lmt_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.17975</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmt_fdr_med 0.127698">
+                    <td><code>sim_s008_univ1_lmt_fdr_med</code></td>
+                    <td class="metric-val"><code>0.127698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmt_fdr_n200_e10 0.553955">
+                    <td><code>sim_s008_univ1_lmt_fdr_n200_e10</code></td>
+                    <td class="metric-val"><code>0.553955</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmt_n 60">
+                    <td><code>sim_s008_univ1_lmt_n</code></td>
+                    <td class="metric-val"><code>60</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmt_p_gt05 2.81156e-08">
+                    <td><code>sim_s008_univ1_lmt_p_gt05</code></td>
+                    <td class="metric-val"><code>2.81156e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmt_pct_gt05 0.75">
+                    <td><code>sim_s008_univ1_lmt_pct_gt05</code></td>
+                    <td class="metric-val"><code>0.75</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmt_pct_gt10 0.533333">
+                    <td><code>sim_s008_univ1_lmt_pct_gt10</code></td>
+                    <td class="metric-val"><code>0.533333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_lmt_sens 0.573588">
+                    <td><code>sim_s008_univ1_lmt_sens</code></td>
+                    <td class="metric-val"><code>0.573588</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_p_zib_vs_lmt 1.24897e-06">
+                    <td><code>sim_s008_univ1_p_zib_vs_lmt</code></td>
+                    <td class="metric-val"><code>1.24897e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_zib_fdr_mean 0.336827">
+                    <td><code>sim_s008_univ1_zib_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.336827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s008_univ1_zib_n 56">
+                    <td><code>sim_s008_univ1_zib_n</code></td>
+                    <td class="metric-val"><code>56</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_cplm_fdr_mean 0.338279">
+                    <td><code>sim_s009_univ2_cplm_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.338279</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmclr_fdr_mean 0.043823">
+                    <td><code>sim_s009_univ2_lmclr_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.043823</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmlog_fdr_mean 0.038486">
+                    <td><code>sim_s009_univ2_lmlog_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.038486</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmlog_sens 0.04706">
+                    <td><code>sim_s009_univ2_lmlog_sens</code></td>
+                    <td class="metric-val"><code>0.04706</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmt_fdr_max 0.40761">
+                    <td><code>sim_s009_univ2_lmt_fdr_max</code></td>
+                    <td class="metric-val"><code>0.40761</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmt_fdr_mean 0.131771">
+                    <td><code>sim_s009_univ2_lmt_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.131771</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmt_fdr_med 0.095951">
+                    <td><code>sim_s009_univ2_lmt_fdr_med</code></td>
+                    <td class="metric-val"><code>0.095951</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmt_fdr_n200_e10 0.390337">
+                    <td><code>sim_s009_univ2_lmt_fdr_n200_e10</code></td>
+                    <td class="metric-val"><code>0.390337</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmt_n 60">
+                    <td><code>sim_s009_univ2_lmt_n</code></td>
+                    <td class="metric-val"><code>60</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmt_p_gt05 4.68362e-08">
+                    <td><code>sim_s009_univ2_lmt_p_gt05</code></td>
+                    <td class="metric-val"><code>4.68362e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmt_pct_gt05 0.8">
+                    <td><code>sim_s009_univ2_lmt_pct_gt05</code></td>
+                    <td class="metric-val"><code>0.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmt_pct_gt10 0.483333">
+                    <td><code>sim_s009_univ2_lmt_pct_gt10</code></td>
+                    <td class="metric-val"><code>0.483333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_lmt_sens 0.473282">
+                    <td><code>sim_s009_univ2_lmt_sens</code></td>
+                    <td class="metric-val"><code>0.473282</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_p_zib_vs_lmt 4.35015e-07">
+                    <td><code>sim_s009_univ2_p_zib_vs_lmt</code></td>
+                    <td class="metric-val"><code>4.35015e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_zib_fdr_mean 0.245723">
+                    <td><code>sim_s009_univ2_zib_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.245723</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s009_univ2_zib_n 54">
+                    <td><code>sim_s009_univ2_zib_n</code></td>
+                    <td class="metric-val"><code>54</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_cplm_fdr_mean 0.627571">
+                    <td><code>sim_s010_multiv_cplm_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.627571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmclr_fdr_mean 0.047293">
+                    <td><code>sim_s010_multiv_lmclr_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.047293</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmlog_fdr_mean 0.047734">
+                    <td><code>sim_s010_multiv_lmlog_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.047734</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmlog_sens 0.007204">
+                    <td><code>sim_s010_multiv_lmlog_sens</code></td>
+                    <td class="metric-val"><code>0.007204</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmt_fdr_max 0.253427">
+                    <td><code>sim_s010_multiv_lmt_fdr_max</code></td>
+                    <td class="metric-val"><code>0.253427</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmt_fdr_mean 0.080039">
+                    <td><code>sim_s010_multiv_lmt_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.080039</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmt_fdr_med 0.061508">
+                    <td><code>sim_s010_multiv_lmt_fdr_med</code></td>
+                    <td class="metric-val"><code>0.061508</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmt_fdr_n200_e10 0.23847">
+                    <td><code>sim_s010_multiv_lmt_fdr_n200_e10</code></td>
+                    <td class="metric-val"><code>0.23847</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmt_n 48">
+                    <td><code>sim_s010_multiv_lmt_n</code></td>
+                    <td class="metric-val"><code>48</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmt_p_gt05 0.000240301">
+                    <td><code>sim_s010_multiv_lmt_p_gt05</code></td>
+                    <td class="metric-val"><code>0.000240301</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmt_pct_gt05 0.708333">
+                    <td><code>sim_s010_multiv_lmt_pct_gt05</code></td>
+                    <td class="metric-val"><code>0.708333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmt_pct_gt10 0.208333">
+                    <td><code>sim_s010_multiv_lmt_pct_gt10</code></td>
+                    <td class="metric-val"><code>0.208333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_lmt_sens 0.315889">
+                    <td><code>sim_s010_multiv_lmt_sens</code></td>
+                    <td class="metric-val"><code>0.315889</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_p_zib_vs_lmt 1.03915e-08">
+                    <td><code>sim_s010_multiv_p_zib_vs_lmt</code></td>
+                    <td class="metric-val"><code>1.03915e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_zib_fdr_mean 0.55641">
+                    <td><code>sim_s010_multiv_zib_fdr_mean</code></td>
+                    <td class="metric-val"><code>0.55641</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_s010_multiv_zib_n 25">
+                    <td><code>sim_s010_multiv_zib_n</code></td>
+                    <td class="metric-val"><code>25</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_03 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_03 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_03/README.md" target="_blank" rel="noopener"><code>case_03/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_03/reproduce_audit.py" target="_blank" rel="noopener"><code>case_03/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_03/make_figures.py" target="_blank" rel="noopener"><code>case_03/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_03/audit_metrics.json" target="_blank" rel="noopener"><code>case_03/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_03/explore.ipynb" target="_blank" rel="noopener"><code>case_03/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener"><code>case_03/case_03_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>supplements/10_pcbi.1009442.s010.xlsx.bioc.json</code></td>
+                      <td class="nowrap">2.1 MB</td>
+                      <td><code title="88c0e4cfb3f5271f7eea011d93d58e2cf14dc868ae2a68fd31809d278fc91846">88c0e4cfb3f5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/11_pcbi.1009442.s011.xlsx.bioc.json</code></td>
+                      <td class="nowrap">2.1 MB</td>
+                      <td><code title="fb4168b0081222b52500e025ed9e08ee911b113adb1a39835749f98c63b8dc45">fb4168b00812&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/12_pcbi.1009442.s012.xlsx.bioc.json</code></td>
+                      <td class="nowrap">1.9 MB</td>
+                      <td><code title="db3753b04f2ed74bdd355988a954579d8e04045f711eb3e3db2861a49e6c040b">db3753b04f2e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/13_pcbi.1009442.s013.xlsx.bioc.json</code></td>
+                      <td class="nowrap">3.1 MB</td>
+                      <td><code title="71e072c5d86615c0e79a1cebe4bea7544f457a090c80abf8b1d75a9d48abbe64">71e072c5d866&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/14_pcbi.1009442.s014.xlsx.bioc.json</code></td>
+                      <td class="nowrap">445.9 KB</td>
+                      <td><code title="e269800688d7c0297e0b21652cbe55ce8f3b6e09258928ec845e12ad7b8bc7fa">e269800688d7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/15_pcbi.1009442.s015.xlsx.bioc.json</code></td>
+                      <td class="nowrap">2.4 MB</td>
+                      <td><code title="6de1187d0493a168cb89ac19cd89fe6cd5c87db536784cbbe172f897b9640ef8">6de1187d0493&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/18_pcbi.1009442.s033.pdf.bioc.json</code></td>
+                      <td class="nowrap">35.5 KB</td>
+                      <td><code title="af48bb6612040537add16d5b5a700058d6eef4374c2faecd75d41301b01f178a">af48bb661204&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/1_pcbi.1009442.s001.docx.bioc.json</code></td>
+                      <td class="nowrap">7.2 KB</td>
+                      <td><code title="21734e7ad7e01d479e19b9eecd582565c5d9eeec5d82f682f7d972bac681385a">21734e7ad7e0&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/8_pcbi.1009442.s008.xlsx.bioc.json</code></td>
+                      <td class="nowrap">2.7 MB</td>
+                      <td><code title="bef93b40274d6321086d6ce764fb2aa9708f39fba1dcf9f2483e8a3025bdfde1">bef93b40274d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/9_pcbi.1009442.s009.xlsx.bioc.json</code></td>
+                      <td class="nowrap">2.7 MB</td>
+                      <td><code title="a35779688107eaf1eb806d3a1438333302ecc0cd6feb0420fef4546a51e52509">a35779688107&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8714082/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/.github/ISSUE_TEMPLATE/config.yml</code></td>
+                      <td class="nowrap">689 B</td>
+                      <td><code title="755b131d58fb42da4d5af888f527b146a27f85a1ad419a88edcbf974cc59135a">755b131d58fb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/.github/pull_request_template.md</code></td>
+                      <td class="nowrap">1020 B</td>
+                      <td><code title="ed35b038d620981a2163d0c93c6fe2d85766d5b27fb6f55d20bc2cb428a4a776">ed35b038d620&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/.github/workflows/main.yml</code></td>
+                      <td class="nowrap">6.5 KB</td>
+                      <td><code title="558f04dfa6682dea411da84f988273904ead6ad01f7094fa6fdce73c9bcdcda5">558f04dfa668&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/.gitignore</code></td>
+                      <td class="nowrap">570 B</td>
+                      <td><code title="e0dbbde3d1b3c05cd33d3ebc97627042708ab9e979b0ea928013862c11e38d88">e0dbbde3d1b3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/DESCRIPTION</code></td>
+                      <td class="nowrap">1.5 KB</td>
+                      <td><code title="7d37eb151e49efdcccce1d4cc9451018b2c29a8eb5d4502a39363d6c561fa639">7d37eb151e49&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/LICENSE</code></td>
+                      <td class="nowrap">61 B</td>
+                      <td><code title="30512c020fbfca2d421f33c5f5bf805dae066313a7105747d67e49a3b1ea0cad">30512c020fbf&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/NAMESPACE</code></td>
+                      <td class="nowrap">438 B</td>
+                      <td><code title="c8ad8d62ad37465ec00d4f88a563a5587db215a76330aae01a20629e5d6d67a4">c8ad8d62ad37&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/NEWS</code></td>
+                      <td class="nowrap">6.0 KB</td>
+                      <td><code title="6c698f8e4f70effcb91002cece17debd1676aee0e080b83fdd76fb9aa6faf83c">6c698f8e4f70&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/R/Maaslin2.R</code></td>
+                      <td class="nowrap">46.3 KB</td>
+                      <td><code title="1bcad748e9c5fbdb6da0fbb033897ae41315aace15e600e32ecc2cc269332bfd">1bcad748e9c5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/R/fit.R</code></td>
+                      <td class="nowrap">13.6 KB</td>
+                      <td><code title="27565716198605961c21359e230368432b426e6ba50e7ee511ad726613ee97d9">275657161986&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/R/utility_scripts.R</code></td>
+                      <td class="nowrap">5.3 KB</td>
+                      <td><code title="0e7a1d3ae3fd352207edb0542dc6efbbf7aafb02834117d401e674a961f82669">0e7a1d3ae3fd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/R/viz.R</code></td>
+                      <td class="nowrap">21.3 KB</td>
+                      <td><code title="68abe754d9eec847dfad76072fe4c9c2618038670666ae0914cc730a96aab0c7">68abe754d9ee&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/README.md</code></td>
+                      <td class="nowrap">12.8 KB</td>
+                      <td><code title="5639c37667b9dec023cf0cca898bb40e7ac1bb437026494f44fa985c311886d4">5639c37667b9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/inst/CITATION</code></td>
+                      <td class="nowrap">1.7 KB</td>
+                      <td><code title="c3865de5a6c6a1381d3a83df3287643f361fc582835fdec9edbb8f50d7024530">c3865de5a6c6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Maaslin2/inst/extdata/HMP2_metadata.tsv</code></td>
+                      <td class="nowrap">106.3 KB</td>
+                      <td><code title="0dd3b50539e5cff9384fa6ca5a2bb21d40806580383dbbd24a2d82236c4b6984">0dd3b50539e5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/biobakery/Maaslin2.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 33 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_02/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_02 &middot; Wirbel et al., Genome Biology (2021)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_04/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_04 &middot; Franzosa et al., Nature Microbiology (2019)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_03</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

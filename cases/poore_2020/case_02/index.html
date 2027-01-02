@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yue et al., Microbiology Spectrum (2023) (case_02) — Science Buddy Audits</title>
+  <meta name="description" content="Four line-level defects in the authors' public code—a hardcoded mediation loop repeating one pair 741 times, outcome-informed pre-split normalization, explicit fold-5 selection, and 9 misspelled contaminant entries—plus a 24.2× stronger collection-site association invalidate the ">
+  <meta property="og:title" content="Yue et al., Microbiology Spectrum (2023) (case_02) — Science Buddy Audits">
+  <meta property="og:description" content="Four line-level defects in the authors' public code—a hardcoded mediation loop repeating one pair 741 times, outcome-informed pre-split normalization, explicit fold-5 selection, and 9 misspelled contaminant entries—plus a 24.2× stronger collection-site association invalidate the ">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/poore_2020/case_02/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=poore_2020#registry">Poore et al. (2020)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_02</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-invalidated">Invalidated</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Bidirectional Mediation Effects between Intratumoral Microbiome and Host DNA Methylation Changes Contribute to Stomach Adenocarcinoma</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Yue et al., Microbiology Spectrum (2023)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1128/spectrum.00904-23" target="_blank" rel="noopener">doi:10.1128/spectrum.00904-23 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10434028/" target="_blank" rel="noopener">PMC10434028 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/commit/85fd547986ecb57e625c625199f12da6bce6aa6f" target="_blank" rel="noopener" class="muted">commit <code>85fd547</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_02" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_02 Audit Dossier in Poore et al. (2020) (commit 85fd547). https://science-buddy-audits.github.io/cases/poore_2020/case_02/index.html. Auditing DOI: 10.1128/spectrum.00904-23.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/issues/new?title=%5Bcase_02%5D%20Feedback%20/%20Right%20of%20Reply%20%28Yue%20et%20al.%2C%20Microbiology%20Spectrum%20%282023%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Published analysis scripts contain severe programming and testing defects, and collection site is far more strongly associated with microbial signals than tumor status.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Verified code bugs</div>
+                <div class="kpi-value">4 major defects</div>
+                
+                  <div class="kpi-sub">Direct line-by-line inspection of the authors' public analysis scripts uncovered four pipeline-breaking errors.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Broken survival loop</div>
+                <div class="kpi-value">1 pair × 741</div>
+                
+                  <div class="kpi-sub">The main survival mediation script hardcoded one single feature pair and repeated it 741 times instead of looping.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Site vs. tumor</div>
+                <div class="kpi-value">24.2× ratio</div>
+                
+                  <div class="kpi-sub">Across 1,524 bacterial genera, collection site was far more strongly associated with measured microbial signals than tumor status.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>This unretracted stomach-cancer study claims microbes and DNA changes jointly drive tumor diagnosis and survival. Direct inspection of the authors&#x27; 19 public analysis scripts—paired with re-testing on 448 stomach-cancer specimens—reveals four major programming and testing defects, and shows that collection site is far more strongly associated with measured microbial signals than tumor status.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (56)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Researchers studied stomach cancer to ask whether bacteria living inside tumors interact with chemical switches on human DNA (called methylation) to help identify tumors and predict patient survival. The paper reported a strong diagnostic test (0.93 on a 0-to-1 ranking scale, where 0.50 is a coin flip) and claimed that specific bacteria act as middlemen linking DNA changes to patient survival.</p>
+<h4>What was measured and how</h4>
+<p>The authors analyzed genetic sequencing and DNA-switch records from a large public stomach-cancer cohort, and they commendably posted <strong>19 computer analysis scripts</strong> publicly online. We inspected those exact scripts line by line and also ran independent stress tests on <strong>448 public stomach-cancer specimens</strong> (411 primary tumors and 37 normal stomach tissue specimens, including <strong>34 matched tumor-and-normal pairs</strong> totaling 68 specimens from the same patients) from the same cancer database, alongside clinical records for <strong>392 tumors</strong> with mortality status and <strong>376 tumors</strong> with cancer stage.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>Five everyday concepts explain what our code and data checks uncovered:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score (0 to 1)</strong></td>
+                          
+                            <td>A measure of how often a test scores a tumor higher than normal tissue, ranging from 0.0 to 1.0. A score of 0.50 is no better than flipping a coin; 1.00 is perfect separation; scores below 0.50 are possible when rankings invert.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Mediation analysis</strong></td>
+                          
+                            <td>A statistical check asking whether Factor A affects survival <em>through</em> Factor B (a middleman). Testing hundreds of pairs requires a computer loop that steps through every pair one by one.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Hardcoded loop bug</strong></td>
+                          
+                            <td>A programming typo where a loop accidentally points to the same fixed column numbers every time instead of advancing to the next pair—like checking the same pair 741 times instead of 741 different pairs.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Pre-split testing leak &amp; fold selection</strong></td>
+                          
+                            <td>Letting the answer key (tumor vs. normal, or patient survival) shape the data and choose features <em>before</em> holding out a test set, and then selecting one single test slice instead of averaging across all slices.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Collection-site association</strong></td>
+                          
+                            <td>When measured microbial signals track which hospital collected the specimen more strongly than whether the specimen is tumor or normal tissue. If hospitals also differ in patient cancer stage or survival, site differences can confound biological comparisons.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We kept <strong>code defects</strong> in the authors&#x27; scripts strictly separate from <strong>empirical checks</strong> on the 448 specimens:</p>
+<ol><li><strong>Answer labels entered pre-split steps, and the script explicitly picked fold 5.</strong> In the diagnostic script, tumor-versus-normal labels entered whole-dataset adjustment and feature selection before splitting; the script evaluated all five folds and then explicitly selected <strong>fold 5</strong> (raising selection concern, without linking which run produced 0.931). The survival script similarly fed survival outcomes into whole-dataset adjustment and screening before splitting.</li><li><strong>The first survival middleman loop repeated one pair 741 times.</strong> Loop 1 fixed columns 1 and 65 across all 57 × 13 (741) iterations instead of advancing, so that script cannot generate the paper&#x27;s Loop-1 table. (The reverse loop varied both indices properly.)</li><li><strong>Nine of 70 contaminant names were misspelled.</strong> A stray trailing <code>&#x27;e&#x27;</code> on <strong>9 of 70</strong> names undermines exact-match filtering (without proving residual contamination). The paper also reported a human virus as a top feature despite stating non-bacterial reads were removed.</li><li><strong>Collection site was more strongly associated with microbial signals than tumor status.</strong> Across 1,524 genera, the ratio of two separate mean adjusted R² scores was <strong>24.2×</strong> (0.1290 vs. 0.0053 before rounding), and site tracked mortality status (392 tumors; no censoring/follow-up) and Stage IV disease (376 tumors). On genus data, stratified RF scored <strong>0.802</strong> vs. <strong>0.625</strong> site-grouped (6 normal sites; 1 fold had 0 normals), a patient-grouped model on 34 matched pairs scored <strong>0.826</strong>, and a separate 10-permutation shuffled-label simulation averaged <strong>0.608</strong> pre-split vs. <strong>0.504</strong> within-fold.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The deposited scripts cannot reproduce the headline Loop-1 survival-mediation table, and the diagnostic and survival pipelines suffer from outcome-informed pre-split normalization, explicit fold-5 selection, and misspelled contaminant filters.</p>
+<p>Our verdict is <strong>Invalidated</strong> for the computational claims. We did not re-run the wet-lab <em>ZNF215</em> experiments, and a clean paired check on 34 matched patients (0.826) suggests genuine paired tumor–normal differences exist outside the flawed pipeline.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Yue et al.</em> (<em>Microbiology Spectrum</em>, 2023; PMC10434028; unretracted), which analyzes stomach-cancer microbiome and DNA methylation data and reports a species-level diagnostic AUROC of 0.931, a survival signature, and bidirectional microbiome–methylation mediation. Our audit keeps direct line-level inspection of all 19 public analysis scripts strictly separate from empirical genus-level stress tests on 448 stomach-cancer specimens (411 primary tumors, 37 normal specimens; 34 matched pairs).</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Observed Cross-Site Drop vs. Separate Label-Shuffle Experiment</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Observed Cross-Site Drop vs. Separate Label-Shuffle Experiment" data-zoom-caption="Left (observed genus-level random forests on 448 specimens): pooled out-of-fold AUROC is 0.802 with stratified splits vs. 0.625 when holding out collection sites (only 6 sites had normal tissue; 1 fold had 0 normals). Right (separate simulation with 10 shuffled-label permutations on real features): pre-split top-16 selection averages 0.608 vs. 0.504 for within-fold selection." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Observed Cross-Site Drop vs. Separate Label-Shuffle Experiment">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Observed Cross-Site Drop vs. Separate Label-Shuffle Experiment" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left (observed genus-level random forests on 448 specimens): pooled out-of-fold AUROC is 0.802 with stratified splits vs. 0.625 when holding out collection sites (only 6 sites had normal tissue; 1 fold had 0 normals). Right (separate simulation with 10 shuffled-label permutations on real features): pre-split top-16 selection averages 0.608 vs. 0.504 for within-fold selection.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Do the published computational pipelines validly establish (a) a high-discrimination microbial diagnostic classifier for stomach adenocarcinoma, (b) a microbial survival signature, and (c) bidirectional survival mediation between intratumoral bacteria and host DNA methylation?</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Matched tumor-vs-normal microbial signal exists in paired patients:</strong> On genus-level stomach-cancer data, a patient-grouped logistic model trained on the <strong>34 matched tumor–normal pairs (68 specimens)</strong> achieves AUROC <strong>0.826</strong>, indicating real microbial differences between matched tumor and adjacent normal tissue (distinct from the paper&#x27;s species-level classifier).</li><li><strong>Reverse mediation loop and wet-lab experiments are not refuted here:</strong> The reverse-direction survival mediation loop (microbe→methylation) varies both indices properly, and the authors&#x27; <em>in vitro</em> <em>ZNF215</em> cell experiments lie outside this computational audit.</li></ul>
+<h4>3. What invalidates the headline claim</h4>
+<ul><li><strong>Hardcoded Loop-1 mediation defect (1 pair × 741):</strong> In the deposited survival mediation script, the methylation→microbe loop fixes columns 1 and 65 across all 57 × 13 (741) iterations instead of advancing loop indices. That script therefore <strong>cannot produce</strong> the paper&#x27;s claim that <em>K. sedentarius</em> mediates 9 methylation sites and <em>A. oris</em> mediates 4 sites.</li><li><strong>Outcome-informed pre-split normalization and explicit fold-5 selection:</strong> The diagnostic script supplies tumor-versus-normal labels to whole-dataset supervised normalization and runs global feature selection and tuning before splitting; it evaluates all five folds and then explicitly selects <strong>fold 5</strong> for its best-model block (supporting concern about selection, without asserting which exact run produced the published 0.931 species score). The survival script similarly feeds survival outcomes into whole-dataset normalization and univariate screening before splitting.</li><li><strong>Contaminant-list misspellings and internal inconsistency:</strong> Nine of 70 contaminant names in the removal list carry a stray trailing &#x27;e&#x27;, undermining exact-match filtering (without proving residual contamination in the final output). Despite stating that non-bacterial reads were removed, the paper reports human adenovirus C (HAdV-C) as a top diagnostic feature.</li><li><strong>Stronger collection-site association and cross-site generalization drop (see Figure 1):</strong> Across 1,524 bacterial genera in 448 specimens, collection site was more strongly associated with measured microbial signals than tumor status (mean adjusted R² <strong>0.1290</strong> vs. <strong>0.0053</strong> from separate one-way analyses; unrounded ratio <strong>24.2×</strong>), and site was also strongly associated with mortality status (392 tumors; a contingency test omitting follow-up time and censoring) and Stage IV disease (376 tumors). On genus-level data, pooled out-of-fold random-forest AUROC is <strong>0.802</strong> under stratified splits (which do not keep paired donors together) and <strong>0.625</strong> under site-grouped splits (only 6 sites had normal tissue, and 1 test fold had none). In a separate 10-permutation shuffled-label simulation on real features, pre-split selection averages <strong>0.608</strong> versus <strong>0.504</strong> for within-fold selection.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians and reviewers, the reported 0.931 diagnostic AUROC, survival signature, and methylation→microbe survival mediation claims are not supported by the deposited code. For editors at <em>Microbiology Spectrum</em>, the hardcoded mediation loop, outcome-informed pre-split normalization, and explicit fold-5 selection warrant formal correction or retraction of the computational findings.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Resolving these defects requires fixing the hardcoded mediation loop and 9 contaminant-list misspellings, removing whole-dataset outcome-informed normalization, confining all feature selection and tuning strictly inside site- and patient-grouped cross-validation folds, adjusting survival and mediation models for collection site, stage, censoring, and multiple testing, and releasing the exact species-level count matrix.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>Four objective, line-verified defects in the authors&#x27; deposited scripts—a hardcoded mediation loop repeating one pair 741 times, outcome-informed pre-split normalization with explicit fold-5 selection, outcome-informed survival normalization, and 9 misspelled contaminant entries—invalidate the computational claims, while empirical genus-level checks show collection site is far more strongly associated with microbial signals than tumor status (24.2× adjusted R² ratio).</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>The table and walkthrough below explicitly separate direct line-level code findings in <code>MicrobiomeXsdu/TCGA_STAD</code> from empirical stress tests on Poore et al.&#x27;s genus-level TCGA-STAD RNA-Seq cohort (N = 448; the authors ran their own species-level Kraken2 pipeline; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Component</th>
+                        
+                          <th scope="col">Evidence Type</th>
+                        
+                          <th scope="col">Paper / Code Behavior</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Assessment</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Diagnostic ML Pipeline</strong></td>
+                          
+                            <td>Direct code</td>
+                          
+                            <td>Published species AUC = <strong>0.931</strong></td>
+                          
+                            <td>Full-dataset <code>snm(~sample_type)</code> (L34–49) + pre-split Boruta (L117) + tuning (L211); evaluates 5 folds then selects <code>fold[[5]]</code> (L309–319)</td>
+                          
+                            <td>Supports selection concern (exact 0.931 run unlinked)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Survival Mediation (Loop 1)</strong></td>
+                          
+                            <td>Direct code</td>
+                          
+                            <td><em>K. sedentarius</em> (9) &amp; <em>A. oris</em> (4) mediate methylation→survival</td>
+                          
+                            <td><code>13-micro-methy-rna-mediation-os-m.R</code> L36–39 fixes <code>data_all[,1]</code> &amp; <code>data_all[,65]</code> over 57×13 (741) iterations; Loop 2 varies both indices</td>
+                          
+                            <td>Deposited Loop-1 code cannot produce reported table</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Survival LASSO-Cox Pipeline</strong></td>
+                          
+                            <td>Direct code</td>
+                          
+                            <td>Single 70:30 split (per Methods)</td>
+                          
+                            <td>Full-dataset <code>snm(~os+ostime)</code> (L210–231) + full-sample Cox screen (L246–253) before split</td>
+                          
+                            <td>Outcome-informed SNM + pre-split leakage</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Decontamination &amp; HAdV-C</strong></td>
+                          
+                            <td>Direct code</td>
+                          
+                            <td>Salter blank-list + non-bacterial filtering</td>
+                          
+                            <td>9 trailing-<code>&#x27;e&#x27;</code> typos in 70 <code>blank_list_true</code> entries (L275–344) undermine <code>%in%</code> matching; viral <strong>HAdV-C</strong> reported despite bacterial-only claim</td>
+                          
+                            <td>Exact matching undermined (does not prove residual contamination)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Metastasis Mediation (5 .Rmds)</strong></td>
+                          
+                            <td>Direct code</td>
+                          
+                            <td>Probit <code>mediate()</code> across 5 <code>.Rmd</code> scripts</td>
+                          
+                            <td>All 5 load full-dataset <code>logcpm-snm.Rdata</code>, use <code>sims = 100</code>, adjust only for <code>age + gender</code> (no FDR, stage, or TSS)</td>
+                          
+                            <td>Uncorrected on SNM-leaked inputs</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Observed Genus Classifiers</strong></td>
+                          
+                            <td>Empirical genus models (not species)</td>
+                          
+                            <td>Distinct from published 0.931 species model</td>
+                          
+                            <td>Pooled OOF genus RF: <strong>0.802</strong> stratified (splits paired donors) vs. <strong>0.625</strong> site-grouped (6 normal sites, 1 fold 0 normals); paired logistic (34 pairs/68 specimens) = <strong>0.826</strong></td>
+                          
+                            <td>Cross-site generalization drops; paired signal exists</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Shuffled-Label Simulation</strong></td>
+                          
+                            <td>Separate 10-perm experiment</td>
+                          
+                            <td>Top-16 RF on real features, permuted labels</td>
+                          
+                            <td>Within-fold top-16 RF mean = <strong>0.504</strong> → Pre-split top-16 RF mean = <strong>0.608</strong> (+0.104; distinct forest &amp; split rule)</td>
+                          
+                            <td>Demonstrates pre-split selection inflation separately</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Site vs. Tumor Association</strong></td>
+                          
+                            <td>Separate one-way ANOVAs (1,524 genera)</td>
+                          
+                            <td>Collection site omitted from outcome models</td>
+                          
+                            <td>Mean adjusted R²: Site <strong>0.1290</strong> vs. Tumor/Normal <strong>0.0053</strong> (unrounded ratio <strong>24.2×</strong>); Site vs. mortality χ² = 39.35 (392; no censoring), Stage IV χ² = 69.12 (376)</td>
+                          
+                            <td>Site more strongly associated than tumor status</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Collection-Site Association Ratio (24.2×) & Observed vs. Shuffled-Label CV</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/figures/fig2_layer2_tss_and_auc.png" data-zoom-title="Figure 2 · Collection-Site Association Ratio (24.2×) & Observed vs. Shuffled-Label CV" data-zoom-caption="Left: Across 1,524 TCGA-STAD bacterial genera from separate one-way analyses, mean adjusted R² is 0.1290 for collection site vs. 0.0053 for tumor status (unrounded ratio 24.2×). Right: Solid bars show observed genus-level random forests (stratified 0.802; site-grouped 0.625); hatched bars below the divider show a separate 10-permutation shuffled-label experiment (pre-split 0.608; within-fold 0.504)." aria-label="Enlarge figure: Figure 2 · Collection-Site Association Ratio (24.2×) & Observed vs. Shuffled-Label CV">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/figures/fig2_layer2_tss_and_auc.png" alt="Figure 2 · Collection-Site Association Ratio (24.2×) & Observed vs. Shuffled-Label CV" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Across 1,524 TCGA-STAD bacterial genera from separate one-way analyses, mean adjusted R² is 0.1290 for collection site vs. 0.0053 for tumor status (unrounded ratio 24.2×). Right: Solid bars show observed genus-level random forests (stratified 0.802; site-grouped 0.625); hatched bars below the divider show a separate 10-permutation shuffled-label experiment (pre-split 0.608; within-fold 0.504).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Direct Line-Level Inspection of the Authors&#x27; GitHub Code</h4>
+<ul><li><strong>Question answered:</strong> Does the publicly deposited R code implement an unbiased, correctly indexed analysis capable of producing the paper&#x27;s published results?</li><li><strong>Diagnostic and survival leakage:</strong> In <code>model-impor-tvsn-07-logcpm-voom.R</code>, the biological variable <code>~sample_type_samples</code> is passed to whole-dataset <code>snm()</code> (L34–49), followed by global <code>Boruta</code> feature selection (L117) and full-dataset <code>caret::train()</code> tuning (L211); the script evaluates all five folds and then explicitly selects <code>fold[[5]]</code> for its best-model block (L309–319). This supports concern about fold selection, though we avoid asserting which exact run generated the published 0.931 species score without linked output. In <code>10-model-lasso-cox-micro-os.R</code>, <code>~os+ostime</code> is passed to full-dataset <code>snm()</code> (L210–231) followed by full-sample univariate Cox screening (L246–253) before splitting. <em>(Two minor code quirks—<code>set.seed(1046)</code> inside a dead loop at L304 and <code>cox_result_sig$change&lt;-0.5</code> at L281—are non-load-bearing and noted solely for completeness.)</em></li><li><strong>Hardcoded Loop-1 mediation &amp; blocklist typos:</strong> In <code>13-micro-methy-rna-mediation-os-m.R</code>, Loop 1 (L36–39, methylation→microbe) fixes <code>x &lt;- data_all[,1]</code> and <code>m &lt;- data_all[,65]</code> across all 57 × 13 (741) iterations, whereas the reverse loop (Loop 2 at L61–84) varies both indices properly. In <code>decontaminant-stad-01.R</code>, 9 of 70 entries in <code>blank_list_true</code> (L275–344) carry a stray trailing <code>&#x27;e&#x27;</code>, undermining exact <code>%in%</code> matching without by itself proving residual contamination in the final output. All 5 <code>.Rmd</code> metastasis mediation scripts load full-dataset <code>logcpm-snm.Rdata</code>, run <code>sims = 100</code> bootstrap draws, and adjust solely for <code>age + gender</code> without FDR, stage, or TSS.</li></ul>
+<h4>2. Empirical Stress Tests on TCGA-STAD (N = 448 Specimens) — Six Distinct Models</h4>
+<ul><li><strong>Question answered:</strong> How strongly is collection site (TSS) associated with measured genus-level microbial signals compared with tumor status, and how do distinct observed and simulated classifiers behave?</li><li><strong>Collection-site association (24.2× ratio of separate mean adjusted R²):</strong> Across 1,524 bacterial genera in deduplicated Poore TCGA-STAD RNA-Seq (<strong>448 specimens</strong>: 411 primary tumors, 37 solid tissue normals across 6 TSS sites; <strong>34 matched pairs / 68 specimens</strong>), two separate one-way ANOVA series yield mean df-adjusted R² of <strong>0.1290</strong> for collection site versus <strong>0.0053</strong> for tumor vs. normal (<strong>24.2×</strong>, computed before rounding; see Figure 2). This descriptive ratio shows collection site is more strongly associated with measured microbial signals than tumor status, without claiming a causal hospital effect or quantifying all tumor biology. Among <strong>392 tumors</strong> from sites with ≥5 samples, collection site is strongly associated with UCSC Xena mortality status (χ² = <strong>39.35</strong>, p = 4.61×10⁻⁵; note this contingency test omits follow-up time and censoring) and among <strong>376 tumors</strong> with Stage IV disease (χ² = <strong>69.12</strong>, p = 1.80×10⁻¹⁰).</li><li><strong>Six distinct models kept strictly separate:</strong> (1) <em>Published species classifier</em> (<strong>0.931</strong>, not directly replicated because raw species counts were not deposited); (2) <em>Genus stratified 5-fold RF</em> (pooled OOF AUROC <strong>0.802</strong>; sample stratification does not keep paired donors together); (3) <em>Genus site-grouped 5-fold RF</em> (pooled OOF AUROC <strong>0.625</strong>; only 6 sites supplied normal tissue and 1 test fold had 0 normals); (4) <em>Patient-grouped L2 logistic regression on 34 matched pairs / 68 specimens</em> (AUROC <strong>0.826</strong>); (5) <em>Shuffled-label within-fold top-16 RF</em> (mean AUROC <strong>0.504</strong> across 10 label permutations on real features); and (6) <em>Shuffled-label pre-split top-16 RF</em> (mean AUROC <strong>0.608</strong>, +0.104, using a separate forest and splitting rule—visually separated from observed models in Figures 1–2).</li><li><strong>Alpha diversity &amp; scope boundaries:</strong> On genus-level Poore data, the paper&#x27;s reported reduction in tumor alpha diversity does not replicate (unpaired Shannon p = 0.4225; unpaired Observed richness is higher in tumors, 1,070 vs. 980, p = 0.0055; paired N = 34 Shannon p = 0.1293, Observed p = 0.8652). The authors&#x27; wet-lab <em>ZNF215</em> experiments lie outside this audit; the 4 code defects stand objectively on the authors&#x27; own repository.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All 56 computed code-verification and empirical metrics below are deterministically reproduced offline by <code>uv run --frozen python case_02/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using local copies of <code>MicrobiomeXsdu/TCGA_STAD</code> scripts, Poore TCGA-STAD matrices, and UCSC Xena clinical phenotypes in <code>data/case_02/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Artifact</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Metric Key(s)</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Deduplicated TCGA-STAD RNA-Seq</td>
+                            
+                              <td>448 samples (411 PT, 37 NT; 1,524 bacterial genera)</td>
+                            
+                              <td><code>n_total</code>, <code>n_pt</code>, <code>n_nt</code>, <code>n_bacteria_genera</code></td>
+                            
+                              <td>TSS ANOVA, alpha diversity, diagnostic CV</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Matched PT–NT pairs</td>
+                            
+                              <td>34 pairs (normals span 6 TSS sites)</td>
+                            
+                              <td><code>n_pairs</code>, <code>n_nt_tss_sites</code></td>
+                            
+                              <td>Paired alpha diversity &amp; paired L2-LR benchmark</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Clinical outcome subset (TSS ≥ 5)</td>
+                            
+                              <td>392 tumors (OS), 376 tumors (Stage IV)</td>
+                            
+                              <td><code>n_pt_tss_ge5_os</code>, <code>n_pt_tss_ge5_stage</code></td>
+                            
+                              <td>TSS vs. Xena OS &amp; Stage IV χ² tests</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>GitHub code verification</td>
+                            
+                              <td>4 defect classes across 19 scripts (9 blocklist typos, 5 <code>.Rmd</code>s)</td>
+                            
+                              <td><code>code_mediation_loop1_hardcoded_found</code>, <code>code_trailing_e_typo_count</code>, <code>code_rmd_mediation_files_count</code></td>
+                            
+                              <td>Direct static code audit</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification / Context</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>TSS vs. PT/NT df-adjusted mean R²</td>
+                            
+                              <td><code>tss_mean_adj_r2</code> / <code>ptnt_mean_adj_r2</code></td>
+                            
+                              <td>0.1290 / 0.0053</td>
+                            
+                              <td>Ratio <code>tss_to_ptnt_adj_r2_ratio</code> = 24.2× (unadjusted 0.1699 vs. 0.0076)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TSS vs. Xena OS mortality</td>
+                            
+                              <td><code>tss_dead_chi2</code> / <code>tss_dead_p</code></td>
+                            
+                              <td>39.35 / 4.612 × 10⁻⁵</td>
+                            
+                              <td>N = 392 primary tumors (TSS ≥ 5; death-status contingency test omitting follow-up/censoring)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TSS vs. Stage IV disease</td>
+                            
+                              <td><code>tss_stage4_chi2</code> / <code>tss_stage4_p</code></td>
+                            
+                              <td>69.12 / 1.798 × 10⁻¹⁰</td>
+                            
+                              <td>N = 376 primary tumors (excluding <code>&#x27;Not available&#x27;</code>)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Stratified 5-fold vs. TSS-GroupKFold RF AUC</td>
+                            
+                              <td><code>auc_stratified5f_rf</code> / <code>auc_tss_groupkfold_rf</code></td>
+                            
+                              <td>0.802 / 0.625</td>
+                            
+                              <td>Pooled OOF genus RF; normals per TSS fold: min 0, max 14 (<code>tss_groupkfold_zero_nt_folds</code> = 1; 6 normal sites)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Paired patient-grouped L2-LR AUC</td>
+                            
+                              <td><code>auc_paired_l2_lr</code></td>
+                            
+                              <td>0.826</td>
+                            
+                              <td>34 matched PT–NT pairs (<code>GroupKFold</code>)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Shuffled-label pre-split selection simulation</td>
+                            
+                              <td><code>noise_sim_clean_auc</code> → <code>noise_sim_presplit_leaked_auc</code></td>
+                            
+                              <td>0.504 → 0.608</td>
+                            
+                              <td>Δ = +0.104 across 10 shuffled-label permutations on real features (separate forest &amp; split rule)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Unpaired alpha diversity (PT vs. NT)</td>
+                            
+                              <td><code>unpaired_shannon_p</code> / <code>unpaired_obs_p</code></td>
+                            
+                              <td>0.4225 / 0.0055</td>
+                            
+                              <td>Shannon 2.551 vs. 2.512; Observed 1,070.0 vs. 980.0 (higher in PT)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Paired alpha diversity (N = 34)</td>
+                            
+                              <td><code>paired_shannon_p</code> / <code>paired_obs_p</code></td>
+                            
+                              <td>0.1293 / 0.8652</td>
+                            
+                              <td>Shannon 2.811 vs. 2.521; Observed 1,038.5 vs. 996.5</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Verified Line Citations in <code>MicrobiomeXsdu/TCGA_STAD</code></h4>
+<ul><li><strong><code>model-impor-tvsn-07-logcpm-voom.R</code>:</strong> L34–49 (<code>bio.var &lt;- model.matrix(~sample_type_samples, ...)</code> into global <code>snm()</code>); L117 (<code>Boruta(sample_type_samples~., data = data)</code>); L211 (<code>caret::train()</code> on full <code>data_boruta</code>); L309–319 (manual selection of <code>fold[[5]]</code> at L313).</li><li><strong><code>10-model-lasso-cox-micro-os.R</code>:</strong> L210–231 (<code>bio.var &lt;- model.matrix(~os+ostime, ...)</code> into global <code>snm()</code>); L246–253 (full-sample Cox screen); minor non-load-bearing L304 (<code>set.seed(1046)</code> in dead loop) and L281 (<code>cox_result_sig$change&lt;-0.5</code>).</li><li><strong><code>decontaminant-stad-01.R</code>:</strong> L275–344 (<code>blank_list_true</code>, 70 entries) contains 9 trailing-<code>&#x27;e&#x27;</code> typos: <code>g__Aquabacteriume</code>, <code>g__Hoefleae</code>, <code>g__Phyllobacteriume</code>, <code>g__Azoarcuse</code>, <code>g__Delftiae</code>, <code>g__Limnobactere</code>, <code>g__Methyloversatilise</code>, <code>g__Polaromonase</code>, <code>g__Propionibacteriume</code>. <em>(Note: <code>popaco</code> at L253–264 is the disclosed GMrepo potential-pathogen re-allow list and is not counted as a bug.)</em></li><li><strong><code>13-micro-methy-rna-mediation-os-m.R</code>:</strong> L36–39 hardcodes <code>x &lt;- data_all[,1]</code> (L37) and <code>m &lt;- data_all[,65]</code> (L39); Loop 2 (L61–84) is indexed properly.</li><li><strong>5 <code>.Rmd</code> mediation files (<code>micro1_methy1</code>, <code>micro2_methy1</code>, <code>micro2_methy2</code>, <code>micro3_methy1</code>, <code>micro3_methy2</code>):</strong> All 5 load <code>micro_methy_data_output_adj_logcpm-snm.Rdata</code> and call <code>mediate(..., sims = 100, boot=T, boot.ci.type=&quot;bca&quot;)</code> adjusted only for <code>age + gender</code>.</li></ul>
+<h4>2. Model Specifications</h4>
+<ul><li><strong>CV classifiers:</strong> <code>RandomForestClassifier(n_estimators=200, random_state=42, n_jobs=-1)</code> under 5-fold <code>StratifiedKFold(shuffle=True, random_state=42)</code> and 5-fold TSS <code>GroupKFold</code>; paired patient-grouped <code>LogisticRegression(C=0.1, max_iter=1000, random_state=42)</code> with in-fold <code>StandardScaler</code> on 34 matched PT–NT pairs.</li><li><strong>Pre-split leakage simulation:</strong> 10 random label permutations comparing in-fold vs. pre-split top-16 feature selection with <code>RandomForestClassifier(n_estimators=100, random_state=42)</code>.</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_02
+uv run --frozen python case_02/reproduce_audit.py
+uv run --frozen python case_02/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Yue et al., Microbiology Spectrum (2023)"
+              data-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_02/case_02_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">56 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "auc_paired_l2_lr": 0.826,
+  "auc_stratified5f_rf": 0.802,
+  "auc_tss_groupkfold_rf": 0.625,
+  "code_blank_list_count": 70,
+  "code_diag_boruta_global_line": 117,
+  "code_diag_fold5_hardcoded_line": 313,
+  "code_diag_snm_bio_var_line": 34,
+  "code_diag_snm_boruta_fold_hits": 5,
+  "code_mediation_loop1_hardcoded_found": true,
+  "code_mediation_loop1_hardcoded_hits": 2,
+  "code_mediation_loop1_m_line": 39,
+  "code_mediation_loop1_x_line": 37,
+  "code_rmd_all_load_snm_and_sims100": true,
+  "code_rmd_mediation_files_count": 5,
+  "code_rmd_snm_sims100_count": 5,
+  "code_surv_change_typo_line": 281,
+  "code_surv_seed1046_line": 304,
+  "code_surv_snm_bio_var_line": 210,
+  "code_surv_snm_seed_typo_hits": 3,
+  "code_trailing_e_typo_count": 9,
+  "code_trailing_e_typos_found": true,
+  "n_bacteria_genera": 1524,
+  "n_nt": 37,
+  "n_nt_tss_sites": 6,
+  "n_pairs": 34,
+  "n_pt": 411,
+  "n_pt_tss_ge5": 392,
+  "n_pt_tss_ge5_os": 392,
+  "n_pt_tss_ge5_stage": 376,
+  "n_total": 448,
+  "noise_sim_clean_auc": 0.504,
+  "noise_sim_presplit_leaked_auc": 0.608,
+  "paired_obs_nt_med": 996.5,
+  "paired_obs_p": 0.8652,
+  "paired_obs_pt_med": 1038.5,
+  "paired_shannon_nt_med": 2.521,
+  "paired_shannon_p": 0.1293,
+  "paired_shannon_pt_med": 2.811,
+  "ptnt_mean_adj_r2": 0.0053,
+  "ptnt_mean_r2": 0.0076,
+  "tss_dead_chi2": 39.35,
+  "tss_dead_p": 4.612e-05,
+  "tss_groupkfold_max_nt_fold": 14,
+  "tss_groupkfold_min_nt_fold": 0,
+  "tss_groupkfold_zero_nt_folds": 1,
+  "tss_mean_adj_r2": 0.129,
+  "tss_mean_r2": 0.1699,
+  "tss_stage4_chi2": 69.12,
+  "tss_stage4_p": 1.798e-10,
+  "tss_to_ptnt_adj_r2_ratio": 24.2,
+  "unpaired_obs_nt_med": 980.0,
+  "unpaired_obs_p": 0.0055,
+  "unpaired_obs_pt_med": 1070.0,
+  "unpaired_shannon_nt_med": 2.512,
+  "unpaired_shannon_p": 0.4225,
+  "unpaired_shannon_pt_med": 2.551
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="auc_paired_l2_lr 0.826">
+                    <td><code>auc_paired_l2_lr</code></td>
+                    <td class="metric-val"><code>0.826</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="auc_stratified5f_rf 0.802">
+                    <td><code>auc_stratified5f_rf</code></td>
+                    <td class="metric-val"><code>0.802</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="auc_tss_groupkfold_rf 0.625">
+                    <td><code>auc_tss_groupkfold_rf</code></td>
+                    <td class="metric-val"><code>0.625</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_blank_list_count 70">
+                    <td><code>code_blank_list_count</code></td>
+                    <td class="metric-val"><code>70</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_diag_boruta_global_line 117">
+                    <td><code>code_diag_boruta_global_line</code></td>
+                    <td class="metric-val"><code>117</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_diag_fold5_hardcoded_line 313">
+                    <td><code>code_diag_fold5_hardcoded_line</code></td>
+                    <td class="metric-val"><code>313</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_diag_snm_bio_var_line 34">
+                    <td><code>code_diag_snm_bio_var_line</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_diag_snm_boruta_fold_hits 5">
+                    <td><code>code_diag_snm_boruta_fold_hits</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_mediation_loop1_hardcoded_found true">
+                    <td><code>code_mediation_loop1_hardcoded_found</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_mediation_loop1_hardcoded_hits 2">
+                    <td><code>code_mediation_loop1_hardcoded_hits</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_mediation_loop1_m_line 39">
+                    <td><code>code_mediation_loop1_m_line</code></td>
+                    <td class="metric-val"><code>39</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_mediation_loop1_x_line 37">
+                    <td><code>code_mediation_loop1_x_line</code></td>
+                    <td class="metric-val"><code>37</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_rmd_all_load_snm_and_sims100 true">
+                    <td><code>code_rmd_all_load_snm_and_sims100</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_rmd_mediation_files_count 5">
+                    <td><code>code_rmd_mediation_files_count</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_rmd_snm_sims100_count 5">
+                    <td><code>code_rmd_snm_sims100_count</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_surv_change_typo_line 281">
+                    <td><code>code_surv_change_typo_line</code></td>
+                    <td class="metric-val"><code>281</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_surv_seed1046_line 304">
+                    <td><code>code_surv_seed1046_line</code></td>
+                    <td class="metric-val"><code>304</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_surv_snm_bio_var_line 210">
+                    <td><code>code_surv_snm_bio_var_line</code></td>
+                    <td class="metric-val"><code>210</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_surv_snm_seed_typo_hits 3">
+                    <td><code>code_surv_snm_seed_typo_hits</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_trailing_e_typo_count 9">
+                    <td><code>code_trailing_e_typo_count</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="code_trailing_e_typos_found true">
+                    <td><code>code_trailing_e_typos_found</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_bacteria_genera 1524">
+                    <td><code>n_bacteria_genera</code></td>
+                    <td class="metric-val"><code>1524</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_nt 37">
+                    <td><code>n_nt</code></td>
+                    <td class="metric-val"><code>37</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_nt_tss_sites 6">
+                    <td><code>n_nt_tss_sites</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pairs 34">
+                    <td><code>n_pairs</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pt 411">
+                    <td><code>n_pt</code></td>
+                    <td class="metric-val"><code>411</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pt_tss_ge5 392">
+                    <td><code>n_pt_tss_ge5</code></td>
+                    <td class="metric-val"><code>392</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pt_tss_ge5_os 392">
+                    <td><code>n_pt_tss_ge5_os</code></td>
+                    <td class="metric-val"><code>392</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pt_tss_ge5_stage 376">
+                    <td><code>n_pt_tss_ge5_stage</code></td>
+                    <td class="metric-val"><code>376</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_total 448">
+                    <td><code>n_total</code></td>
+                    <td class="metric-val"><code>448</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="noise_sim_clean_auc 0.504">
+                    <td><code>noise_sim_clean_auc</code></td>
+                    <td class="metric-val"><code>0.504</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="noise_sim_presplit_leaked_auc 0.608">
+                    <td><code>noise_sim_presplit_leaked_auc</code></td>
+                    <td class="metric-val"><code>0.608</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_obs_nt_med 996.5">
+                    <td><code>paired_obs_nt_med</code></td>
+                    <td class="metric-val"><code>996.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_obs_p 0.8652">
+                    <td><code>paired_obs_p</code></td>
+                    <td class="metric-val"><code>0.8652</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_obs_pt_med 1038.5">
+                    <td><code>paired_obs_pt_med</code></td>
+                    <td class="metric-val"><code>1038.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_shannon_nt_med 2.521">
+                    <td><code>paired_shannon_nt_med</code></td>
+                    <td class="metric-val"><code>2.521</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_shannon_p 0.1293">
+                    <td><code>paired_shannon_p</code></td>
+                    <td class="metric-val"><code>0.1293</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_shannon_pt_med 2.811">
+                    <td><code>paired_shannon_pt_med</code></td>
+                    <td class="metric-val"><code>2.811</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ptnt_mean_adj_r2 0.0053">
+                    <td><code>ptnt_mean_adj_r2</code></td>
+                    <td class="metric-val"><code>0.0053</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ptnt_mean_r2 0.0076">
+                    <td><code>ptnt_mean_r2</code></td>
+                    <td class="metric-val"><code>0.0076</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_dead_chi2 39.35">
+                    <td><code>tss_dead_chi2</code></td>
+                    <td class="metric-val"><code>39.35</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_dead_p 4.612e-05">
+                    <td><code>tss_dead_p</code></td>
+                    <td class="metric-val"><code>4.612e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_groupkfold_max_nt_fold 14">
+                    <td><code>tss_groupkfold_max_nt_fold</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_groupkfold_min_nt_fold 0">
+                    <td><code>tss_groupkfold_min_nt_fold</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_groupkfold_zero_nt_folds 1">
+                    <td><code>tss_groupkfold_zero_nt_folds</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_mean_adj_r2 0.129">
+                    <td><code>tss_mean_adj_r2</code></td>
+                    <td class="metric-val"><code>0.129</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_mean_r2 0.1699">
+                    <td><code>tss_mean_r2</code></td>
+                    <td class="metric-val"><code>0.1699</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_stage4_chi2 69.12">
+                    <td><code>tss_stage4_chi2</code></td>
+                    <td class="metric-val"><code>69.12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_stage4_p 1.798e-10">
+                    <td><code>tss_stage4_p</code></td>
+                    <td class="metric-val"><code>1.798e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_to_ptnt_adj_r2_ratio 24.2">
+                    <td><code>tss_to_ptnt_adj_r2_ratio</code></td>
+                    <td class="metric-val"><code>24.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unpaired_obs_nt_med 980">
+                    <td><code>unpaired_obs_nt_med</code></td>
+                    <td class="metric-val"><code>980</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unpaired_obs_p 0.0055">
+                    <td><code>unpaired_obs_p</code></td>
+                    <td class="metric-val"><code>0.0055</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unpaired_obs_pt_med 1070">
+                    <td><code>unpaired_obs_pt_med</code></td>
+                    <td class="metric-val"><code>1070</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unpaired_shannon_nt_med 2.512">
+                    <td><code>unpaired_shannon_nt_med</code></td>
+                    <td class="metric-val"><code>2.512</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unpaired_shannon_p 0.4225">
+                    <td><code>unpaired_shannon_p</code></td>
+                    <td class="metric-val"><code>0.4225</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unpaired_shannon_pt_med 2.551">
+                    <td><code>unpaired_shannon_pt_med</code></td>
+                    <td class="metric-val"><code>2.551</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_02
+uv run --frozen python case_02/reproduce_audit.py
+git diff -- case_02/audit_metrics.json">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_02
+uv run --frozen python case_02/reproduce_audit.py
+git diff -- case_02/audit_metrics.json</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_02/README.md" target="_blank" rel="noopener"><code>case_02/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_02/reproduce_audit.py" target="_blank" rel="noopener"><code>case_02/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_02/make_figures.py" target="_blank" rel="noopener"><code>case_02/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_02/audit_metrics.json" target="_blank" rel="noopener"><code>case_02/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_02/explore.ipynb" target="_blank" rel="noopener"><code>case_02/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener"><code>case_02/case_02_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Metadata-TCGA-Kraken-17625-Samples.csv</code></td>
+                      <td class="nowrap">10.9 MB</td>
+                      <td><code title="25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701">25661502631b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Metadata-TCGA-Kraken-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code></td>
+                      <td class="nowrap">76.8 MB</td>
+                      <td><code title="4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67">4aa0b7a9b9b5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Raw-Data-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Full-Data.csv</code></td>
+                      <td class="nowrap">535.3 MB</td>
+                      <td><code title="5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122">5598335f7bf4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Full-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">468.6 MB</td>
+                      <td><code title="8c0e3f584cf8600b8fe9a74d83ade6824722c7b0106065b2312905d5941371d1">8c0e3f584cf8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">407.5 MB</td>
+                      <td><code title="81d3b93d7640d51032c9a5f1425cb582968c5790ac674938398215b9e03d0c96">81d3b93d7640&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv</code></td>
+                      <td class="nowrap">373.8 MB</td>
+                      <td><code title="16a66b1f3eb6d75b5fdb97576b271fd3deff85c4bb6675704aa2ceea61b4220d">16a66b1f3eb6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv</code></td>
+                      <td class="nowrap">50.1 MB</td>
+                      <td><code title="d9c04c616d40244867505abcbe1bb0a1701a4268a1840539b8ca8b61883bbac7">d9c04c616d40&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/STAD_HiSeqV2.gz</code></td>
+                      <td class="nowrap">23.5 MB</td>
+                      <td><code title="62ed62b7e1c8e51247a863a2bdfd03852619c07e9439ba24a9443ed03bd59914">62ed62b7e1c8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.STAD.sampleMap/HiSeqV2.gz" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/STAD_clinicalMatrix.tsv</code></td>
+                      <td class="nowrap">512.9 KB</td>
+                      <td><code title="f8f3556485450268af685a951eab64f25108d079cf115897c4a98cdbf7b65397">f8f355648545&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.STAD.sampleMap/STAD_clinicalMatrix" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/STAD_survival.txt</code></td>
+                      <td class="nowrap">25.9 KB</td>
+                      <td><code title="6b7ca612fd490757b511149e7e4139fdcc7f9f9fcba0385cd65aa05a6af7f2da">6b7ca612fd49&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/survival/STAD_survival.txt" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/gdc_case_uuid_to_barcode.tsv</code></td>
+                      <td class="nowrap">149.0 KB</td>
+                      <td><code title="7dd2a6a6235d8d63bdb97abfc1970a1424eaa370f57015cdefd8c1753c78608b">7dd2a6a6235d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/cases" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/1_reviewer-comments.pdf.bioc.json</code></td>
+                      <td class="nowrap">40.7 KB</td>
+                      <td><code title="44999c25ea121a87c34fd8cb26364fcc694ba300243965617479c430eee64fb0">44999c25ea12&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10434028/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/2_spectrum.00904-23-s0001.docx.bioc.json</code></td>
+                      <td class="nowrap">2.6 KB</td>
+                      <td><code title="984817fbb1143113182c3cb801a391a0161557287e237a6ec0dc02f666bcc509">984817fbb114&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10434028/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/5_spectrum.00904-23-s0004.xlsx.bioc.json</code></td>
+                      <td class="nowrap">43.7 KB</td>
+                      <td><code title="3847d0cc7b2cd37dc47e37f73c67a0f368ded02dae421c78443af8a0f845b3c5">3847d0cc7b2c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10434028/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/10-model-lasso-cox-micro-os.R</code></td>
+                      <td class="nowrap">17.9 KB</td>
+                      <td><code title="dff13bda64c7d6072ca0940faeaa14e5aa9ce6faf23f3a94628bee1ca8ba8ecf">dff13bda64c7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/12-micro-methy-rna-heatmap-os.R</code></td>
+                      <td class="nowrap">6.0 KB</td>
+                      <td><code title="3ec74d26ad69ce7dd7c24480b7b6300ca85d7945fe41aac0c8953bb1d4f8d3e1">3ec74d26ad69&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/13-micro-methy-rna-mediation-os-m.R</code></td>
+                      <td class="nowrap">5.4 KB</td>
+                      <td><code title="4d76a398b6318535c31171da582e29e669612c7d0f325d9891283722fba088b8">4d76a398b631&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/champ_mod_script.R</code></td>
+                      <td class="nowrap">1.7 KB</td>
+                      <td><code title="1153bcf9788766780d03dc0729ddaab85c084f85824f85c232266d7b2bf68a6b">1153bcf97887&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/decontaminant-stad-01.R</code></td>
+                      <td class="nowrap">24.3 KB</td>
+                      <td><code title="a4acdba227e92c21947b2e80fe2c08b66629fe0915ed901a5f153bc8bbb01b8b">a4acdba227e9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/methy-analysis-03.R</code></td>
+                      <td class="nowrap">13.9 KB</td>
+                      <td><code title="7051ae95a4ec86065c261b7095863bf48155f3ca971826a5b662eaa3c8f3d1ba">7051ae95a4ec&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/micro-composition-02.R</code></td>
+                      <td class="nowrap">26.7 KB</td>
+                      <td><code title="a1d5c2b0bad6b22aecadd3ee9657f00939092809980a4e20f09c6dbca2dd0cb7">a1d5c2b0bad6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/micro-composition-tumor-normal-02.R</code></td>
+                      <td class="nowrap">21.3 KB</td>
+                      <td><code title="c0b258b9c653139088ffe81c0365647d47d9a9df07ca181f97587c36386c0e2e">c0b258b9c653&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/micro1_methy1_mediation-logcpm-snm.Rmd</code></td>
+                      <td class="nowrap">1.9 KB</td>
+                      <td><code title="875151a38866b13071b0662ce4acaa2b82a47fb085adc3848976c9aad175162d">875151a38866&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/micro2_methy1_mediation-logcpm-snm-micr-znf.Rmd</code></td>
+                      <td class="nowrap">1.8 KB</td>
+                      <td><code title="df606d88d1cebbc274e8b272466f7333101b95db4604c2939207792b2bd0558a">df606d88d1ce&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TCGA_STAD/micro2_methy2_mediation-logcpm-snm.Rmd</code></td>
+                      <td class="nowrap">1.8 KB</td>
+                      <td><code title="50983a061dd45b055814aec1eea82025808ac6bdb7e57c99dd0f9a9754c322a6">50983a061dd4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/MicrobiomeXsdu/TCGA_STAD.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 33 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/poore_2020/case_01/index.html">
+            <span class="pager-dir">&larr; Previous in Poore et al. (2020)</span>
+            <span class="pager-title">case_01 &middot; Chen et al., Frontiers in Molecular Biosciences (2020)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=poore_2020#registry">All Poore et al. (2020)</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/poore_2020/case_03/index.html">
+            <span class="pager-dir">Next in Poore et al. (2020) &rarr;</span>
+            <span class="pager-title">case_03 &middot; Shi et al., Microbial Cell (2024)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Poore et al. (2020) &middot; case_02</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

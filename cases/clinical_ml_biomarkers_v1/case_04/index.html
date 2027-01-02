@@ -1,0 +1,1848 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chen et al., Nature Communications (2024) (case_04) — Science Buddy Audits</title>
+  <meta name="description" content="External 10-metabolite gastric cancer diagnosis reproduces on 95 external patients (AUROC 0.920), whereas the reported 28-metabolite survival validation is invalidated because test-patient outcomes were used to select markers; true survival performance in new patients remains unk">
+  <meta property="og:title" content="Chen et al., Nature Communications (2024) (case_04) — Science Buddy Audits">
+  <meta property="og:description" content="External 10-metabolite gastric cancer diagnosis reproduces on 95 external patients (AUROC 0.920), whereas the reported 28-metabolite survival validation is invalidated because test-patient outcomes were used to select markers; true survival performance in new patients remains unk">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_04/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_04</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-invalidated">Invalidated</span>
+        
+          <span class="case-qualifier">Mixed evidence — Diagnostic discrimination reproduced; prognostic validation invalidated.</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Metabolomic machine learning predictor for diagnosis and prognosis of gastric cancer</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Chen et al., Nature Communications (2024)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41467-024-46043-y" target="_blank" rel="noopener">doi:10.1038/s41467-024-46043-y &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10891053/" target="_blank" rel="noopener">PMC10891053 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_04" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_04 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_04/index.html. Auditing DOI: 10.1038/s41467-024-46043-y.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_04%5D%20Feedback%20/%20Right%20of%20Reply%20%28Chen%20et%20al.%2C%20Nature%20Communications%20%282024%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">The external diagnostic test reproduces, but the reported survival prediction was not independently validated because test-patient outcomes were used to pick markers.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Diagnosis (external)</div>
+                <div class="kpi-value">0.92 ranking score</div>
+                
+                  <div class="kpi-sub">Reproduced on 95 external people (63 cancer, 32 controls) and flagged 52 of 59 cancer patients with complete standard markers vs. 34 of 59.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Survival validation</div>
+                <div class="kpi-value">Test outcomes used</div>
+                
+                  <div class="kpi-sub">The survival workflow chose its 28 markers using the 60 test patients' outcomes; performance in new patients remains unknown.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Random-noise check</div>
+                <div class="kpi-value">0.69 vs 0.49 score</div>
+                
+                  <div class="kpi-sub">Choosing 28 markers with test outcomes made pure random noise look predictive across 10 of 10 simulated trials.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>This gastric cancer study reported two blood-metabolite models: a 10-metabolite diagnostic test to detect cancer, and a 28-metabolite survival test to predict patient prognosis. Our audit found split results: the external diagnostic test reproduced on 95 external people (63 with cancer, 32 controls) and flagged more cancers than three standard markers among 59 cancer patients with complete measurements. By contrast, the reported survival prediction was not independently validated because the researchers used the test patients&#x27; outcomes when choosing the markers. Performance in new patients remains unknown.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (83)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the diagnostic checks, code audit, and survival stress tests.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, paired trials, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Stomach (gastric) cancer is often caught late because early symptoms are vague and standard blood markers miss many cases. Researchers measured small chemical breakdown products—called <strong>metabolites</strong>—in blood plasma to build two separate computer models:</p>
+<ol><li><strong>A diagnostic test (10 metabolites):</strong> To distinguish people who currently have gastric cancer from people who do not.</li><li><strong>A prognostic survival test (28 metabolites):</strong> To predict which gastric cancer patients are at higher risk of dying sooner after diagnosis.</li></ol>
+<p>Because diagnosis (detecting existing disease) and prognosis (predicting future survival) are separate clinical tasks built from separate patient cohorts and analysis files, we audited each task on its own merits.</p>
+<h4>What was measured and how</h4>
+<p>The public repository released blood-metabolite tables and analysis files for both models:</p>
+<ul><li><strong>Diagnosis datasets:</strong> An internal study of <strong>426 people</strong> (284 training and 142 reserved for internal testing) plus an independent <strong>external group of 95 people</strong> (63 with gastric cancer and 32 non-cancer controls), along with standard clinical blood markers for <strong>59 of the 63 external cancer patients</strong> who had complete measurements.</li><li><strong>Prognosis dataset:</strong> <strong>181 gastric cancer patients</strong> (34 deaths total), split into <strong>121 training patients</strong> (24 deaths) and <strong>60 patients reserved for the final test</strong> (10 deaths) across 147 measured blood metabolites.</li></ul>
+<p><em>Scope note:</em> Clinical covariates for the survival cohort and the authors&#x27; older 2019 software environment were not included, so we inspected the survival analysis file line-by-line, rescored the saved predictions, and ran approximate stress tests using a clean survival-forest reimplementation.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions clarify why one half of the paper held up while the other half did not:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Metabolite</strong></td>
+                          
+                            <td>A small chemical molecule produced during normal digestion or tumor metabolism—such as sugars, amino acids, or organic acids—that can be measured in blood.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Diagnostic vs. prognostic</strong></td>
+                          
+                            <td>A diagnostic test asks whether someone has cancer right now; a prognostic test asks how long a diagnosed patient is likely to survive.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score / concordance (0 to 1)</strong></td>
+                          
+                            <td>How reliably a score puts higher-risk people ahead of lower-risk people in pairwise comparisons (cancer above non-cancer, or earlier death above longer survival). The scale runs from <strong>0 to 1</strong>: <strong>0.50</strong> is chance, <strong>1.00</strong> is perfect, and values <strong>below 0.50</strong> are possible when rankings point the wrong way.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Test-set marker-selection leak</strong></td>
+                          
+                            <td>Using the actual survival outcomes of people reserved for the final test to decide which 28 markers to keep, then grading the model on those exact same people. It is like peeking at the answer key to choose which questions count.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Pure-noise stress test</strong></td>
+                          
+                            <td>Replacing real blood measurements with random numbers that have zero link to survival. Any honest test should score near 0.50; if a procedure scores near 0.70 on pure noise, the evaluation procedure itself is flawed.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Bootstrap percentiles vs. 95% CI</strong></td>
+                          
+                            <td>A bootstrap percentile interval shows the middle spread of resampled scores (not a guaranteed 95% coverage band). Both author analysis files took the 5th–95th percentiles (90% spread) and printed them as a &quot;95% CI&quot;.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Our audit produced a clear <strong>mixed-evidence</strong> picture—strong external reproduction for diagnosis, but an invalid test-set leak for the survival validation:</p>
+<ol><li><strong>External gastric cancer diagnosis reproduced.</strong> On the <strong>95 external people</strong> (63 cancer, 32 controls), the saved 10-metabolite scores reproduced a <strong>0.920 ranking score</strong>, flagging 56 of 63 cancers above 0.5 (or 57 of 63 at or above 0.5 due to 1 tied case) and clearing 24 of 32 controls. Refitting the fixed 10-metabolite panel without the imbalanced first lab batch (without repeating full marker selection) still achieved <strong>0.912–0.925</strong>. Among the <strong>59 external cancer patients</strong> with complete standard blood-marker panels, the 10-metabolite test flagged <strong>52 of 59 (88.1%)</strong> versus <strong>34 of 59 (57.6%)</strong> for the three conventional markers combined. <em>(Caveat: in reconstructed resampling across 20 training sets, all 142 internal test patients overlapped with training, so only the external 95-person check is independent.)</em></li><li><strong>The reported survival prediction was not independently validated.</strong> Line-by-line inspection of the survival analysis file confirmed that the researchers measured marker importance directly on the <strong>60 people reserved for the final test</strong> (10 deaths), sorted markers by those test outcomes, picked the top 28, and graded the final model on those exact same 60 people (yielding saved concordance <strong>0.826</strong> and binary outcome ranking <strong>0.832</strong>). Because test outcomes were used to choose markers, performance in new patients remains unknown.</li><li><strong>Approximate stress tests confirmed large score inflation—even on pure noise.</strong> Using a reimplemented survival forest across <strong>20 stratified splits</strong> of the 181 patients (23 training / 11 test deaths per split), test-informed top-28 selection averaged <strong>0.673</strong> versus <strong>0.571</strong> for training-only selection (higher in <strong>18 of 20 splits</strong>). Across <strong>10 pure-noise trials</strong> (24 training / 10 test deaths), test-informed selection averaged <strong>0.692</strong> versus <strong>0.487</strong> (higher in <strong>10 of 10 trials</strong>). Because the two arms also differ in ranking sample size and prediction construction, these are approximate stress tests showing how strongly test-outcome selection inflates scores.</li><li><strong>Both analysis files mislabeled 90% bootstrap intervals as 95% intervals.</strong> Both took the 5th-to-95th bootstrap percentiles (90% spread) and printed them under a &quot;95% CI&quot; label.</li></ol></div>
+              
+
+              
+                <div class="callout callout-danger">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>This paper has two very different halves. The 10-metabolite diagnostic blood test reproduced on 95 external people and flagged more cancers than three conventional tumor markers among 59 patients with complete measurements.</p>
+<p>By contrast, the reported survival prediction was not independently validated because the researchers used the test patients&#x27; outcomes when choosing the markers. Performance in new patients remains unknown.</p>
+<p>Our verdict is <strong>Mixed Evidence — Prognostic Validation Invalidated</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Chen et al.</em> (<em>Nature Communications</em>, 2024; PMC10891053), which reports two plasma-metabolomics models for gastric cancer: a <strong>10-metabolite diagnostic classifier (10-DM)</strong> and a <strong>28-metabolite survival model (28-PM)</strong> with reported test concordance 0.83. <em>Scope disclosure:</em> Cohort 3 clinical covariates and the authors&#x27; legacy 2019 software runtime were not deposited; prognostic checks therefore combine static code inspection, rescoring of saved predictions, and approximate stress tests using a clean survival-forest reimplementation alongside alternative survival models.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Saved Prognostic Scores vs. Approximate Stress Tests</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Saved Prognostic Scores vs. Approximate Stress Tests" data-zoom-caption="Top (above dashed divider): Rescored saved risk predictions from the authors' test-selected 28-marker survival model (n=60, 10 deaths; C=0.826). Middle & bottom (restricted axis 0.30–1.00; full concordance scale 0–1, 0.50 = chance): Approximate paired survival-forest stress tests (differing in ranking sample size and prediction construction), where test-informed selection raises mean C-index by +0.102 on 20 Cohort 3 splits (0.673 vs 0.571; 18/20 higher) and by +0.206 on 10 pure-noise trials (0.692 vs 0.487)." aria-label="Enlarge figure: Figure 1 · Saved Prognostic Scores vs. Approximate Stress Tests">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Saved Prognostic Scores vs. Approximate Stress Tests" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Top (above dashed divider): Rescored saved risk predictions from the authors' test-selected 28-marker survival model (n=60, 10 deaths; C=0.826). Middle & bottom (restricted axis 0.30–1.00; full concordance scale 0–1, 0.50 = chance): Approximate paired survival-forest stress tests (differing in ranking sample size and prediction construction), where test-informed selection raises mean C-index by +0.102 on 20 Cohort 3 splits (0.673 vs 0.571; 18/20 higher) and by +0.206 on 10 pure-noise trials (0.692 vs 0.487).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>The study makes two main claims: <strong>(a)</strong> a 10-metabolite plasma panel diagnoses gastric cancer and outperforms conventional serum tumor markers (CA19-9, CA72-4, CEA), and <strong>(b)</strong> a 28-metabolite survival model stratifies gastric cancer prognosis (reported C-index 0.83). Because these two tasks rely on separate cohorts and analysis workflows, each requires independent verification.</p>
+<h4>2. What held up (External Diagnosis — 10-DM)</h4>
+<ul><li><strong>External Cohort 2 discrimination reproduces (see Figure 2):</strong> Rescoring saved external Cohort 2 predictions (<strong>95 people</strong>: 63 cancer, 32 controls) reproduces <strong>AUROC 0.920</strong> (nominal 95% bootstrap percentile interval [0.862, 0.973], Mann–Whitney p = 2.6 × 10⁻¹¹; 56/63 cancers flagged above 0.5 and 57/63 at or above 0.5 due to 1 tied case; 24/32 controls cleared). Fixed-panel retraining excluding the imbalanced first lab batch (205 training people, without repeating upstream feature selection) maintains <strong>AUROC 0.912</strong> to <strong>0.925</strong>.</li><li><strong>Higher sensitivity than conventional markers on external complete cases:</strong> Among the <strong>59 external cancer patients</strong> with complete CA19-9, CA72-4, and CEA measurements (63/63 score concordance overall), 10-DM flags <strong>52/59 (88.1%)</strong> versus <strong>34/59 (57.6%)</strong> for the 3-marker panel combined (21 vs. 3 discordant, exact McNemar p = <strong>0.00028</strong>).</li><li><strong>Internal diagnostic caveat:</strong> In reconstructed resampling across 20 training sets from the 426-person discovery cohort, all <strong>142/142</strong> internal test patients appeared in training—so internal test discrimination (<strong>0.967</strong>) is not independently validated, and only the 95-person external set provides an independent diagnostic check.</li></ul>
+<h4>3. What invalidates the reported survival validation (28-PM)</h4>
+<ul><li><strong>Test-outcome feature selection invalidates independent validation (see Figure 1):</strong> Static inspection of the survival workflow confirms that marker importance was computed directly on the <strong>60 patients reserved for the final test</strong> (10 deaths), sorted by test outcomes, swept across panel sizes on test data, truncated to the top 28, and scored on those same 60 patients. Saved risk scores reproduce Harrell concordance <strong>0.826</strong> and binary outcome AUROC <strong>0.832</strong> (cutoff 2.1, log-rank p = 0.00020). Because test outcomes guided marker selection, the reported survival validation is not independent, and performance in new patients remains unknown.</li><li><strong>Approximate paired stress tests confirm large optimism on real data and pure noise:</strong> Across 20 stratified Cohort 3 splits (181 patients, 34 deaths; 23 training / 11 test deaths per split), test-informed top-28 selection raises survival-forest concordance from <strong>0.571</strong> (training-only selection) to <strong>0.673</strong> (+0.102 mean gain, higher in <strong>18/20 splits</strong>; alternative clean survival models score <strong>0.521–0.620</strong>). On 10 pure-noise trials (24 training / 10 test deaths), test-informed top-28 selection scores <strong>0.692</strong> versus <strong>0.487</strong> (higher in <strong>10/10 trials</strong>). Because the compared arms also differ in ranking sample size (121 vs. 60) and prediction construction, these are approximate stress tests rather than a pure isolation of outcome access.</li><li><strong>Bootstrap interval mislabeling:</strong> Both published workflows compute 5th–95th percentile intervals (90% spread) and label them &quot;95% CI&quot;.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, the 28-PM survival risk score should <strong>not</strong> be used for patient risk stratification until independently validated, whereas the 10-DM diagnostic panel warrants prospective multi-center validation (noting that external discrimination alone does not establish clinical utility). For editors, we recommend an editorial <strong>correction of the 28-PM prognostic validation claim</strong> (clarifying that test outcomes were used during marker selection and that independent testing is required) alongside correction of the 90%/95% interval labeling.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Resolving the prognostic claim requires rebuilding the survival model with strictly training-only marker selection and validating it in a genuinely unseen external survival cohort adjusted for clinical stage and treatment covariates. For 10-DM, prospective validation with pre-locked thresholds and batch-robust calibration is needed.</p></div>
+              
+
+              
+                <div class="callout callout-danger">
+                  
+                    <div class="callout-title">Why the Badge Is 'Mixed Evidence — Prognostic Validation Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>The reported 28-PM survival validation is <strong>Invalidated</strong> because test-patient outcomes were used to select the 28 markers—leaving true prognostic performance in new patients unknown. At the same time, external Cohort 2 diagnostic discrimination (10-DM, AUROC 0.920 on 95 people; 52/59 vs. 34/59 sensitivity) reproduces cleanly. Accordingly, this brief recommends a targeted correction of the survival validation claim and independent testing rather than retraction.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the diagnostic provenance checks, static notebook audit, and approximate paired <code>FastRSF</code> stress tests reproduced offline by <code>case_04/reproduce_audit.py</code> (<code>audit_metrics.json</code>, <code>intermediate_results.json</code>; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Check / Analysis Type</th>
+                        
+                          <th scope="col">Cohort / Artifact</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Matched / Provenance Note</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>External 10-DM (Saved)</strong></td>
+                          
+                            <td>Cohort 2 (n = 95; 63 GC, 32 NGC; Fig. 3g)</td>
+                          
+                            <td>AUROC <strong>0.9201</strong>; Sens 56/63 (&gt;0.5), 57/63 (≥0.5, 1 tie); Spec 24/32</td>
+                          
+                            <td>No-B1 fixed-panel RF (N = 205): <strong>0.9122</strong> (nb) / <strong>0.9246</strong> (mat); 95% pct [0.862, 0.973]</td>
+                          
+                            <td>Reproduces</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Diagnostic Provenance</strong></td>
+                          
+                            <td><code>discovery_set.xlsx</code> (N = 426) &amp; <code>run.ipynb</code></td>
+                          
+                            <td><strong>142/142</strong> Test 1 IDs in 20 reconstructed training resamples; LASSO α = 0.005 vs 0.01</td>
+                          
+                            <td>All 4 upstream exclusions verified; internal 0.967 not independent</td>
+                          
+                            <td>Caveat</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Ext. Complete-Case 3-Bio</strong></td>
+                          
+                            <td>Cohort 2 GC (<code>id_ex</code>, N = 59/63; Supp. Fig. 4b)</td>
+                          
+                            <td>10-DM <strong>52/59</strong> (88.1%) vs 3-Bio <strong>34/59</strong> (57.6%)</td>
+                          
+                            <td>Discordant 21 vs 3; exact McNemar <strong>p = 0.00028</strong> (63/63 concordant)</td>
+                          
+                            <td>Reproduces</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>28-PM Saved &amp; Code Audit</strong></td>
+                          
+                            <td><code>RSF_final.ipynb</code> &amp; <code>risk_score.xlsx</code> (n = 60, 10 deaths; Fig. 4b)</td>
+                          
+                            <td>Saved <strong>C = 0.8261</strong> (binary AUC <strong>0.832</strong>); cells 5–10 select on <code>(Xtest, ytest)</code></td>
+                          
+                            <td>Youden <strong>2.1027</strong> (Cut 2.1: TP = 9, FN = 1, FP = 15, TN = 35; log-rank p = 0.00020)</td>
+                          
+                            <td>Invalidated</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Approx. FastRSF Stress</strong></td>
+                          
+                            <td>Cohort 3 (20 splits, 23/11 deaths) &amp; Gaussian (10 trials, 24/10 deaths)</td>
+                          
+                            <td>Real: Test <strong>0.6733</strong> vs OOB <strong>0.5711</strong> (+0.1022, <strong>18/20</strong> splits)</td>
+                          
+                            <td>Noise: Test <strong>0.6923</strong> vs OOB <strong>0.4867</strong> (<strong>10/10</strong> trials; all-147 <strong>0.4994</strong>)</td>
+                          
+                            <td>Optimism</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Bootstrap CI Bug</strong></td>
+                          
+                            <td><code>run.ipynb</code> &amp; <code>RSF_final.ipynb</code></td>
+                          
+                            <td>Binary-AUROC 90% pct [0.697, 0.951] labeled <code>&#x27;95%CI&#x27;</code></td>
+                          
+                            <td>95% pct [0.658, 0.963] (applies to binary AUROC, not Harrell C; selection-biased)</td>
+                          
+                            <td>Code Bug</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · External Diagnostic Results vs. Prognostic Models</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/figures/fig2_layer2_dual_pillar_comparison.png" data-zoom-title="Figure 2 · External Diagnostic Results vs. Prognostic Models" data-zoom-caption="Left (0–1 scale, AUROC separated from sensitivity): External Cohort 2 saved 10-DM AUROC (0.920, n=95), Batch-1-excluded fixed-panel refits (0.912 notebook order, 0.925 matrix order, without repeating feature selection), and complete-case sensitivity (52/59 = 0.881 vs 34/59 = 0.576, exact McNemar p=0.00028). Right (restricted axis 0.40–1.00; full scale 0–1): Saved 28-PM score (0.826) separated from approximate stress tests and alternative refits (0.520–0.620)." aria-label="Enlarge figure: Figure 2 · External Diagnostic Results vs. Prognostic Models">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/figures/fig2_layer2_dual_pillar_comparison.png" alt="Figure 2 · External Diagnostic Results vs. Prognostic Models" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left (0–1 scale, AUROC separated from sensitivity): External Cohort 2 saved 10-DM AUROC (0.920, n=95), Batch-1-excluded fixed-panel refits (0.912 notebook order, 0.925 matrix order, without repeating feature selection), and complete-case sensitivity (52/59 = 0.881 vs 34/59 = 0.576, exact McNemar p=0.00028). Right (restricted axis 0.40–1.00; full scale 0–1): Saved 28-PM score (0.826) separated from approximate stress tests and alternative refits (0.520–0.620).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. External 10-DM Diagnostic Verification, Fixed-Panel Refit &amp; Ablation</h4>
+<ul><li><strong>Question answered:</strong> Does the 10-metabolite diagnostic classifier generalize to independent external Cohort 2 (N = 95: 63 GC, 32 NGC) without Batch 1 confounding, and does it outperform conventional serum markers on external-only complete cases?</li><li><strong>Saved scores &amp; batch-free fixed-panel refit:</strong> Rescoring <code>model_prediction_results_for_external_test.xlsx</code> yields <strong>AUROC 0.920139</strong> (Mann–Whitney p = 2.60 × 10⁻¹¹; author displayed 5th–95th percentile [0.868, 0.965]; audit seed = 10 bootstrap 90% percentiles [0.872, 0.964], 95% percentiles [0.862, 0.973]; sensitivity 56/63 at &gt;0.5 vs. 57/63 at ≥0.5 due to 1 tied case; specificity 24/32). Because Cohort 1 shows strong batch-by-case imbalance (χ² = 106.49, p = 7.51 × 10⁻²⁴), we retrained a 200-tree Random Forest strictly on Batch 2+3 (N = 205) using the fixed 10 named metabolites (verifying all 4 upstream poor-peak-shape exclusions, without repeating upstream feature selection), yielding <strong>AUROC 0.9122</strong> (notebook order) and <strong>0.9246</strong> (matrix order). Training-ranked ablation drops external AUROC to <strong>0.8442 / 0.8395</strong> without <code>Succinate_neg-079</code> and <strong>0.8361 / 0.8544</strong> without the top 3 metabolites.</li><li><strong>External complete-case 3-biomarker test &amp; internal provenance caveat:</strong> Matching <code>Biomarker_clinical.xlsx</code> to external Cohort 2 (63/63 score concordance; <strong>59/63</strong> cancer patients with complete CA19-9/CA72-4/CEA), <code>10-DM</code> achieves <strong>88.1% (52/59)</strong> sensitivity versus <strong>57.6% (34/59)</strong> for the 3-marker panel (21 vs. 3 discordant, exact McNemar p = <strong>0.000277</strong>). In <code>run.ipynb</code>, LASSO uses alpha = 0.005 versus 0.01 reported in the paper with nonsequential execution counters; moreover, in reconstructed resampling across 20 training sets from pooled <code>discovery_set.xlsx</code> (N = 426), all <strong>142/142</strong> internal Test 1 IDs appear in training, so internal Test 1 AUROC (<strong>0.9672</strong>) is not independently validated.</li></ul>
+<h4>2. Static Code Audit of <code>RSF_final.ipynb</code> (Six-Step Leakage Chain)</h4>
+<ul><li><strong>Question answered:</strong> How was the reported 0.83 prognostic test concordance generated?</li><li><strong>What was found:</strong> Static inspection of <code>GC_prognosis_model/RSF_final.ipynb</code> (zero-based cells 5–10 / one-based cells 6–11) confirms: (1) cell 5 fits permutation importance on held-out <code>(Xtest, ytest)</code>, (2) cell 6 sorts features by those test importances, (3) cell 7 sweeps feature counts 1–147 on <code>Xtest_sel</code>, (4) cell 8 selects the top 28, and (5) cells 9–10 refit and score on <code>Xtest_sel, ytest</code>. Rescoring <code>risk_score.xlsx</code> (n = 60, 10 deaths) reproduces Harrell concordance <strong>0.826087</strong> and separate binary survival-status AUROC <strong>0.8320</strong>, with cutoff 2.1 (TP = 9, FN = 1, FP = 15, TN = 35; log-rank p = 0.000202) matching the test-set Youden optimum (<strong>2.1027</strong>).</li></ul>
+<h4>3. Approximate Paired <code>FastRSF</code> Optimism Stress Tests (Real Data &amp; Pure Noise)</h4>
+<ul><li><strong>Question answered:</strong> How much concordance inflation does test-outcome top-28 selection produce on Cohort 3 and on pure zero-signal Gaussian noise?</li><li><strong>Functional explanation and qualification:</strong> Keeping saved predictions strictly separate from new experiments, we built a deterministic log-rank <code>FastRSF</code> reimplementation and ran paired comparisons across <strong>20 stratified splits</strong> of Cohort 3 (N = 181 unique patients, 34 deaths; 121 train / 23 deaths, 60 test / 11 deaths) and <strong>10 pure Gaussian noise trials</strong> (original 121/60 split with 24 train / 10 test deaths). On Cohort 3, test-informed top-28 selection averages <strong>0.6733</strong> vs. <strong>0.5711</strong> for training-OOB top-28 selection (paired mean gain <strong>+0.1022</strong>, median <strong>+0.0993</strong>, higher in <strong>18/20 splits</strong>; alternative clean benchmarks: all-147 <code>FastRSF</code> <strong>0.5407</strong>, Ridge Cox <strong>0.5205</strong>, L1 Cox <strong>0.6199</strong>). On pure Gaussian noise, test-informed top-28 selection averages <strong>0.6923</strong> (range 0.586–0.822) vs. <strong>0.486749</strong> for training-OOB top-28 (higher in <strong>10/10 trials</strong>; all-147 noise <strong>0.4994</strong>). <em>Qualification:</em> Because training-OOB (n = 121) and test-informed (n = 60) arms also differ in ranking sample size and OOB vs. direct prediction construction, this paired contrast is an approximate optimism stress test rather than a pure isolation of outcome access alone.</li></ul>
+<h4>4. Bootstrap Percentile Interval Mislabeling (<code>run.ipynb</code> &amp; <code>RSF_final.ipynb</code>)</h4>
+<ul><li><strong>What happened:</strong> Both author notebooks index <code>0.05 * len(sorted_scores)</code> and <code>0.95 * len(sorted_scores)</code> (a 90% bootstrap percentile interval, not a guaranteed 95% coverage band) while printing <code>&#x27;95%CI&#x27;</code>. For <code>risk_score.xlsx</code>, the binary-status AUROC 90% percentile interval is [0.697, 0.951] versus 95% percentiles [0.658, 0.963]—which applies strictly to binary survival-status AUROC rather than Harrell concordance and does not correct test-selection bias.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_04/reproduce_audit.py</code> against commit-pinned <code>Yangzi-Chen2023/GC_NC-Res</code> (<code>20b818cdc1d3</code>) in <code>data/case_04/</code> and written to <code>audit_metrics.json</code> and <code>intermediate_results.json</code> (see Figure 3).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Dataset</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Events / Class Split</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Diagnostic Cohort 1 (<code>discovery_set.xlsx</code>)</td>
+                            
+                              <td>426 participants (284 train, 142 Test 1)</td>
+                            
+                              <td>Batch × GC χ² = 106.49 (p = 7.51 × 10⁻²⁴)</td>
+                            
+                              <td>Reconstructed 20-resample overlap check (142/142 Test 1 IDs in training)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Diagnostic Batch 2+3 refit</td>
+                            
+                              <td>205 training participants</td>
+                            
+                              <td>10 named metabolites (no Batch 1)</td>
+                            
+                              <td>Batch-free fixed-panel RF refit &amp; training-ranked ablation</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>External Cohort 2 (<code>Xexternal_test.xlsx</code>)</td>
+                            
+                              <td>95 participants (59 complete 3-Bio GC)</td>
+                            
+                              <td>63 GC, 32 NGC</td>
+                            
+                              <td>Saved-prediction rescoring &amp; complete-case McNemar test</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Prognostic Cohort 3 (<code>Xtrain</code>/<code>Xtest</code>)</td>
+                            
+                              <td>181 unique patients (121 train, 60 test)</td>
+                            
+                              <td>34 deaths (24 train, 10 test orig.; 23/11 splits)</td>
+                            
+                              <td>Saved <code>risk_score.xlsx</code> rescoring &amp; 20-split paired <code>FastRSF</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Gaussian null simulation</td>
+                            
+                              <td>10 trials × 181 synthetic rows × 147 features</td>
+                            
+                              <td>24 train / 10 test events per trial</td>
+                            
+                              <td>Approximate zero-signal demonstration of test-selection optimism</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>External Cohort 2 saved 10-DM AUROC</td>
+                            
+                              <td><code>diag_ext2_auc</code> / <code>diag_ext2_mwu_p</code></td>
+                            
+                              <td>0.920139 / 2.60 × 10⁻¹¹</td>
+                            
+                              <td>N = 95; 95% bootstrap pct [0.862466, 0.973214] (90% [0.872308, 0.964218])</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>External Cohort 2 sensitivity &amp; specificity</td>
+                            
+                              <td><code>diag_ext2_sens_gt05</code> / <code>diag_ext2_sens_ge05</code> / <code>diag_ext2_spec</code></td>
+                            
+                              <td>0.8889 / 0.9048 / 0.7500</td>
+                            
+                              <td>56/63 (&gt;0.5), 57/63 (≥0.5, 1 tie), 24/32 NGC (≤0.5)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Batch-1-excluded fixed-panel RF refit</td>
+                            
+                              <td><code>diag_nob1_ext2_auc_nb_order</code> / <code>diag_nob1_ext2_auc_mat_order</code></td>
+                            
+                              <td>0.912202 / 0.924603</td>
+                            
+                              <td><code>diag_nob1_train_n</code> = 205; fixed 10-DM without re-selecting features</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Training-ranked metabolite ablation</td>
+                            
+                              <td><code>diag_ablation_drop1_nb_auc</code> / <code>diag_ablation_drop3_nb_auc</code></td>
+                            
+                              <td>0.844246 / 0.836062</td>
+                            
+                              <td>Matrix order: 0.839534 (drop 1) / 0.854415 (drop 3)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>External complete-case 10-DM vs. 3-Bio</td>
+                            
+                              <td><code>c4_oos_10dm_sens</code> / <code>c4_oos_3bio_sens</code> / <code>c4_mcnemar_p</code></td>
+                            
+                              <td>0.8814 / 0.5763 / 0.000277</td>
+                            
+                              <td>52/59 vs. 34/59 (discordant 21 vs. 3; <code>c4_ext_bio_concordance_n</code> = 63)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Internal Test 1 overlap caveat</td>
+                            
+                              <td><code>diag_test1_auc</code> / <code>diag_test1_in_first20_resamples_n</code></td>
+                            
+                              <td>0.9672 / 142</td>
+                            
+                              <td>All 142/142 Test 1 IDs in 20 reconstructed training resamples</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Saved <code>risk_score.xlsx</code> Harrell C &amp; AUC</td>
+                            
+                              <td><code>prog_repro_c</code> / <code>prog_repro_auc</code> / <code>prog_repro_logrank_p</code></td>
+                            
+                              <td>0.826087 / 0.8320 / 0.000202</td>
+                            
+                              <td>n = 60, 10 deaths; <code>prog_youden_threshold</code> = 2.102676 (TP 9, FN 1, FP 15, TN 35)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Binary-AUROC 90% vs. 95% bootstrap pct</td>
+                            
+                              <td><code>prog_90ci</code> / <code>prog_95ci</code></td>
+                            
+                              <td>[0.697, 0.951] / [0.658, 0.963]</td>
+                            
+                              <td><code>rsf_leakage_chain_confirmed</code> = true; binary AUROC only (not Harrell C)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Approx. Cohort 3 <code>FastRSF</code> (20 splits)</td>
+                            
+                              <td><code>prog_leaky_real_c</code> vs. <code>prog_lf_rsf_oob28_c</code></td>
+                            
+                              <td>0.6733 vs. 0.5711</td>
+                            
+                              <td>23/11 deaths; <code>prog_real_paired_mean_diff</code> = +0.1022 (<code>prog_real_test_beats_oob_n</code> = 18/20)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Alternative Cohort 3 models (in-fold preprocessing)</td>
+                            
+                              <td><code>prog_lf_rsf147_c</code> / <code>prog_lf_ridge_c</code> / <code>prog_lf_lasso_c</code></td>
+                            
+                              <td>0.5407 / 0.5205 / 0.6199</td>
+                            
+                              <td>20-split mean C-indices without test-outcome feature selection</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Approx. Gaussian null (10 trials)</td>
+                            
+                              <td><code>prog_noise_leaky28_c</code> vs. <code>prog_noise_oob28_c</code></td>
+                            
+                              <td>0.6923 vs. 0.486749</td>
+                            
+                              <td>24/10 deaths; range [0.585921, 0.821946]; <code>prog_noise_test_beats_oob_n</code> = 10/10; <code>prog_noise_rsf147_c</code> = 0.4994</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 3 · Split-by-Split and Trial-by-Trial Concordance Shifts</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/figures/fig3_layer3_paired_trials.png" data-zoom-title="Figure 3 · Split-by-Split and Trial-by-Trial Concordance Shifts" data-zoom-caption="Restricted y-axis 0.25–0.95 (full concordance scale 0–1; 0.50 = chance). Left: Paired Cohort 3 stratified 121/60 splits (20 splits; 23 train / 11 test deaths each; training-OOB mean 0.571 vs test-informed mean 0.673, median paired gain +0.099, higher in 18/20 splits). Right: Paired pure-noise Gaussian N(0,1) trials (10 trials; 24 train / 10 test deaths each; training-OOB mean 0.487 vs test-informed mean 0.692, higher in 10/10 trials)." aria-label="Enlarge figure: Figure 3 · Split-by-Split and Trial-by-Trial Concordance Shifts">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/figures/fig3_layer3_paired_trials.png" alt="Figure 3 · Split-by-Split and Trial-by-Trial Concordance Shifts" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Restricted y-axis 0.25–0.95 (full concordance scale 0–1; 0.50 = chance). Left: Paired Cohort 3 stratified 121/60 splits (20 splits; 23 train / 11 test deaths each; training-OOB mean 0.571 vs test-informed mean 0.673, median paired gain +0.099, higher in 18/20 splits). Right: Paired pure-noise Gaussian N(0,1) trials (10 trials; 24 train / 10 test deaths each; training-OOB mean 0.487 vs test-informed mean 0.692, higher in 10/10 trials).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Chen et al., <em>Nature Communications</em> (2024), DOI <code>10.1038/s41467-024-46043-y</code>, PMCID <code>PMC10891053</code>.</li><li><strong>Deposited repository:</strong> https://github.com/Yangzi-Chen2023/GC_NC-Res (commit <code>20b818cdc1d3</code>).</li><li><strong>Diagnostic inputs:</strong> <code>Xtrain.xlsx</code>, <code>ytrain.xlsx</code>, <code>Xtest.xlsx</code>, <code>ytest.xlsx</code>, <code>Xexternal_test.xlsx</code>, <code>yexternal_test.xlsx</code>, <code>discovery_set.xlsx</code>, <code>model_prediction_results_for_test.xlsx</code>, <code>model_prediction_results_for_external_test.xlsx</code>, <code>Biomarker_clinical.xlsx</code>, and <code>run.ipynb</code>.</li><li><strong>Prognostic inputs:</strong> <code>Xtrain.xlsx</code>, <code>ytrain.xlsx</code>, <code>Xtest.xlsx</code>, <code>ytest.xlsx</code>, <code>risk_score.xlsx</code>, <code>prognosis_feature_importances.xlsx</code>, and <code>RSF_final.ipynb</code>.</li></ul>
+<h4>2. Model Specifications, Paired Trials &amp; Fallback Tracking</h4>
+<ul><li><strong>Diagnostic fixed-panel refit (<code>evaluate_diagnostic_panel_refit</code>):</strong> <code>RandomForestClassifier(n_estimators=200, random_state=0)</code> trained on Batch 2+3 (N = 205) using the fixed 10 named metabolites (<code>PANEL_10DM_NOTEBOOK_ORDER</code>, without repeating upstream feature selection), confirming all 4 excluded poor-peak-shape candidates (<code>Glycerate-2P_Glycerate-3P_neg-006</code>, <code>Citraconic acid_neg-025</code>, <code>Pyridoxine_pos-137</code>, <code>Argininosuccinic acid_pos-039</code>).</li><li><strong>Approximate paired prognostic stress tests (<code>run_matched_prognostic_experiments</code>):</strong> Deterministic log-rank <code>FastRSF(n_estimators=60, min_split=10, min_leaf=15)</code> evaluated across 20 stratified Cohort 3 splits (N = 181, 34 deaths; 121 train / 23 deaths, 60 test / 11 deaths) and 10 Gaussian null trials (121/60, 24 train / 10 test deaths). Alternative Cox models with in-fold preprocessing and training-only feature selection use <code>lifelines.CoxPHFitter</code> with deduplicated fallback tracking (<code>prog_ridge_penalties_used = [10.0]</code>, <code>prog_lasso_penalties_used = [0.1]</code>).</li><li><strong>Bootstrap percentile intervals (<code>bootstrap_auc_intervals</code>):</strong> <code>seed = 10</code>, <code>n_boot = 1000</code> (1000/1000 accepted two-class draws), recording both 5th–95th (90%) and 2.5th–97.5th (95%) percentiles on binary AUROC (distinct from Harrell concordance).</li></ul>
+<h4>3. Reproducible Commands &amp; Unstaged Scope</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_04
+uv run --frozen python case_04/reproduce_audit.py
+uv run --frozen python case_04/make_figures.py</code></pre>
+<ul><li><strong>Unstaged artifacts:</strong> Cohort 3 clinical covariates and legacy <code>scikit-survival</code> v0.17.1 (<code>Python</code> v3.7.4) runtime.</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Chen et al., Nature Communications (2024)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_04/case_04_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">83 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "all_4_upstream_exclusions_verified": true,
+  "c1_batch_chi2": 106.4913,
+  "c1_batch_p": 7.51131445014957e-24,
+  "c1_diff_metabolites": 45,
+  "c4_ext_bio_concordance_n": 63,
+  "c4_ext_complete_10dm_n": 52,
+  "c4_ext_complete_3bio_n": 34,
+  "c4_ext_complete_n": 59,
+  "c4_ext_discordant_10dm_only": 21,
+  "c4_ext_discordant_3bio_only": 3,
+  "c4_mcnemar_p": 0.0002771615982055664,
+  "c4_oos_10dm_sens": 0.8814,
+  "c4_oos_3bio_sens": 0.5763,
+  "c4_train_pooled": 97,
+  "ci90_as_95_diag": true,
+  "ci90_as_95_rsf": true,
+  "diag_ablation_drop1_mat_auc": 0.839534,
+  "diag_ablation_drop1_nb_auc": 0.844246,
+  "diag_ablation_drop3_mat_auc": 0.854415,
+  "diag_ablation_drop3_nb_auc": 0.836062,
+  "diag_ext2_auc": 0.920139,
+  "diag_ext2_author_displayed_ci_hi": 0.965,
+  "diag_ext2_author_displayed_ci_lo": 0.868,
+  "diag_ext2_boot_accepted_draws": 1000,
+  "diag_ext2_ci90_hi": 0.964218,
+  "diag_ext2_ci90_lo": 0.872308,
+  "diag_ext2_ci95_hi": 0.973214,
+  "diag_ext2_ci95_lo": 0.862466,
+  "diag_ext2_gc_ge05_n": 57,
+  "diag_ext2_gc_gt05_n": 56,
+  "diag_ext2_mwu_p": 2.6007717477595887e-11,
+  "diag_ext2_ngc_le05_n": 24,
+  "diag_ext2_sens_ge05": 0.9048,
+  "diag_ext2_sens_gt05": 0.8889,
+  "diag_ext2_spec": 0.75,
+  "diag_lasso_alpha_005_in_notebook": true,
+  "diag_nob1_ext2_auc_mat_order": 0.924603,
+  "diag_nob1_ext2_auc_nb_order": 0.912202,
+  "diag_nob1_train_n": 205,
+  "diag_test1_auc": 0.9672,
+  "diag_test1_in_first20_resamples_n": 142,
+  "panel_10dm_matches_upstream_output": true,
+  "prog_90ci": [
+    0.697115,
+    0.950617
+  ],
+  "prog_95ci": [
+    0.657682,
+    0.962894
+  ],
+  "prog_cut21_fn": 1,
+  "prog_cut21_fp": 15,
+  "prog_cut21_tn": 35,
+  "prog_cut21_tp": 9,
+  "prog_lasso_penalties_used": [
+    0.1
+  ],
+  "prog_leaky_real_c": 0.6733,
+  "prog_lf_lasso_c": 0.6199,
+  "prog_lf_ridge_c": 0.5205,
+  "prog_lf_rsf147_c": 0.5407,
+  "prog_lf_rsf_oob28_c": 0.5711,
+  "prog_noise_leaky28_c": 0.6923,
+  "prog_noise_leaky28_max": 0.821946,
+  "prog_noise_leaky28_min": 0.585921,
+  "prog_noise_oob28_c": 0.486749,
+  "prog_noise_oob_trials": [
+    0.438923,
+    0.567288,
+    0.619048,
+    0.327122,
+    0.534161,
+    0.556936,
+    0.554865,
+    0.343685,
+    0.52381,
+    0.401656
+  ],
+  "prog_noise_rsf147_c": 0.4994,
+  "prog_noise_test_beats_oob_n": 10,
+  "prog_noise_test_trials": [
+    0.643892,
+    0.658385,
+    0.772257,
+    0.641822,
+    0.585921,
+    0.780538,
+    0.623188,
+    0.821946,
+    0.697723,
+    0.697723
+  ],
+  "prog_real_oob_trials": [
+    0.749559,
+    0.620451,
+    0.669659,
+    0.51306,
+    0.498168,
+    0.431818,
+    0.578397,
+    0.698816,
+    0.454064,
+    0.591944,
+    0.465398,
+    0.596913,
+    0.521495,
+    0.678373,
+    0.517891,
+    0.573171,
+    0.514113,
+    0.516995,
+    0.579038,
+    0.651769
+  ],
+  "prog_real_paired_mean_diff": 0.1022,
+  "prog_real_paired_median_diff": 0.099311,
+  "prog_real_test_beats_oob_n": 18,
+  "prog_real_test_trials": [
+    0.772487,
+    0.764298,
+    0.840215,
+    0.608209,
+    0.602564,
+    0.667832,
+    0.674216,
+    0.659898,
+    0.45583,
+    0.723292,
+    0.743945,
+    0.727273,
+    0.624299,
+    0.656192,
+    0.587571,
+    0.763066,
+    0.608871,
+    0.567084,
+    0.634021,
+    0.783985
+  ],
+  "prog_repro_auc": 0.832,
+  "prog_repro_auc_boot_accepted_draws": 1000,
+  "prog_repro_auc_ci90_hi": 0.950617,
+  "prog_repro_auc_ci90_lo": 0.697115,
+  "prog_repro_auc_ci95_hi": 0.962894,
+  "prog_repro_auc_ci95_lo": 0.657682,
+  "prog_repro_c": 0.826087,
+  "prog_repro_events": 10,
+  "prog_repro_logrank_p": 0.0002019732652419853,
+  "prog_repro_n": 60,
+  "prog_ridge_penalties_used": [
+    10.0
+  ],
+  "prog_youden_threshold": 2.102676,
+  "rsf_ipynb_exec_counters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    15,
+    19,
+    20,
+    21
+  ],
+  "rsf_leakage_chain_confirmed": true,
+  "rsf_test_perm_leak": true,
+  "run_ipynb_exec_counters": [
+    17,
+    13,
+    35,
+    15,
+    18,
+    36,
+    42,
+    52,
+    44,
+    45,
+    50
+  ]
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="all_4_upstream_exclusions_verified true">
+                    <td><code>all_4_upstream_exclusions_verified</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c1_batch_chi2 106.491">
+                    <td><code>c1_batch_chi2</code></td>
+                    <td class="metric-val"><code>106.491</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c1_batch_p 7.51131e-24">
+                    <td><code>c1_batch_p</code></td>
+                    <td class="metric-val"><code>7.51131e-24</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c1_diff_metabolites 45">
+                    <td><code>c1_diff_metabolites</code></td>
+                    <td class="metric-val"><code>45</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_ext_bio_concordance_n 63">
+                    <td><code>c4_ext_bio_concordance_n</code></td>
+                    <td class="metric-val"><code>63</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_ext_complete_10dm_n 52">
+                    <td><code>c4_ext_complete_10dm_n</code></td>
+                    <td class="metric-val"><code>52</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_ext_complete_3bio_n 34">
+                    <td><code>c4_ext_complete_3bio_n</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_ext_complete_n 59">
+                    <td><code>c4_ext_complete_n</code></td>
+                    <td class="metric-val"><code>59</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_ext_discordant_10dm_only 21">
+                    <td><code>c4_ext_discordant_10dm_only</code></td>
+                    <td class="metric-val"><code>21</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_ext_discordant_3bio_only 3">
+                    <td><code>c4_ext_discordant_3bio_only</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_mcnemar_p 0.000277162">
+                    <td><code>c4_mcnemar_p</code></td>
+                    <td class="metric-val"><code>0.000277162</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_oos_10dm_sens 0.8814">
+                    <td><code>c4_oos_10dm_sens</code></td>
+                    <td class="metric-val"><code>0.8814</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_oos_3bio_sens 0.5763">
+                    <td><code>c4_oos_3bio_sens</code></td>
+                    <td class="metric-val"><code>0.5763</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c4_train_pooled 97">
+                    <td><code>c4_train_pooled</code></td>
+                    <td class="metric-val"><code>97</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ci90_as_95_diag true">
+                    <td><code>ci90_as_95_diag</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ci90_as_95_rsf true">
+                    <td><code>ci90_as_95_rsf</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ablation_drop1_mat_auc 0.839534">
+                    <td><code>diag_ablation_drop1_mat_auc</code></td>
+                    <td class="metric-val"><code>0.839534</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ablation_drop1_nb_auc 0.844246">
+                    <td><code>diag_ablation_drop1_nb_auc</code></td>
+                    <td class="metric-val"><code>0.844246</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ablation_drop3_mat_auc 0.854415">
+                    <td><code>diag_ablation_drop3_mat_auc</code></td>
+                    <td class="metric-val"><code>0.854415</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ablation_drop3_nb_auc 0.836062">
+                    <td><code>diag_ablation_drop3_nb_auc</code></td>
+                    <td class="metric-val"><code>0.836062</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_auc 0.920139">
+                    <td><code>diag_ext2_auc</code></td>
+                    <td class="metric-val"><code>0.920139</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_author_displayed_ci_hi 0.965">
+                    <td><code>diag_ext2_author_displayed_ci_hi</code></td>
+                    <td class="metric-val"><code>0.965</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_author_displayed_ci_lo 0.868">
+                    <td><code>diag_ext2_author_displayed_ci_lo</code></td>
+                    <td class="metric-val"><code>0.868</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_boot_accepted_draws 1000">
+                    <td><code>diag_ext2_boot_accepted_draws</code></td>
+                    <td class="metric-val"><code>1000</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_ci90_hi 0.964218">
+                    <td><code>diag_ext2_ci90_hi</code></td>
+                    <td class="metric-val"><code>0.964218</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_ci90_lo 0.872308">
+                    <td><code>diag_ext2_ci90_lo</code></td>
+                    <td class="metric-val"><code>0.872308</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_ci95_hi 0.973214">
+                    <td><code>diag_ext2_ci95_hi</code></td>
+                    <td class="metric-val"><code>0.973214</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_ci95_lo 0.862466">
+                    <td><code>diag_ext2_ci95_lo</code></td>
+                    <td class="metric-val"><code>0.862466</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_gc_ge05_n 57">
+                    <td><code>diag_ext2_gc_ge05_n</code></td>
+                    <td class="metric-val"><code>57</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_gc_gt05_n 56">
+                    <td><code>diag_ext2_gc_gt05_n</code></td>
+                    <td class="metric-val"><code>56</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_mwu_p 2.60077e-11">
+                    <td><code>diag_ext2_mwu_p</code></td>
+                    <td class="metric-val"><code>2.60077e-11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_ngc_le05_n 24">
+                    <td><code>diag_ext2_ngc_le05_n</code></td>
+                    <td class="metric-val"><code>24</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_sens_ge05 0.9048">
+                    <td><code>diag_ext2_sens_ge05</code></td>
+                    <td class="metric-val"><code>0.9048</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_sens_gt05 0.8889">
+                    <td><code>diag_ext2_sens_gt05</code></td>
+                    <td class="metric-val"><code>0.8889</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_ext2_spec 0.75">
+                    <td><code>diag_ext2_spec</code></td>
+                    <td class="metric-val"><code>0.75</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_lasso_alpha_005_in_notebook true">
+                    <td><code>diag_lasso_alpha_005_in_notebook</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_nob1_ext2_auc_mat_order 0.924603">
+                    <td><code>diag_nob1_ext2_auc_mat_order</code></td>
+                    <td class="metric-val"><code>0.924603</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_nob1_ext2_auc_nb_order 0.912202">
+                    <td><code>diag_nob1_ext2_auc_nb_order</code></td>
+                    <td class="metric-val"><code>0.912202</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_nob1_train_n 205">
+                    <td><code>diag_nob1_train_n</code></td>
+                    <td class="metric-val"><code>205</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_test1_auc 0.9672">
+                    <td><code>diag_test1_auc</code></td>
+                    <td class="metric-val"><code>0.9672</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="diag_test1_in_first20_resamples_n 142">
+                    <td><code>diag_test1_in_first20_resamples_n</code></td>
+                    <td class="metric-val"><code>142</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="panel_10dm_matches_upstream_output true">
+                    <td><code>panel_10dm_matches_upstream_output</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_90ci [0.697115, 0.950617]">
+                    <td><code>prog_90ci</code></td>
+                    <td class="metric-val"><code>[0.697115, 0.950617]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_95ci [0.657682, 0.962894]">
+                    <td><code>prog_95ci</code></td>
+                    <td class="metric-val"><code>[0.657682, 0.962894]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_cut21_fn 1">
+                    <td><code>prog_cut21_fn</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_cut21_fp 15">
+                    <td><code>prog_cut21_fp</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_cut21_tn 35">
+                    <td><code>prog_cut21_tn</code></td>
+                    <td class="metric-val"><code>35</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_cut21_tp 9">
+                    <td><code>prog_cut21_tp</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_lasso_penalties_used [0.1]">
+                    <td><code>prog_lasso_penalties_used</code></td>
+                    <td class="metric-val"><code>[0.1]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_leaky_real_c 0.6733">
+                    <td><code>prog_leaky_real_c</code></td>
+                    <td class="metric-val"><code>0.6733</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_lf_lasso_c 0.6199">
+                    <td><code>prog_lf_lasso_c</code></td>
+                    <td class="metric-val"><code>0.6199</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_lf_ridge_c 0.5205">
+                    <td><code>prog_lf_ridge_c</code></td>
+                    <td class="metric-val"><code>0.5205</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_lf_rsf147_c 0.5407">
+                    <td><code>prog_lf_rsf147_c</code></td>
+                    <td class="metric-val"><code>0.5407</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_lf_rsf_oob28_c 0.5711">
+                    <td><code>prog_lf_rsf_oob28_c</code></td>
+                    <td class="metric-val"><code>0.5711</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_noise_leaky28_c 0.6923">
+                    <td><code>prog_noise_leaky28_c</code></td>
+                    <td class="metric-val"><code>0.6923</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_noise_leaky28_max 0.821946">
+                    <td><code>prog_noise_leaky28_max</code></td>
+                    <td class="metric-val"><code>0.821946</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_noise_leaky28_min 0.585921">
+                    <td><code>prog_noise_leaky28_min</code></td>
+                    <td class="metric-val"><code>0.585921</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_noise_oob28_c 0.486749">
+                    <td><code>prog_noise_oob28_c</code></td>
+                    <td class="metric-val"><code>0.486749</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_noise_oob_trials [10 items]">
+                    <td><code>prog_noise_oob_trials</code></td>
+                    <td class="metric-val"><code>[10 items]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_noise_rsf147_c 0.4994">
+                    <td><code>prog_noise_rsf147_c</code></td>
+                    <td class="metric-val"><code>0.4994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_noise_test_beats_oob_n 10">
+                    <td><code>prog_noise_test_beats_oob_n</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_noise_test_trials [10 items]">
+                    <td><code>prog_noise_test_trials</code></td>
+                    <td class="metric-val"><code>[10 items]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_real_oob_trials [20 items]">
+                    <td><code>prog_real_oob_trials</code></td>
+                    <td class="metric-val"><code>[20 items]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_real_paired_mean_diff 0.1022">
+                    <td><code>prog_real_paired_mean_diff</code></td>
+                    <td class="metric-val"><code>0.1022</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_real_paired_median_diff 0.099311">
+                    <td><code>prog_real_paired_median_diff</code></td>
+                    <td class="metric-val"><code>0.099311</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_real_test_beats_oob_n 18">
+                    <td><code>prog_real_test_beats_oob_n</code></td>
+                    <td class="metric-val"><code>18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_real_test_trials [20 items]">
+                    <td><code>prog_real_test_trials</code></td>
+                    <td class="metric-val"><code>[20 items]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_auc 0.832">
+                    <td><code>prog_repro_auc</code></td>
+                    <td class="metric-val"><code>0.832</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_auc_boot_accepted_draws 1000">
+                    <td><code>prog_repro_auc_boot_accepted_draws</code></td>
+                    <td class="metric-val"><code>1000</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_auc_ci90_hi 0.950617">
+                    <td><code>prog_repro_auc_ci90_hi</code></td>
+                    <td class="metric-val"><code>0.950617</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_auc_ci90_lo 0.697115">
+                    <td><code>prog_repro_auc_ci90_lo</code></td>
+                    <td class="metric-val"><code>0.697115</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_auc_ci95_hi 0.962894">
+                    <td><code>prog_repro_auc_ci95_hi</code></td>
+                    <td class="metric-val"><code>0.962894</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_auc_ci95_lo 0.657682">
+                    <td><code>prog_repro_auc_ci95_lo</code></td>
+                    <td class="metric-val"><code>0.657682</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_c 0.826087">
+                    <td><code>prog_repro_c</code></td>
+                    <td class="metric-val"><code>0.826087</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_events 10">
+                    <td><code>prog_repro_events</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_logrank_p 0.000201973">
+                    <td><code>prog_repro_logrank_p</code></td>
+                    <td class="metric-val"><code>0.000201973</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_repro_n 60">
+                    <td><code>prog_repro_n</code></td>
+                    <td class="metric-val"><code>60</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_ridge_penalties_used [10.0]">
+                    <td><code>prog_ridge_penalties_used</code></td>
+                    <td class="metric-val"><code>[10.0]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prog_youden_threshold 2.10268">
+                    <td><code>prog_youden_threshold</code></td>
+                    <td class="metric-val"><code>2.10268</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rsf_ipynb_exec_counters [16 items]">
+                    <td><code>rsf_ipynb_exec_counters</code></td>
+                    <td class="metric-val"><code>[16 items]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rsf_leakage_chain_confirmed true">
+                    <td><code>rsf_leakage_chain_confirmed</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rsf_test_perm_leak true">
+                    <td><code>rsf_test_perm_leak</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="run_ipynb_exec_counters [11 items]">
+                    <td><code>run_ipynb_exec_counters</code></td>
+                    <td class="metric-val"><code>[11 items]</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_04 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_04 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_04/README.md" target="_blank" rel="noopener"><code>case_04/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_04/reproduce_audit.py" target="_blank" rel="noopener"><code>case_04/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_04/make_figures.py" target="_blank" rel="noopener"><code>case_04/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_04/audit_metrics.json" target="_blank" rel="noopener"><code>case_04/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_04/explore.ipynb" target="_blank" rel="noopener"><code>case_04/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_04/case_04_audit_brief.pdf" target="_blank" rel="noopener"><code>case_04/case_04_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Confusion matrix.ipynb</code></td>
+                      <td class="nowrap">11.3 KB</td>
+                      <td><code title="2b720151dcbbda90521de2aa59e9b9c8c05eac0563230cd7f5fe8cf871cac1b5">2b720151dcbb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/Biomarker_clinical.xlsx</code></td>
+                      <td class="nowrap">29.8 KB</td>
+                      <td><code title="91e3196e876a11299f4788518423082e939ca3e38f0053764d64ad6e52d77f25">91e3196e876a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/Xexternal_test.xlsx</code></td>
+                      <td class="nowrap">189.1 KB</td>
+                      <td><code title="25e10fa1da31476b2916a30e17ded72aaa575e90b8618226e1166aba761767eb">25e10fa1da31&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/Xtest.xlsx</code></td>
+                      <td class="nowrap">279.1 KB</td>
+                      <td><code title="4b387d58a364aeb67416fca0702ca773fbe3c70d0403811370164fb220900962">4b387d58a364&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/Xtrain.xlsx</code></td>
+                      <td class="nowrap">551.1 KB</td>
+                      <td><code title="66f672420ad4ed63b957311ef20f7ee199c44f52c05ad98c91e89921de9d3c42">66f672420ad4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/cohort_information.xlsx</code></td>
+                      <td class="nowrap">16.3 KB</td>
+                      <td><code title="cdcfe5e84c058392a563aec6e94fb418846eb36a9ee4c9c74ae1a8e0e67d0790">cdcfe5e84c05&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/discovery_set.xlsx</code></td>
+                      <td class="nowrap">924.0 KB</td>
+                      <td><code title="38a6567c60da3bda1855d11b650e97a10419664a29c436af4cf17bb716d3aff8">38a6567c60da&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/model_prediction_results_for_external_test.xlsx</code></td>
+                      <td class="nowrap">9.7 KB</td>
+                      <td><code title="da1fe3ee59c279d78e492bc771e8f6480fb5e535e0693597b932d5174d591af9">da1fe3ee59c2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/model_prediction_results_for_test.xlsx</code></td>
+                      <td class="nowrap">11.4 KB</td>
+                      <td><code title="f6ebb4c2556ce0fbb41b3be1c444b7ef69d61e5ae45f8925d7a6f638e7aa8c00">f6ebb4c2556c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/pred_score_for_external_test.xlsx</code></td>
+                      <td class="nowrap">190.4 KB</td>
+                      <td><code title="d089875629c4af57900ca7a5a870b3f4d8329c8f16b4ae1923b2dcd79e2df217">d089875629c4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/pred_score_for_test.xlsx</code></td>
+                      <td class="nowrap">280.8 KB</td>
+                      <td><code title="1c138484759347e1fd301aa265bf72db36616284f1164e0cb8613089d6a47e76">1c1384847593&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/yexternal_test.xlsx</code></td>
+                      <td class="nowrap">5.9 KB</td>
+                      <td><code title="af47842af4a1640cdca6dfcfa64dc3f96f3d8f8e60b2cde511b374450af06d3e">af47842af4a1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/ytest.xlsx</code></td>
+                      <td class="nowrap">6.3 KB</td>
+                      <td><code title="e5a064316a203a894266a64ace5076d13c2d11b4774a7842b95dab5f20e760db">e5a064316a20&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Data/ytrain.xlsx</code></td>
+                      <td class="nowrap">7.9 KB</td>
+                      <td><code title="9cdb5658a12e3a0bbf0dd5ccdf062769cd9fe7dcd6770e5f06ec4f4c78301837">9cdb5658a12e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Clinical_Model_comparison/Comparison of Prediction Accuracy Between CA199 and RF Model.pdf</code></td>
+                      <td class="nowrap">15.5 KB</td>
+                      <td><code title="1602984c98b56611a49571b919e30e6e51300766763a7ad088d7431264a75567">1602984c98b5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Clinical_Model_comparison/Comparison of Prediction Accuracy Between CA724 and RF Model.pdf</code></td>
+                      <td class="nowrap">15.2 KB</td>
+                      <td><code title="ff5e3b6a8c59c16c38b7ae4b0c5b80c974c6944e874337a4ff2fe1ae9c86f3c8">ff5e3b6a8c59&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Clinical_Model_comparison/Comparison of Prediction Accuracy Between CEA and RF Model.pdf</code></td>
+                      <td class="nowrap">15.6 KB</td>
+                      <td><code title="1d96e0347472f65c6fe0c6a0718fc2967889c0ed25d6fc65d296fa93572271b8">1d96e0347472&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_all_stage.pdf</code></td>
+                      <td class="nowrap">16.2 KB</td>
+                      <td><code title="250e6d938cde77fcd9c5c0dbe042f8cc057811324692a365ea3de3ce9459e0e6">250e6d938cde&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_IA.pdf</code></td>
+                      <td class="nowrap">16.2 KB</td>
+                      <td><code title="c5f96e6cd15d3502ed0dd9f86e85f918ef70f47c0f4a6a97d888f6bc39ffd6c2">c5f96e6cd15d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_IB.pdf</code></td>
+                      <td class="nowrap">15.7 KB</td>
+                      <td><code title="420585c9b0db753fd635b6c10d9c7a854c4b75bc244e4859d8d248ca86b6f13e">420585c9b0db&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_II.pdf</code></td>
+                      <td class="nowrap">15.8 KB</td>
+                      <td><code title="757af3f7df062d22b7aab1b6b85c10da1d4327fc30aa61dde6d009476e3ab98c">757af3f7df06&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_III.pdf</code></td>
+                      <td class="nowrap">15.8 KB</td>
+                      <td><code title="c520eb57a4868facc6c7c041550e6b03a12bcf72ca9ea528c0af1747c3741a5c">c520eb57a486&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_IV.pdf</code></td>
+                      <td class="nowrap">16.2 KB</td>
+                      <td><code title="6c0257999ecf4267bfda59be1912c50ac96651ddeb4c9cef5204e6360d852376">6c0257999ecf&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_test_for_all_stage.pdf</code></td>
+                      <td class="nowrap">16.2 KB</td>
+                      <td><code title="fc441ff763894de22f6cd19d17d7f190f0ea36834b382c89b472ea4b609aa2e9">fc441ff76389&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_test_for_stage_IA.pdf</code></td>
+                      <td class="nowrap">16.2 KB</td>
+                      <td><code title="cfec73bc38d12ed1187178aee501f7a818ae33ce381c7e52383808b1da465332">cfec73bc38d1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Yangzi-Chen2023/GC_NC-Res.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 54 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_03/index.html">
+            <span class="pager-dir">&larr; Previous in Clinical ML Biomarkers</span>
+            <span class="pager-title">case_03 &middot; Doebley et al., Nature Communications (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_05/index.html">
+            <span class="pager-dir">Next in Clinical ML Biomarkers &rarr;</span>
+            <span class="pager-title">case_05 &middot; Cheong et al., Nature Communications (2022)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_04</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

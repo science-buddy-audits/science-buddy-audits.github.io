@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabandeh, Veitch, & Spitschan, npj Biological Timing and Sleep (2026) (case_16) — Science Buddy Audits</title>
+  <meta name="description" content="Across 800,000 newly generated profiles (6 original-rule + 2 corrected-rule runs of 100,000 successive RNG draws), the qualitative finding that mixed indoor/outdoor slot-assignment rules primarily alter central 95% dose spread (1.8623×) rather than typical centers holds, while a ">
+  <meta property="og:title" content="Tabandeh, Veitch, & Spitschan, npj Biological Timing and Sleep (2026) (case_16) — Science Buddy Audits">
+  <meta property="og:description" content="Across 800,000 newly generated profiles (6 original-rule + 2 corrected-rule runs of 100,000 successive RNG draws), the qualitative finding that mixed indoor/outdoor slot-assignment rules primarily alter central 95% dose spread (1.8623×) rather than typical centers holds, while a ">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_16/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_16/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_16</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Constructing melanopic light exposure profiles from sparse daily-route measurements</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Tabandeh, Veitch, & Spitschan, npj Biological Timing and Sleep (2026)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s44323-026-00108-x" target="_blank" rel="noopener">doi:10.1038/s44323-026-00108-x &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13675208/" target="_blank" rel="noopener">PMC13675208 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_16/case_16_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_16" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_16 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_16/index.html. Auditing DOI: 10.1038/s44323-026-00108-x.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_16%5D%20Feedback%20/%20Right%20of%20Reply%20%28Tabandeh%2C%20Veitch%2C%20%26%20Spitschan%2C%20npj%20Biological%20Timing%20and%20Sleep%20%282026%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Among mixed indoor/outdoor rules, the big-picture conclusion holds: grouping rules mainly change the spread of daily light doses, not typical centers. A coding bug shifts two scenario medians by over 3,200 lux-hours (lx·h).</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">What held up</div>
+                <div class="kpi-value">1.86x wider spread</div>
+                
+                  <div class="kpi-sub">Among mixed indoor/outdoor rules, looser grouping widened the central 95% daily dose span 1.86× while keeping simulated medians near the 3-day observed mean.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Coding bug found</div>
+                <div class="kpi-value">34x home inflation</div>
+                
+                  <div class="kpi-sub">Two bright car-commute illuminance readings (lx) were misfiled as 'Home', inflating morning home brightness 34-fold and shifting two daily dose medians (lx·h).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Unmentioned context</div>
+                <div class="kpi-value">26 of 63 smoky</div>
+                
+                  <div class="kpi-sub">Over 40% of the 3-day Ottawa measurements carried wildfire-smoke flags in the data files that were not discussed in the paper.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>Among mixed indoor/outdoor rules, the study&#x27;s broad conceptual takeaway held up: how researchers group sparse daily light readings changes the central 95% spread of simulated daily light doses (lx·h) far more than the typical middle value (unlike pure outdoor-only or indoor-only boundary rules). However, a verified coding mistake misfiled two bright car-commute brightness readings (lx) into the &#x27;Home&#x27; category, inflating morning home brightness 34-fold, shifting two scenario daily dose medians upward by over 3,200 lux-hours (lx·h), and adding an artificial half-hour above the 1,000-lux brightness threshold.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (109)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Daylight sets the human body clock, affecting sleep and alertness. Because measuring every minute of a day&#x27;s light exposure with lab-grade tools is hard, researchers collect spot readings along a daily routine and stitch them into thousands of simulated full days. This study tested whether different rules for matching spot readings to half-hour blocks change daily light estimates.</p>
+<h4>What was measured and how</h4>
+<p>The team collected <strong>63 calibrated readings</strong> (<strong>45 indoor</strong>, <strong>18 outdoor</strong>) across <strong>3 days</strong> in Ottawa, Canada, over <strong>22 half-hour slots</strong>. They measured <strong>melanopic illuminance</strong>—instantaneous circadian brightness in <strong>lux (lx)</strong>—and summed it across the day into <strong>daily light dose</strong> in <strong>lux-hours (lx·h)</strong>. From those 63 readings, they simulated <strong>100,000 days</strong> for each of <strong>6 grouping rules</strong>—4 mixed indoor/outdoor rules (unrestricted, broad setting, activity block, exact half-hour slot) plus 2 extreme rules (all-outdoor, all-indoor)—tracking daily dose (lx·h) and hours above 250, 1,000, and 10,000 lx.</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Illuminance (lx) vs. dose (lx·h)</strong></td>
+                          
+                            <td><strong>Illuminance (lx)</strong> is instantaneous circadian brightness at one moment; <strong>daily light dose (lx·h)</strong> multiplies brightness by duration across the full day.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Resampled day profile</strong></td>
+                          
+                            <td>A simulated full day built by randomly drawing one real reading from the allowed pool for each half-hour slot, repeated 100,000 times per rule.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Mean, median &amp; 95% span</strong></td>
+                          
+                            <td>The <strong>observed mean</strong> is the 3-day average dose (44,508.55 lx·h); each rule&#x27;s <strong>simulated median</strong> is its typical middle day; the <strong>central 95% span</strong> is the gap from 2.5th to 97.5th percentile.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Time above threshold</strong></td>
+                          
+                            <td>How many hours of a simulated day stayed brighter than a cutoff (e.g., 1,000 lx for strong daytime alerting light).</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Pool misclassification</strong></td>
+                          
+                            <td>Filing a reading into the wrong activity bucket—here, placing bright daytime car-commute readings inside the dim &#x27;Home&#x27; bucket.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We ran <strong>800,000 newly generated simulated days</strong>—6 independent 100,000-day original-rule runs plus 2 corrected 100,000-day runs via successive random draws (not replaying identical days)—and audited the raw logs:</p>
+<ol><li><strong>The main qualitative idea held up for mixed indoor/outdoor rules.</strong> Across the 4 mixed rules, looser grouping widened the central 95% <strong>spread</strong> far more than it shifted typical <strong>medians</strong> (unlike extreme outdoor-only ~119,891 and indoor-only ~16,558 lx·h rules): unrestricted mixing had a <strong>1.86× wider</strong> central 95% span than exact-slot matching, independent simulation medians closely matched published Table 2 medians, and the 3-day observed mean (44,508.55 lx·h) matched the paper (44,508 lx·h).</li><li><strong>A verified coding bug misfiled two bright car-commute readings as &#x27;Home.&#x27;</strong> Filing every indoor non-office reading into &#x27;Home&#x27; put two bright car readings (7,474.6 and 6,155.2 lx) into Home pools—inflating morning Home mean brightness <strong>34-fold</strong> (51.05 to 1,742.01 lx) and overall Home mean <strong>24-fold</strong> (38.95 to 942.41 lx).</li><li><strong>Fixing that bug lowered two daily dose medians and erased an extra half-hour of bright light.</strong> Moving both car rows to Commute cut the broad-context median dose by <strong>3,503.2 lx·h</strong> and activity-block median by <strong>3,277.9 lx·h</strong>, dropping median time above 1,000 lx from <strong>5.5 h to 5.0 h</strong>.</li><li><strong>Key 3-day context was omitted.</strong> <strong>26 of 63</strong> (41.3%) readings carried wildfire-smoke flags never discussed in the text (descriptive, not causal), office brightness swung <strong>56.46-fold</strong> across the 3 days, and metadata had only 2 in-car rows across 737 records rather than 3.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Among mixed indoor/outdoor rules, the big-picture lesson holds: grouping rules mainly change the uncertainty span of simulated daily doses (lx·h), not the typical median. However, a verified coding bug misfiling two bright car readings (lx) as &#x27;Home&#x27; distorted two scenario medians by over 3,200 lx·h and added an artificial half-hour above 1,000 lx. Our verdict is <strong>Fragile</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Tabandeh, Veitch, &amp; Spitschan</em> (<em>npj Biological Timing and Sleep</em>, 2026; PMC13675208), a CODECHECK-certified circadian photobiology study (Certificate 2026-025) constructing 100,000 resampled daily melanopic equivalent daylight illuminance (MEDI, in lx) profiles per rule across 6 slot-assignment rules (22 half-hour slots; integrated daily dose in lx·h; 250, 1,000, and 10,000 lx thresholds) from 63 empirical spectroradiometric measurements collected over 3 observed days in Ottawa, Canada. Our audit generates <strong>800,000</strong> independent simulated profiles (<strong>6</strong> original-rule runs + <strong>2</strong> corrected-rule runs of 100,000 successive RNG draws each, rather than replaying identical simulated profiles). <em>Scope disclosure:</em> the complete CODECHECK repository, metadata CSV (737 rows), trajectory workbook, and rooftop radiometer logs are publicly available and reproduced offline.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Mixed-Rule Spread Holds While Car-Pool Bug Shifts Medians</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_16/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Mixed-Rule Spread Holds While Car-Pool Bug Shifts Medians" data-zoom-caption="Independent simulation medians and central 95% daily dose spans (lx·h; 100,000 profiles/rule across 6 original + 2 corrected runs = 800,000 successive RNG draws, not replayed profiles) for the four mixed indoor/outdoor rules (excluding outdoor-only 119,890.9 and indoor-only 16,557.7 lx·h). Independent medians closely match published Table 2 (45,483.9 vs. 45,559; 44,367.1 vs. 44,257; 48,444.1 vs. 48,337; 47,176.7 vs. 47,188 lx·h), and the 1.8623× unrestricted-vs-exact span ratio holds. Fixing Cell 34 car-commute leakage reduces broad-context (−3,503.2 lx·h) and activity-block (−3,277.9 lx·h) medians near the 44,508.55 lx·h 3-day observed mean and lowers median TAT > 1,000 lx from 5.5 h to 5.0 h." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Mixed-Rule Spread Holds While Car-Pool Bug Shifts Medians">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_16/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Mixed-Rule Spread Holds While Car-Pool Bug Shifts Medians" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Independent simulation medians and central 95% daily dose spans (lx·h; 100,000 profiles/rule across 6 original + 2 corrected runs = 800,000 successive RNG draws, not replayed profiles) for the four mixed indoor/outdoor rules (excluding outdoor-only 119,890.9 and indoor-only 16,557.7 lx·h). Independent medians closely match published Table 2 (45,483.9 vs. 45,559; 44,367.1 vs. 44,257; 48,444.1 vs. 48,337; 47,176.7 vs. 47,188 lx·h), and the 1.8623× unrestricted-vs-exact span ratio holds. Fixing Cell 34 car-commute leakage reduces broad-context (−3,503.2 lx·h) and activity-block (−3,277.9 lx·h) medians near the 44,508.55 lx·h 3-day observed mean and lowers median TAT > 1,000 lx from 5.5 h to 5.0 h.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Circadian light modeling increasingly relies on sparse environmental sampling to estimate instantaneous melanopic illuminance (lx), integrated daily melanopic dose (lx·h), and time above illuminance threshold (TAT). This study asked how strongly six slot-assignment rules—four mixed indoor/outdoor rules plus outdoor-only and indoor-only boundary rules—alter daily dose medians, central 95% spans, and TAT metrics.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Spread-versus-center thesis holds cleanly across mixed indoor/outdoor rules:</strong> Across the four mixed rules, looser pooling primarily widens central 95% dose spread rather than shifting simulated medians (whereas outdoor-only and indoor-only boundary rules intentionally shift medians to ~119.9k and ~16.6k lx·h): the central 95% dose span is <strong>1.8623× wider</strong> under unrestricted pooling (55,466.4 lx·h) than under exact-slot matching (29,783.7 lx·h), closely matching the paper&#x27;s 1.8693× ratio, while the 3-day observed mean dose closely reproduces the published mean (<strong>44,508.55 vs. 44,508 lx·h</strong>; see Figure 1).</li><li><strong>Independent simulation medians closely match published Table 2 medians across all six rules:</strong> Published Table 2 vs. independent audit simulation medians (lx·h) are Unrestricted 45,559 vs. 45,483.9, Outdoor-only 119,995 vs. 119,890.9, Indoor-only 16,536 vs. 16,557.7, Exact-slot 44,257 vs. 44,367.1, Broad-context 48,337 vs. 48,444.1, and Activity-block 47,188 vs. 47,176.7.</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Verified car-commute pool bug inflates Home illuminance pools 24–34×:</strong> In the authors&#x27; analysis pipeline, classifying every indoor non-office row as Home assigns two bright Indoor (car) commute readings (<strong>7,474.6</strong> and <strong>6,155.2 lx</strong>) into Morning Home and Broad Home pools. This deterministic coding error inflates the Morning Home mean illuminance <strong>34.12-fold</strong> (51.05 to 1,742.01 lx) and the Broad Home mean illuminance <strong>24.20-fold</strong> (38.95 to 942.41 lx).</li><li><strong>Bug correction shifts two scenario daily dose medians by &gt;3,200 lx·h and removes an extra 0.5 h above 1,000 lx:</strong> Reassigning the two car rows to Commute lowers broad-context simulated median dose by <strong>3,503.2 lx·h</strong> (48,444.1 to 44,940.9 lx·h) and activity-block simulated median dose by <strong>3,277.9 lx·h</strong> (47,176.7 to 43,898.8 lx·h), returning both rules&#x27; median TAT &gt; 1,000 lx from <strong>5.5 h to 5.0 h</strong>. This undermines the specific published commute-weight explanation for why those two mixed scenarios had elevated medians.</li><li><strong>Metadata provenance gaps and 3-day environmental confounding:</strong> Across all 737 metadata rows, only <strong>2</strong> (not 3) Indoor (car) rows exist (mean 6,814.9 vs. hardcoded 6,813.4 lx), and the Excel workbook includes an unmatched 1,184.9 lx value and places 6,155.2 lx in Day 19&#x27;s 09:00 outdoor slot. In addition, <strong>26 of 63 (41.3%)</strong> trajectory rows carry a &#x27;wildfire smoke&#x27; note in staged metadata absent from manuscript discussion (associated with a descriptive, potentially confounded −35.51% lower outdoor MEDI), and office mean illuminance varies <strong>56.46-fold</strong> across the 3 days (96.48 to 5,447.40 lx).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For circadian researchers and lighting-standards committees, the qualitative methodological lesson—that assignment granularity governs dispersion among mixed indoor/outdoor rules—is sound, but the specific published broad-context and activity-block scenario tables (and their 5.5 h TAT &gt; 1,000 lx values) should not be cited without applying the car-pool classification correction. For CODECHECK and journal editors, this case demonstrates that computational reproducibility (re-running code to get the same numbers) is necessary but distinct from semantic code verification.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Publishing a corrected context-pool classification and updated Table 2, reconciling the 2-versus-3 in-car metadata count, and disclosing the wildfire-smoke conditions and 3-day office illumination variance would fully resolve the audit&#x27;s findings.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Qualitative Thesis Intact, Scenario Tables Shifted</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because the paper&#x27;s headline qualitative conclusion—that mixed indoor/outdoor assignment rules primarily alter central 95% dose spread rather than simulated medians—holds and sharpens after bug correction, whereas two of the six quantitative scenario medians, the 5.5 h TAT &gt; 1,000 lx figures, and the published commute-weight explanation for those elevated medians are artifacts of the verified car-commute pool misclassification.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All values below are reproduced deterministically offline by <code>case_16/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using <code>metadata_jeti_scenes.csv</code> (63 Ottawa trajectory rows over 3 days), <code>tailored_trajectory_sequences.xlsx</code>, and rooftop radiometer logs (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Check</th>
+                        
+                          <th scope="col">Scope &amp; Design</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Comparator / Sensitivity</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Observed Days &amp; Spread Ratio</strong></td>
+                          
+                            <td>63 obs / 3 days; 100k resampled</td>
+                          
+                            <td>Mean <strong>44,508.6 lx·h</strong>; 95% span ratio <strong>1.8623</strong></td>
+                          
+                            <td>Matches paper (<strong>44,508</strong>; <strong>1.8693</strong>); 1/22 exact-slot singleton</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cell 34 Car-Pool Leakage</strong></td>
+                          
+                            <td>2 <code>Indoor (car)</code> rows → Home</td>
+                          
+                            <td>MH mean <strong>51.05 → 1,742.01 lx (34.1×)</strong>; H <strong>24.2×</strong></td>
+                          
+                            <td>Car obs = <strong>7,474.6</strong> &amp; <strong>6,155.2 lx</strong>; deterministic code bug</td>
+                          
+                            <td>Bug verified</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Broad-Context Scenario Shift</strong></td>
+                          
+                            <td>100k profiles (Author vs. Fixed)</td>
+                          
+                            <td>Median <strong>48,444 → 44,941 lx·h (−3,503)</strong></td>
+                          
+                            <td>TAT &gt; 1,000 lx drops <strong>5.5 h → 5.0 h</strong>; undermines commute-weight claim</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Activity-Block Scenario Shift</strong></td>
+                          
+                            <td>100k profiles (Author vs. Fixed)</td>
+                          
+                            <td>Median <strong>47,177 → 43,899 lx·h (−3,278)</strong></td>
+                          
+                            <td>TAT &gt; 1,000 lx drops <strong>5.5 h → 5.0 h</strong>; mixed meds 43.9k–45.5k</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Table 3 &amp; Metadata Provenance</strong></td>
+                          
+                            <td>Excel workbook &amp; 737-row CSV</td>
+                          
+                            <td>Combined Δ <strong>28,600.2 → 28,595.7 lx·h</strong> after fix</td>
+                          
+                            <td>Only <strong>2/737</strong> car rows (mean 6,814.9 vs. 6,813.4); unmatched 1,184.9</td>
+                          
+                            <td>Minor shift</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Wildfire Smoke &amp; Office Ratio</strong></td>
+                          
+                            <td>3 observed Ottawa days</td>
+                          
+                            <td><strong>26/63 (41.3%)</strong> metadata smoke flag (absent from text)</td>
+                          
+                            <td>Descriptive assoc. −35.5% out MEDI; office <strong>56.46×</strong>; Jun14 diff 0.838</td>
+                          
+                            <td>Confounded</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Cell 34 Home-Pool Illuminance Inflation & 3-Day Environmental Confounding</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_16/figures/fig2_layer2_car_bug_and_confounding.png" data-zoom-title="Figure 2 · Cell 34 Home-Pool Illuminance Inflation & 3-Day Environmental Confounding" data-zoom-caption="Left: Misassigning two Indoor (car) illuminance observations (7,474.6 & 6,155.2 lx) into Home inflates Morning Home mean illuminance 34.12× (51.05 to 1,742.01 lx) and Broad Home mean illuminance 24.20× (38.95 to 942.41 lx). Right: Across the 3 observed Ottawa days, office mean illuminance (MEDI) varies 56.46× and 26/63 observations carry 'wildfire smoke' flags in staged metadata absent from manuscript discussion (a descriptive, potentially confounded −35.51% outdoor MEDI difference, not a causal estimate)." aria-label="Enlarge figure: Figure 2 · Cell 34 Home-Pool Illuminance Inflation & 3-Day Environmental Confounding">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_16/figures/fig2_layer2_car_bug_and_confounding.png" alt="Figure 2 · Cell 34 Home-Pool Illuminance Inflation & 3-Day Environmental Confounding" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Misassigning two Indoor (car) illuminance observations (7,474.6 & 6,155.2 lx) into Home inflates Morning Home mean illuminance 34.12× (51.05 to 1,742.01 lx) and Broad Home mean illuminance 24.20× (38.95 to 942.41 lx). Right: Across the 3 observed Ottawa days, office mean illuminance (MEDI) varies 56.46× and 26/63 observations carry 'wildfire smoke' flags in staged metadata absent from manuscript discussion (a descriptive, potentially confounded −35.51% outdoor MEDI difference, not a causal estimate).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Empirical Base and Table 2 Independent Simulation Comparison</h4>
+<ul><li><strong>Question answered:</strong> Do the 63 empirical Ottawa spectroradiometric measurements reproduce the observed 3-day mean dose and closely match all six 100,000-profile Table 2 resampling rules under independent Monte Carlo draws?</li><li><strong>Results:</strong> Filtering <code>metadata_jeti_scenes.csv</code> to <code>Ottawa-CA</code> <code>Trajectory</code> records on June 14, 16, and 19, 2023 yields 63 instantaneous illuminance measurements (lx; 45 indoor, 18 outdoor) across 22 half-hour slots (08:00–18:30, including 1 singleton exact-slot bin). The 3-day <strong>observed mean daily dose</strong> is <strong>44,508.55 lx·h</strong> (published: 44,508 lx·h). Running <strong>6</strong> original-rule simulations of 100,000 profiles each plus <strong>2</strong> corrected-rule simulations of 100,000 profiles each (<strong>800,000</strong> generated profiles total via successive <code>default_rng(42)</code> draws—not replayed identical profiles) yields independent simulation medians that closely agree with published Table 2 medians (lx·h): Unrestricted 45,483.9 vs. published 45,559 (95% span 55,466.4), Exact-slot 44,367.1 vs. published 44,257 (95% span 29,783.7; span ratio <strong>1.8623</strong> vs. paper 1.8693), Outdoor-only 119,890.9 vs. published 119,995, Indoor-only 16,557.7 vs. published 16,536, Broad-context 48,444.1 vs. published 48,337, and Activity-block 47,176.7 vs. published 47,188. Similar-center conclusions apply strictly to the four mixed indoor/outdoor rules, not the outdoor-only or indoor-only boundary rules.</li></ul>
+<h4>2. Cell 34 Car-to-Home Pool Misclassification (Deterministic Code Bug)</h4>
+<ul><li><strong>Functional explanation before notation:</strong> To build activity-block and broad-context pools, <code>trajectory.ipynb</code> Cell 34 assigns morning indoor rows that do not contain the word <code>&#x27;office&#x27;</code> to Morning Home (<code>MH</code>) and general Home (<code>H</code>). Because two morning commute illuminance readings labeled <code>Indoor (car)</code> (7,474.6 lx and 6,155.2 lx) are indoor and non-office, they leak directly into the dim Home pools—a deterministic coding error unrelated to Monte Carlo sampling noise.</li><li><strong>Impact of repair:</strong> Removing the two car rows from Home reduces the <code>MH</code> pool mean illuminance from 1,742.01 lx to 51.05 lx (34.12× inflation) and the <code>H</code> pool mean illuminance from 942.41 lx to 38.95 lx (24.20× inflation). Reassigning them to Commute shifts Broad-context simulated median daily dose from 48,444.1 to 44,940.9 lx·h (<strong>−3,503.2 lx·h</strong>) and Activity-block simulated median daily dose from 47,176.7 to 43,898.8 lx·h (<strong>−3,277.9 lx·h</strong>), while dropping median TAT &gt; 1,000 lx from <strong>5.5 h to 5.0 h</strong> in both rules. Once fixed, all four mixed indoor/outdoor simulated medians sit tightly between 43,898.8 and 45,483.9 lx·h (near the 44,508.55 lx·h observed mean).</li></ul>
+<h4>3. Table 3 Workbook Provenance and 3-Day Environmental Confounding</h4>
+<ul><li><strong>Provenance checks:</strong> Only 2 of 737 rows in <code>metadata_jeti_scenes.csv</code> are <code>Indoor (car)</code> (mean 6,814.9 lx vs. hardcoded 6,813.4 lx and Methods statement of 3). The workbook also includes an unmatched 1,184.9 lx value and places 6,155.2 lx into Day 19&#x27;s 09:00 outdoor slot. Fixing these workbook anomalies has only a tiny numerical effect on Table 3&#x27;s combined median dose delta (28,600.2 → 28,595.7 lx·h; commute 5,517.2 → 5,512.45 lx·h; lunch unchanged at 14,093.6 lx·h).</li><li><strong>3-day environmental confounding:</strong> Staged metadata carry <code>&#x27;wildfire smoke&#x27;</code> flags on 26/63 (41.3%) measurements—absent from manuscript discussion—coinciding with a descriptive, potentially confounded −35.51% outdoor MEDI difference (not a causal estimate; June 14 rooftop mean 22,554.8 lx, diffuse fraction 0.838 vs. June 16 43,760.2 lx, 0.571 and June 19 44,860.1 lx, 0.549). Separately, office mean illuminance varies <strong>56.46-fold</strong> across the three observed days (277.44, 96.48, and 5,447.40 lx), underscoring the narrow 3-day empirical base.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically produced offline by <code>case_16/reproduce_audit.py</code> (<code>audit_metrics.json</code>, 109 flat keys) against the archived CODECHECK repository <code>TabandehEtAl_npjBiolTimingSleep_2026</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Assignment Rule (Pub. Table 2 Med.)</th>
+                          
+                            <th scope="col">Exact <code>audit_metrics.json</code> Keys (<code>p25</code> = 2.5th pct.)</th>
+                          
+                            <th scope="col">Expected &amp; Median [2.5%, 97.5%] (lx·h)</th>
+                          
+                            <th scope="col">95% Span (lx·h) &amp; TAT &gt;250 / &gt;1k / &gt;10k lx (h)</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Unrestricted (Pub. 45,559)</td>
+                            
+                              <td><code>orig_unrestricted_exp_lxh</code>, <code>orig_unrestricted_med_lxh</code>, <code>orig_unrestricted_p25_lxh</code>, <code>orig_unrestricted_p975_lxh</code>, <code>orig_unrestricted_span95_lxh</code>, <code>orig_unrestricted_tat250_h</code>, <code>orig_unrestricted_tat1000_h</code>, <code>orig_unrestricted_tat10000_h</code></td>
+                            
+                              <td>Exp 46,628.0; Med 45,483.9 [22,057.7, 77,524.1]</td>
+                            
+                              <td>55,466.4; TAT 6.5 / 5.0 / 2.0</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Exact-slot (Pub. 44,257)</td>
+                            
+                              <td><code>orig_exact_slot_exp_lxh</code>, <code>orig_exact_slot_med_lxh</code>, <code>orig_exact_slot_p25_lxh</code>, <code>orig_exact_slot_p975_lxh</code>, <code>orig_exact_slot_span95_lxh</code>, <code>orig_exact_slot_tat250_h</code>, <code>orig_exact_slot_tat1000_h</code>, <code>orig_exact_slot_tat10000_h</code></td>
+                            
+                              <td>Exp 44,804.9; Med 44,367.1 [30,700.8, 60,484.6]</td>
+                            
+                              <td>29,783.7; TAT 6.5 / 5.0 / 2.0</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Outdoor-only (Pub. 119,995)</td>
+                            
+                              <td><code>orig_outdoor_only_exp_lxh</code>, <code>orig_outdoor_only_med_lxh</code>, <code>orig_outdoor_only_p25_lxh</code>, <code>orig_outdoor_only_p975_lxh</code>, <code>orig_outdoor_only_span95_lxh</code>, <code>orig_outdoor_only_tat250_h</code>, <code>orig_outdoor_only_tat1000_h</code>, <code>orig_outdoor_only_tat10000_h</code></td>
+                            
+                              <td>Exp 120,963.5; Med 119,890.9 [91,521.7, 155,713.9]</td>
+                            
+                              <td>64,192.2; TAT 11.0 / 11.0 / 6.5</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Indoor-only (Pub. 16,536)</td>
+                            
+                              <td><code>orig_indoor_only_exp_lxh</code>, <code>orig_indoor_only_med_lxh</code>, <code>orig_indoor_only_p25_lxh</code>, <code>orig_indoor_only_p975_lxh</code>, <code>orig_indoor_only_span95_lxh</code>, <code>orig_indoor_only_tat250_h</code>, <code>orig_indoor_only_tat1000_h</code>, <code>orig_indoor_only_tat10000_h</code></td>
+                            
+                              <td>Exp 16,893.8; Med 16,557.7 [6,214.4, 29,454.8]</td>
+                            
+                              <td>23,240.4; TAT 4.5 / 3.0 / 0.0</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Broad-context — Author (Pub. 48,337)</td>
+                            
+                              <td><code>orig_broad_context_exp_lxh</code>, <code>orig_broad_context_med_lxh</code>, <code>orig_broad_context_p25_lxh</code>, <code>orig_broad_context_p975_lxh</code>, <code>orig_broad_context_span95_lxh</code>, <code>orig_broad_context_tat250_h</code>, <code>orig_broad_context_tat1000_h</code>, <code>orig_broad_context_tat10000_h</code></td>
+                            
+                              <td>Exp 49,335.6; Med 48,444.1 [30,199.9, 73,159.6]</td>
+                            
+                              <td>42,959.6; TAT 6.5 / 5.5 / 2.0</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Broad-context — Fixed (car in Commute)</td>
+                            
+                              <td><code>fix_broad_context_exp_lxh</code>, <code>fix_broad_context_med_lxh</code>, <code>fix_broad_context_p25_lxh</code>, <code>fix_broad_context_p975_lxh</code>, <code>fix_broad_context_span95_lxh</code>, <code>fix_broad_context_tat250_h</code>, <code>fix_broad_context_tat1000_h</code>, <code>fix_broad_context_tat10000_h</code></td>
+                            
+                              <td>Exp 46,074.9; Med 44,940.9 [28,041.2, 69,287.9]</td>
+                            
+                              <td>41,246.7; TAT 6.5 / 5.0 / 2.0</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Activity-block — Author (Pub. 47,188)</td>
+                            
+                              <td><code>orig_activity_block_exp_lxh</code>, <code>orig_activity_block_med_lxh</code>, <code>orig_activity_block_p25_lxh</code>, <code>orig_activity_block_p975_lxh</code>, <code>orig_activity_block_span95_lxh</code>, <code>orig_activity_block_tat250_h</code>, <code>orig_activity_block_tat1000_h</code>, <code>orig_activity_block_tat10000_h</code></td>
+                            
+                              <td>Exp 48,317.4; Med 47,176.7 [30,473.0, 71,349.7]</td>
+                            
+                              <td>40,876.7; TAT 6.5 / 5.5 / 2.0</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Activity-block — Fixed (car in MC)</td>
+                            
+                              <td><code>fix_activity_block_exp_lxh</code>, <code>fix_activity_block_med_lxh</code>, <code>fix_activity_block_p25_lxh</code>, <code>fix_activity_block_p975_lxh</code>, <code>fix_activity_block_span95_lxh</code>, <code>fix_activity_block_tat250_h</code>, <code>fix_activity_block_tat1000_h</code>, <code>fix_activity_block_tat10000_h</code></td>
+                            
+                              <td>Exp 45,148.8; Med 43,898.8 [27,627.2, 68,285.1]</td>
+                            
+                              <td>40,657.9; TAT 6.5 / 5.0 / 2.0</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Check</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Observed 3-day mean dose &amp; span ratio</td>
+                            
+                              <td><code>t1_mean_observed_dose_lxh</code> / <code>span95_ratio_unrestricted_vs_exact</code></td>
+                            
+                              <td>44,508.55 lx·h / 1.8623</td>
+                            
+                              <td><code>n_obs_total = 63</code> (45 indoor, 18 outdoor); <code>singleton_exact_slot_bins = 1</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Cell 34 Home-pool inflation</td>
+                            
+                              <td><code>mh_fix_mean_lx</code> → <code>mh_orig_mean_lx</code> / <code>h_fix_mean_lx</code> → <code>h_orig_mean_lx</code></td>
+                            
+                              <td>51.05 → 1,742.01 lx (34.12×) / 38.95 → 942.41 lx (24.20×)</td>
+                            
+                              <td>Driven by <code>car_obs_val1_lx = 7474.6</code> &amp; <code>car_obs_val2_lx = 6155.2</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Scenario median shifts (Broad / Activity)</td>
+                            
+                              <td><code>broad_context_delta_med_lxh</code> / <code>activity_block_delta_med_lxh</code></td>
+                            
+                              <td>3,503.2 lx·h / 3,277.9 lx·h</td>
+                            
+                              <td>Both drop median TAT &gt; 1,000 lx from 5.5 h to 5.0 h</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Metadata &amp; Table 3 provenance</td>
+                            
+                              <td><code>n_car_rows_in_metadata</code> / <code>t3_orig_comb_med_lxh</code> → <code>t3_fix_comb_med_lxh</code></td>
+                            
+                              <td>2 of 737 rows / 28,600.2 → 28,595.7 lx·h</td>
+                            
+                              <td><code>car_mean_2_lx</code> = 6,814.9 vs. 6,813.4; <code>has_unmatched_1184_9_lx = True</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Wildfire smoke &amp; office day variation</td>
+                            
+                              <td><code>wildfire_smoke_obs_n</code> (<code>wildfire_smoke_outdoor_medi_pct_diff</code>) / <code>office_day_confounding_ratio</code></td>
+                            
+                              <td>26/63 (41.3%, −35.51% desc.) / 56.46×</td>
+                            
+                              <td>Office MEDI: 277.44, 96.48, 5,447.40 lx; Jun14 rooftop diff frac 0.838</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Resampling Specification</h4>
+<ul><li><strong>Manuscript:</strong> Tabandeh, Veitch, &amp; Spitschan, <em>npj Biological Timing and Sleep</em> (2026), DOI 10.1038/s44323-026-00108-x, PMCID PMC13675208 (CODECHECK Certificate 2026-025).</li><li><strong>Input files:</strong> <code>data/metadata_jeti_scenes.csv</code> (737 total rows; 63 Ottawa Trajectory instantaneous illuminance rows in lx on June 14, 16, and 19, 2023), <code>tailored_trajectory_sequences.xlsx</code>, and rooftop radiometer logs.</li><li><strong>Resampling algorithm (<code>_run_rule</code>):</strong> Executes <strong>6</strong> original-rule simulations of 100,000 profiles each plus <strong>2</strong> corrected-rule simulations of 100,000 profiles each (<strong>800,000</strong> generated profiles total) using successive draws from a single <code>np.random.default_rng(42)</code> instance (no replay of identical simulated profiles). Each profile spans 22 half-hour slots (dt = 0.5 h, 08:00–18:30), integrating instantaneous illuminance (lx) into daily dose (lx·h) and computing expected dose (<code>exp_lxh</code>), median (<code>med_lxh</code>), <strong>2.5th percentile</strong> (<code>p25_lxh</code> — note: <code>p25</code> denotes the <strong>2.5th percentile</strong>, not the 25th percentile), <strong>97.5th percentile</strong> (<code>p975_lxh</code>), central 95% span (<code>span95_lxh = p975 - p25</code>), and median TAT above 250, 1,000, and 10,000 lx (<code>tat250_h</code>, <code>tat1000_h</code>, <code>tat10000_h</code>).</li></ul>
+<h4>2. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_16
+uv run --frozen python case_16/reproduce_audit.py
+uv run --frozen python case_16/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_16/case_16_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_16/case_16_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_16/case_16_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Tabandeh, Veitch, & Spitschan, npj Biological Timing and Sleep (2026)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_16/case_16_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">109 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "activity_block_delta_med_lxh": 3277.9,
+  "broad_context_delta_med_lxh": 3503.2,
+  "car_hardcoded_excel_lx": 6813.4,
+  "car_mean_2_lx": 6814.9,
+  "car_obs_val1_lx": 7474.6,
+  "car_obs_val2_lx": 6155.2,
+  "day19_0900_outdoor_slot_lx": 6155.2,
+  "fix_activity_block_exp_lxh": 45148.8,
+  "fix_activity_block_med_lxh": 43898.8,
+  "fix_activity_block_p25_lxh": 27627.2,
+  "fix_activity_block_p975_lxh": 68285.1,
+  "fix_activity_block_span95_lxh": 40657.9,
+  "fix_activity_block_tat10000_h": 2.0,
+  "fix_activity_block_tat1000_h": 5.0,
+  "fix_activity_block_tat250_h": 6.5,
+  "fix_broad_context_exp_lxh": 46074.9,
+  "fix_broad_context_med_lxh": 44940.9,
+  "fix_broad_context_p25_lxh": 28041.2,
+  "fix_broad_context_p975_lxh": 69287.9,
+  "fix_broad_context_span95_lxh": 41246.7,
+  "fix_broad_context_tat10000_h": 2.0,
+  "fix_broad_context_tat1000_h": 5.0,
+  "fix_broad_context_tat250_h": 6.5,
+  "h_fix_mean_lx": 38.95,
+  "h_inflation_ratio": 24.2,
+  "h_orig_mean_lx": 942.41,
+  "has_unmatched_1184_9_lx": true,
+  "mh_fix_mean_lx": 51.05,
+  "mh_inflation_ratio": 34.12,
+  "mh_orig_mean_lx": 1742.01,
+  "n_assignment_rules": 6,
+  "n_car_rows_in_metadata": 2,
+  "n_metadata_rows_total": 737,
+  "n_obs_days": 3,
+  "n_obs_indoor": 45,
+  "n_obs_outdoor": 18,
+  "n_obs_total": 63,
+  "n_resampled_profiles_per_rule": 100000,
+  "n_schedule_slots": 22,
+  "office_day_confounding_ratio": 56.46,
+  "office_medi_20230614_lx": 277.44,
+  "office_medi_20230616_lx": 96.48,
+  "office_medi_20230619_lx": 5447.4,
+  "orig_activity_block_exp_lxh": 48317.4,
+  "orig_activity_block_med_lxh": 47176.7,
+  "orig_activity_block_p25_lxh": 30473.0,
+  "orig_activity_block_p975_lxh": 71349.7,
+  "orig_activity_block_span95_lxh": 40876.7,
+  "orig_activity_block_tat10000_h": 2.0,
+  "orig_activity_block_tat1000_h": 5.5,
+  "orig_activity_block_tat250_h": 6.5,
+  "orig_broad_context_exp_lxh": 49335.6,
+  "orig_broad_context_med_lxh": 48444.1,
+  "orig_broad_context_p25_lxh": 30199.9,
+  "orig_broad_context_p975_lxh": 73159.6,
+  "orig_broad_context_span95_lxh": 42959.6,
+  "orig_broad_context_tat10000_h": 2.0,
+  "orig_broad_context_tat1000_h": 5.5,
+  "orig_broad_context_tat250_h": 6.5,
+  "orig_exact_slot_exp_lxh": 44804.9,
+  "orig_exact_slot_med_lxh": 44367.1,
+  "orig_exact_slot_p25_lxh": 30700.8,
+  "orig_exact_slot_p975_lxh": 60484.6,
+  "orig_exact_slot_span95_lxh": 29783.7,
+  "orig_exact_slot_tat10000_h": 2.0,
+  "orig_exact_slot_tat1000_h": 5.0,
+  "orig_exact_slot_tat250_h": 6.5,
+  "orig_indoor_only_exp_lxh": 16893.8,
+  "orig_indoor_only_med_lxh": 16557.7,
+  "orig_indoor_only_p25_lxh": 6214.4,
+  "orig_indoor_only_p975_lxh": 29454.8,
+  "orig_indoor_only_span95_lxh": 23240.4,
+  "orig_indoor_only_tat10000_h": 0.0,
+  "orig_indoor_only_tat1000_h": 3.0,
+  "orig_indoor_only_tat250_h": 4.5,
+  "orig_outdoor_only_exp_lxh": 120963.5,
+  "orig_outdoor_only_med_lxh": 119890.9,
+  "orig_outdoor_only_p25_lxh": 91521.7,
+  "orig_outdoor_only_p975_lxh": 155713.9,
+  "orig_outdoor_only_span95_lxh": 64192.2,
+  "orig_outdoor_only_tat10000_h": 6.5,
+  "orig_outdoor_only_tat1000_h": 11.0,
+  "orig_outdoor_only_tat250_h": 11.0,
+  "orig_unrestricted_exp_lxh": 46628.0,
+  "orig_unrestricted_med_lxh": 45483.9,
+  "orig_unrestricted_p25_lxh": 22057.7,
+  "orig_unrestricted_p975_lxh": 77524.1,
+  "orig_unrestricted_span95_lxh": 55466.4,
+  "orig_unrestricted_tat10000_h": 2.0,
+  "orig_unrestricted_tat1000_h": 5.0,
+  "orig_unrestricted_tat250_h": 6.5,
+  "roof_20230614_diff_frac": 0.838,
+  "roof_20230614_mean_lux": 22554.8,
+  "roof_20230616_diff_frac": 0.571,
+  "roof_20230616_mean_lux": 43760.2,
+  "roof_20230619_diff_frac": 0.549,
+  "roof_20230619_mean_lux": 44860.1,
+  "singleton_exact_slot_bins": 1,
+  "span95_ratio_unrestricted_vs_exact": 1.8623,
+  "t1_mean_observed_dose_lxh": 44508.55,
+  "t3_fix_comb_med_lxh": 28595.7,
+  "t3_fix_comm_med_lxh": 5512.45,
+  "t3_fix_lunch_med_lxh": 14093.6,
+  "t3_orig_comb_med_lxh": 28600.2,
+  "t3_orig_comm_med_lxh": 5517.2,
+  "t3_orig_lunch_med_lxh": 14093.6,
+  "wildfire_smoke_obs_n": 26,
+  "wildfire_smoke_obs_pct": 41.3,
+  "wildfire_smoke_outdoor_medi_pct_diff": -35.51
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="activity_block_delta_med_lxh 3277.9">
+                    <td><code>activity_block_delta_med_lxh</code></td>
+                    <td class="metric-val"><code>3277.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="broad_context_delta_med_lxh 3503.2">
+                    <td><code>broad_context_delta_med_lxh</code></td>
+                    <td class="metric-val"><code>3503.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="car_hardcoded_excel_lx 6813.4">
+                    <td><code>car_hardcoded_excel_lx</code></td>
+                    <td class="metric-val"><code>6813.4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="car_mean_2_lx 6814.9">
+                    <td><code>car_mean_2_lx</code></td>
+                    <td class="metric-val"><code>6814.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="car_obs_val1_lx 7474.6">
+                    <td><code>car_obs_val1_lx</code></td>
+                    <td class="metric-val"><code>7474.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="car_obs_val2_lx 6155.2">
+                    <td><code>car_obs_val2_lx</code></td>
+                    <td class="metric-val"><code>6155.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="day19_0900_outdoor_slot_lx 6155.2">
+                    <td><code>day19_0900_outdoor_slot_lx</code></td>
+                    <td class="metric-val"><code>6155.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_activity_block_exp_lxh 45148.8">
+                    <td><code>fix_activity_block_exp_lxh</code></td>
+                    <td class="metric-val"><code>45148.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_activity_block_med_lxh 43898.8">
+                    <td><code>fix_activity_block_med_lxh</code></td>
+                    <td class="metric-val"><code>43898.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_activity_block_p25_lxh 27627.2">
+                    <td><code>fix_activity_block_p25_lxh</code></td>
+                    <td class="metric-val"><code>27627.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_activity_block_p975_lxh 68285.1">
+                    <td><code>fix_activity_block_p975_lxh</code></td>
+                    <td class="metric-val"><code>68285.1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_activity_block_span95_lxh 40657.9">
+                    <td><code>fix_activity_block_span95_lxh</code></td>
+                    <td class="metric-val"><code>40657.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_activity_block_tat10000_h 2">
+                    <td><code>fix_activity_block_tat10000_h</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_activity_block_tat1000_h 5">
+                    <td><code>fix_activity_block_tat1000_h</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_activity_block_tat250_h 6.5">
+                    <td><code>fix_activity_block_tat250_h</code></td>
+                    <td class="metric-val"><code>6.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_broad_context_exp_lxh 46074.9">
+                    <td><code>fix_broad_context_exp_lxh</code></td>
+                    <td class="metric-val"><code>46074.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_broad_context_med_lxh 44940.9">
+                    <td><code>fix_broad_context_med_lxh</code></td>
+                    <td class="metric-val"><code>44940.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_broad_context_p25_lxh 28041.2">
+                    <td><code>fix_broad_context_p25_lxh</code></td>
+                    <td class="metric-val"><code>28041.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_broad_context_p975_lxh 69287.9">
+                    <td><code>fix_broad_context_p975_lxh</code></td>
+                    <td class="metric-val"><code>69287.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_broad_context_span95_lxh 41246.7">
+                    <td><code>fix_broad_context_span95_lxh</code></td>
+                    <td class="metric-val"><code>41246.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_broad_context_tat10000_h 2">
+                    <td><code>fix_broad_context_tat10000_h</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_broad_context_tat1000_h 5">
+                    <td><code>fix_broad_context_tat1000_h</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fix_broad_context_tat250_h 6.5">
+                    <td><code>fix_broad_context_tat250_h</code></td>
+                    <td class="metric-val"><code>6.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h_fix_mean_lx 38.95">
+                    <td><code>h_fix_mean_lx</code></td>
+                    <td class="metric-val"><code>38.95</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h_inflation_ratio 24.2">
+                    <td><code>h_inflation_ratio</code></td>
+                    <td class="metric-val"><code>24.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h_orig_mean_lx 942.41">
+                    <td><code>h_orig_mean_lx</code></td>
+                    <td class="metric-val"><code>942.41</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="has_unmatched_1184_9_lx true">
+                    <td><code>has_unmatched_1184_9_lx</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mh_fix_mean_lx 51.05">
+                    <td><code>mh_fix_mean_lx</code></td>
+                    <td class="metric-val"><code>51.05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mh_inflation_ratio 34.12">
+                    <td><code>mh_inflation_ratio</code></td>
+                    <td class="metric-val"><code>34.12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mh_orig_mean_lx 1742.01">
+                    <td><code>mh_orig_mean_lx</code></td>
+                    <td class="metric-val"><code>1742.01</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_assignment_rules 6">
+                    <td><code>n_assignment_rules</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_car_rows_in_metadata 2">
+                    <td><code>n_car_rows_in_metadata</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_metadata_rows_total 737">
+                    <td><code>n_metadata_rows_total</code></td>
+                    <td class="metric-val"><code>737</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_obs_days 3">
+                    <td><code>n_obs_days</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_obs_indoor 45">
+                    <td><code>n_obs_indoor</code></td>
+                    <td class="metric-val"><code>45</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_obs_outdoor 18">
+                    <td><code>n_obs_outdoor</code></td>
+                    <td class="metric-val"><code>18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_obs_total 63">
+                    <td><code>n_obs_total</code></td>
+                    <td class="metric-val"><code>63</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_resampled_profiles_per_rule 100000">
+                    <td><code>n_resampled_profiles_per_rule</code></td>
+                    <td class="metric-val"><code>100000</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_schedule_slots 22">
+                    <td><code>n_schedule_slots</code></td>
+                    <td class="metric-val"><code>22</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="office_day_confounding_ratio 56.46">
+                    <td><code>office_day_confounding_ratio</code></td>
+                    <td class="metric-val"><code>56.46</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="office_medi_20230614_lx 277.44">
+                    <td><code>office_medi_20230614_lx</code></td>
+                    <td class="metric-val"><code>277.44</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="office_medi_20230616_lx 96.48">
+                    <td><code>office_medi_20230616_lx</code></td>
+                    <td class="metric-val"><code>96.48</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="office_medi_20230619_lx 5447.4">
+                    <td><code>office_medi_20230619_lx</code></td>
+                    <td class="metric-val"><code>5447.4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_activity_block_exp_lxh 48317.4">
+                    <td><code>orig_activity_block_exp_lxh</code></td>
+                    <td class="metric-val"><code>48317.4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_activity_block_med_lxh 47176.7">
+                    <td><code>orig_activity_block_med_lxh</code></td>
+                    <td class="metric-val"><code>47176.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_activity_block_p25_lxh 30473">
+                    <td><code>orig_activity_block_p25_lxh</code></td>
+                    <td class="metric-val"><code>30473</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_activity_block_p975_lxh 71349.7">
+                    <td><code>orig_activity_block_p975_lxh</code></td>
+                    <td class="metric-val"><code>71349.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_activity_block_span95_lxh 40876.7">
+                    <td><code>orig_activity_block_span95_lxh</code></td>
+                    <td class="metric-val"><code>40876.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_activity_block_tat10000_h 2">
+                    <td><code>orig_activity_block_tat10000_h</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_activity_block_tat1000_h 5.5">
+                    <td><code>orig_activity_block_tat1000_h</code></td>
+                    <td class="metric-val"><code>5.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_activity_block_tat250_h 6.5">
+                    <td><code>orig_activity_block_tat250_h</code></td>
+                    <td class="metric-val"><code>6.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_broad_context_exp_lxh 49335.6">
+                    <td><code>orig_broad_context_exp_lxh</code></td>
+                    <td class="metric-val"><code>49335.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_broad_context_med_lxh 48444.1">
+                    <td><code>orig_broad_context_med_lxh</code></td>
+                    <td class="metric-val"><code>48444.1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_broad_context_p25_lxh 30199.9">
+                    <td><code>orig_broad_context_p25_lxh</code></td>
+                    <td class="metric-val"><code>30199.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_broad_context_p975_lxh 73159.6">
+                    <td><code>orig_broad_context_p975_lxh</code></td>
+                    <td class="metric-val"><code>73159.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_broad_context_span95_lxh 42959.6">
+                    <td><code>orig_broad_context_span95_lxh</code></td>
+                    <td class="metric-val"><code>42959.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_broad_context_tat10000_h 2">
+                    <td><code>orig_broad_context_tat10000_h</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_broad_context_tat1000_h 5.5">
+                    <td><code>orig_broad_context_tat1000_h</code></td>
+                    <td class="metric-val"><code>5.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_broad_context_tat250_h 6.5">
+                    <td><code>orig_broad_context_tat250_h</code></td>
+                    <td class="metric-val"><code>6.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_exact_slot_exp_lxh 44804.9">
+                    <td><code>orig_exact_slot_exp_lxh</code></td>
+                    <td class="metric-val"><code>44804.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_exact_slot_med_lxh 44367.1">
+                    <td><code>orig_exact_slot_med_lxh</code></td>
+                    <td class="metric-val"><code>44367.1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_exact_slot_p25_lxh 30700.8">
+                    <td><code>orig_exact_slot_p25_lxh</code></td>
+                    <td class="metric-val"><code>30700.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_exact_slot_p975_lxh 60484.6">
+                    <td><code>orig_exact_slot_p975_lxh</code></td>
+                    <td class="metric-val"><code>60484.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_exact_slot_span95_lxh 29783.7">
+                    <td><code>orig_exact_slot_span95_lxh</code></td>
+                    <td class="metric-val"><code>29783.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_exact_slot_tat10000_h 2">
+                    <td><code>orig_exact_slot_tat10000_h</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_exact_slot_tat1000_h 5">
+                    <td><code>orig_exact_slot_tat1000_h</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_exact_slot_tat250_h 6.5">
+                    <td><code>orig_exact_slot_tat250_h</code></td>
+                    <td class="metric-val"><code>6.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_indoor_only_exp_lxh 16893.8">
+                    <td><code>orig_indoor_only_exp_lxh</code></td>
+                    <td class="metric-val"><code>16893.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_indoor_only_med_lxh 16557.7">
+                    <td><code>orig_indoor_only_med_lxh</code></td>
+                    <td class="metric-val"><code>16557.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_indoor_only_p25_lxh 6214.4">
+                    <td><code>orig_indoor_only_p25_lxh</code></td>
+                    <td class="metric-val"><code>6214.4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_indoor_only_p975_lxh 29454.8">
+                    <td><code>orig_indoor_only_p975_lxh</code></td>
+                    <td class="metric-val"><code>29454.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_indoor_only_span95_lxh 23240.4">
+                    <td><code>orig_indoor_only_span95_lxh</code></td>
+                    <td class="metric-val"><code>23240.4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_indoor_only_tat10000_h 0">
+                    <td><code>orig_indoor_only_tat10000_h</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_indoor_only_tat1000_h 3">
+                    <td><code>orig_indoor_only_tat1000_h</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_indoor_only_tat250_h 4.5">
+                    <td><code>orig_indoor_only_tat250_h</code></td>
+                    <td class="metric-val"><code>4.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_outdoor_only_exp_lxh 120964">
+                    <td><code>orig_outdoor_only_exp_lxh</code></td>
+                    <td class="metric-val"><code>120964</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_outdoor_only_med_lxh 119891">
+                    <td><code>orig_outdoor_only_med_lxh</code></td>
+                    <td class="metric-val"><code>119891</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_outdoor_only_p25_lxh 91521.7">
+                    <td><code>orig_outdoor_only_p25_lxh</code></td>
+                    <td class="metric-val"><code>91521.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_outdoor_only_p975_lxh 155714">
+                    <td><code>orig_outdoor_only_p975_lxh</code></td>
+                    <td class="metric-val"><code>155714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_outdoor_only_span95_lxh 64192.2">
+                    <td><code>orig_outdoor_only_span95_lxh</code></td>
+                    <td class="metric-val"><code>64192.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_outdoor_only_tat10000_h 6.5">
+                    <td><code>orig_outdoor_only_tat10000_h</code></td>
+                    <td class="metric-val"><code>6.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_outdoor_only_tat1000_h 11">
+                    <td><code>orig_outdoor_only_tat1000_h</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_outdoor_only_tat250_h 11">
+                    <td><code>orig_outdoor_only_tat250_h</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_unrestricted_exp_lxh 46628">
+                    <td><code>orig_unrestricted_exp_lxh</code></td>
+                    <td class="metric-val"><code>46628</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_unrestricted_med_lxh 45483.9">
+                    <td><code>orig_unrestricted_med_lxh</code></td>
+                    <td class="metric-val"><code>45483.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_unrestricted_p25_lxh 22057.7">
+                    <td><code>orig_unrestricted_p25_lxh</code></td>
+                    <td class="metric-val"><code>22057.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_unrestricted_p975_lxh 77524.1">
+                    <td><code>orig_unrestricted_p975_lxh</code></td>
+                    <td class="metric-val"><code>77524.1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_unrestricted_span95_lxh 55466.4">
+                    <td><code>orig_unrestricted_span95_lxh</code></td>
+                    <td class="metric-val"><code>55466.4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_unrestricted_tat10000_h 2">
+                    <td><code>orig_unrestricted_tat10000_h</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_unrestricted_tat1000_h 5">
+                    <td><code>orig_unrestricted_tat1000_h</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="orig_unrestricted_tat250_h 6.5">
+                    <td><code>orig_unrestricted_tat250_h</code></td>
+                    <td class="metric-val"><code>6.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="roof_20230614_diff_frac 0.838">
+                    <td><code>roof_20230614_diff_frac</code></td>
+                    <td class="metric-val"><code>0.838</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="roof_20230614_mean_lux 22554.8">
+                    <td><code>roof_20230614_mean_lux</code></td>
+                    <td class="metric-val"><code>22554.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="roof_20230616_diff_frac 0.571">
+                    <td><code>roof_20230616_diff_frac</code></td>
+                    <td class="metric-val"><code>0.571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="roof_20230616_mean_lux 43760.2">
+                    <td><code>roof_20230616_mean_lux</code></td>
+                    <td class="metric-val"><code>43760.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="roof_20230619_diff_frac 0.549">
+                    <td><code>roof_20230619_diff_frac</code></td>
+                    <td class="metric-val"><code>0.549</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="roof_20230619_mean_lux 44860.1">
+                    <td><code>roof_20230619_mean_lux</code></td>
+                    <td class="metric-val"><code>44860.1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="singleton_exact_slot_bins 1">
+                    <td><code>singleton_exact_slot_bins</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="span95_ratio_unrestricted_vs_exact 1.8623">
+                    <td><code>span95_ratio_unrestricted_vs_exact</code></td>
+                    <td class="metric-val"><code>1.8623</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="t1_mean_observed_dose_lxh 44508.6">
+                    <td><code>t1_mean_observed_dose_lxh</code></td>
+                    <td class="metric-val"><code>44508.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="t3_fix_comb_med_lxh 28595.7">
+                    <td><code>t3_fix_comb_med_lxh</code></td>
+                    <td class="metric-val"><code>28595.7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="t3_fix_comm_med_lxh 5512.45">
+                    <td><code>t3_fix_comm_med_lxh</code></td>
+                    <td class="metric-val"><code>5512.45</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="t3_fix_lunch_med_lxh 14093.6">
+                    <td><code>t3_fix_lunch_med_lxh</code></td>
+                    <td class="metric-val"><code>14093.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="t3_orig_comb_med_lxh 28600.2">
+                    <td><code>t3_orig_comb_med_lxh</code></td>
+                    <td class="metric-val"><code>28600.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="t3_orig_comm_med_lxh 5517.2">
+                    <td><code>t3_orig_comm_med_lxh</code></td>
+                    <td class="metric-val"><code>5517.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="t3_orig_lunch_med_lxh 14093.6">
+                    <td><code>t3_orig_lunch_med_lxh</code></td>
+                    <td class="metric-val"><code>14093.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wildfire_smoke_obs_n 26">
+                    <td><code>wildfire_smoke_obs_n</code></td>
+                    <td class="metric-val"><code>26</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wildfire_smoke_obs_pct 41.3">
+                    <td><code>wildfire_smoke_obs_pct</code></td>
+                    <td class="metric-val"><code>41.3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wildfire_smoke_outdoor_medi_pct_diff -35.51">
+                    <td><code>wildfire_smoke_outdoor_medi_pct_diff</code></td>
+                    <td class="metric-val"><code>-35.51</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_16 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_16 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_16/README.md" target="_blank" rel="noopener"><code>case_16/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_16/reproduce_audit.py" target="_blank" rel="noopener"><code>case_16/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_16/make_figures.py" target="_blank" rel="noopener"><code>case_16/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_16/audit_metrics.json" target="_blank" rel="noopener"><code>case_16/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_16/explore.ipynb" target="_blank" rel="noopener"><code>case_16/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_16/case_16_audit_brief.pdf" target="_blank" rel="noopener"><code>case_16/case_16_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/.Rprofile</code></td>
+                      <td class="nowrap">26 B</td>
+                      <td><code title="3f9d62fc3f1bf5888a09816101b705f9844ef4cd44ee5ad157f4168dac4af4d4">3f9d62fc3f1b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/.gitignore</code></td>
+                      <td class="nowrap">467 B</td>
+                      <td><code title="81dc9ee5f1dc88dd2219642075b2ab042bc7b29c6fbe6ca9854877d1fd6e565a">81dc9ee5f1dc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/LICENSE</code></td>
+                      <td class="nowrap">1.1 KB</td>
+                      <td><code title="aa9cbc9876808a3cf9d209bf69983d0427620f741be457c8397a129230cf2f9f">aa9cbc987680&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/README.md</code></td>
+                      <td class="nowrap">10.3 KB</td>
+                      <td><code title="f5a1f498a5a19a005423cfc4181ae4212f3de835cfc9c60732223c966f33b474">f5a1f498a5a1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/TabandehEtAl_npjBiolTimingSleep_2026.Rproj</code></td>
+                      <td class="nowrap">205 B</td>
+                      <td><code title="3a81ccc25a62f1a31c7d3404389935ced50831abea5e848408745ad1a1bf6126">3a81ccc25a62&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/code/LightLogR.qmd</code></td>
+                      <td class="nowrap">4.4 KB</td>
+                      <td><code title="cb7e75433adc4dc9f95f9500f79aa68de81c2b211f15b0547ab0f144b23485b5">cb7e75433adc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/code/trajectory.ipynb</code></td>
+                      <td class="nowrap">2.5 MB</td>
+                      <td><code title="828e351837866763b9e23241cdb45ce84530fc6b4033f61e50e5ef848b8f12a3">828e35183786&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck.yml</code></td>
+                      <td class="nowrap">7.5 KB</td>
+                      <td><code title="680025423f280c4927fb3aff71d44e28619690d7008d593d845397c379af0f72">680025423f28&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/codecheck.ipynb</code></td>
+                      <td class="nowrap">7.0 KB</td>
+                      <td><code title="c090cdd586dc7c9ecc3ba55aa577036d5fb7fae825f5e8cbd61ca3e8ebb18ea5">c090cdd586dc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/codecheck.py</code></td>
+                      <td class="nowrap">13.1 KB</td>
+                      <td><code title="9fa85a3204fa34d1706b22a684d4bd841515208149ea60358501b5499a5e235a">9fa85a3204fa&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/codecheck.typ</code></td>
+                      <td class="nowrap">2.8 KB</td>
+                      <td><code title="a2fc8af5aecaeeb6fb42748aace23e02d86e76404e2854fb7318f3714ac8ff7d">a2fc8af5aeca&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/manifest.py</code></td>
+                      <td class="nowrap">8.7 KB</td>
+                      <td><code title="48ae6a1e2ac75ff0e9449811354a7d3d6d5d96cc2195934cd7778f46ea496218">48ae6a1e2ac7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/nbconvert_template.tex.j2</code></td>
+                      <td class="nowrap">406 B</td>
+                      <td><code title="eb65003571169e61b38b4fd74abc5b0024b998c13d6d3725b31f8ce56977bbd4">eb6500357116&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/notebook_to_pdf.sh</code></td>
+                      <td class="nowrap">894 B</td>
+                      <td><code title="733df80a30d2d071fa7e4ebb1d0dcb104ed14780582d84f69a9b9f4a41a3abe7">733df80a30d2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/validation.py</code></td>
+                      <td class="nowrap">29.4 KB</td>
+                      <td><code title="7ae80cace2c856b2bddb8fe4861a737205f2dc0798e880cc90018abf9cbbbac3">7ae80cace2c8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/validation_config.py</code></td>
+                      <td class="nowrap">1.4 KB</td>
+                      <td><code title="e2c389018e32dd9564b59d7190e260d79a40bcc2bc31adc4eddb168697c2532c">e2c389018e32&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/CLAUDE.md</code></td>
+                      <td class="nowrap">4.6 KB</td>
+                      <td><code title="97fecfb9f06543cbbe816875a49809214391874fa82bce70b55bc98829e95429">97fecfb9f065&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/LICENSE</code></td>
+                      <td class="nowrap">1.0 KB</td>
+                      <td><code title="94a82b920218a33856d6574530aba9761d02d8b8babbf287cb8a511c2fc98b51">94a82b920218&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/README.md</code></td>
+                      <td class="nowrap">11.1 KB</td>
+                      <td><code title="2b78d0f96c163c76ddc0dae429b0a15be3a2363e7924b0a17df58db6b0ea8364">2b78d0f96c16&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.ipynb</code></td>
+                      <td class="nowrap">7.2 KB</td>
+                      <td><code title="a9477ac9f6d2923521cfa365135d0e996f0ecf0247bc49ef1a7e78a0c7a96b5d">a9477ac9f6d2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.md</code></td>
+                      <td class="nowrap">38.2 KB</td>
+                      <td><code title="10f91ef4839e5e3faad1470a2b0d5cc188733fa4700fa632a45b17eb9d03a112">10f91ef4839e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.py</code></td>
+                      <td class="nowrap">13.5 KB</td>
+                      <td><code title="00902c1236f35c3e33114cd708b84162b2f93a0bcf0ec37a0351e89f7b06cca3">00902c1236f3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.typ</code></td>
+                      <td class="nowrap">2.8 KB</td>
+                      <td><code title="a2fc8af5aecaeeb6fb42748aace23e02d86e76404e2854fb7318f3714ac8ff7d">a2fc8af5aeca&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.yml</code></td>
+                      <td class="nowrap">9.6 KB</td>
+                      <td><code title="9f78687322a51a363d4bfe18410d769bb80a996860ac38b27c957dfe8b86d540">9f78687322a5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TabandehEtAl_npjBiolTimingSleep_2026/codecheck/environment.yml</code></td>
+                      <td class="nowrap">276 B</td>
+                      <td><code title="b96aa4ffdd86cc1fb31117ce026b2fae9909e48f7577e0d3b7e88f190e892476">b96aa4ffdd86&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 53 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_15/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_15 &middot; Yonemitsu et al., Royal Society Open Science (2020)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_17/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_17 &middot; Sinha et al., Cancer Research (2022)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_16</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

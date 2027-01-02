@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheong et al., Nature Communications (2022) (case_05) — Science Buddy Audits</title>
+  <meta name="description" content="The 32-gene gastric cancer prognostic gradient reproduces across 955 external validation patients (425 deaths), but Table 1 misreports microsatellite-instability enrichment (28.6% vs 2.7%, OR = 14.6), the remaining 31 genes add no clear survival association beyond ACTA2 in one 30">
+  <meta property="og:title" content="Cheong et al., Nature Communications (2022) (case_05) — Science Buddy Audits">
+  <meta property="og:description" content="The 32-gene gastric cancer prognostic gradient reproduces across 955 external validation patients (425 deaths), but Table 1 misreports microsatellite-instability enrichment (28.6% vs 2.7%, OR = 14.6), the remaining 31 genes add no clear survival association beyond ACTA2 in one 30">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_05/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_05</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Development and validation of a prognostic and predictive 32-gene signature for gastric cancer</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Cheong et al., Nature Communications (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41467-022-28437-y" target="_blank" rel="noopener">doi:10.1038/s41467-022-28437-y &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8828873/" target="_blank" rel="noopener">PMC8828873 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_05" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_05 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_05/index.html. Auditing DOI: 10.1038/s41467-022-28437-y.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_05%5D%20Feedback%20/%20Right%20of%20Reply%20%28Cheong%20et%20al.%2C%20Nature%20Communications%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Overall multi-cohort survival prognosis reproduces, but chemotherapy-benefit sensitivity, single-gene overlap, and table errors make the clinical claims fragile.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Survival prognosis</div>
+                <div class="kpi-value">955 patients</div>
+                
+                  <div class="kpi-sub">Across three external studies (425 observed deaths), the pooled risk score tracked survival, though one cohort alone was non-significant.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Table 1 genetic trait</div>
+                <div class="kpi-value">29% vs 3%</div>
+                
+                  <div class="kpi-sub">The paper printed no group difference, yet its own counts show 28.6% vs 2.7% prevalence (odds ratio 14.6) across 177 tested patients.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">31 genes + ACTA2</div>
+                <div class="kpi-value">No added signal</div>
+                
+                  <div class="kpi-sub">In one 300-patient study, the remaining 31 genes showed no clear added survival association after accounting for ACTA2.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The 32-gene stomach-cancer risk score genuinely separated overall survival across 955 external validation patients (425 observed deaths). However, five concrete problems weaken the paper&#x27;s broader claims: Table 1 prints a non-significant test value that contradicts its own counts for a key genetic tumor trait (28.6% vs 2.7% prevalence, odds ratio 14.6); in one 300-patient validation study, the reconstructed score using the remaining 31 genes showed no clear additional association with survival after accounting for ACTA2; Group 3 chemotherapy benefit disappears when unadjusted or restricted to Stage II–III patients; Table 2 swaps two group hazard ratios; and two public versions of the largest external cohort&#x27;s risk scores correlate weakly (0.23).</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (35)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the survival, single-gene, chemotherapy, and table checks.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Patients with stomach (gastric) cancer often receive surgery followed by chemotherapy, typically using 5-FU combined with platinum drugs. Yet patients with the same cancer stage can have very different outcomes—some live for many years while others relapse quickly, and not everyone benefits from the same chemotherapy.</p>
+<p>The authors built a <strong>32-gene tumor signature</strong> that sorts gastric cancers into four molecular groups (Groups 1 through 4) and computes a continuous risk score. They advanced two distinct claims: that the signature is <strong>prognostic</strong> (predicts a patient&#x27;s overall survival outlook regardless of treatment) and <strong>treatment-predictive</strong> (identifies Group 3 patients who specifically benefit from 5-FU plus platinum chemotherapy). Keeping <strong>prognosis</strong> separate from <strong>treatment benefit</strong> is essential: knowing who has a better or worse overall outlook does not by itself establish that a specific chemotherapy drug helps one subgroup more than another.</p>
+<h4>What was measured and how</h4>
+<p>In survival studies, patients are followed over time after surgery until either death is observed (<strong>observed events</strong>) or follow-up ends while the patient is still alive (<strong>censored</strong> observations—meaning we know they survived at least that long, even though their later outcome is unobserved). Survival models use both observed deaths and censored follow-up times together.</p>
+<p>We audited the authors&#x27; public gene-expression and clinical survival files covering:</p>
+<ul><li><strong>559 Korean surgical patients</strong> (Yonsei cohort; <strong>264 observed deaths</strong>, 295 censored) with complete clinical and survival records, including <strong>458 patients</strong> with documented chemotherapy regimens (201 observed deaths) and <strong>128 Group 3 patients</strong> (66 deaths; <strong>118</strong> in Stage II–III with 62 deaths).</li><li><strong>955 external validation patients</strong> pooled across three independent studies—<strong>ACRG</strong> (300 patients, 152 deaths), <strong>Sohn</strong> (266 patients, 117 deaths), and <strong>TCGA</strong> (389 patients, 156 deaths)—totaling <strong>425 observed deaths</strong> and <strong>530 censored</strong> patients.</li><li><strong>Published summary tables</strong> for microsatellite instability testing (<strong>177 of 567</strong> Yonsei patients) and immunotherapy response (90 patients; raw immunotherapy sequencing files are privacy-restricted).</li></ul>
+<p><em>Scope note:</em> Individual patient labels for microsatellite instability, Epstein–Barr virus, and tumor location in the Yonsei cohort were not released in the public files, so we could not add those missing covariates directly into the chemotherapy models.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions explain what held up and where the evidence broke down:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Prognosis vs. treatment benefit</strong></td>
+                          
+                            <td>Prognosis describes overall survival outlook over time regardless of therapy. Treatment benefit asks whether a specific drug (such as 5-FU plus platinum) actually improves survival more in one patient group than another.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Follow-up, deaths, and censoring</strong></td>
+                          
+                            <td>Patients are tracked after surgery; some die during follow-up (observed events) while others are still alive when follow-up ends (censored). Survival models account for both.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Hazard ratio (HR)</strong></td>
+                          
+                            <td>A relative rate comparing how quickly deaths occur over time. An HR of 1.0 means no difference; below 1.0 suggests lower death rates; above 1.0 suggests higher death rates. HRs depend on the unit being compared (group vs. group, per standard deviation, or per score point).</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Prevalence vs. odds ratio</strong></td>
+                          
+                            <td>Prevalence is the percentage of patients with a trait (28.6% vs 2.7% is roughly a 10.6-fold prevalence ratio). An odds ratio compares the odds of having the trait in two groups (here 14.6), which is larger than the prevalence ratio when the trait is common in one group.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Microsatellite instability (MSI-high)</strong></td>
+                          
+                            <td>A genetic tumor trait linked to better natural survival and different responses to 5-FU chemotherapy. If one molecular group has far more MSI-high tumors, leaving it out can distort chemotherapy comparisons.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Score agreement between files</strong></td>
+                          
+                            <td>Comparing two public spreadsheets from the same study that list risk scores for the exact same patients. Ideally they should match closely (correlation near 1.0); a correlation of 0.23 signals a major discrepancy.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Our independent reanalysis confirmed the broad survival gradient but surfaced five concrete fragilities:</p>
+<ol><li><strong>Overall survival prognosis reproduced across 955 validation patients (425 observed deaths)—except within the largest cohort (TCGA) alone.</strong> Accounting for baseline survival differences across the three external studies (ACRG, Sohn, and TCGA), the 32-gene risk score strongly tracked survival, and Group 4 patients clearly fared worse than Group 1 in Yonsei. Inside the 389-patient TCGA cohort alone, however, the risk score did not reach statistical significance—and matching individual patient IDs between the supplementary spreadsheet and the code repository revealed that the two sets of TCGA risk scores correlated at only <strong>0.23</strong>.</li><li><strong>Table 1 printed the wrong test result for a crucial genetic trait.</strong> Table 1 prints no difference across the four groups for microsatellite instability (printed value 0.36). Recalculating the exact test on the paper&#x27;s own printed counts (177 tested patients) shows a stark imbalance: <strong>28.6%</strong> of Group 1 tumors were MSI-high compared with <strong>2.7%</strong> of Group 4—an odds ratio of <strong>14.6</strong> (about a 10.6-fold difference in prevalence). Because MSI-high status was not adjusted for in the chemotherapy models, this unnoted imbalance matters clinically.</li><li><strong>In one 300-patient study, the remaining 31 genes added no clear survival association beyond ACTA2.</strong> Inside the 32-gene panel, one smooth-muscle gene (<code>ACTA2</code>) strongly tracked survival on its own. In the 300-patient ACRG study, the reconstructed score using the remaining <strong>31 genes</strong> showed no clear additional association with survival after accounting for <code>ACTA2</code> (hazard ratio <strong>1.007</strong>).</li><li><strong>Chemotherapy benefit in Group 3 was sensitive to how the analysis was run.</strong> While the adjusted all-stage Group 3 benefit for 5-FU plus platinum and the targeted interaction test reproduced, the unadjusted comparison was not statistically significant, the broader four-regimen interaction test was borderline, and restricting to Stage II–III patients (where post-surgery chemotherapy is standard) was no longer statistically clear—with <strong>all 17 of 17</strong> single-patient deletions of treated patients remaining non-significant.</li><li><strong>Table 2 swapped two group numbers.</strong> Reconstructing the Yonsei multivariable survival table produced hazard ratios of <strong>1.73</strong> for Group 2 and <strong>1.97</strong> for Group 3—reversed compared with the printed table.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The 32-gene signature tracks overall survival prognosis across pooled gastric cancer validation cohorts (955 patients, 425 observed deaths).</p>
+<p>However, the claim that all 32 genes are needed and that Group 3 patients reliably gain a treatment benefit from 5-FU plus platinum chemotherapy is fragile: in one 300-patient study, the remaining 31 genes showed no clear added survival association after accounting for ACTA2; Stage II–III and unadjusted Group 3 chemotherapy checks fall short of significance; Table 1 misreports a major genetic imbalance (28.6% vs 2.7% prevalence, odds ratio 14.6); and two public TCGA risk-score files disagree.</p>
+<p>Our verdict is <strong>Fragile</strong>. The signature is not yet established as a reliable chemotherapy decision tool.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Cheong et al.</em> (<em>Nature Communications</em>, 2022), which proposes a 32-gene transcriptomic signature classifying gastric cancer into four molecular groups for overall survival prognosis and adjuvant 5-FU/platinum chemotherapy prediction. <em>Scope disclosure:</em> Yonsei patient-level MSI, EBV, tumor-location, and lymphovascular-invasion covariates and the controlled-access immunotherapy cohort (n = 90) are unstaged; all audits execute directly on the authors&#x27; staged Yonsei, ACRG, Sohn, TCGA, and supplementary validation tables.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Survival Associations Separated by Scale: Group Contrasts, Per-SD ACRG Markers, and Per-Unit Validation</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Survival Associations Separated by Scale: Group Contrasts, Per-SD ACRG Markers, and Per-Unit Validation" data-zoom-caption="Each panel uses its own hazard-ratio scale with dashed null HR = 1.0: (A) Yonsei molecular group contrasts (N = 559, 264 deaths); (B) ACRG per-SD markers (n = 300), where ACTA2 alone is HR 1.517 while the remaining 31 genes conditional on ACTA2 show HR 1.007 (p = 0.942); (C) External risk score per unit (stratified N = 955, 425 deaths vs. TCGA alone, p = 0.114)." aria-label="Enlarge figure: Figure 1 · Survival Associations Separated by Scale: Group Contrasts, Per-SD ACRG Markers, and Per-Unit Validation">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Survival Associations Separated by Scale: Group Contrasts, Per-SD ACRG Markers, and Per-Unit Validation" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Each panel uses its own hazard-ratio scale with dashed null HR = 1.0: (A) Yonsei molecular group contrasts (N = 559, 264 deaths); (B) ACRG per-SD markers (n = 300), where ACTA2 alone is HR 1.517 while the remaining 31 genes conditional on ACTA2 show HR 1.007 (p = 0.942); (C) External risk score per unit (stratified N = 955, 425 deaths vs. TCGA alone, p = 0.114).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically, the study advances two distinct claims: <strong>(a) prognostic risk stratification</strong> across resected gastric cancer cohorts via a 32-gene linear SVM score, and <strong>(b) treatment-predictive selection</strong> of Group 3 patients for adjuvant 5-FU plus platinum chemotherapy (and Groups 1/3 for immune checkpoint blockade). Demonstrating clinical utility requires separating overall prognosis from true treatment benefit, showing that the 32-gene panel adds value beyond single stromal markers, addressing MSI-H confounding, and confirming robust chemotherapy-by-group interaction in the target Stage II–III adjuvant population.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Multi-cohort prognostic gradient across N = 955 validation patients (425 observed events; see Figure 1):</strong> Cohort-stratified Cox regression across ACRG (n = 300), Sohn (n = 266), and TCGA (n = 389) confirms a continuous survival gradient (<strong>HR 1.0584</strong> per risk-score unit, p = <strong>2.17 × 10⁻⁷</strong>; pooled HR 1.0613). In Yonsei multivariable Cox regression (N = 559, 264 events), Group 4 vs. Group 1 reproduces cleanly (<strong>HR 2.18</strong>), and the deposited ComBat-normalized LIBSVM model reproduces exact <strong>sorted-vector</strong> predictions (sorted r = 1.000, max sorted diff 3.39 × 10⁻¹²; patient-level row identity cannot be verified because the deposited prediction matrix omits sample IDs).</li><li><strong>Full-covariate Group 3 benefit and targeted interaction:</strong> In all-stage adjusted Yonsei models, Group 3 5-FU+Pt benefit (<strong>HR 0.2748</strong>, p = <strong>0.0433</strong>) and the targeted Group × 5-FU+Pt likelihood-ratio interaction (<strong>df = 3</strong>, p = <strong>0.0140</strong>) reproduce, as does the published immunotherapy response enrichment count table (Groups 1+3 vs. 2+4 Fisher OR = 7.71, χ² p = 0.0011).</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Table 1 MSI p-value misreporting (see Figure 2):</strong> Table 1 prints P = 0.36 for microsatellite instability across groups, whereas Pearson χ² testing on the printed 2×4 counts (N = 177 of 567 tested) gives <strong>χ² = 15.63, p = 0.001351</strong>: Group 1 shows <strong>28.6% MSI-H prevalence</strong> vs. <strong>2.7%</strong> in Group 4 (roughly a 10.6-fold prevalence ratio; Fisher <strong>OR = 14.6</strong>, p = 1.5 × 10⁻⁴). Because MSI-H is a known prognostic and 5-FU-predictive confounder omitted from Yonsei chemotherapy models, this misreported imbalance is clinically material.</li><li><strong>Conditional ACTA2 check in ACRG:</strong> In the 300-patient ACRG study, single-gene ACTA2 alone yields HR per SD = <strong>1.5171</strong>, while the reconstructed score using the remaining 31 genes showed no clear additional association with survival after accounting for ACTA2 (<strong>HR = 1.007, p = 0.9415</strong>).</li><li><strong>Sensitivity of Group 3 5-FU+Pt treatment-benefit claim:</strong> The omnibus 4-regimen interaction is borderline (<strong>df = 9, p = 0.0684</strong>), unadjusted Group 3 5-FU+Pt vs. None is non-significant (<strong>p = 0.1421</strong>), and restricting to the clinically standard Stage II–III adjuvant setting attenuates the effect to <strong>HR 0.3536 (p = 0.0866)</strong>—with all <strong>17/17</strong> treated-patient leave-one-out deletions remaining non-significant (p ≥ 0.05). Conversely, Group 1 Stage II–III patients show elevated hazard under 5-FU+Pt (HR = 5.44, p = 0.0305).</li><li><strong>TCGA non-significance, supplementary-table divergence, and Table 2 swap:</strong> Within TCGA alone (n = 389), the risk score is non-significant in both the authors&#x27; deposited analysis dataset (p = <strong>0.1139</strong>) and the published supplementary risk-score file (p = <strong>0.0837</strong>), and barcode-matched supplementary vs. deposited TCGA risk scores correlate at only <strong>r = 0.2317</strong>. Additionally, printed Table 2 reverses Group 2 and Group 3 HRs (<strong>1.73</strong> vs. <strong>1.97</strong>) relative to the reconstructed multivariable Cox fit.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, the 32-gene panel tracks prognosis across pooled cohorts but should <strong>not</strong> be used to guide adjuvant 5-FU+Pt selection: the Group 3 benefit is non-significant in Stage II–III and unadjusted analyses, and MSI-H status is unevenly distributed across groups yet unadjusted. For editors, the paper warrants an erratum correcting the Table 1 MSI p-value (0.0014 vs. printed 0.36), clarifying the Table 2 Group 2/3 HR swap, and reconciling the divergent supplementary vs. deposited TCGA risk scores.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Resolving the Fragile verdict requires: (1) re-estimating Group × chemotherapy interactions in a prospective or MSI-adjusted Stage II–III cohort, (2) benchmarking the full 32-gene panel against parsimonious ACTA2/stromal markers across all external cohorts, and (3) publishing an audited, barcode-indexed reconciliation of the supplementary vs. deposited TCGA scoring pipeline.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because the overall 32-gene prognostic gradient reproduces across cohort-stratified validation (N = 955, 425 events, HR 1.0584, p = 2.17 × 10⁻⁷) and full-covariate Group 3 5-FU+Pt reproduces (HR = 0.2748, p = 0.0433). However, Table 1 misreports MSI enrichment (28.6% vs. 2.7% prevalence, OR = 14.6, p = 0.001351 vs. printed 0.36), the remaining 31 genes show no clear added survival association beyond <code>ACTA2</code> in ACRG (<code>SVM31</code> HR = 1.007, p = 0.9415), Stage II–III and unadjusted Group 3 chemo checks fail significance, Table 2 swaps Group 2/3 HRs, and barcode-matched TCGA scores correlate at only r = 0.2317.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the five independent verification checks reproduced offline by <code>case_05/reproduce_audit.py</code> (<code>audit_metrics.json</code>) against <code>hwanglab/Yonsei_gastric_cancer_32genes</code> and <code>MOESM8</code> (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Audit Check</th>
+                        
+                          <th scope="col">Cohort / Artifact</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Sensitivity / Discrepancy</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Cohort-Stratified Prognosis</strong></td>
+                          
+                            <td>Validation N = 955 (425 events); Yonsei N = 559</td>
+                          
+                            <td>Strat HR <strong>1.0584</strong>/unit (p = 2.17 × 10⁻⁷); G4 HR <strong>2.18</strong></td>
+                          
+                            <td>Table 2 G2/G3 HRs (<strong>1.73 / 1.97</strong>) swapped</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Table 1 MSI (Pearson χ²)</strong></td>
+                          
+                            <td>N = 177 / 567 MSI-tested</td>
+                          
+                            <td>Pearson χ² = <strong>15.63</strong>, <strong>p = 0.001351</strong></td>
+                          
+                            <td>Printed P = 0.36; G1 28.6% vs G4 2.7% (<strong>OR = 14.6</strong>)</td>
+                          
+                            <td>Discrepancy</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>ACRG Conditional ACTA2</strong></td>
+                          
+                            <td>ACRG (32-gene SVM, n = 300)</td>
+                          
+                            <td><code>ACTA2</code> alone HR/SD = <strong>1.5171</strong></td>
+                          
+                            <td>Remaining 31 genes (<code>SVM31</code>): HR <strong>1.007</strong> (p = <strong>0.9415</strong>)</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Group 3 5-FU+Pt Benefit</strong></td>
+                          
+                            <td>Yonsei chemo (int p = 0.014, omn 0.068)</td>
+                          
+                            <td>Full adj <strong>HR 0.2748 (p = 0.0433)</strong>; Unadj <strong>p = 0.1421</strong></td>
+                          
+                            <td>Stage II–III <strong>HR 0.3536 (p = 0.0866)</strong> (17/17 LOO p ≥ 0.05)</td>
+                          
+                            <td>Sensitive</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Barcode-Matched TCGA</strong></td>
+                          
+                            <td><code>MOESM8</code> vs. repo TCGA</td>
+                          
+                            <td>Score correlation <strong>r = 0.2317</strong></td>
+                          
+                            <td>Within-TCGA NS: repo <strong>p = 0.1139</strong>, <code>MOESM8</code> <strong>p = 0.0837</strong></td>
+                          
+                            <td>Divergent</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · MSI Misreporting, Group 3 Chemo Sensitivity & Barcode-Matched TCGA Divergence</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/figures/fig2_layer2_msi_and_chemo.png" data-zoom-title="Figure 2 · MSI Misreporting, Group 3 Chemo Sensitivity & Barcode-Matched TCGA Divergence" data-zoom-caption="Left: Exact Table 1 MSI p = 0.0014 contradicts printed P = 0.36, while Group 3 5-FU+Pt loses significance unadjusted (p = 0.142) and in Stage II–III (p = 0.087; 17/17 LOO p ≥ 0.05). Right: Barcode-matched MOESM8 vs. repo TCGA risk scores correlate at only r = 0.232." aria-label="Enlarge figure: Figure 2 · MSI Misreporting, Group 3 Chemo Sensitivity & Barcode-Matched TCGA Divergence">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/figures/fig2_layer2_msi_and_chemo.png" alt="Figure 2 · MSI Misreporting, Group 3 Chemo Sensitivity & Barcode-Matched TCGA Divergence" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Exact Table 1 MSI p = 0.0014 contradicts printed P = 0.36, while Group 3 5-FU+Pt loses significance unadjusted (p = 0.142) and in Stage II–III (p = 0.087; 17/17 LOO p ≥ 0.05). Right: Barcode-matched MOESM8 vs. repo TCGA risk scores correlate at only r = 0.232.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. External Prognostic Validation, Sorted LIBSVM Agreement &amp; TCGA File Divergence</h4>
+<ul><li><strong>Question answered:</strong> Does the 32-gene continuous risk score predict overall survival after accounting for baseline hazard differences across ACRG, Sohn, and TCGA, and do the repository and <code>MOESM8</code> TCGA risk scores agree?</li><li><strong>What happened:</strong> Across N = 955 validation patients with positive OS time (<strong>425 observed deaths</strong>, 530 censored: ACRG 300, Sohn 266, TCGA 389), stratifying the Cox baseline hazard by cohort yields <strong>HR = 1.0584</strong> per risk-score unit (p = <strong>2.168 × 10⁻⁷</strong>; pooled unstratified HR = 1.0613). Recomputing the linear LIBSVM hyperplane directly on <code>Combat_data_All.mat</code> reproduces the <strong>sorted</strong> distribution of the deposited <code>PredVal</code> vector to machine precision (sorted r = 1.000000, max sorted diff <strong>3.39 × 10⁻¹²</strong>); because <code>Combat_data_All.mat</code> lacks patient IDs, this confirms sorted-value agreement rather than patient-level row identity. Sample-correlation checks confirm Yonsei and Sohn are non-overlapping cohorts (median max r = <strong>0.6825</strong> cross-cohort vs. <strong>0.7252</strong> within-Yonsei). Within TCGA alone, Cox OS is non-significant using either repository scores (HR = <strong>1.0283</strong>, p = <strong>0.1139</strong>) or <code>MOESM8</code> scores (HR = <strong>1.0453</strong>, p = <strong>0.0837</strong>), and merging on exact TCGA patient barcodes reveals a correlation of only <strong>r = 0.2317</strong> between the two files.</li></ul>
+<h4>2. Table 1 MSI Discrepancy &amp; Table 2 Multivariable Cox Swap</h4>
+<ul><li><strong>Question answered:</strong> Do the published Table 1 MSI p-value and Table 2 Yonsei multivariable Cox hazard ratios match the underlying counts and data?</li><li><strong>What happened:</strong> Applying Pearson χ² to the printed 2×4 MSI table (10, 7, 2, 2 MSI-H vs. 25, 43, 15, 73 MSS/MSI-L; N = 177) gives <strong>χ² = 15.6286, p = 0.001351</strong> (contradicting printed P = 0.36). Group 1 MSI-H prevalence is <strong>28.6%</strong> (10/35) versus <strong>2.7%</strong> (2/75) in Group 4—a ~10.6-fold prevalence ratio corresponding to Fisher <strong>OR = 14.600</strong> (p = 1.5 × 10⁻⁴). In Yonsei multivariable Cox regression (N = 559, 264 events, adjusted for Age &gt; 60, Stage, LaurenType, and Perineural Invasion), reconstructed HRs are Group 2 = <strong>1.7257</strong>, Group 3 = <strong>1.9683</strong>, and Group 4 = <strong>2.1818</strong>—reversing the printed Group 2 and Group 3 values.</li></ul>
+<h4>3. Conditional <code>ACTA2</code> vs. Remaining 31-Gene Score in ACRG (n = 300)</h4>
+<ul><li><strong>Question answered:</strong> Does the reconstructed score from the remaining 31 genes provide incremental prognostic association beyond <code>ACTA2</code> in ACRG?</li><li><strong>Functional explanation:</strong> We fit a leakage-free linear SVM (C = 1.0) on within-cohort standardized Yonsei Group 4 vs. Group 1 tumors using the remaining 31 genes (<code>SVM31</code>, excluding <code>ACTA2</code>), then entered standardized <code>ACTA2</code> and <code>SVM31</code> jointly into an ACRG Cox model (both scaled per SD for direct comparison).</li><li><strong>What happened:</strong> <code>ACTA2</code> alone yields <strong>HR per SD = 1.5171</strong>, whereas in the joint model in this 300-patient study, the reconstructed score using the remaining 31 genes (<code>SVM31</code>) showed no clear additional association with survival after accounting for <code>ACTA2</code> (<strong>HR = 1.0070</strong>, p = <strong>0.9415</strong>).</li></ul>
+<h4>4. Adjuvant 5-FU + Platinum Chemotherapy Interaction &amp; Stage II–III Sensitivity</h4>
+<ul><li><strong>Question answered:</strong> How robust is the claimed Group 3 adjuvant 5-FU+Pt treatment benefit across interaction specifications, covariate removal, and Stage II–III restriction?</li><li><strong>What happened:</strong> Across N = 458 Yonsei patients with complete regimen and clinical covariates (201 events), the targeted Group × 5-FU+Pt likelihood-ratio test reproduces (<strong>df = 3, p = 0.0140</strong>), whereas the omnibus 4-regimen interaction test is borderline (<strong>df = 9, p = 0.0684</strong>). Within Group 3 (N = 128, 66 events), full-covariate adjusted 5-FU+Pt benefit reproduces (<strong>HR = 0.2748, p = 0.0433</strong>), but unadjusted 5-FU+Pt vs. None is non-significant (<strong>p = 0.1421</strong>). Restricting to Stage II–III (N = 118, 62 events, including 17 patients receiving 5-FU+Pt) attenuates the adjusted effect to <strong>HR = 0.3536 (p = 0.0866)</strong>, and all <strong>17/17</strong> leave-one-out deletions of treated patients remain p ≥ 0.05 (with fallback penalizer 10⁻⁴). In Stage II–III Group 1, 5-FU+Pt shows elevated hazard (<strong>HR = 5.4449, p = 0.0305</strong>).</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_05/reproduce_audit.py</code> against <code>data/case_05/</code> (<code>hwanglab/Yonsei_gastric_cancer_32genes</code> + <code>MOESM8</code>; SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (35 metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Dataset</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Events / Subgroups</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Table 1 MSI-tested Yonsei subset</td>
+                            
+                              <td>177 of 567 patients</td>
+                            
+                              <td>21 MSI-H, 156 MSS/MSI-L</td>
+                            
+                              <td>Pearson χ² and Group 1 vs. 4 Fisher exact recalculation</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Yonsei Table 2 multivariable Cox</td>
+                            
+                              <td>559 patients</td>
+                            
+                              <td>264 observed deaths, 295 censored</td>
+                            
+                              <td>Multivariable Cox verification (G2/G3 swap check)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>External validation pooled</td>
+                            
+                              <td>955 patients (ACRG 300, Sohn 266, TCGA 389)</td>
+                            
+                              <td>425 observed deaths, 530 censored</td>
+                            
+                              <td>Cohort-stratified Cox, within-TCGA check, <code>MOESM8</code> barcode match</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Yonsei adjuvant chemotherapy</td>
+                            
+                              <td>458 pooled; 128 Group 3; 118 Stage II–III G3</td>
+                            
+                              <td>201 / 66 / 62 events; 17 Stage II–III G3 5-FU+Pt</td>
+                            
+                              <td>Targeted/omnibus LRTs, unadjusted &amp; Stage II–III LOO checks</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4 ICI response (published counts)</td>
+                            
+                              <td>90 patients</td>
+                            
+                              <td>23 responders, 67 non-responders</td>
+                            
+                              <td>2×4 χ² and Groups 1+3 vs. 2+4 Fisher exact recalculation</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>External validation stratified Cox</td>
+                            
+                              <td><code>ext_rs_strat_hr</code> / <code>ext_rs_strat_p</code></td>
+                            
+                              <td>1.0584 / 2.168 × 10⁻⁷</td>
+                            
+                              <td><code>ext_rs_n</code> = 955 (425 deaths); <code>ext_rs_pooled_hr</code> = 1.0613</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Yonsei Table 2 reconstructed HRs</td>
+                            
+                              <td><code>table2_g2_hr</code> / <code>table2_g3_hr</code> / <code>table2_g4_hr</code></td>
+                            
+                              <td>1.7257 / 1.9683 / 2.1818</td>
+                            
+                              <td><code>table2_n</code> = 559; G2 and G3 swapped vs. printed Table 2</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table 1 MSI recalculation</td>
+                            
+                              <td><code>table1_msi_chi2</code> / <code>table1_msi_p</code> / <code>table1_msi_g1_vs_g4_or</code></td>
+                            
+                              <td>15.6286 / 0.001351 / 14.6</td>
+                            
+                              <td>G1 28.6% vs. G4 2.7% prevalence; contradicts printed P = 0.36</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>ACRG <code>ACTA2</code> vs. joint <code>SVM31</code></td>
+                            
+                              <td><code>acrg_acta2_hr_sd</code> / <code>acrg_joint_svm31_hr</code> / <code>acrg_joint_svm31_p</code></td>
+                            
+                              <td>1.5171 / 1.0070 / 0.9415</td>
+                            
+                              <td>Remaining 31 genes show no clear added signal beyond <code>ACTA2</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Within-TCGA &amp; <code>MOESM8</code> divergence</td>
+                            
+                              <td><code>tcga_repo_p</code> / <code>tcga_moesm8_p</code> / <code>moesm8_vs_repo_tcga_r</code></td>
+                            
+                              <td>0.1139 / 0.0837 / 0.2317</td>
+                            
+                              <td><code>tcga_repo_hr</code> = 1.0283, <code>tcga_moesm8_hr</code> = 1.0453</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>ComBat LIBSVM sorted agreement &amp; non-overlap</td>
+                            
+                              <td><code>combat_all_sorted_predval_r</code> / <code>yonsei_sohn_med_max_r</code></td>
+                            
+                              <td>1.000000 / 0.6825</td>
+                            
+                              <td>Sorted agreement (max diff 3.389 × 10⁻¹²); <code>within_yonsei_med_max_r</code> = 0.7252</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Group × Regimen interaction LRTs</td>
+                            
+                              <td><code>lrt_fup_df3_p</code> / <code>lrt_all_df9_p</code></td>
+                            
+                              <td>0.0140 / 0.0684</td>
+                            
+                              <td>Targeted 5-FU+Pt (df = 3) vs. omnibus 4-regimen (df = 9)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Group 3 5-FU+Pt full vs. unadjusted</td>
+                            
+                              <td><code>g3_fup_full_hr</code> / <code>g3_fup_full_p</code> / <code>g3_fup_unadj_p</code></td>
+                            
+                              <td>0.2748 / 0.0433 / 0.1421</td>
+                            
+                              <td>Full adjusted reproduces; unadjusted is non-significant</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Group 3 Stage II–III &amp; LOO checks</td>
+                            
+                              <td><code>g3_fup_s23_hr</code> / <code>g3_fup_s23_p</code> / <code>g3_s23_loo_ns</code></td>
+                            
+                              <td>0.3536 / 0.0866 / 17</td>
+                            
+                              <td>All 17/17 treated-patient LOO deletions remain p ≥ 0.05</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Group 1 Stage II–III 5-FU+Pt</td>
+                            
+                              <td><code>g1_fup_s23_hr</code> / <code>g1_fup_s23_p</code></td>
+                            
+                              <td>5.4449 / 0.0305</td>
+                            
+                              <td>Elevated hazard under 5-FU+Pt in Stage II–III Group 1</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4 ICI response counts (n = 90)</td>
+                            
+                              <td><code>ici_chi2_p</code> / <code>ici_fisher_or</code></td>
+                            
+                              <td>0.001071 / 7.713</td>
+                            
+                              <td>Reproduces published Groups 1+3 vs. 2+4 response enrichment</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Cheong et al., <em>Nature Communications</em> (2022), DOI <code>10.1038/s41467-022-28437-y</code>, PMCID <code>PMC8828873</code>.</li><li><strong>Deposited repository:</strong> https://github.com/hwanglab/Yonsei_gastric_cancer_32genes (Zenodo 5779446).</li><li><strong>Staged files:</strong> <code>data_Yonsei_5Fu_comparison.R</code>, <code>data_Yonsei.mat</code>, <code>data_ACRG.mat</code>, <code>data_Shon_etal.mat</code>, <code>Combat_data_All.mat</code>, <code>RiskscoreSVMPred_..._predSVMres.mat</code>, <code>RiskScore_trn_Yonsei_tstALL_RiskScores.txt</code>, <code>Yonsei_4_groupInfo.txt</code>, and <code>9_41467_2022_28437_MOESM8_ESM.xlsx.bioc.json</code>.</li></ul>
+<h4>2. Model Specifications &amp; Deterministic Settings</h4>
+<ul><li><strong>Cox proportional hazards (<code>_fit_cox_safe</code>):</strong> <code>lifelines.CoxPHFitter</code> with penalizer schedule <code>[0.0, 0.01, 0.1]</code> (unpenalized primary fit for main models; <code>init_pen=1e-4</code> for Group 3 Stage II–III leave-one-out checks). Cohort-stratified external validation uses <code>strata=[&#x27;cohort&#x27;]</code>.</li><li><strong>Leakage-free <code>ACTA2</code> vs. <code>SVM31</code> benchmark:</strong> Within-cohort sample-SD z-scoring (<code>ddof=1</code>), <code>SVC(kernel=&#x27;linear&#x27;, C=1.0)</code> trained on Yonsei Group 4 (<code>red</code>) vs. Group 1 (<code>black</code>), scored on ACRG (n = 300) and entered jointly with standardized <code>ACTA2</code> in Cox regression.</li><li><strong>Sorted prediction parity note:</strong> <code>combat_all_sorted_predval_r</code> and <code>combat_all_sorted_predval_max_diff</code> compare sorted LIBSVM decision values against sorted <code>PredVal</code> because <code>Combat_data_All.mat</code> omits patient identifiers; this verifies sorted-value agreement rather than row-aligned patient-level identity.</li><li><strong>Contingency &amp; interaction tests:</strong> <code>scipy.stats.chi2_contingency</code> (Pearson χ² on 2×4 table), <code>scipy.stats.fisher_exact</code>, and 2×log-likelihood-ratio χ² tests (df = 3 targeted 5-FU+Pt; df = 9 omnibus 4-regimen).</li></ul>
+<h4>3. Reproducible Commands &amp; Unstaged Scope</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_05
+uv run --frozen python case_05/reproduce_audit.py
+uv run --frozen python case_05/make_figures.py</code></pre>
+<ul><li><strong>Unstaged artifacts:</strong> Yonsei patient-level MSI, EBV, tumor location, and LVI covariates, and controlled-access EGA immunotherapy cohort (<code>EGAD00001008091</code>, n = 90; audited from published Fig. 4 counts).</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Cheong et al., Nature Communications (2022)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_05/case_05_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">35 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "acrg_acta2_hr_sd": 1.5171,
+  "acrg_joint_svm31_hr": 1.007,
+  "acrg_joint_svm31_p": 0.9415,
+  "combat_all_sorted_predval_max_diff": 3.389e-12,
+  "combat_all_sorted_predval_r": 1.0,
+  "ext_rs_n": 955,
+  "ext_rs_pooled_hr": 1.0613,
+  "ext_rs_strat_hr": 1.0584,
+  "ext_rs_strat_p": 2.168e-07,
+  "g1_fup_s23_hr": 5.4449,
+  "g1_fup_s23_p": 0.0305,
+  "g3_fup_full_hr": 0.2748,
+  "g3_fup_full_p": 0.0433,
+  "g3_fup_s23_hr": 0.3536,
+  "g3_fup_s23_p": 0.0866,
+  "g3_fup_unadj_p": 0.1421,
+  "g3_s23_loo_ns": 17,
+  "ici_chi2_p": 0.001071,
+  "ici_fisher_or": 7.713,
+  "lrt_all_df9_p": 0.0684,
+  "lrt_fup_df3_p": 0.014,
+  "moesm8_vs_repo_tcga_r": 0.2317,
+  "table1_msi_chi2": 15.6286,
+  "table1_msi_g1_vs_g4_or": 14.6,
+  "table1_msi_p": 0.001351,
+  "table2_g2_hr": 1.7257,
+  "table2_g3_hr": 1.9683,
+  "table2_g4_hr": 2.1818,
+  "table2_n": 559,
+  "tcga_moesm8_hr": 1.0453,
+  "tcga_moesm8_p": 0.0837,
+  "tcga_repo_hr": 1.0283,
+  "tcga_repo_p": 0.1139,
+  "within_yonsei_med_max_r": 0.7252,
+  "yonsei_sohn_med_max_r": 0.6825
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="acrg_acta2_hr_sd 1.5171">
+                    <td><code>acrg_acta2_hr_sd</code></td>
+                    <td class="metric-val"><code>1.5171</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acrg_joint_svm31_hr 1.007">
+                    <td><code>acrg_joint_svm31_hr</code></td>
+                    <td class="metric-val"><code>1.007</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acrg_joint_svm31_p 0.9415">
+                    <td><code>acrg_joint_svm31_p</code></td>
+                    <td class="metric-val"><code>0.9415</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="combat_all_sorted_predval_max_diff 3.389e-12">
+                    <td><code>combat_all_sorted_predval_max_diff</code></td>
+                    <td class="metric-val"><code>3.389e-12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="combat_all_sorted_predval_r 1">
+                    <td><code>combat_all_sorted_predval_r</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_rs_n 955">
+                    <td><code>ext_rs_n</code></td>
+                    <td class="metric-val"><code>955</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_rs_pooled_hr 1.0613">
+                    <td><code>ext_rs_pooled_hr</code></td>
+                    <td class="metric-val"><code>1.0613</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_rs_strat_hr 1.0584">
+                    <td><code>ext_rs_strat_hr</code></td>
+                    <td class="metric-val"><code>1.0584</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ext_rs_strat_p 2.168e-07">
+                    <td><code>ext_rs_strat_p</code></td>
+                    <td class="metric-val"><code>2.168e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g1_fup_s23_hr 5.4449">
+                    <td><code>g1_fup_s23_hr</code></td>
+                    <td class="metric-val"><code>5.4449</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g1_fup_s23_p 0.0305">
+                    <td><code>g1_fup_s23_p</code></td>
+                    <td class="metric-val"><code>0.0305</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g3_fup_full_hr 0.2748">
+                    <td><code>g3_fup_full_hr</code></td>
+                    <td class="metric-val"><code>0.2748</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g3_fup_full_p 0.0433">
+                    <td><code>g3_fup_full_p</code></td>
+                    <td class="metric-val"><code>0.0433</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g3_fup_s23_hr 0.3536">
+                    <td><code>g3_fup_s23_hr</code></td>
+                    <td class="metric-val"><code>0.3536</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g3_fup_s23_p 0.0866">
+                    <td><code>g3_fup_s23_p</code></td>
+                    <td class="metric-val"><code>0.0866</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g3_fup_unadj_p 0.1421">
+                    <td><code>g3_fup_unadj_p</code></td>
+                    <td class="metric-val"><code>0.1421</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g3_s23_loo_ns 17">
+                    <td><code>g3_s23_loo_ns</code></td>
+                    <td class="metric-val"><code>17</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ici_chi2_p 0.001071">
+                    <td><code>ici_chi2_p</code></td>
+                    <td class="metric-val"><code>0.001071</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ici_fisher_or 7.713">
+                    <td><code>ici_fisher_or</code></td>
+                    <td class="metric-val"><code>7.713</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lrt_all_df9_p 0.0684">
+                    <td><code>lrt_all_df9_p</code></td>
+                    <td class="metric-val"><code>0.0684</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lrt_fup_df3_p 0.014">
+                    <td><code>lrt_fup_df3_p</code></td>
+                    <td class="metric-val"><code>0.014</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm8_vs_repo_tcga_r 0.2317">
+                    <td><code>moesm8_vs_repo_tcga_r</code></td>
+                    <td class="metric-val"><code>0.2317</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table1_msi_chi2 15.6286">
+                    <td><code>table1_msi_chi2</code></td>
+                    <td class="metric-val"><code>15.6286</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table1_msi_g1_vs_g4_or 14.6">
+                    <td><code>table1_msi_g1_vs_g4_or</code></td>
+                    <td class="metric-val"><code>14.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table1_msi_p 0.001351">
+                    <td><code>table1_msi_p</code></td>
+                    <td class="metric-val"><code>0.001351</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_g2_hr 1.7257">
+                    <td><code>table2_g2_hr</code></td>
+                    <td class="metric-val"><code>1.7257</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_g3_hr 1.9683">
+                    <td><code>table2_g3_hr</code></td>
+                    <td class="metric-val"><code>1.9683</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_g4_hr 2.1818">
+                    <td><code>table2_g4_hr</code></td>
+                    <td class="metric-val"><code>2.1818</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_n 559">
+                    <td><code>table2_n</code></td>
+                    <td class="metric-val"><code>559</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_moesm8_hr 1.0453">
+                    <td><code>tcga_moesm8_hr</code></td>
+                    <td class="metric-val"><code>1.0453</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_moesm8_p 0.0837">
+                    <td><code>tcga_moesm8_p</code></td>
+                    <td class="metric-val"><code>0.0837</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_repo_hr 1.0283">
+                    <td><code>tcga_repo_hr</code></td>
+                    <td class="metric-val"><code>1.0283</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_repo_p 0.1139">
+                    <td><code>tcga_repo_p</code></td>
+                    <td class="metric-val"><code>0.1139</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="within_yonsei_med_max_r 0.7252">
+                    <td><code>within_yonsei_med_max_r</code></td>
+                    <td class="metric-val"><code>0.7252</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="yonsei_sohn_med_max_r 0.6825">
+                    <td><code>yonsei_sohn_med_max_r</code></td>
+                    <td class="metric-val"><code>0.6825</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_05 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_05 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_05/README.md" target="_blank" rel="noopener"><code>case_05/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_05/reproduce_audit.py" target="_blank" rel="noopener"><code>case_05/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_05/make_figures.py" target="_blank" rel="noopener"><code>case_05/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_05/audit_metrics.json" target="_blank" rel="noopener"><code>case_05/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_05/explore.ipynb" target="_blank" rel="noopener"><code>case_05/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener"><code>case_05/case_05_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/README.md</code></td>
+                      <td class="nowrap">2.7 KB</td>
+                      <td><code title="0725cf89ad1ef47521a1e15b7e2dade8f9c0f63d7115c8e7d1793fffef552e1b">0725cf89ad1e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/codes/script_5Fu_comparison.R</code></td>
+                      <td class="nowrap">6.5 KB</td>
+                      <td><code title="f7492a6b3468f047ae21db8f81678eedd566bd74cc0652511f0b7116a76cded3">f7492a6b3468&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/codes/script_consensus_clustering.m</code></td>
+                      <td class="nowrap">5.2 KB</td>
+                      <td><code title="8827c2c7d4701cc03c89d6f6914e260c38c91758bfae16135f6d536815f6a35c">8827c2c7d470&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/codes/script_multiclasspred_trnYonsei_tst_ACRG_Shon.m</code></td>
+                      <td class="nowrap">2.8 KB</td>
+                      <td><code title="32f44d9bee6b1ee1daee31c1f68fa1af4d195a3fa5f9cea3738e66f037942619">32f44d9bee6b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/codes/script_riskscore_prediction.m</code></td>
+                      <td class="nowrap">2.3 KB</td>
+                      <td><code title="13f58198687566d9663755f4923c819105e162400937bf9f641655739d542617">13f581986875&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/Combat_data_All.mat</code></td>
+                      <td class="nowrap">290.1 KB</td>
+                      <td><code title="98d716a29622c0b950b845c92836bf0c149cfd4f1d6c517dd9bb89c5b71e207e">98d716a29622&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/Combat_data_Yonsei_ACRG.mat</code></td>
+                      <td class="nowrap">202.6 KB</td>
+                      <td><code title="7b49528a26546cfe6edd6c68e388672646bff22647ea9514c464fa63aa79d288">7b49528a2654&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/Combat_data_Yonsei_Shon.mat</code></td>
+                      <td class="nowrap">155.3 KB</td>
+                      <td><code title="34b0a5bd0ee3b5492283d50b93e84b17632fe75a120d854d9e17a5d8f88e25ea">34b0a5bd0ee3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/ConsensusClustering/Asian_4_groupInfo.txt</code></td>
+                      <td class="nowrap">2.7 KB</td>
+                      <td><code title="bee360fbadb9eeccd584c421296a6c764b764b6eb65135cb2847514e4340d3b4">bee360fbadb9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/ConsensusClustering/KSKORYON_4_groupInfo.txt</code></td>
+                      <td class="nowrap">3.4 KB</td>
+                      <td><code title="4c0506c8144f6c58fd57da2aeb778f33fa18e01b036766b8fffd2a97cbe22cbc">4c0506c8144f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/ConsensusClustering/Yonsei_4_groupInfo.txt</code></td>
+                      <td class="nowrap">6.1 KB</td>
+                      <td><code title="26a2cd3f4299a383250d4fb0e6a23d7da3a7466d6651f61b1ef74ef747cb8ff8">26a2cd3f4299&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/RiskPrediction/RiskScore_trn_Yonsei_tstALL_RiskScores.txt</code></td>
+                      <td class="nowrap">31.8 KB</td>
+                      <td><code title="31b25130d1f95e949128159b3340615a971fd1cdc3eef22a34c0c9375a53c134">31b25130d1f9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/RiskPrediction/RiskscoreSVMPred_trn_Yonsei_tst_ALL_thres_25_75__predSVMres.mat</code></td>
+                      <td class="nowrap">24.8 KB</td>
+                      <td><code title="99224cb73719a0d9eeb91a5a2a9131ae2b3cc1e1cefb1810b4b7c9d4c5083bf3">99224cb73719&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/Yonsei_gastric_cancer_32genes.txt</code></td>
+                      <td class="nowrap">252 B</td>
+                      <td><code title="62b612fd0767faa8b806c1b496aefa15c37e566aa39a8bf804711ef163e59d61">62b612fd0767&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/Yonsei_gastric_cancer_32genes_data_norm.txt</code></td>
+                      <td class="nowrap">623.6 KB</td>
+                      <td><code title="9a6aa5325b9054de3ea4f4b866189e7a1d3b0eca744fba1645c1176136a896d3">9a6aa5325b90&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/data_ACRG.mat</code></td>
+                      <td class="nowrap">8.4 MB</td>
+                      <td><code title="ecda72f013f48969bc723d24c5ed23fbe5ea9a71110456c44d7b688d3acfae12">ecda72f013f4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/data_STMary_tpm_log2.txt</code></td>
+                      <td class="nowrap">8.3 KB</td>
+                      <td><code title="b6b2ca9edb04f4b0438fb82832f7e218a2ef1181eb4156cbdaec44b6a645cdc2">b6b2ca9edb04&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/data_Shon_etal.mat</code></td>
+                      <td class="nowrap">7.5 MB</td>
+                      <td><code title="594861dbde34a85f6d321a2db2a7850a90e05ab2850f3d612d6c7ddabaeae830">594861dbde34&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/data_Yonsei.mat</code></td>
+                      <td class="nowrap">15.0 MB</td>
+                      <td><code title="32975b78638c865bc819804556eb2397ecc8cdca60d81b5423b0c9977876bf8f">32975b78638c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/data/data_Yonsei_5Fu_comparison.R</code></td>
+                      <td class="nowrap">3.2 KB</td>
+                      <td><code title="5ce395a134a66d6cc3ee92816e0a84e49488043952188b250e6786b3aa1948f0">5ce395a134a6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/utils/MatSurv.m</code></td>
+                      <td class="nowrap">49.5 KB</td>
+                      <td><code title="b4cda62f65118e18778695bf2316cd36b8f059f6222de369b4786d0bc0dd2ccf">b4cda62f6511&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/utils/bestMap.m</code></td>
+                      <td class="nowrap">825 B</td>
+                      <td><code title="ae374d3e729177d0e1ba5032c92d6a155e2c25b5d9980fe160f9c7905eb4ec63">ae374d3e7291&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/utils/hungarian.m</code></td>
+                      <td class="nowrap">11.5 KB</td>
+                      <td><code title="c7f42d4196429430c61174bc6f49183704daea67ece321a4b99be58b1030da76">c7f42d419642&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/utils/myfunc_ConstCode.m</code></td>
+                      <td class="nowrap">657 B</td>
+                      <td><code title="e673c253395fe01eb1e581c35104c029b915471ef20124ab8f40752b02030f87">e673c253395f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Yonsei_gastric_cancer_32genes/utils/myfunc_Prediction_W.m</code></td>
+                      <td class="nowrap">1.2 KB</td>
+                      <td><code title="04aadf5cb9cff3c00832b0c84fade74bb7fcf68441d60b8f844d0d9b910a23d8">04aadf5cb9cf&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 39 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_04/index.html">
+            <span class="pager-dir">&larr; Previous in Clinical ML Biomarkers</span>
+            <span class="pager-title">case_04 &middot; Chen et al., Nature Communications (2024)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_06/index.html">
+            <span class="pager-dir">Next in Clinical ML Biomarkers &rarr;</span>
+            <span class="pager-title">case_06 &middot; Denkert et al., Cell Reports Medicine (2024)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_05</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

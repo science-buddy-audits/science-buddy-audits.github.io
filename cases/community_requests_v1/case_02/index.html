@@ -1,0 +1,2137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmad et al., PLOS One (2026) (case_02) — Science Buddy Audits</title>
+  <meta name="description" content="Discovery elevation holds for FTH1 and SOD2, but CDKN2A fails the paper's own selection cutoff, text-matching bugs mislabeled osteoarthritis and healthy controls as rheumatoid arthritis in external cohorts, and single-cell data directly contradict reported expression medians.">
+  <meta property="og:title" content="Ahmad et al., PLOS One (2026) (case_02) — Science Buddy Audits">
+  <meta property="og:description" content="Discovery elevation holds for FTH1 and SOD2, but CDKN2A fails the paper's own selection cutoff, text-matching bugs mislabeled osteoarthritis and healthy controls as rheumatoid arthritis in external cohorts, and single-cell data directly contradict reported expression medians.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/community_requests_v1/case_02/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/community-requested-audits/case_02/figures/fig1_layer1_geo_regex_mislabeling.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=community_requests_v1#registry">Community Requests</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_02</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-invalidated">Invalidated</span>
+        
+        
+        
+          
+            <a class="nomination-pill" href="https://github.com/science-buddy-audits/audit-requests/issues/2" target="_blank" rel="noopener">Community request by @aminamos &#8599;</a>
+          
+        
+      </div>
+
+      <h1 class="case-title">Integrative network analysis identifies candidate genes shared between ferroptosis and cuproptosis pathways in rheumatoid arthritis pathogenesis</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Ahmad et al., PLOS One (2026)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1371/journal.pone.0358176" target="_blank" rel="noopener">doi:10.1371/journal.pone.0358176 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13567807/" target="_blank" rel="noopener">PMC13567807 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/community-requested-audits/commit/65d92accf4c593076bec140b286fa3ea40e5d754" target="_blank" rel="noopener" class="muted">commit <code>65d92ac</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/community-requested-audits/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/community-requested-audits/tree/main/case_02" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_02 Audit Dossier in Community Requests (commit 65d92ac). https://science-buddy-audits.github.io/cases/community_requests_v1/case_02/index.html. Auditing DOI: 10.1371/journal.pone.0358176.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/community-requested-audits/issues/new?title=%5Bcase_02%5D%20Feedback%20/%20Right%20of%20Reply%20%28Ahmad%20et%20al.%2C%20PLOS%20One%20%282026%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Two of three candidate genes replicate in the initial group, but sample-labeling bugs and direct single-cell contradictions invalidate the headline three-gene signature.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-bad">
+                <div class="kpi-label">External confirmation</div>
+                <div class="kpi-value">0 of 3 genes</div>
+                
+                  <div class="kpi-sub">No statistically significant increases held in two key joint-tissue studies once mislabeled samples were fixed.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-bad">
+                <div class="kpi-label">Third gene cutoff</div>
+                <div class="kpi-value">0.42 (below 0.50)</div>
+                
+                  <div class="kpi-sub">The third gene's disease correlation missed the paper's 0.50 selection cutoff and was not significant against the 5-control batch.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-bad">
+                <div class="kpi-label">Single-cell check</div>
+                <div class="kpi-value">Median 0.00</div>
+                
+                  <div class="kpi-sub">Across 100,387 joint-fluid cells (36,820 macrophages), the third gene had a median of zero in all seven cell types vs. claimed macrophage 2–2.5.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>Two of the three proposed genes really were more active in white blood cells from the initial group of 24 people. But software bugs mislabeled non-rheumatoid patients and healthy volunteers as rheumatoid arthritis in outside studies, the third gene missed the authors&#x27; own cutoff, and individual joint-fluid cells directly contradicted the paper&#x27;s reported numbers.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (127)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, label audits, and single-cell comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Rheumatoid arthritis is an autoimmune disease in which the body&#x27;s immune system mistakenly attacks the lining of the joints, causing pain, swelling, and stiffness. Scientists are looking for biological clues—specific genes that turn up or down—that might help diagnose the disease or point toward new medicines.</p>
+<p>In this study, the authors looked for genes linked to two types of programmed cell death—one driven by iron and one driven by copper—that might be active at the same time in rheumatoid arthritis. They proposed a <strong>three-gene signature</strong> (three specific genes acting together) and claimed that this pattern held up across five outside patient datasets and a large dataset of individual joint-fluid cells.</p>
+<h4>What was measured and how</h4>
+<p>Rather than running a new clinical trial, the researchers reanalyzed public gene-activity datasets deposited by other laboratories:</p>
+<ul><li><strong>Initial discovery group (24 people):</strong> Gene activity measured in white blood cells from <strong>9 people</strong> with active rheumatoid arthritis and <strong>15 healthy volunteers</strong> (who came from two separate control batches of 10 and 5 people).</li><li><strong>Five outside patient datasets:</strong> Separate public studies measuring gene activity in joint-lining tissue or whole blood—including people with rheumatoid arthritis, people with osteoarthritis (wear-and-tear joint disease), and healthy volunteers. The largest outside blood study included <strong>275 blood samples collected from 101 distinct participants</strong> (66 participants with rheumatoid arthritis contributing 232 samples and 35 healthy volunteers contributing 43 samples; 58 participants contributed multiple samples).</li><li><strong>One single-cell joint-fluid dataset (100,387 total cells):</strong> Instead of averaging all cells in a sample together, this dataset measured gene activity inside each individual immune or joint cell from rheumatoid arthritis joint fluid—including <strong>36,820 macrophages</strong>, <strong>49,063 T cells</strong>, and <strong>3,109 neutrophils</strong> across seven cell types.</li></ul>
+<p>Keeping <strong>people</strong>, <strong>repeated blood samples</strong>, <strong>studies</strong>, and <strong>individual cells</strong> separate is important here. A measurement from 100,387 cells gives a detailed look at which cell types turn on a gene, whereas an outside validation study tests whether the pattern holds in new patients.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions will help you read the rest of this summary:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Gene activity (expression)</strong></td>
+                          
+                            <td>How actively a cell is reading a gene&#x27;s instructions to make a protein. Higher activity means the cell is producing more copies of that gene&#x27;s message.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Signature (three-gene panel)</strong></td>
+                          
+                            <td>A small set of genes proposed together as a biological fingerprint of a disease.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Text-matching label bug</strong></td>
+                          
+                            <td>When a computer program sorts patient records into groups by searching for short words or letter pairs in text descriptions, an overly broad search can put people into the wrong group.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Selection cutoff</strong></td>
+                          
+                            <td>A minimum score set ahead of time to decide which candidate genes are strong enough to keep. Here, the paper required both a disease-association correlation above <strong>0.50</strong> (on a −1 to +1 scale) and at least a <strong>twofold</strong> activity increase (log2 change above 1.0) with statistical significance.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Control batch</strong></td>
+                          
+                            <td>A group of healthy volunteers processed together. If a gene only looks elevated against one batch of healthy volunteers and not another, the difference may reflect lab batch effects rather than disease.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Median in single-cell data</strong></td>
+                          
+                            <td>The middle value across all individual cells of a given type. If fewer than half of the cells turn a gene on at all, the median is zero.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Immune diversity</strong></td>
+                          
+                            <td>A summary number describing how evenly spread different kinds of immune cells are in a sample. Higher diversity means a more even mix; lower diversity means one or two cell types dominate.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We downloaded the exact public datasets and ran independent checks alongside the authors&#x27; own published analysis scripts. While two of the three proposed genes genuinely showed higher activity in the initial 24-person blood dataset—and outside results varied across studies, with partial confirmation in two smaller datasets—four major problems undermined the headline three-gene signature:</p>
+<ol><li><strong>Computer text-search bugs put the wrong samples into the rheumatoid arthritis group.</strong> To sort records in outside studies, the authors&#x27; script searched sample descriptions for the word &quot;arthritis&quot; or the two letters &quot;ra&quot;. Because &quot;osteoarthritis&quot; contains the word &quot;arthritis&quot;, the script mislabeled all <strong>10 osteoarthritis samples</strong> as rheumatoid arthritis in two separate joint-tissue studies. Worse, in the <strong>275-sample whole-blood study</strong> (from <strong>101 distinct participants</strong>, 58 of whom gave multiple samples, and which the paper also misdescribed as joint tissue), a routine column name contained the letters &quot;ra&quot; inside a genetic label, causing the script to classify <strong>all 275 samples—including all 43 healthy-control samples—as rheumatoid arthritis</strong>. Once we restored the true labels, <strong>0 of 3 genes</strong> showed statistically significant increases in either of those two joint-tissue studies (10 vs. 10 in the first study, where the second gene significantly <em>decreased</em>, and 13 vs. 10 in the second study). Results across the other outside studies were mixed: two genes increased in one smaller joint-tissue study (16 vs. 7), and all three were nominally higher in a small seven-column sequencing dataset (4 rheumatoid arthritis and 3 control columns).</li><li><strong>The third gene missed the authors&#x27; own selection rules, and control-batch checks separated direction, significance, and size.</strong> The paper required a disease-association correlation above <strong>0.50</strong> to be chosen as a hub gene. In our recalculation, the third gene scored <strong>0.42</strong>—below the 0.50 cutoff—and when comparing the 9 rheumatoid arthritis patients separately against the 10-person and 5-person healthy-control batches, only the second gene exceeded both statistical significance and the twofold size cutoff in both batches; the first gene stayed elevated and statistically significant in both batches but fell just short of the twofold size cutoff against the 5-person batch (0.92 vs. 1.0 on the log2 scale), while the third gene lost both statistical significance and the twofold size cutoff (0.92) against the 5-person batch. Meanwhile, an excluded fourth gene passed the correlation cutoff easily at <strong>0.71</strong>, and one of the paper&#x27;s summary tables printed 1.329 for the first gene—diverging from our reconstructed 1.011 for the first gene and sitting close to the excluded fourth gene&#x27;s 1.321, an unexplained numerical discrepancy.</li><li><strong>The single-cell dataset directly contradicted the paper&#x27;s reported numbers.</strong> The paper specifically claimed that the third gene had a typical (median) activity level of 2.0 to 2.5 in <strong>macrophages</strong> (a major immune cell in joints). Across all <strong>100,387 total cells</strong> in the actual joint-fluid file (including <strong>36,820 macrophages</strong>), its median was <strong>0.00 in all seven cell types</strong>, with only <strong>2.5% of macrophages</strong> showing any detectable activity at all. The paper also got the top-expressing cell type wrong for the first gene: neutrophils were highest (median 6.22), not macrophages at 3 to 4.</li><li><strong>Immune diversity and cell-correlation claims went the wrong way or disappeared.</strong> The paper reported lower immune diversity in rheumatoid arthritis, but our recalculation found no difference on the standard transformed scale and <em>higher</em> diversity in rheumatoid arthritis on raw counts—the exact opposite direction. A claimed moderate positive link between one gene and killer T cells was no longer statistically significant.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Two of the three genes really were more active in the initial 24-person blood dataset (though the first gene fell just under the twofold size cutoff against the five-person control batch), and two smaller outside datasets showed partial upward replication (two genes in a 16-vs-7 joint study and nominal increases in all three in a 4-vs-3 sequencing dataset).</p>
+<p>However, the third gene missed the paper&#x27;s own selection cutoff, text-matching bugs mislabeled osteoarthritis and healthy-control samples across key outside cohorts (where 0 of 3 genes showed statistically significant increases in either of two joint-tissue studies), the single-cell dataset directly contradicted the claimed macrophage medians, and immune-diversity claims did not hold.</p>
+<p>Our verdict is <strong>Invalidated</strong>. The proposed three-gene signature is not supported by the public evidence cited in the paper.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Ahmad et al.</em> (<em>PLOS One</em>, 2026), which integrates iron- and copper-regulated cell-death gene lists with public bulk and single-cell transcriptomics to propose a three-gene rheumatoid arthritis (RA) hub signature (FTH1, SOD2, and CDKN2A) as diagnostic biomarkers and therapeutic targets. <em>Scope disclosure:</em> all primary public inputs—the 24-person discovery monocyte dataset, five external patient validation cohorts, the 100,387-cell synovial-fluid single-cell dataset, and the authors&#x27; public analysis code—were audited end-to-end.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Text-Matching Bugs Misclassified Controls as RA in External Validation</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/community-requested-audits/case_02/figures/fig1_layer1_geo_regex_mislabeling.png" data-zoom-title="Figure 1 · Plain-English Summary: Text-Matching Bugs Misclassified Controls as RA in External Validation" data-zoom-caption="Broad text-matching rules labeled 10 osteoarthritis (OA) samples as RA in GSE55235 and GSE55457, and labeled all 275 whole-blood samples (from 101 participants: 66 RA, 35 HC) in GSE93272 as RA. Under strict RA vs. HC labels, 0 of 3 hub genes show statistically significant increases in GSE55235 (SOD2 decreases) or GSE55457." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Text-Matching Bugs Misclassified Controls as RA in External Validation">
+                      <img src="https://science-buddy-audits.github.io/community-requested-audits/case_02/figures/fig1_layer1_geo_regex_mislabeling.png" alt="Figure 1 · Plain-English Summary: Text-Matching Bugs Misclassified Controls as RA in External Validation" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Broad text-matching rules labeled 10 osteoarthritis (OA) samples as RA in GSE55235 and GSE55457, and labeled all 275 whole-blood samples (from 101 participants: 66 RA, 35 HC) in GSE93272 as RA. Under strict RA vs. HC labels, 0 of 3 hub genes show statistically significant increases in GSE55235 (SOD2 decreases) or GSE55457.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>The study asks whether genes shared between ferroptosis (iron-dependent cell death) and cuproptosis (copper-dependent cell death) pathways form a reproducible three-gene biomarker signature (FTH1, SOD2, CDKN2A) that distinguishes rheumatoid arthritis from healthy controls across bulk blood, synovial tissue, and single-cell synovial fluid datasets.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Discovery-cohort elevation for two of three genes (FTH1 and SOD2), with control-batch nuance:</strong> Re-running differential expression on the 24-person discovery monocyte dataset (9 active RA vs. 15 healthy controls) confirms pooled upregulation exceeding both statistical significance (padj &lt; 0.05) and the paper&#x27;s twofold magnitude threshold (|log2FC| &gt; 1) for FTH1 (+1.011, adjusted p = 1.57 × 10⁻⁸) and SOD2 (+1.993, adjusted p = 2.05 × 10⁻⁷). Testing the two healthy-control batches separately shows that <strong>SOD2</strong> passes both statistical significance and |log2FC| &gt; 1 against both the 10-control batch (+1.996, padj = 3.17 × 10⁻⁵) and the 5-control batch (+1.949, padj = 0.0061), while <strong>FTH1</strong> remains elevated in direction and statistically significant in both (+1.041, padj = 8.31 × 10⁻⁷ vs. 10 controls; +0.924, padj = 1.49 × 10⁻⁷ vs. 5 controls) but misses the |log2FC| &gt; 1 magnitude threshold against the 5-control batch.</li><li><strong>Partial replication in two smaller external datasets:</strong> Under strict RA versus healthy-control labels, FTH1 and SOD2 replicate upward in one smaller synovial cohort (16 RA vs. 7 controls) and all three genes show nominal increases in a small bulk sequencing dataset (4 RA and 3 control count columns), though these do not rescue the pervasive failures in the primary synovial and whole-blood validation cohorts.</li></ul>
+<h4>3. What invalidates the headline claim</h4>
+<ul><li><strong>Severe sample-mislabeling bugs in external validation:</strong> The authors&#x27; external-validation workflow classified samples using broad case-insensitive text matching. This mislabeled all 10 osteoarthritis controls as RA in both primary synovial cohorts (GSE55235: 10 RA vs. 10 HC; GSE55457: 13 RA vs. 10 HC), and labeled <strong>all 275 whole-blood samples—including all 43 healthy-control samples—as RA</strong> in GSE93272 (275 blood samples from <strong>101 distinct participants</strong>: 66 RA and 35 HC, with 58 participants contributing multiple samples; misdescribed in the paper as synovial tissue; see Figure 1). Under strict RA versus healthy-control labels, <strong>0 of 3 hub genes</strong> show statistically significant increases in GSE55235 (where SOD2 is significantly <em>decreased</em>, p = 0.0052) or GSE55457 (all p ≥ 0.29). In GSE93272, batch-adjusted models leave FTH1 and CDKN2A non-significant (including under donor-clustered standard errors across the 101 participants: FTH1 p = 0.472, CDKN2A p = 0.092; SOD2 p = 0.0079).</li><li><strong>CDKN2A fails the paper&#x27;s own hub-selection threshold and 5-control batch check:</strong> To select hub genes, the paper required a gene-to-disease correlation (gene significance, GS) above 0.50 on a −1 to +1 scale and reported CDKN2A GS = 0.68. Direct recalculation yields GS = 0.424 on log2 expression (0.475 on raw values)—below 0.50. Across the two separate healthy-control batches, CDKN2A passes against the 10-control batch (+1.550, padj = 0.0457) but fails both statistical significance (padj = 0.256) and the |log2FC| &gt; 1 cutoff (+0.916) against the 5-control batch. Excluded candidate SCO2 passes the correlation rule easily (GS = 0.705, log2FC = +1.321), and Table 3 prints 1.329 for FTH1—diverging from reconstructed FTH1 (1.011) and sitting close to reconstructed SCO2 (1.321), an unexplained reporting discrepancy.</li><li><strong>Direct numerical contradiction in 100,387-cell single-cell validation:</strong> Section 3.7 claims CDKN2A reaches a median of 2.0 to 2.5 specifically in macrophages and FTH1 peaks at 3 to 4. Across <strong>100,387 total cells</strong> (including <strong>36,820 macrophages</strong>) in the synovial-fluid single-cell dataset, CDKN2A has a <strong>median of 0.00 across all seven cell types</strong> (detected in only 2.5% of macrophages vs. 15.7% of 49,063 T cells), while neutrophils—not macrophages—show the highest FTH1 (median 6.22 vs. 5.67 in macrophages) and SOD2 (median 3.85 vs. 1.75).</li><li><strong>Immune-diversity and correlation reversals:</strong> Immune Shannon diversity is flat on log2 scores (p = 0.726) and <em>higher</em> in RA on raw counts (p = 1.43 × 10⁻⁶), opposite the paper&#x27;s reported decrease (p = 0.00097); SOD2–CD8 T-cell correlation is −0.088 (p = 0.683) rather than 0.3 to 0.5.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians and translational researchers, the proposed three-gene signature (FTH1, SOD2, CDKN2A) should <strong>not</strong> be pursued as a validated RA biomarker panel or drug-target basis. For editors and reviewers, the combination of text-matching mislabeling of entire validation cohorts, a hub gene failing its own stated selection cutoff, an unexplained Table 3 numerical discrepancy, and single-cell medians directly contradicted by the source single-cell dataset warrants formal editorial review and correction or retraction.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Any salvage of the iron/copper cell-death hypothesis in RA would require an independent, prespecified reanalysis using verified sample metadata across cohorts, explicit batch and repeated-donor adjustment, corrected hub-selection criteria (evaluating SCO2 rather than CDKN2A), and accurate single-cell reporting with raw count-level replication.</p></div>
+              
+
+              
+                <div class="callout callout-danger">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>While pooled discovery upregulation of FTH1 and SOD2 holds (with FTH1 remaining elevated and significant against the 5-control batch but missing |log2FC| &gt; 1) and partial replication appears in two smaller external datasets, the headline three-gene signature fails core validity checks: CDKN2A misses the paper&#x27;s GS &gt; 0.50 selection cutoff and fails both significance and magnitude against the 5-control batch, text-matching bugs mislabeled osteoarthritis and healthy-control samples across key cohorts (0 of 3 statistically significant increases in GSE55235 or GSE55457), and the 100,387-cell single-cell dataset directly contradicts Section 3.7.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough traces every independent check reconstructed from <code>GSE294225</code>, supplementary gene lists <code>S1</code>/<code>S2</code>, all five external GEO cohorts, and <code>GSE296117_RA_geo.rds</code>. All computed audit metrics are deterministically produced offline by <code>case_02/reproduce_audit.py</code> (<code>audit_metrics.json</code>; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Audit Pillar</th>
+                        
+                          <th scope="col">Dataset / Scope</th>
+                        
+                          <th scope="col">Paper Claim</th>
+                        
+                          <th scope="col">Reconstructed Audit Result</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Discovery FTH1 &amp; SOD2</strong></td>
+                          
+                            <td><code>GSE294225</code> (N = 24; 10 &amp; 5 HC)</td>
+                          
+                            <td>FTH1 log2FC = 1.019; SOD2 = 2.003</td>
+                          
+                            <td>Pooled <strong>+1.011</strong> / <strong>+1.993</strong>; HC2: SOD2 passes, FTH1 <strong>+0.924</strong> (sig., &lt; 1 cutoff)</td>
+                          
+                            <td>Holds (w/ nuance)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Discovery CDKN2A &amp; Table 3</strong></td>
+                          
+                            <td><code>GSE294225</code> (N = 24; HC2 N = 14)</td>
+                          
+                            <td>CDKN2A GS = 0.68 (&gt; 0.50); Table 3 FTH1 = 1.329</td>
+                          
+                            <td>CDKN2A <strong>GS = 0.424</strong>, HC2 <strong>+0.916 (padj = 0.256)</strong>; <code>SCO2</code> <strong>1.321</strong> vs. printed <code>FTH1</code> 1.329</td>
+                          
+                            <td>Fails Cutoff</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>External GEO Regex Bugs</strong></td>
+                          
+                            <td><code>GSE55235</code>, <code>GSE55457</code>, <code>GSE93272</code></td>
+                          
+                            <td>Broad upregulation across 5 external cohorts</td>
+                          
+                            <td><code>arthritis</code>/<code>hras38</code> regex mislabeled OA &amp; 275/275; <strong>0/3 up</strong> in strict 55235/55457</td>
+                          
+                            <td>Invalidated</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Single-Cell Validation</strong></td>
+                          
+                            <td><code>GSE296117_RA_geo.rds</code> (100,387 cells)</td>
+                          
+                            <td>CDKN2A macro median 2–2.5; FTH1 3–4</td>
+                          
+                            <td>CDKN2A median <strong>0.00</strong> in all 7 types (2.5% macro); neutro FTH1 <strong>6.22</strong></td>
+                          
+                            <td>Contradicted</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Immune Deconvolution</strong></td>
+                          
+                            <td><code>GSE294225</code> (17 Table 4 signatures)</td>
+                          
+                            <td>Lower RA Shannon (p = 0.00097); SOD2–CD8 r = 0.3–0.5</td>
+                          
+                            <td>Log2 Shannon <strong>p = 0.726</strong> (raw <strong>higher</strong> in RA, p = 1.43 × 10⁻⁶); SOD2–CD8 <strong>r = −0.088</strong></td>
+                          
+                            <td>Invalidated</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                      <p class="brief-table-caption">Microarray cohorts use Welch two-sample t-tests on averaged gene probes (log2 scale); <code>GSE93272</code> reports batch-adjusted OLS (<code>RA + batch2</code>) and donor-clustered SE sensitivity (<code>cl.</code>, 101 participant clusters, finite-sample t reference; retains unequal sample weights per participant).</p>
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">GEO Cohort (Tissue)</th>
+                          
+                            <th scope="col">Author Regex RA N</th>
+                          
+                            <th scope="col">Strict RA vs. HC</th>
+                          
+                            <th scope="col">FTH1 (diff / p)</th>
+                          
+                            <th scope="col">SOD2 (diff / p)</th>
+                          
+                            <th scope="col">CDKN2A (diff / p)</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>GSE55235</code> (Synovium)</td>
+                            
+                              <td>20 (incl. 10 OA)</td>
+                            
+                              <td>10 RA vs. 10 HC</td>
+                            
+                              <td>+0.158 (p = 0.253)</td>
+                            
+                              <td><strong>−1.159</strong> (p = 0.0052, down)</td>
+                            
+                              <td>+0.313 (p = 0.219)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE55457</code> (Synovium)</td>
+                            
+                              <td>23 (incl. 10 OA)</td>
+                            
+                              <td>13 RA vs. 10 HC</td>
+                            
+                              <td>−0.086 (p = 0.291)</td>
+                            
+                              <td>+0.028 (p = 0.934)</td>
+                            
+                              <td>+0.174 (p = 0.334)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE93272</code> (Whole Blood, batch-adj / donor-clustered)</td>
+                            
+                              <td>275 (all 43 HC samples as RA)</td>
+                            
+                              <td>232 RA vs. 43 HC samples (66 vs. 35 people)</td>
+                            
+                              <td>−0.014 (p = 0.468; cl. 0.472)</td>
+                            
+                              <td>+0.196 (p = 0.0067; cl. 0.0079)</td>
+                            
+                              <td>+0.039 (p = 0.104; cl. 0.092)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE77298</code> (Synovium)</td>
+                            
+                              <td>16</td>
+                            
+                              <td>16 RA vs. 7 HC</td>
+                            
+                              <td>+0.566 (p = 0.0072)</td>
+                            
+                              <td>+1.001 (p = 0.0052)</td>
+                            
+                              <td>−0.037 (p = 0.913)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE169082</code> (RNA-seq CPM)</td>
+                            
+                              <td>N/A (separate files)</td>
+                            
+                              <td>4 RA vs. 3 HC count columns</td>
+                            
+                              <td>+1.455 (p = 0.0032)</td>
+                            
+                              <td>+2.174 (p = 0.0028)</td>
+                            
+                              <td>+0.477 (p = 0.0458)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Discovery CDKN2A Threshold Failure & GSE296117 Single-Cell Expression Contradictions</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/community-requested-audits/case_02/figures/fig2_layer2_gs_and_scrnaseq.png" data-zoom-title="Figure 2 · Discovery CDKN2A Threshold Failure & GSE296117 Single-Cell Expression Contradictions" data-zoom-caption="Left: CDKN2A (GS=0.424) falls below the paper's GS > 0.50 cutoff while excluded SCO2 (GS=0.705) passes. Right: Gray bars show approximate midpoints of manuscript Sec. 3.7 ranges (e.g., macrophage CDKN2A 2–2.5). Across 100,387 total cells (36,820 macrophages) in GSE296117_RA_geo.rds, CDKN2A median is 0.00 in all 7 cell types (2.5% expressing in macrophages), and Neutrophils have the highest FTH1 (6.22 vs. ~3–4)." aria-label="Enlarge figure: Figure 2 · Discovery CDKN2A Threshold Failure & GSE296117 Single-Cell Expression Contradictions">
+                      <img src="https://science-buddy-audits.github.io/community-requested-audits/case_02/figures/fig2_layer2_gs_and_scrnaseq.png" alt="Figure 2 · Discovery CDKN2A Threshold Failure & GSE296117 Single-Cell Expression Contradictions" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: CDKN2A (GS=0.424) falls below the paper's GS > 0.50 cutoff while excluded SCO2 (GS=0.705) passes. Right: Gray bars show approximate midpoints of manuscript Sec. 3.7 ranges (e.g., macrophage CDKN2A 2–2.5). Across 100,387 total cells (36,820 macrophages) in GSE296117_RA_geo.rds, CDKN2A median is 0.00 in all 7 cell types (2.5% expressing in macrophages), and Neutrophils have the highest FTH1 (6.22 vs. ~3–4).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Gene-List Accounting and Discovery Differential Expression (<code>GSE294225</code>)</h4>
+<ul><li><strong>Question answered:</strong> Do the curated ferroptosis/cuproptosis gene lists and discovery differential-expression statistics reproduce from the deposited files?</li><li><strong>What was checked:</strong> We parsed <code>pone.0358176.s001.xlsx</code> (ferroptosis list <code>S1</code>) and <code>pone.0358176.s002.csv</code> (cuproptosis list <code>S2</code>) and ran <code>PyDESeq2</code> on the 24-sample <code>GSE294225</code> monocyte matrix (9 active RA, 15 healthy controls; rounded pre-normalized counts matching the authors&#x27; workflow).</li><li><strong>What happened:</strong> <code>S1</code> contains <strong>1,396</strong> unique gene symbols (not 1,519), <code>S2</code> contains <strong>177</strong>, and their overlap is <strong>52</strong> genes (not ~41). Two genes highlighted in Table 1 (<code>PPIF</code> and <code>NLRP3</code>) are absent from <code>S1</code>. In <code>GSE294225</code>, pooled <code>PyDESeq2</code> on rounded pre-normalized counts yields 1,949 differentially expressed genes (<code>|log2FC| &gt; 1</code>, <code>padj &lt; 0.05</code>) and 4 upregulated overlap genes: <code>FTH1</code> (<code>+1.0111</code>, <code>padj = 1.57 × 10⁻⁸</code>), <code>SOD2</code> (<code>+1.9933</code>, <code>padj = 2.05 × 10⁻⁷</code>), <code>SCO2</code> (<code>+1.3207</code>, <code>padj = 6.06 × 10⁻⁶</code>), and <code>CDKN2A</code> (<code>+1.3222</code>, <code>padj = 0.0319</code>). Running the same <code>PyDESeq2</code> helper separately against the two healthy-control batches separates direction, statistical significance, and the <code>|log2FC| &gt; 1</code> magnitude threshold: against the 10-control <code>HC_R21..30</code> batch (N = 19), all three hub genes exceed both cutoffs (<code>FTH1</code> <code>+1.0406</code>, <code>padj = 8.31 × 10⁻⁷</code>; <code>SOD2</code> <code>+1.9960</code>, <code>padj = 3.17 × 10⁻⁵</code>; <code>CDKN2A</code> <code>+1.5498</code>, <code>padj = 0.0457</code>). Against the 5-control <code>HC_R61..65</code> batch (N = 14), <code>SOD2</code> passes both (<code>+1.9487</code>, <code>padj = 0.0061</code>), <code>FTH1</code> remains elevated in direction and statistically significant (<code>+0.9237</code>, <code>padj = 1.49 × 10⁻⁷</code>) but misses the <code>|log2FC| &gt; 1</code> magnitude threshold, and <code>CDKN2A</code> fails both statistical significance (<code>padj = 0.2558</code>) and magnitude (<code>+0.9158</code>).</li></ul>
+<h4>2. Hub-Gene Selection Cutoff and Table 3 Numerical Discrepancy</h4>
+<ul><li><strong>Question answered:</strong> Does <code>CDKN2A</code> meet the paper&#x27;s stated weighted co-expression gene-significance cutoff (GS &gt; 0.50), and do Table 3 statistics match the discovery model?</li><li><strong>Functional explanation:</strong> Gene significance (GS) is the Pearson correlation between a gene&#x27;s expression across samples and the binary disease label (RA = 1, HC = 0). The paper states a threshold of GS &gt; 0.50 to select hub genes.</li><li><strong>What happened:</strong> <code>CDKN2A</code> achieves GS = 0.4243 on <code>log2(x + 1)</code> expression and 0.4751 on raw normalized counts—failing the &gt; 0.50 rule on both scales (whereas <code>FTH1</code> = 0.8157 and <code>SOD2</code> = 0.6741 pass). In contrast, the excluded candidate <code>SCO2</code> scores GS = 0.7054 (with <code>log2FC = +1.3207</code>, <code>padj = 6.06 × 10⁻⁶</code>). Moreover, Table 3 prints <code>log2FC = 1.329</code> for <code>FTH1</code>, which diverges from reconstructed <code>FTH1</code> (<code>+1.0111</code>) and is numerically close to reconstructed <code>SCO2</code> (<code>+1.3207</code>)—an unexplained reporting discrepancy without a proven mechanism.</li></ul>
+<h4>3. External GEO Cohort Label-Parsing Audit (<code>download_validation3.R</code>) &amp; Repeated-Donor Sensitivity</h4>
+<ul><li><strong>Question answered:</strong> Did the authors&#x27; external-validation script correctly separate rheumatoid arthritis patients from healthy controls and osteoarthritis comparators, and do the three hub genes replicate under true labels?</li><li><strong>What was changed and why:</strong> In <code>download_validation3.R</code>, sample labels were assigned via case-insensitive regular expressions matching <code>rheumatoid|RA|arthritis|inflammatory.arthrit</code>. Because <code>osteoarthritis</code> contains <code>arthritis</code>, all <strong>10 osteoarthritis samples</strong> in both <code>GSE55235</code> and <code>GSE55457</code> were folded into the RA group (yielding 20 and 23 &quot;RA&quot; samples instead of 10 and 13). In <code>GSE93272</code> (<strong>275 whole-blood samples from 101 distinct participants</strong>—66 RA participants contributing 232 samples and 35 HC participants contributing 43 samples, with 58 participants contributing multiple samples—misdescribed in Methods 2.9 as synovial tissue), every sample carries a metadata entry <code>hras38: NA</code>, which matches the substring <code>ra</code>—labeling <strong>275/275 blood samples (including all 43 healthy-control samples)</strong> as RA.</li><li><strong>What happened under strict labels:</strong> Removing osteoarthritis comparators and applying strict RA vs. HC labels yields <strong>0 of 3 statistically significant increases</strong> in <code>GSE55235</code> (10 RA vs. 10 HC: <code>FTH1</code> p = 0.2525, <code>CDKN2A</code> p = 0.2192, while <code>SOD2</code> is significantly <em>decreased</em>, diff = −1.1588, p = 0.0052) or <code>GSE55457</code> (13 RA vs. 10 HC: <code>FTH1</code> p = 0.2908, <code>SOD2</code> p = 0.9337, <code>CDKN2A</code> p = 0.3340). In <code>GSE93272</code> whole blood (232 RA vs. 43 HC samples), sample-level batch-adjusted OLS (<code>y ~ 1 + RA + batch2</code>) leaves <code>FTH1</code> (adj_p = 0.4679) and <code>CDKN2A</code> (adj_p = 0.1044) null, with only a modest <code>SOD2</code> shift (adj_beta = +0.1958, adj_p = 0.0067). Because 58 of the 101 participants contributed repeated samples, we added a <strong>donor-clustered OLS sensitivity check</strong> using the same sample weights, probe averages, intercept, disease, and batch indicators with participant-clustered standard errors (101 clusters, finite-sample correction and t reference): p-values are <code>FTH1</code> <strong>0.4716</strong>, <code>SOD2</code> <strong>0.0079</strong>, and <code>CDKN2A</code> <strong>0.0924</strong>, preserving the nominal 0.05 conclusions (noting that clustering alone retains unequal sample weights per participant). Partial upward replication appears in <code>GSE77298</code> (16 RA vs. 7 HC: <code>FTH1</code> p = 0.0072 and <code>SOD2</code> p = 0.0052 increased; <code>CDKN2A</code> p = 0.9133) and <code>GSE169082</code> (4 RA and 3 control count columns: nominal log2-CPM increases in <code>FTH1</code> p = 0.0032, <code>SOD2</code> p = 0.0028, <code>CDKN2A</code> p = 0.0458).</li></ul>
+<h4>4. Single-Cell RNA-seq Direct Verification (<code>GSE296117_RA_geo.rds</code>)</h4>
+<ul><li><strong>Question answered:</strong> Do cell-type medians across all <strong>100,387 total cells</strong> in the RA synovial fluid Seurat object match the quantitative values reported in Section 3.7?</li><li><strong>What happened:</strong> Extracting the sparse <code>RNA@data</code> log-normalized matrix via <code>rds2py</code> directly contradicts Section 3.7. <code>CDKN2A</code> has a <strong>median of 0.0000 in all seven annotated cell types</strong> (Macrophage, T cell, Fibroblast, Neutrophil, DC, NK cell, B cell), with only <strong>2.50%</strong> of <strong>36,820 macrophages</strong> expressing it (vs. 15.67% of 49,063 T cells)—irreconcilable with the paper&#x27;s macrophage-specific claim of median 2.0 to 2.5. For <code>FTH1</code>, neutrophils—not macrophages—have the highest median (<strong>6.2215</strong> vs. 5.6721 in macrophages and 4.3273 in fibroblasts, vs. paper claim of ~3 to 4). For <code>SOD2</code>, neutrophils again lead (<strong>3.8504</strong> vs. 1.7461 in macrophages and 0.0000 in T cells).</li></ul>
+<h4>5. Immune-Cell Deconvolution &amp; Shannon Diversity Check</h4>
+<ul><li><strong>Question answered:</strong> Does RA monocyte gene expression show reduced immune Shannon diversity and a positive <code>SOD2</code>–CD8 T-cell correlation across the 17 Table 4 marker signatures?</li><li><strong>What happened:</strong> Computing mean signature scores across the 17 Table 4 immune marker sets in <code>GSE294225</code> yields no difference in Shannon diversity on log2 scores (diff = −0.0106, Welch p = 0.7256) and significantly <em>higher</em> diversity in RA on raw normalized counts (diff = +0.2764, p = 1.43 × 10⁻⁶), opposite the reported decrease (p = 0.00097). The Spearman correlation between <code>SOD2</code> and CD8 T-cell signature scores is r = −0.0878 (p = 0.6832) rather than 0.3 to 0.5.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed audit metrics below are deterministically produced offline by <code>uv run --frozen python case_02/reproduce_audit.py</code> against SHA-256 verified GEO, PLOS, and Seurat files in <code>data/case_02/</code> and written to <code>audit_metrics.json</code> (127 metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Dataset</th>
+                          
+                            <th scope="col">Tissue / Modality</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Audit Finding</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>GSE294225</code></td>
+                            
+                              <td>CD14+ monocytes (bulk RNA-seq)</td>
+                            
+                              <td>24 people (9 RA, 15 HC: 10 HC1 + 5 HC2)</td>
+                            
+                              <td>Pooled <code>FTH1</code>/<code>SOD2</code> hold; HC2 <code>FTH1</code> sig. but &lt; 1 cutoff; <code>CDKN2A</code> fails HC2 &amp; GS &gt; 0.50</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE55235</code></td>
+                            
+                              <td>Synovial tissue (microarray)</td>
+                            
+                              <td>30 people (10 RA, 10 HC, 10 OA)</td>
+                            
+                              <td>Author regex pooled 10 OA into RA; strict 0/3 up (<code>SOD2</code> down)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE55457</code></td>
+                            
+                              <td>Synovial tissue (microarray)</td>
+                            
+                              <td>33 people (13 RA, 10 HC, 10 OA)</td>
+                            
+                              <td>Author regex pooled 10 OA into RA; strict 0/3 up</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE93272</code></td>
+                            
+                              <td>Whole blood (microarray)</td>
+                            
+                              <td>275 blood samples from 101 participants (66 RA / 232 samples; 35 HC / 43 samples; 58 multi-sample)</td>
+                            
+                              <td>Regex matched <code>hras38: NA</code> (275/275 RA); batch-adj &amp; donor-clustered <code>FTH1</code>/<code>CDKN2A</code> null</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE77298</code></td>
+                            
+                              <td>Synovial tissue (microarray)</td>
+                            
+                              <td>23 samples (16 RA, 7 HC)</td>
+                            
+                              <td><code>FTH1</code> &amp; <code>SOD2</code> up; <code>CDKN2A</code> null (p = 0.9133)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE169082</code></td>
+                            
+                              <td>Bulk RNA-seq (CPM)</td>
+                            
+                              <td>7 count columns (4 RA, 3 control)</td>
+                            
+                              <td>All 3 nominally elevated on log2-CPM</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE296117</code></td>
+                            
+                              <td>Synovial fluid (scRNA-seq)</td>
+                            
+                              <td>100,387 cells (36,820 Macro; 49,063 T; 3,109 Neutro)</td>
+                            
+                              <td><code>CDKN2A</code> median 0.00 in all 7 types; Neutro highest <code>FTH1</code>/<code>SOD2</code></td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Notes &amp; Paper Comparison</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Curated gene lists (<code>S1</code> / <code>S2</code> / overlap)</td>
+                            
+                              <td><code>frg_s1_unique_n</code> / <code>crg_s2_unique_n</code> / <code>frg_crg_overlap_n</code></td>
+                            
+                              <td>1396 / 177 / 52</td>
+                            
+                              <td>Paper reports 1,519 / ~41 overlap; <code>ppif_in_s1</code> = 0, <code>nlrp3_in_s1</code> = 0</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Discovery <code>FTH1</code> (pooled / HC1 / HC2)</td>
+                            
+                              <td><code>disc_fth1_lfc</code> / <code>disc_fth1_hc1_lfc</code> / <code>disc_fth1_hc2_lfc</code></td>
+                            
+                              <td>1.011146 / 1.040608 / 0.923657</td>
+                            
+                              <td>padj: 1.57×10⁻⁸ / 8.31×10⁻⁷ / 1.49×10⁻⁷ (HC2 sig. but &lt; 1 cutoff); Table 3 printed 1.329 vs. <code>SCO2</code> 1.321</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Discovery <code>SOD2</code> (pooled / HC1 / HC2)</td>
+                            
+                              <td><code>disc_sod2_lfc</code> / <code>disc_sod2_hc1_lfc</code> / <code>disc_sod2_hc2_lfc</code></td>
+                            
+                              <td>1.993317 / 1.996001 / 1.948748</td>
+                            
+                              <td>padj: 2.05×10⁻⁷ / 3.17×10⁻⁵ / 0.006079 (passes both thresholds in both batches)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Discovery <code>CDKN2A</code> (pooled / HC1 / HC2)</td>
+                            
+                              <td><code>disc_cdkn2a_lfc</code> / <code>disc_cdkn2a_hc1_lfc</code> / <code>disc_cdkn2a_hc2_lfc</code></td>
+                            
+                              <td>1.322241 / 1.549843 / 0.915794</td>
+                            
+                              <td>padj (<code>disc_cdkn2a_padj</code> / <code>disc_cdkn2a_hc1_padj</code> / <code>disc_cdkn2a_hc2_padj</code>): 0.031937 / 0.045730 / 0.255779; fails HC2</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>WGCNA Gene Significance (<code>FTH1</code> / <code>SOD2</code> / <code>CDKN2A</code> / <code>SCO2</code>)</td>
+                            
+                              <td><code>disc_fth1_gs_log2</code> / <code>disc_sod2_gs_log2</code> / <code>disc_cdkn2a_gs_log2</code> / <code>disc_sco2_gs_log2</code></td>
+                            
+                              <td>0.815691 / 0.674083 / 0.424320 / 0.705384</td>
+                            
+                              <td><code>CDKN2A</code> fails GS &gt; 0.50 (<code>disc_cdkn2a_gs_raw</code> = 0.475111); <code>SCO2</code> passes</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GSE93272</code> donor-clustered OLS p (<code>FTH1</code> / <code>SOD2</code> / <code>CDKN2A</code>)</td>
+                            
+                              <td><code>gse93272_fth1_cluster_adj_p</code> / <code>gse93272_sod2_cluster_adj_p</code> / <code>gse93272_cdkn2a_cluster_adj_p</code></td>
+                            
+                              <td>0.471584 / 0.007943 / 0.092419</td>
+                            
+                              <td>101 participant clusters (<code>gse93272_total_participants_n</code>), finite-sample t reference</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Immune Shannon diversity (log2 vs. raw)</td>
+                            
+                              <td><code>shannon_log2_p</code> / <code>shannon_raw_p</code></td>
+                            
+                              <td>0.725612 / 1.43 × 10⁻⁶</td>
+                            
+                              <td>Log2 diff −0.010593; raw diff +0.276444 (higher in RA, opposite claim)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>SOD2</code> vs. CD8 T-cell Spearman</td>
+                            
+                              <td><code>sod2_cd8_spearman_r</code> / <code>sod2_cd8_spearman_p</code></td>
+                            
+                              <td>−0.087826 / 0.683215</td>
+                            
+                              <td>Null vs. paper claim of r = 0.3 to 0.5</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Gene &amp; Cell Type</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Comparison to Section 3.7</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>CDKN2A</code> macrophage median &amp; % expressing</td>
+                            
+                              <td><code>scrna_cdkn2a_macro_median</code> / <code>scrna_cdkn2a_macro_pct_expr</code></td>
+                            
+                              <td>0.000000 / 0.025014</td>
+                            
+                              <td>2.50% expressing vs. claimed median 2.0–2.5 (36,820 macrophages)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>CDKN2A</code> T-cell / fibro / neutro medians</td>
+                            
+                              <td><code>scrna_cdkn2a_tcell_median</code> / <code>scrna_cdkn2a_fibro_median</code> / <code>scrna_cdkn2a_neutro_median</code></td>
+                            
+                              <td>0.000000 / 0.000000 / 0.000000</td>
+                            
+                              <td>0.00 across all 7 cell types (<code>scrna_cdkn2a_tcell_pct_expr</code> = 0.156737)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>FTH1</code> neutrophil vs. macrophage median</td>
+                            
+                              <td><code>scrna_fth1_neutro_median</code> / <code>scrna_fth1_macro_median</code></td>
+                            
+                              <td>6.221510 / 5.672063</td>
+                            
+                              <td>Neutrophils highest (vs. paper claim of 3–4); fibroblast = 4.327347</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>SOD2</code> neutrophil vs. macrophage vs. T-cell median</td>
+                            
+                              <td><code>scrna_sod2_neutro_median</code> / <code>scrna_sod2_macro_median</code> / <code>scrna_sod2_tcell_median</code></td>
+                            
+                              <td>3.850409 / 1.746110 / 0.000000</td>
+                            
+                              <td>Neutrophils highest; T cells median 0.00 (30.08% expressing)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts, Provenance &amp; Nomination</h4>
+<ul><li><strong>Manuscript:</strong> Ahmad et al., <em>PLOS One</em> (2026), DOI <code>10.1371/journal.pone.0358176</code>, PMCID <code>PMC13567807</code>.</li><li><strong>Community nomination:</strong> Public issue <a href="https://github.com/science-buddy-audits/audit-requests/issues/2" target="_blank"><code>audit-requests#2</code></a> nominated by <code>@aminamos</code>.</li><li><strong>Public data &amp; code:</strong> Author GitHub repository <code>Abbasahmad9080/RA_Biomarker_Analysis</code> (<code>download_validation3.R</code>), PLOS supplementary gene lists (<code>pone.0358176.s001.xlsx</code>, <code>pone.0358176.s002.csv</code>), discovery matrix (<code>GSE294225_RNAseq_RA_Normalised_Counts.csv.gz</code>), five external GEO cohorts (<code>GSE55235</code>, <code>GSE55457</code>, <code>GSE77298</code>, <code>GSE93272</code>, <code>GSE169082</code>), and single-cell Seurat object (<code>GSE296117_RA_geo.rds</code>, 2.33 GiB, 100,387 cells).</li></ul>
+<h4>2. Model Specifications &amp; Analytical Procedures</h4>
+<ul><li><strong>Discovery <code>PyDESeq2</code>:</strong> <code>DeseqDataSet(design=&#x27;~condition&#x27;, refit_cooks=True, n_cpus=1)</code> on rounded pre-normalized <code>GSE294225</code> counts (genes with row sum &gt; 0), contrasting <code>RA</code> vs. <code>HC</code> on all 24 samples as well as separately against the 10-control <code>HC_R21..30</code> batch (N = 19) and the 5-control <code>HC_R61..65</code> batch (N = 14). Gene significance (<code>GS</code>) computed as Pearson r against binary RA indicator on both <code>log2(x + 1)</code> and raw normalized counts.</li><li><strong>External GEO Microarrays &amp; RNA-seq:</strong> Series matrices parsed for Affymetrix probes (<code>FTH1</code>: 5 probes; <code>SOD2</code>: 4 probes; <code>CDKN2A</code>: 3 probes), log2-transformed if max &gt; 50, averaged per gene, and tested via Welch two-sample t-tests (<code>equal_var=False</code>) under strict RA vs. HC classification (excluding OA). For <code>GSE93272</code> (275 blood samples from 101 participants: 66 RA, 35 HC; 58 with multiple samples), batch-adjusted OLS (<code>y ~ 1 + RA + batch2</code>) is paired with a donor-clustered SE sensitivity model (<code>cov_type=&#x27;cluster&#x27;</code>, <code>use_correction=True</code>, <code>use_t=True</code>, 101 participant clusters; retains unequal sample weights per participant). <code>GSE169082</code> (4 RA vs. 3 control count columns) uses <code>log2(CPM + 1)</code> Welch t-tests.</li><li><strong>Single-Cell Extraction:</strong> <code>rds2py.read_rds</code> extracts <code>assays$RNA@data</code> sparse <code>dgCMatrix</code> (<code>csc_matrix</code>) and <code>meta.data$celltype</code> factor levels across all 100,387 cells (all 7 cell-type medians exported per gene) without subsampling.</li><li><strong>Immune Deconvolution:</strong> Mean signature expression across the 17 Table 4 immune marker sets on both <code>log2(x + 1)</code> and raw normalized counts, followed by per-sample Shannon entropy (<code>-sum(p * log(p))</code>), Welch t-tests, and Spearman correlation (<code>SOD2</code> vs. <code>CD8_T</code>).</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_02
+uv run --frozen python case_02/reproduce_audit.py
+uv run --frozen python case_02/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/community-requested-audits/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/community-requested-audits/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Ahmad et al., PLOS One (2026)"
+              data-src="https://science-buddy-audits.github.io/community-requested-audits/case_02/case_02_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">127 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "crg_s2_unique_n": 177,
+  "disc_cdkn2a_gs_log2": 0.42432,
+  "disc_cdkn2a_gs_raw": 0.475111,
+  "disc_cdkn2a_hc1_lfc": 1.549843,
+  "disc_cdkn2a_hc1_padj": 0.04573,
+  "disc_cdkn2a_hc2_lfc": 0.915794,
+  "disc_cdkn2a_hc2_padj": 0.255779,
+  "disc_cdkn2a_lfc": 1.322241,
+  "disc_cdkn2a_padj": 0.031937,
+  "disc_fth1_gs_log2": 0.815691,
+  "disc_fth1_hc1_lfc": 1.040608,
+  "disc_fth1_hc1_padj": 8.306495737397507e-07,
+  "disc_fth1_hc2_lfc": 0.923657,
+  "disc_fth1_hc2_padj": 1.485414027781003e-07,
+  "disc_fth1_lfc": 1.011146,
+  "disc_fth1_padj": 1.568958581203958e-08,
+  "disc_n_samples": 24,
+  "disc_pydeseq2_deg_n": 1949,
+  "disc_sco2_gs_log2": 0.705384,
+  "disc_sco2_lfc": 1.32067,
+  "disc_sco2_padj": 6.064921292348746e-06,
+  "disc_sod2_gs_log2": 0.674083,
+  "disc_sod2_hc1_lfc": 1.996001,
+  "disc_sod2_hc1_padj": 3.168452225193892e-05,
+  "disc_sod2_hc2_lfc": 1.948748,
+  "disc_sod2_hc2_padj": 0.006079,
+  "disc_sod2_lfc": 1.993317,
+  "disc_sod2_padj": 2.0505424552131632e-07,
+  "disc_up_frg_crg_n": 4,
+  "frg_crg_overlap_n": 52,
+  "frg_s1_unique_n": 1396,
+  "gse169082_cdkn2a_diff_cpm": 0.477048,
+  "gse169082_cdkn2a_p_cpm": 0.045797,
+  "gse169082_fth1_diff_cpm": 1.455472,
+  "gse169082_fth1_p_cpm": 0.003223,
+  "gse169082_hc_cols_n": 3,
+  "gse169082_ra_cols_n": 4,
+  "gse169082_sod2_diff_cpm": 2.173897,
+  "gse169082_sod2_p_cpm": 0.002836,
+  "gse55235_author_regex_ra_n": 20,
+  "gse55235_cdkn2a_diff": 0.312532,
+  "gse55235_cdkn2a_p": 0.219228,
+  "gse55235_fth1_diff": 0.157512,
+  "gse55235_fth1_p": 0.252515,
+  "gse55235_sod2_diff": -1.158805,
+  "gse55235_sod2_p": 0.005153,
+  "gse55235_strict_hc_n": 10,
+  "gse55235_strict_ra_n": 10,
+  "gse55457_author_regex_ra_n": 23,
+  "gse55457_cdkn2a_diff": 0.174494,
+  "gse55457_cdkn2a_p": 0.333981,
+  "gse55457_fth1_diff": -0.085923,
+  "gse55457_fth1_p": 0.290785,
+  "gse55457_sod2_diff": 0.027953,
+  "gse55457_sod2_p": 0.933698,
+  "gse55457_strict_hc_n": 10,
+  "gse55457_strict_ra_n": 13,
+  "gse77298_author_regex_ra_n": 16,
+  "gse77298_cdkn2a_diff": -0.036615,
+  "gse77298_cdkn2a_p": 0.913308,
+  "gse77298_fth1_diff": 0.566308,
+  "gse77298_fth1_p": 0.007245,
+  "gse77298_sod2_diff": 1.001291,
+  "gse77298_sod2_p": 0.005199,
+  "gse77298_strict_hc_n": 7,
+  "gse77298_strict_ra_n": 16,
+  "gse93272_author_regex_ra_n": 275,
+  "gse93272_cdkn2a_adj_beta": 0.038964,
+  "gse93272_cdkn2a_adj_p": 0.104376,
+  "gse93272_cdkn2a_cluster_adj_p": 0.092419,
+  "gse93272_cdkn2a_diff": 0.077083,
+  "gse93272_cdkn2a_p": 9.3e-05,
+  "gse93272_fth1_adj_beta": -0.014369,
+  "gse93272_fth1_adj_p": 0.467908,
+  "gse93272_fth1_cluster_adj_p": 0.471584,
+  "gse93272_fth1_diff": -0.015914,
+  "gse93272_fth1_p": 0.209912,
+  "gse93272_multi_sample_participants_n": 58,
+  "gse93272_sod2_adj_beta": 0.19582,
+  "gse93272_sod2_adj_p": 0.006696,
+  "gse93272_sod2_cluster_adj_p": 0.007943,
+  "gse93272_sod2_diff": 0.096841,
+  "gse93272_sod2_p": 0.067628,
+  "gse93272_strict_hc_n": 43,
+  "gse93272_strict_hc_participants_n": 35,
+  "gse93272_strict_ra_n": 232,
+  "gse93272_strict_ra_participants_n": 66,
+  "gse93272_total_participants_n": 101,
+  "nlrp3_in_s1": 0,
+  "ppif_in_s1": 0,
+  "scrna_cdkn2a_bcell_median": 0.0,
+  "scrna_cdkn2a_dc_median": 0.0,
+  "scrna_cdkn2a_fibro_median": 0.0,
+  "scrna_cdkn2a_macro_median": 0.0,
+  "scrna_cdkn2a_macro_pct_expr": 0.025014,
+  "scrna_cdkn2a_neutro_median": 0.0,
+  "scrna_cdkn2a_nkcell_median": 0.0,
+  "scrna_cdkn2a_tcell_median": 0.0,
+  "scrna_cdkn2a_tcell_pct_expr": 0.156737,
+  "scrna_fth1_bcell_median": 3.299387,
+  "scrna_fth1_dc_median": 4.521529,
+  "scrna_fth1_fibro_median": 4.327347,
+  "scrna_fth1_macro_median": 5.672063,
+  "scrna_fth1_macro_pct_expr": 0.997366,
+  "scrna_fth1_neutro_median": 6.22151,
+  "scrna_fth1_nkcell_median": 2.989306,
+  "scrna_fth1_tcell_median": 3.239357,
+  "scrna_fth1_tcell_pct_expr": 0.991603,
+  "scrna_macrophage_cells": 36820,
+  "scrna_neutrophil_cells": 3109,
+  "scrna_sod2_bcell_median": 0.0,
+  "scrna_sod2_dc_median": 0.52128,
+  "scrna_sod2_fibro_median": 2.267065,
+  "scrna_sod2_macro_median": 1.74611,
+  "scrna_sod2_macro_pct_expr": 0.790304,
+  "scrna_sod2_neutro_median": 3.850409,
+  "scrna_sod2_nkcell_median": 0.0,
+  "scrna_sod2_tcell_median": 0.0,
+  "scrna_sod2_tcell_pct_expr": 0.300838,
+  "scrna_t_cell_cells": 49063,
+  "scrna_total_cells": 100387,
+  "shannon_log2_diff": -0.010593,
+  "shannon_log2_p": 0.725612,
+  "shannon_raw_diff": 0.276444,
+  "shannon_raw_p": 1.433965599588943e-06,
+  "sod2_cd8_spearman_p": 0.683215,
+  "sod2_cd8_spearman_r": -0.087826
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="crg_s2_unique_n 177">
+                    <td><code>crg_s2_unique_n</code></td>
+                    <td class="metric-val"><code>177</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_cdkn2a_gs_log2 0.42432">
+                    <td><code>disc_cdkn2a_gs_log2</code></td>
+                    <td class="metric-val"><code>0.42432</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_cdkn2a_gs_raw 0.475111">
+                    <td><code>disc_cdkn2a_gs_raw</code></td>
+                    <td class="metric-val"><code>0.475111</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_cdkn2a_hc1_lfc 1.54984">
+                    <td><code>disc_cdkn2a_hc1_lfc</code></td>
+                    <td class="metric-val"><code>1.54984</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_cdkn2a_hc1_padj 0.04573">
+                    <td><code>disc_cdkn2a_hc1_padj</code></td>
+                    <td class="metric-val"><code>0.04573</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_cdkn2a_hc2_lfc 0.915794">
+                    <td><code>disc_cdkn2a_hc2_lfc</code></td>
+                    <td class="metric-val"><code>0.915794</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_cdkn2a_hc2_padj 0.255779">
+                    <td><code>disc_cdkn2a_hc2_padj</code></td>
+                    <td class="metric-val"><code>0.255779</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_cdkn2a_lfc 1.32224">
+                    <td><code>disc_cdkn2a_lfc</code></td>
+                    <td class="metric-val"><code>1.32224</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_cdkn2a_padj 0.031937">
+                    <td><code>disc_cdkn2a_padj</code></td>
+                    <td class="metric-val"><code>0.031937</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_fth1_gs_log2 0.815691">
+                    <td><code>disc_fth1_gs_log2</code></td>
+                    <td class="metric-val"><code>0.815691</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_fth1_hc1_lfc 1.04061">
+                    <td><code>disc_fth1_hc1_lfc</code></td>
+                    <td class="metric-val"><code>1.04061</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_fth1_hc1_padj 8.3065e-07">
+                    <td><code>disc_fth1_hc1_padj</code></td>
+                    <td class="metric-val"><code>8.3065e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_fth1_hc2_lfc 0.923657">
+                    <td><code>disc_fth1_hc2_lfc</code></td>
+                    <td class="metric-val"><code>0.923657</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_fth1_hc2_padj 1.48541e-07">
+                    <td><code>disc_fth1_hc2_padj</code></td>
+                    <td class="metric-val"><code>1.48541e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_fth1_lfc 1.01115">
+                    <td><code>disc_fth1_lfc</code></td>
+                    <td class="metric-val"><code>1.01115</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_fth1_padj 1.56896e-08">
+                    <td><code>disc_fth1_padj</code></td>
+                    <td class="metric-val"><code>1.56896e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_n_samples 24">
+                    <td><code>disc_n_samples</code></td>
+                    <td class="metric-val"><code>24</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_pydeseq2_deg_n 1949">
+                    <td><code>disc_pydeseq2_deg_n</code></td>
+                    <td class="metric-val"><code>1949</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sco2_gs_log2 0.705384">
+                    <td><code>disc_sco2_gs_log2</code></td>
+                    <td class="metric-val"><code>0.705384</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sco2_lfc 1.32067">
+                    <td><code>disc_sco2_lfc</code></td>
+                    <td class="metric-val"><code>1.32067</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sco2_padj 6.06492e-06">
+                    <td><code>disc_sco2_padj</code></td>
+                    <td class="metric-val"><code>6.06492e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sod2_gs_log2 0.674083">
+                    <td><code>disc_sod2_gs_log2</code></td>
+                    <td class="metric-val"><code>0.674083</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sod2_hc1_lfc 1.996">
+                    <td><code>disc_sod2_hc1_lfc</code></td>
+                    <td class="metric-val"><code>1.996</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sod2_hc1_padj 3.16845e-05">
+                    <td><code>disc_sod2_hc1_padj</code></td>
+                    <td class="metric-val"><code>3.16845e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sod2_hc2_lfc 1.94875">
+                    <td><code>disc_sod2_hc2_lfc</code></td>
+                    <td class="metric-val"><code>1.94875</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sod2_hc2_padj 0.006079">
+                    <td><code>disc_sod2_hc2_padj</code></td>
+                    <td class="metric-val"><code>0.006079</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sod2_lfc 1.99332">
+                    <td><code>disc_sod2_lfc</code></td>
+                    <td class="metric-val"><code>1.99332</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_sod2_padj 2.05054e-07">
+                    <td><code>disc_sod2_padj</code></td>
+                    <td class="metric-val"><code>2.05054e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disc_up_frg_crg_n 4">
+                    <td><code>disc_up_frg_crg_n</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="frg_crg_overlap_n 52">
+                    <td><code>frg_crg_overlap_n</code></td>
+                    <td class="metric-val"><code>52</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="frg_s1_unique_n 1396">
+                    <td><code>frg_s1_unique_n</code></td>
+                    <td class="metric-val"><code>1396</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse169082_cdkn2a_diff_cpm 0.477048">
+                    <td><code>gse169082_cdkn2a_diff_cpm</code></td>
+                    <td class="metric-val"><code>0.477048</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse169082_cdkn2a_p_cpm 0.045797">
+                    <td><code>gse169082_cdkn2a_p_cpm</code></td>
+                    <td class="metric-val"><code>0.045797</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse169082_fth1_diff_cpm 1.45547">
+                    <td><code>gse169082_fth1_diff_cpm</code></td>
+                    <td class="metric-val"><code>1.45547</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse169082_fth1_p_cpm 0.003223">
+                    <td><code>gse169082_fth1_p_cpm</code></td>
+                    <td class="metric-val"><code>0.003223</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse169082_hc_cols_n 3">
+                    <td><code>gse169082_hc_cols_n</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse169082_ra_cols_n 4">
+                    <td><code>gse169082_ra_cols_n</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse169082_sod2_diff_cpm 2.1739">
+                    <td><code>gse169082_sod2_diff_cpm</code></td>
+                    <td class="metric-val"><code>2.1739</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse169082_sod2_p_cpm 0.002836">
+                    <td><code>gse169082_sod2_p_cpm</code></td>
+                    <td class="metric-val"><code>0.002836</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55235_author_regex_ra_n 20">
+                    <td><code>gse55235_author_regex_ra_n</code></td>
+                    <td class="metric-val"><code>20</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55235_cdkn2a_diff 0.312532">
+                    <td><code>gse55235_cdkn2a_diff</code></td>
+                    <td class="metric-val"><code>0.312532</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55235_cdkn2a_p 0.219228">
+                    <td><code>gse55235_cdkn2a_p</code></td>
+                    <td class="metric-val"><code>0.219228</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55235_fth1_diff 0.157512">
+                    <td><code>gse55235_fth1_diff</code></td>
+                    <td class="metric-val"><code>0.157512</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55235_fth1_p 0.252515">
+                    <td><code>gse55235_fth1_p</code></td>
+                    <td class="metric-val"><code>0.252515</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55235_sod2_diff -1.15881">
+                    <td><code>gse55235_sod2_diff</code></td>
+                    <td class="metric-val"><code>-1.15881</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55235_sod2_p 0.005153">
+                    <td><code>gse55235_sod2_p</code></td>
+                    <td class="metric-val"><code>0.005153</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55235_strict_hc_n 10">
+                    <td><code>gse55235_strict_hc_n</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55235_strict_ra_n 10">
+                    <td><code>gse55235_strict_ra_n</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55457_author_regex_ra_n 23">
+                    <td><code>gse55457_author_regex_ra_n</code></td>
+                    <td class="metric-val"><code>23</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55457_cdkn2a_diff 0.174494">
+                    <td><code>gse55457_cdkn2a_diff</code></td>
+                    <td class="metric-val"><code>0.174494</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55457_cdkn2a_p 0.333981">
+                    <td><code>gse55457_cdkn2a_p</code></td>
+                    <td class="metric-val"><code>0.333981</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55457_fth1_diff -0.085923">
+                    <td><code>gse55457_fth1_diff</code></td>
+                    <td class="metric-val"><code>-0.085923</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55457_fth1_p 0.290785">
+                    <td><code>gse55457_fth1_p</code></td>
+                    <td class="metric-val"><code>0.290785</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55457_sod2_diff 0.027953">
+                    <td><code>gse55457_sod2_diff</code></td>
+                    <td class="metric-val"><code>0.027953</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55457_sod2_p 0.933698">
+                    <td><code>gse55457_sod2_p</code></td>
+                    <td class="metric-val"><code>0.933698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55457_strict_hc_n 10">
+                    <td><code>gse55457_strict_hc_n</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse55457_strict_ra_n 13">
+                    <td><code>gse55457_strict_ra_n</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse77298_author_regex_ra_n 16">
+                    <td><code>gse77298_author_regex_ra_n</code></td>
+                    <td class="metric-val"><code>16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse77298_cdkn2a_diff -0.036615">
+                    <td><code>gse77298_cdkn2a_diff</code></td>
+                    <td class="metric-val"><code>-0.036615</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse77298_cdkn2a_p 0.913308">
+                    <td><code>gse77298_cdkn2a_p</code></td>
+                    <td class="metric-val"><code>0.913308</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse77298_fth1_diff 0.566308">
+                    <td><code>gse77298_fth1_diff</code></td>
+                    <td class="metric-val"><code>0.566308</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse77298_fth1_p 0.007245">
+                    <td><code>gse77298_fth1_p</code></td>
+                    <td class="metric-val"><code>0.007245</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse77298_sod2_diff 1.00129">
+                    <td><code>gse77298_sod2_diff</code></td>
+                    <td class="metric-val"><code>1.00129</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse77298_sod2_p 0.005199">
+                    <td><code>gse77298_sod2_p</code></td>
+                    <td class="metric-val"><code>0.005199</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse77298_strict_hc_n 7">
+                    <td><code>gse77298_strict_hc_n</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse77298_strict_ra_n 16">
+                    <td><code>gse77298_strict_ra_n</code></td>
+                    <td class="metric-val"><code>16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_author_regex_ra_n 275">
+                    <td><code>gse93272_author_regex_ra_n</code></td>
+                    <td class="metric-val"><code>275</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_cdkn2a_adj_beta 0.038964">
+                    <td><code>gse93272_cdkn2a_adj_beta</code></td>
+                    <td class="metric-val"><code>0.038964</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_cdkn2a_adj_p 0.104376">
+                    <td><code>gse93272_cdkn2a_adj_p</code></td>
+                    <td class="metric-val"><code>0.104376</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_cdkn2a_cluster_adj_p 0.092419">
+                    <td><code>gse93272_cdkn2a_cluster_adj_p</code></td>
+                    <td class="metric-val"><code>0.092419</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_cdkn2a_diff 0.077083">
+                    <td><code>gse93272_cdkn2a_diff</code></td>
+                    <td class="metric-val"><code>0.077083</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_cdkn2a_p 9.3e-05">
+                    <td><code>gse93272_cdkn2a_p</code></td>
+                    <td class="metric-val"><code>9.3e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_fth1_adj_beta -0.014369">
+                    <td><code>gse93272_fth1_adj_beta</code></td>
+                    <td class="metric-val"><code>-0.014369</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_fth1_adj_p 0.467908">
+                    <td><code>gse93272_fth1_adj_p</code></td>
+                    <td class="metric-val"><code>0.467908</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_fth1_cluster_adj_p 0.471584">
+                    <td><code>gse93272_fth1_cluster_adj_p</code></td>
+                    <td class="metric-val"><code>0.471584</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_fth1_diff -0.015914">
+                    <td><code>gse93272_fth1_diff</code></td>
+                    <td class="metric-val"><code>-0.015914</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_fth1_p 0.209912">
+                    <td><code>gse93272_fth1_p</code></td>
+                    <td class="metric-val"><code>0.209912</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_multi_sample_participants_n 58">
+                    <td><code>gse93272_multi_sample_participants_n</code></td>
+                    <td class="metric-val"><code>58</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_sod2_adj_beta 0.19582">
+                    <td><code>gse93272_sod2_adj_beta</code></td>
+                    <td class="metric-val"><code>0.19582</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_sod2_adj_p 0.006696">
+                    <td><code>gse93272_sod2_adj_p</code></td>
+                    <td class="metric-val"><code>0.006696</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_sod2_cluster_adj_p 0.007943">
+                    <td><code>gse93272_sod2_cluster_adj_p</code></td>
+                    <td class="metric-val"><code>0.007943</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_sod2_diff 0.096841">
+                    <td><code>gse93272_sod2_diff</code></td>
+                    <td class="metric-val"><code>0.096841</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_sod2_p 0.067628">
+                    <td><code>gse93272_sod2_p</code></td>
+                    <td class="metric-val"><code>0.067628</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_strict_hc_n 43">
+                    <td><code>gse93272_strict_hc_n</code></td>
+                    <td class="metric-val"><code>43</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_strict_hc_participants_n 35">
+                    <td><code>gse93272_strict_hc_participants_n</code></td>
+                    <td class="metric-val"><code>35</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_strict_ra_n 232">
+                    <td><code>gse93272_strict_ra_n</code></td>
+                    <td class="metric-val"><code>232</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_strict_ra_participants_n 66">
+                    <td><code>gse93272_strict_ra_participants_n</code></td>
+                    <td class="metric-val"><code>66</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gse93272_total_participants_n 101">
+                    <td><code>gse93272_total_participants_n</code></td>
+                    <td class="metric-val"><code>101</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nlrp3_in_s1 0">
+                    <td><code>nlrp3_in_s1</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ppif_in_s1 0">
+                    <td><code>ppif_in_s1</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_cdkn2a_bcell_median 0">
+                    <td><code>scrna_cdkn2a_bcell_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_cdkn2a_dc_median 0">
+                    <td><code>scrna_cdkn2a_dc_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_cdkn2a_fibro_median 0">
+                    <td><code>scrna_cdkn2a_fibro_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_cdkn2a_macro_median 0">
+                    <td><code>scrna_cdkn2a_macro_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_cdkn2a_macro_pct_expr 0.025014">
+                    <td><code>scrna_cdkn2a_macro_pct_expr</code></td>
+                    <td class="metric-val"><code>0.025014</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_cdkn2a_neutro_median 0">
+                    <td><code>scrna_cdkn2a_neutro_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_cdkn2a_nkcell_median 0">
+                    <td><code>scrna_cdkn2a_nkcell_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_cdkn2a_tcell_median 0">
+                    <td><code>scrna_cdkn2a_tcell_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_cdkn2a_tcell_pct_expr 0.156737">
+                    <td><code>scrna_cdkn2a_tcell_pct_expr</code></td>
+                    <td class="metric-val"><code>0.156737</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_fth1_bcell_median 3.29939">
+                    <td><code>scrna_fth1_bcell_median</code></td>
+                    <td class="metric-val"><code>3.29939</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_fth1_dc_median 4.52153">
+                    <td><code>scrna_fth1_dc_median</code></td>
+                    <td class="metric-val"><code>4.52153</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_fth1_fibro_median 4.32735">
+                    <td><code>scrna_fth1_fibro_median</code></td>
+                    <td class="metric-val"><code>4.32735</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_fth1_macro_median 5.67206">
+                    <td><code>scrna_fth1_macro_median</code></td>
+                    <td class="metric-val"><code>5.67206</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_fth1_macro_pct_expr 0.997366">
+                    <td><code>scrna_fth1_macro_pct_expr</code></td>
+                    <td class="metric-val"><code>0.997366</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_fth1_neutro_median 6.22151">
+                    <td><code>scrna_fth1_neutro_median</code></td>
+                    <td class="metric-val"><code>6.22151</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_fth1_nkcell_median 2.98931">
+                    <td><code>scrna_fth1_nkcell_median</code></td>
+                    <td class="metric-val"><code>2.98931</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_fth1_tcell_median 3.23936">
+                    <td><code>scrna_fth1_tcell_median</code></td>
+                    <td class="metric-val"><code>3.23936</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_fth1_tcell_pct_expr 0.991603">
+                    <td><code>scrna_fth1_tcell_pct_expr</code></td>
+                    <td class="metric-val"><code>0.991603</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_macrophage_cells 36820">
+                    <td><code>scrna_macrophage_cells</code></td>
+                    <td class="metric-val"><code>36820</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_neutrophil_cells 3109">
+                    <td><code>scrna_neutrophil_cells</code></td>
+                    <td class="metric-val"><code>3109</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_sod2_bcell_median 0">
+                    <td><code>scrna_sod2_bcell_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_sod2_dc_median 0.52128">
+                    <td><code>scrna_sod2_dc_median</code></td>
+                    <td class="metric-val"><code>0.52128</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_sod2_fibro_median 2.26707">
+                    <td><code>scrna_sod2_fibro_median</code></td>
+                    <td class="metric-val"><code>2.26707</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_sod2_macro_median 1.74611">
+                    <td><code>scrna_sod2_macro_median</code></td>
+                    <td class="metric-val"><code>1.74611</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_sod2_macro_pct_expr 0.790304">
+                    <td><code>scrna_sod2_macro_pct_expr</code></td>
+                    <td class="metric-val"><code>0.790304</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_sod2_neutro_median 3.85041">
+                    <td><code>scrna_sod2_neutro_median</code></td>
+                    <td class="metric-val"><code>3.85041</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_sod2_nkcell_median 0">
+                    <td><code>scrna_sod2_nkcell_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_sod2_tcell_median 0">
+                    <td><code>scrna_sod2_tcell_median</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_sod2_tcell_pct_expr 0.300838">
+                    <td><code>scrna_sod2_tcell_pct_expr</code></td>
+                    <td class="metric-val"><code>0.300838</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_t_cell_cells 49063">
+                    <td><code>scrna_t_cell_cells</code></td>
+                    <td class="metric-val"><code>49063</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scrna_total_cells 100387">
+                    <td><code>scrna_total_cells</code></td>
+                    <td class="metric-val"><code>100387</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_log2_diff -0.010593">
+                    <td><code>shannon_log2_diff</code></td>
+                    <td class="metric-val"><code>-0.010593</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_log2_p 0.725612">
+                    <td><code>shannon_log2_p</code></td>
+                    <td class="metric-val"><code>0.725612</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_raw_diff 0.276444">
+                    <td><code>shannon_raw_diff</code></td>
+                    <td class="metric-val"><code>0.276444</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_raw_p 1.43397e-06">
+                    <td><code>shannon_raw_p</code></td>
+                    <td class="metric-val"><code>1.43397e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sod2_cd8_spearman_p 0.683215">
+                    <td><code>sod2_cd8_spearman_p</code></td>
+                    <td class="metric-val"><code>0.683215</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sod2_cd8_spearman_r -0.087826">
+                    <td><code>sod2_cd8_spearman_r</code></td>
+                    <td class="metric-val"><code>-0.087826</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/community-requested-audits.git
+cd community-requested-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_02 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/community-requested-audits.git
+cd community-requested-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_02 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_02/README.md" target="_blank" rel="noopener"><code>case_02/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_02/reproduce_audit.py" target="_blank" rel="noopener"><code>case_02/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_02/make_figures.py" target="_blank" rel="noopener"><code>case_02/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_02/audit_metrics.json" target="_blank" rel="noopener"><code>case_02/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_02/explore.ipynb" target="_blank" rel="noopener"><code>case_02/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener"><code>case_02/case_02_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>GSE294225_RNAseq_RA_Normalised_Counts.csv.gz</code></td>
+                      <td class="nowrap">1.3 MB</td>
+                      <td><code title="bad9696065614476ba21c3b66abfdff1a7f2486fb05f39492c2b0f9fdbf5dddb">bad969606561&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE294nnn/GSE294225/suppl/GSE294225_RNAseq_RA_Normalised_Counts.csv.gz" target="_blank" rel="noopener">ftp.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>GSE296117_RA_geo.rds</code></td>
+                      <td class="nowrap">2.3 GB</td>
+                      <td><code title="3763a68b6de007675164afb636a05aedbe673c0f9c1711d37d18f008972e2280">3763a68b6de0&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE296nnn/GSE296117/suppl/GSE296117_RA_geo.rds" target="_blank" rel="noopener">ftp.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/Analysis Pipeline</code></td>
+                      <td class="nowrap">3.6 KB</td>
+                      <td><code title="f72c26ae5dc31f08ab87b3f1d84dd5d572ea3106b4676ff3e56bd9e3ee5998d1">f72c26ae5dc3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/Cuproptosis genes.csv</code></td>
+                      <td class="nowrap">1.1 KB</td>
+                      <td><code title="339dca3d3bc4e5b8e4bc8f9f26443cdf84b7b4172ccb1229ad95866c2d0142e1">339dca3d3bc4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/Ferroptosis Genes.xlsx</code></td>
+                      <td class="nowrap">1 B</td>
+                      <td><code title="01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b">01ba4719c80b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/REVIEWER RESPONSE CROSS-REFERENCE CHECKLIST</code></td>
+                      <td class="nowrap">4.0 KB</td>
+                      <td><code title="7b6c1f4f00488355748369b69cfcab0049d9228b100173b0b58369e288ed74ce">7b6c1f4f0048&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/Reviewers,txt</code></td>
+                      <td class="nowrap">9.6 KB</td>
+                      <td><code title="c60c239d16c1ac8a3a4d8c99cdd10dba37fe9eda4d0bf52c8368298e256f64ea">c60c239d16c1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/analysis_part1_DE_WGCNA.R</code></td>
+                      <td class="nowrap">10.7 KB</td>
+                      <td><code title="2ebc3d5388ecb39cecb5e52088d52a86dadc41b5418a5a62d69ffbafdf999cd8">2ebc3d5388ec&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/analysis_part2_enrichment.R</code></td>
+                      <td class="nowrap">12.9 KB</td>
+                      <td><code title="4f5a68350a28c4a6b081965529797af0e80a084556a55171121a75e49fab951d">4f5a68350a28&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/analysis_part2_revised.R</code></td>
+                      <td class="nowrap">11.1 KB</td>
+                      <td><code title="ba8cb0bdba980486acaa6947e335938a7d107a1325099c974b42cc6899155f5c">ba8cb0bdba98&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/create_docx_v2.R</code></td>
+                      <td class="nowrap">4.4 KB</td>
+                      <td><code title="a8781f652eec255398f04be073b19d6aa2ee3167808751c31b38d296d1c3f258">a8781f652eec&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/download_validation.R</code></td>
+                      <td class="nowrap">6.5 KB</td>
+                      <td><code title="f513daa9bcc4d64fd8b7c94e3949f31dfbb86798cdb2d35a1909f523186bbf11">f513daa9bcc4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/download_validation2.R</code></td>
+                      <td class="nowrap">7.4 KB</td>
+                      <td><code title="08122da75a2de0b841cc067d7cd5bb15b0eab50ee88df4f48ca40f0b0c4f3051">08122da75a2d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/download_validation3.R</code></td>
+                      <td class="nowrap">7.3 KB</td>
+                      <td><code title="f6f913ae6f640c07df58d4f9dbdb32794fc57d3981adf13d9472e676d58bfc88">f6f913ae6f64&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/fix_validation.R</code></td>
+                      <td class="nowrap">6.2 KB</td>
+                      <td><code title="7f5d644afc9a0f2f090e1aad09f07e97d95c9065f63aa2a880f1f663c56413f2">7f5d644afc9a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/reviewer_comments_clean.txt</code></td>
+                      <td class="nowrap">11.1 KB</td>
+                      <td><code title="3b367b7557f3ef20ca27a955659ecc0d1c3d73f4428123d2c20caab259e594f8">3b367b7557f3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/validation R analsysis</code></td>
+                      <td class="nowrap">9.1 KB</td>
+                      <td><code title="45a9ef9034e288b21fd58d7fa5b435052f4fcf1805df4af6866377bff03b3d32">45a9ef9034e2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>RA_Biomarker_Analysis/whole script .md</code></td>
+                      <td class="nowrap">46.2 KB</td>
+                      <td><code title="a0e0f3f3523e4ec58e1d7ddbab3d7cefcd74557375199870b410ca592c8d39ff">a0e0f3f3523e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/Abbasahmad9080/RA_Biomarker_Analysis.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>geo_validation/GSE169082_all.counts.RA.txt.gz</code></td>
+                      <td class="nowrap">345.5 KB</td>
+                      <td><code title="864c35dc3637809921f562ef81606c9357ee74862014e4b5a44994865e66449c">864c35dc3637&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE169nnn/GSE169082/suppl/GSE169082_all.counts.RA.txt.gz" target="_blank" rel="noopener">ftp.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>geo_validation/GSE169082_control_all_counts.txt.gz</code></td>
+                      <td class="nowrap">310.5 KB</td>
+                      <td><code title="6fb158d1b7d19d34758fc954e8bf16fc6179529b496f9c4908a62680b176a425">6fb158d1b7d1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE169nnn/GSE169082/suppl/GSE169082_control_all_counts.txt.gz" target="_blank" rel="noopener">ftp.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>geo_validation/GSE55235_series_matrix.txt.gz</code></td>
+                      <td class="nowrap">1.3 MB</td>
+                      <td><code title="a9d2ad2cc673a5a06aa7ea95c4eb830488505e2ec99f78422af5eb1a1047b57d">a9d2ad2cc673&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE55nnn/GSE55235/matrix/GSE55235_series_matrix.txt.gz" target="_blank" rel="noopener">ftp.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>geo_validation/GSE55457_series_matrix.txt.gz</code></td>
+                      <td class="nowrap">1.6 MB</td>
+                      <td><code title="9817a63dc041dd684c1039258bd2f6f0dfa7e1f5d0fb26f09577c294ca508596">9817a63dc041&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE55nnn/GSE55457/matrix/GSE55457_series_matrix.txt.gz" target="_blank" rel="noopener">ftp.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>geo_validation/GSE77298_series_matrix.txt.gz</code></td>
+                      <td class="nowrap">2.4 MB</td>
+                      <td><code title="313ada8fe34055890c82a5b419916b39b096d450638acaade437524d2f374c75">313ada8fe340&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE77nnn/GSE77298/matrix/GSE77298_series_matrix.txt.gz" target="_blank" rel="noopener">ftp.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>geo_validation/GSE93272_series_matrix.txt.gz</code></td>
+                      <td class="nowrap">77.3 MB</td>
+                      <td><code title="cb29f22b7c0afd6cd63886a053ae954e71b88a1b56b0d25a648dc8318c45877f">cb29f22b7c0a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE93nnn/GSE93272/matrix/GSE93272_series_matrix.txt.gz" target="_blank" rel="noopener">ftp.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>pone.0358176.s001.xlsx</code></td>
+                      <td class="nowrap">28.5 KB</td>
+                      <td><code title="69d6c749a4967a88870a7b74a0a9459b2777bc18234192078fe6b5adf5b04f9b">69d6c749a496&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0358176.s001" target="_blank" rel="noopener">journals.plos.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 26 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/community_requests_v1/case_01/index.html">
+            <span class="pager-dir">&larr; Previous in Community Requests</span>
+            <span class="pager-title">case_01 &middot; Hällqvist et al., Nature Communications (2024)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=community_requests_v1#registry">All Community Requests</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/community_requests_v1/case_03/index.html">
+            <span class="pager-dir">Next in Community Requests &rarr;</span>
+            <span class="pager-title">case_03 &middot; Dregney et al., PLOS One (2025)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Community Requests &middot; case_02</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/community-requested-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

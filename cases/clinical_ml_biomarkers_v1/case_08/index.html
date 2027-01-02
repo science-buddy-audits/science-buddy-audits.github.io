@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phillips et al., Nature Communications (2021) (case_08) — Science Buddy Audits</title>
+  <meta name="description" content="Pre-treatment CD4+ SpatialScore holds at the patient level across Vectra mIHC (AUROC 0.939, median/log-mean 0.959, 14/14 leave-one-out significance checks) and CODEX on the same cohort (AUROC 0.917; CD8+ control non-significant without direct contrast testing), qualified by the 1">
+  <meta property="og:title" content="Phillips et al., Nature Communications (2021) (case_08) — Science Buddy Audits">
+  <meta property="og:description" content="Pre-treatment CD4+ SpatialScore holds at the patient level across Vectra mIHC (AUROC 0.939, median/log-mean 0.959, 14/14 leave-one-out significance checks) and CODEX on the same cohort (AUROC 0.917; CD8+ control non-significant without direct contrast testing), qualified by the 1">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_08/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_08</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-holds">Holds</span>
+        
+          <span class="case-qualifier">Qualified (reopened via PMC Open Data; N=14 TMA)</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Immune cell topography predicts response to PD-1 blockade in cutaneous T cell lymphoma</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Phillips et al., Nature Communications (2021)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41467-021-26974-6" target="_blank" rel="noopener">doi:10.1038/s41467-021-26974-6 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8602403/" target="_blank" rel="noopener">PMC8602403 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_08" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_08 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_08/index.html. Auditing DOI: 10.1038/s41467-021-26974-6.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_08%5D%20Feedback%20/%20Right%20of%20Reply%20%28Phillips%20et%20al.%2C%20Nature%20Communications%20%282021%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">A score comparing two cellular distances separated responders from non-responders across both imaging platforms, bounded by the 14-patient trial size.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Patient separation</div>
+                <div class="kpi-value">0.94 of 1.00</div>
+                
+                  <div class="kpi-sub">On a 0–1 ranking scale (0.50 = coin flip), the two-distance score separated 7 responders from 7 non-responders at the patient level.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Single-patient drops</div>
+                <div class="kpi-value">14 of 14 held</div>
+                
+                  <div class="kpi-sub">Dropping any single patient kept the significance check below p = 0.05, and patient medians raised the ranking score to 0.96.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Second platform</div>
+                <div class="kpi-value">0.92 vs. 0.29</div>
+                
+                  <div class="kpi-sub">A second imaging platform on the same cohort reached 0.92 for helper T cells; a comparison cell type was not significant (0.29; specificity not directly tested).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>In this 14-patient skin-lymphoma immunotherapy trial, researchers scored each biopsy by comparing two cellular distances: how close helper immune cells sit to tumor cells versus to suppressive immune cells. On a 0–1 ranking scale (0.50 = chance, 1.00 = perfect), this pre-treatment score separated treated responders from non-responders at the patient level (0.94) across two imaging platforms on sections from the same cohort, strengthened under patient medians (0.96), and stayed significant across all 14 single-patient deletion checks. A comparison immune-cell type was not significant (0.29), though no direct contrast test establishes specificity or absence of signal. Response association among treated patients does not demonstrate treatment benefit over an alternative therapy, and external validation beyond 14 patients is needed.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (66)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the patient-level, sensitivity, threshold, and comparison-cell checks.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Cutaneous T cell lymphoma is a rare skin cancer of immune cells. Some patients respond to pembrolizumab (an immunotherapy lifting the PD-1 brake), while others do not. Researchers measured <strong>where cells sit relative to one another</strong> via a two-distance ratio called <strong>SpatialScore</strong>: each CD4+ helper T cell&#x27;s distance to the nearest tumor cell divided by its distance to the nearest suppressive regulatory T cell (Treg). Lower scores mean the helper T cell sits closer to tumor cells.</p>
+<h4>What was measured and how</h4>
+<p>Biopsies came from <strong>14 treated patients</strong> (7 responders, 7 non-responders) in the CITN-10 phase II trial. Keeping <strong>cells and spots</strong> separate from <strong>patients</strong> avoids treating 1,385 cells from 14 people as 1,385 independent people. We audited three PMC Open Data workbooks: <strong>Vectra</strong> (1,385 pre-treatment PD-1+ CD4+ cells across 67 spots, 14 patients), <strong>CODEX</strong> on the same cohort (116,451 scored cells across 66 spots; 698 pre-treatment CD4+ cells in 12 patients; 1,571 CD8+ cells in 13 patients), and a <strong>64-spot RNA-seq key</strong> (zero label conflicts).</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>SpatialScore (distance ratio)</strong></td>
+                          
+                            <td>Distance from a helper T cell to the nearest tumor cell divided by its distance to the nearest suppressive Treg. Lower values are associated with response among treated patients.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cells vs. spots vs. patients</strong></td>
+                          
+                            <td>Each patient supplies multiple spots and many cells; patient-level summaries and mixed models account for this grouping.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score (0 to 1)</strong></td>
+                          
+                            <td>How often a non-responder has a higher score than a responder: 0.50 is coin-flip guessing, 0.94–0.96 is strong separation, and 1.00 is perfect.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Median vs. average</strong></td>
+                          
+                            <td>Checking the middle value (median) or log-average tests sensitivity to extreme distance ratios.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Deletion checks vs. predictions</strong></td>
+                          
+                            <td>Dropping one patient at a time and re-testing group separation (14/14 stayed significant) is distinct from predicting each held-out patient&#x27;s yes/no label (11/14 right).</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Two threshold rules (13/14 vs. 11/14)</strong></td>
+                          
+                            <td>Patient 12&#x27;s observed mean (0.7908) gets 13/14 right; leave-one-out midpoint balanced-accuracy selection gets 11/14 right. Different rules cannot isolate optimism alone.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Comparison cell type (CD8+)</strong></td>
+                          
+                            <td>The same score on CD8+ T cells gave a non-significant 0.29. Without a direct contrast test, this does not establish CD4+ specificity or absence of CD8+ signal.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<ol><li><strong>Patient-level separation reproduced cleanly.</strong> Across all 14 Vectra patients, per-patient averages matched the paper (<strong>0.31</strong> responders vs. <strong>1.52</strong> non-responders), giving a statistically significant <strong>0.94 ranking score</strong> that also held under mixed-effects modeling.</li><li><strong>Alternative summaries and deletion checks held up.</strong> Patient <strong>medians</strong> and <strong>log-averages</strong> reached <strong>0.96</strong>, equal spot averaging stayed <strong>0.94</strong>, RNA-seq-matched spots gave <strong>0.90</strong>, and all <strong>14 of 14</strong> single-patient deletion checks stayed statistically significant (distinct from held-out classification).</li><li><strong>Second-platform CODEX replicated CD4+ separation.</strong> On sections from the same cohort, pre-treatment CODEX CD4+ T cells (12 patients, 698 cells) reached a statistically significant <strong>0.92 ranking score</strong>. Comparison CD8+ T cells (13 patients, 1,571 cells) were not statistically significant (<strong>0.29</strong>), though without a direct contrast test this does not establish CD4+ specificity or absence of predictive information.</li><li><strong>Key limits remain.</strong> Fourteen treated patients is a small single-trial cohort with wide uncertainty intervals (0.75–1.00); both platforms used sections from the same tissue array; response association among treated patients does not demonstrate treatment benefit over an alternative therapy; and different threshold rules yielded <strong>13/14 (93%)</strong> versus <strong>11/14 (79%)</strong>.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The pre-treatment two-distance score separated treated responders from non-responders across patient-level, median, spot-averaged, and single-patient deletion checks on both platforms from the same 14-patient cohort. Because the trial has only 14 treated patients, response association does not establish treatment benefit, and held-out classification was 11 of 14 (79%), independent external validation is required before clinical use. Our verdict is <strong>Holds</strong> (qualified to the 14-patient CITN-10 scope).</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Phillips et al.</em> (<em>Nature Communications</em>, 2021; PMC8602403), which introduces the SpatialScore (distance ratio of CD4+ T cells to nearest tumor cell vs. nearest Treg) to predict pembrolizumab response in cutaneous T cell lymphoma (CTCL; CITN-10 phase II trial, N = 14). <em>Reopening note:</em> this case was initially abstained when publisher supplementary workbooks appeared automated-access restricted; it was reopened post-registration after verifying direct HTTPS access to unmodified Supplementary Data 3–5 via the official PMC Open Data archive.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Pre-Treatment SpatialScore Patient-Level Discrimination Across Vectra and CODEX</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Pre-Treatment SpatialScore Patient-Level Discrimination Across Vectra and CODEX" data-zoom-caption="Patient-level pre-treatment AUROC for Vectra PD-1+ CD4+ (mean 0.939, median 0.959, N=14), CODEX all-CD4+ (0.917, N=12), sparse CODEX PD-1+ CD4+ (0.833, N=10), and comparison CODEX CD8+ (0.286, p=0.234, N=13; non-significant without direct contrast testing for specificity)." aria-label="Enlarge figure: Figure 1 · Pre-Treatment SpatialScore Patient-Level Discrimination Across Vectra and CODEX">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Pre-Treatment SpatialScore Patient-Level Discrimination Across Vectra and CODEX" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Patient-level pre-treatment AUROC for Vectra PD-1+ CD4+ (mean 0.939, median 0.959, N=14), CODEX all-CD4+ (0.917, N=12), sparse CODEX PD-1+ CD4+ (0.833, N=10), and comparison CODEX CD8+ (0.286, p=0.234, N=13; non-significant without direct contrast testing for specificity).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically, this study asks whether pre-treatment immune-cell topography (SpatialScore) in skin tumor biopsies is associated with clinical response among patients treated with PD-1 blockade (pembrolizumab) in advanced CTCL, and whether the association holds at the <strong>patient level</strong> rather than relying solely on cell-level tests across tissue microarray (TMA) spots. Because all 14 patients received pembrolizumab without an untreated or alternative-therapy control arm, response association among treated patients does not identify treatment benefit versus an alternative therapy.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Exact reproduction and patient-level significance in Vectra mIHC (see Figure 1):</strong> Across 1,385 pre-treatment PD-1+ CD4+ T cells from all 14 patients (7 responders, 7 non-responders; 67 TMA spots, 0 label conflicts among the 62 spots matching the 64-spot RNA-seq key), per-cell means (<strong>0.350</strong> R vs. <strong>0.764</strong> NR) and per-patient means (<strong>0.315</strong> R vs. <strong>1.523</strong> NR) match the paper (0.35/0.76 and 0.31/1.52), yielding patient-level <strong>AUROC 0.939</strong> (0.938776; 95% bootstrap CI [0.750, 1.000], two-sided Mann–Whitney U <strong>p = 0.0041</strong>, random-intercept patient LMM <strong>p = 0.0051</strong>).</li><li><strong>Skew-robust aggregation, deletion checks, and cell subsampling:</strong> Replacing arithmetic means with per-patient <strong>medians</strong> or <strong>log-means</strong> raises AUROC to <strong>0.959</strong> (p = <strong>0.0023</strong>). Equal-weight spot averaging preserves <strong>AUROC 0.939</strong> (p = 0.0041), restricting to the 62 RNA-seq-matched spots retains <strong>AUROC 0.898</strong> (p = 0.0111), <strong>14/14</strong> leave-one-patient-out deletion significance checks remain p &lt; 0.05 (max MWU p = 0.0082, min AUROC 0.929; distinct from held-out classification), and <strong>98%–100%</strong> of 100 random cell subsamples (50%–75% of cells) remain significant at the patient level (though these checks do not rule out all forms of dependence or outlier influence).</li><li><strong>CODEX platform replication and CD8+ comparison:</strong> In CODEX on sections from the same patient cohort (116,451 scored cells, 66 spots, 0 conflicts among 63 matched spots), pre-treatment all-CD4+ T cells (N = 12 patients, 698 cells) achieve patient-level <strong>AUROC 0.917</strong> (0.916667; MWU <strong>p = 0.0152</strong>, LMM <strong>p = 0.00025</strong>). Comparison CD8+ T cells (N = 13 patients, 1,571 cells, <strong>AUROC 0.286</strong>, p = <strong>0.234</strong>) and PD-1+ CD8+ T cells (<strong>AUROC 0.400</strong>, p = <strong>0.662</strong>) are not statistically significant; however, without a direct contrast test, these non-significant results do not establish CD4+ specificity or prove the absence of predictive information in CD8+ cells.</li></ul>
+<h4>3. Documented qualifications and scope boundaries</h4>
+<ul><li><strong>Small cohort, serial-section design &amp; non-comparative trial:</strong> With N = 14 treated patients (7 R vs. 7 NR), bootstrap AUROC confidence intervals are wide ([0.750, 1.000]); Vectra mIHC was stained on serial sections of the same 14-patient TMA rather than an independent external cohort; and response association among treated patients does not demonstrate treatment benefit over another therapy.</li><li><strong>Different threshold procedures (13/14 vs. 11/14):</strong> Applying Patient 12&#x27;s observed mean (0.790768) across all 14 patients classifies <strong>13/14 (92.9%)</strong> correctly, whereas selecting training-midpoint cutoffs by balanced accuracy inside each leave-one-out split classifies <strong>11/14 (78.6%)</strong> held-out patients correctly. Because these two procedures use different selection rules, the two-patient difference cannot isolate optimism from identical fitting procedures.</li><li><strong>Sparse CODEX PD-1+ CD4+ subset:</strong> Pre-treatment CODEX PD-1+ CD4+ T cells (144 cells across 10 patients: 4 R, 6 NR) give patient AUROC <strong>0.833</strong>, cell-level random-intercept LMM <strong>p = 0.0033</strong>, and patient-level Mann–Whitney U <strong>p = 0.114</strong> (different summaries with limited patient-level power).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, SpatialScore is a reproducible discovery-stage response correlate in CITN-10, though clinical adoption requires external validation in an independent multi-center CTCL cohort with a pre-locked threshold and comparative trial designs to assess treatment benefit. For editors, the availability of unmodified cell-level supplementary tables via PMC Open Data enabled full independent patient-level verification, earning a qualified <strong>Holds</strong> verdict.</p>
+<h4>5. What evidence would extend verification</h4>
+<p>Advancing SpatialScore from a verified discovery correlate to clinical utility requires prospective validation in an independent CTCL anti-PD-1 cohort (larger than N = 14) using a frozen assay protocol, a pre-specified decision threshold, and direct contrast testing for cell-type specificity.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Holds' (Qualified)</div>
+                  
+                  <div class="brief-prose"><p>We assign a <strong>qualified Holds</strong> verdict because the central pre-treatment CD4+ SpatialScore association with response among treated patients reproduces numerically and survives patient-level non-parametric tests (AUROC 0.939, p = 0.0041), random-intercept LMMs, skew-robust medians/log-means (0.959), and 14/14 leave-one-patient-out deletion checks across both platforms on the same cohort, while disclosing the N = 14 serial-section TMA scope, non-demonstration of treatment benefit, unestablished CD4+ specificity (no direct contrast test), and different threshold rules (13/14 vs. 11/14).</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the cohort reconciliation, patient-level sensitivity checks, cutoff optimism test, and CODEX controls reproduced offline by <code>case_08/reproduce_audit.py</code> (<code>audit_metrics.json</code>) from official PMC Open Data workbooks <code>MOESM5</code>–<code>MOESM7</code> (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Stress Test</th>
+                        
+                          <th scope="col">Cohort / Scope</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Patient-Level Check</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Cohort Reconciliation</strong></td>
+                          
+                            <td>MOESM5/6/7 (14 pts: 7 R, 7 NR)</td>
+                          
+                            <td>66 CODEX &amp; 67 Vectra spots</td>
+                          
+                            <td>63/66 &amp; 62/67 RNA-seq matched; <strong>0 label conflicts</strong></td>
+                          
+                            <td>Verified</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Vectra Pre-Treatment (Fig. 4j, 4l)</strong></td>
+                          
+                            <td>1,385 cells; 14 patients</td>
+                          
+                            <td>Mean <strong>0.3145</strong> vs <strong>1.5227</strong></td>
+                          
+                            <td>AUROC <strong>0.9388</strong> (MWU p = <strong>0.0041</strong>, LMM p = <strong>0.0051</strong>)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Skew-Robust Median / Log-Mean</strong></td>
+                          
+                            <td>14 patients (Vectra)</td>
+                          
+                            <td>AUROC <strong>0.9592</strong> (both)</td>
+                          
+                            <td>MWU p = <strong>0.0023</strong>; spot-avg AUROC <strong>0.9388</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>LOPO Deletion &amp; Subsampling</strong></td>
+                          
+                            <td>14 deletion checks; 100 draws</td>
+                          
+                            <td><strong>14/14</strong> LOPO p &lt; 0.05</td>
+                          
+                            <td>Max MWU p = <strong>0.0082</strong>; 98%/100% subsamples p &lt; 0.05 (distinct from classification)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Threshold Rule Comparison</strong></td>
+                          
+                            <td>14 patients (2 different rules)</td>
+                          
+                            <td>Pt-12 mean (0.7908): <strong>13/14</strong></td>
+                          
+                            <td>LOO midpoint balanced-acc.: <strong>11/14</strong> (78.6%); rules differ</td>
+                          
+                            <td>Caveat</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>CODEX CD4+ vs CD8+ Check</strong></td>
+                          
+                            <td>12 pts CD4+ / 13 pts CD8+</td>
+                          
+                            <td>CD4+ AUROC <strong>0.9167</strong> (p = 0.0152)</td>
+                          
+                            <td>CD8+ <strong>0.2857</strong> (p = 0.2343, NS; no direct contrast test)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Estimator & Spot-Linkage Sensitivity vs. Binary Threshold Procedures</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/figures/fig2_layer2_sensitivity_and_cutoff.png" data-zoom-title="Figure 2 · Estimator & Spot-Linkage Sensitivity vs. Binary Threshold Procedures" data-zoom-caption="A: Vectra patient-level AUROC across mean (0.9388), median (0.9592), log-mean (0.9592), spot-averaged (0.9388), and RNA-seq-matched spots (0.8980). B: Applying Patient 12's observed mean (0.7908) classifies 13/14 (92.9%), whereas LOO training-midpoint balanced-accuracy selection classifies 11/14 (78.6%); because the rules differ, the 2-case gap cannot isolate optimism alone." aria-label="Enlarge figure: Figure 2 · Estimator & Spot-Linkage Sensitivity vs. Binary Threshold Procedures">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/figures/fig2_layer2_sensitivity_and_cutoff.png" alt="Figure 2 · Estimator & Spot-Linkage Sensitivity vs. Binary Threshold Procedures" loading="lazy">
+                    </button>
+                    
+                      <figcaption>A: Vectra patient-level AUROC across mean (0.9388), median (0.9592), log-mean (0.9592), spot-averaged (0.9388), and RNA-seq-matched spots (0.8980). B: Applying Patient 12's observed mean (0.7908) classifies 13/14 (92.9%), whereas LOO training-midpoint balanced-accuracy selection classifies 11/14 (78.6%); because the rules differ, the 2-case gap cannot isolate optimism alone.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Cross-Workbook Cohort Reconciliation (<code>MOESM5</code>, <code>MOESM6</code>, <code>MOESM7</code>)</h4>
+<ul><li><strong>Question answered:</strong> Do patient IDs, TMA spot IDs, and responder/non-responder group labels reconcile cleanly across the RNA-seq key (<code>MOESM5</code>, 64 spots), CODEX table (<code>MOESM6</code>, 116,451 scored cells across 66 spots), and Vectra table (<code>MOESM7</code>, 2,957 scored cells across 67 spots)?</li><li><strong>What happened:</strong> Every overlapping spot matches with <strong>0 label conflicts</strong> (<code>moesm6_codex_label_conflicts = 0</code>, <code>moesm7_vectra_label_conflicts = 0</code>). The 3 CODEX-only and 5 Vectra-only imaging spots absent from the RNA-seq linkage key are retained in primary imaging analyses, and restricting Vectra strictly to the 62 RNA-seq-matched spots is evaluated as an explicit sensitivity check (<strong>AUROC 0.8980</strong>, MWU p = <strong>0.0111</strong>).</li></ul>
+<h4>2. Patient-Level Aggregation &amp; Skew-Robust Sensitivity Checks (Vectra)</h4>
+<ul><li><strong>Question answered:</strong> Does Vectra pre-treatment separation survive patient-level inference without treating 1,385 cells as independent observations, and how sensitive is it to extreme right-tail distance ratios?</li><li><strong>Functional explanation:</strong> Distance ratios are right-skewed because a cell sitting very close to a Treg produces a large denominator-driven ratio. Testing per-patient <strong>medians</strong>, <strong>geometric (log-)means</strong>, and <strong>equal-weight spot averages</strong> alongside <strong>random-intercept patient mixed models (LMM)</strong> assesses sensitivity to cell-level dependence and extreme values, though robustness across these checks does not rule out all forms of dependence or outlier effects.</li><li><strong>What happened:</strong> Arithmetic per-patient means yield <strong>AUROC 0.9388</strong> (95% patient bootstrap CI [0.7500, 1.0000], two-sided MWU <strong>p = 0.004079</strong>; pre-treatment LMM <strong>p = 0.005137</strong>; 4-group LMM <strong>p = 0.008559</strong>). Switching to per-patient medians or log-means <em>increases</em> AUROC to <strong>0.9592</strong> (MWU <strong>p = 0.002331</strong>), and equal-weight spot averaging preserves exact <strong>AUROC 0.9388</strong> (p = 0.004079).</li></ul>
+<h4>3. Leave-One-Patient-Out Deletion Checks, Cell Subsampling &amp; Threshold Procedures</h4>
+<ul><li><strong>Question answered:</strong> How stable are patient-level significance tests under single-patient deletion and cell subsampling, and how do two different binary classification threshold rules perform across the 14 patients?</li><li><strong>What happened:</strong> Across all 14 leave-one-patient-out (<code>LOPO</code>) deletion significance checks, <strong>14/14</strong> remain p &lt; 0.05 under both patient MWU (max p = <strong>0.008159</strong>, min AUROC <strong>0.9286</strong>) and random-intercept LMM. Randomly subsampling 50% or 75% of cells (100 iterations) retains patient-level MWU p &lt; 0.05 in <strong>98%</strong> and <strong>100%</strong> of draws, respectively. These 14 deletion significance checks are distinct from 14 held-out binary classifications: applying Patient 12&#x27;s observed mean (0.790768) across all 14 patients classifies <strong>13/14 (92.9%)</strong> correctly, whereas selecting training-midpoint thresholds by balanced accuracy inside each leave-one-out split classifies <strong>11/14 (78.6%)</strong> held-out patients correctly. Because these two procedures use different threshold-selection rules, the two-case difference cannot isolate optimism from identical fitting procedures.</li></ul>
+<h4>4. CODEX Platform Verification &amp; CD8+ Negative-Control Comparison</h4>
+<ul><li><strong>Question answered:</strong> Does the SpatialScore replicate on CODEX sections from the same cohort, and what is observed in the authors&#x27; CD8+ comparison?</li><li><strong>What happened:</strong> Pre-treatment CODEX all-CD4+ T cells (698 cells across 12 patients: 6 R, 6 NR) achieve patient-level <strong>AUROC 0.9167</strong> (MWU <strong>p = 0.015152</strong>, LMM <strong>p = 0.000249</strong>). The sparser CODEX PD-1+ CD4+ subset (144 cells across 10 patients: 4 R, 6 NR) gives patient AUROC <strong>0.8333</strong>, cell-level LMM <strong>p = 0.003290</strong>, and patient-level MWU <strong>p = 0.114286</strong> (different summaries with limited patient-level power). Comparison CODEX CD8+ T cells (1,571 cells, 13 patients) yield <strong>AUROC 0.2857</strong> (p = <strong>0.234266</strong>) and PD-1+ CD8+ cells yield <strong>AUROC 0.4000</strong> (p = <strong>0.662338</strong>). Because no direct contrast test compares CD4+ against CD8+ discrimination, these non-significant CD8+ results do not establish CD4+ specificity or prove the absence of predictive information in CD8+ cells.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline (<code>seed = 42</code>) by <code>uv run --frozen python case_08/reproduce_audit.py</code> against SHA-256 verified PMC Open Data workbooks (<code>MOESM5</code>–<code>MOESM7</code>) in <code>data/case_08/</code> and written to <code>audit_metrics.json</code> (66 metrics) and <code>intermediate_results.json</code> (see Figure 3).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Platform / Subset</th>
+                          
+                            <th scope="col">Source Workbook</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Reconciliation &amp; Role</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>RNA-seq spot linkage key</td>
+                            
+                              <td><code>MOESM5_ESM.xlsx</code></td>
+                            
+                              <td>14 patients (7 R, 7 NR); 64 spots</td>
+                            
+                              <td>Label-consistency reference key</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Vectra mIHC (all / pre-treatment)</td>
+                            
+                              <td><code>MOESM7_ESM.xlsx</code></td>
+                            
+                              <td>2,957 total / 1,385 pre-tx cells; 67 spots; 14 pts</td>
+                            
+                              <td>62 RNA-seq matched + 5 imaging-only; 0 label conflicts</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>CODEX all-CD4+ (pre-treatment)</td>
+                            
+                              <td><code>MOESM6_ESM.xlsx</code></td>
+                            
+                              <td>698 pre-tx cells (116,451 total); 66 spots; 12 pts</td>
+                            
+                              <td>63 RNA-seq matched + 3 imaging-only; 0 label conflicts</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>CODEX PD-1+ CD4+ (pre-treatment)</td>
+                            
+                              <td><code>MOESM6_ESM.xlsx</code></td>
+                            
+                              <td>144 pre-tx cells; 10 pts (4 R, 6 NR)</td>
+                            
+                              <td>Sparse subset LMM vs. patient MWU power check</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>CODEX CD8+ negative control</td>
+                            
+                              <td><code>MOESM6_ESM.xlsx</code></td>
+                            
+                              <td>1,571 pre-tx cells; 13 pts</td>
+                            
+                              <td>Negative-control specificity check</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Vectra per-patient pre-tx means (R vs. NR)</td>
+                            
+                              <td><code>vectra_patient_mean_r_pre</code> / <code>vectra_patient_mean_nr_pre</code></td>
+                            
+                              <td>0.314545 / 1.522704</td>
+                            
+                              <td>Per-cell means: 0.349572 R vs. 0.764329 NR (<code>vectra_pre_n_cells</code> = 1,385)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Vectra patient AUROC &amp; LMM</td>
+                            
+                              <td><code>vectra_patient_auroc</code> / <code>vectra_patient_mwu_p</code> / <code>vectra_lmm_pre_p</code></td>
+                            
+                              <td>0.938776 / 0.004079 / 0.005137</td>
+                            
+                              <td>95% bootstrap CI [0.750000, 1.000000]; 4-group LMM p = 0.008559</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Skew-robust median &amp; log-mean</td>
+                            
+                              <td><code>vectra_patient_median_auroc</code> / <code>vectra_patient_logmean_auroc</code></td>
+                            
+                              <td>0.959184 / 0.959184</td>
+                            
+                              <td>Both two-sided MWU p = 0.002331</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Spot-averaged &amp; RNA-seq-matched</td>
+                            
+                              <td><code>vectra_spot_avg_auroc</code> / <code>vectra_rnaseq_matched_auroc</code></td>
+                            
+                              <td>0.938776 / 0.897959</td>
+                            
+                              <td>MWU p = 0.004079 (spot-avg) and 0.011072 (62 RNA-seq spots)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LOPO &amp; cell subsampling stability</td>
+                            
+                              <td><code>vectra_lopo_mwu_sig_of_14</code> / <code>vectra_subsample50_patient_sig_rate</code> / <code>vectra_subsample75_patient_sig_rate</code></td>
+                            
+                              <td>14 / 0.98 / 1.00</td>
+                            
+                              <td>Max LOPO MWU p = 0.008159; min LOPO AUROC = 0.928571; LMM 14/14</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Threshold procedures (Pt-12 mean vs. LOO midpoint)</td>
+                            
+                              <td><code>vectra_insample_cutoff_acc</code> → <code>vectra_loocv_cutoff_acc</code></td>
+                            
+                              <td>0.928571 → 0.785714</td>
+                            
+                              <td>13/14 via observed Pt-12 mean (0.790768) vs. 11/14 via LOO training-midpoint balanced-acc. rule</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>CODEX all-CD4+ (N = 12 pts)</td>
+                            
+                              <td><code>codex_all_cd4_patient_auroc</code> / <code>codex_all_cd4_patient_mwu_p</code> / <code>codex_all_cd4_lmm_p</code></td>
+                            
+                              <td>0.916667 / 0.015152 / 0.000249</td>
+                            
+                              <td>698 pre-tx cells; cell means 0.349782 R vs. 0.686806 NR</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>CODEX PD-1+ CD4+ (N = 10 pts)</td>
+                            
+                              <td><code>codex_pd1_cd4_patient_auroc</code> / <code>codex_pd1_cd4_patient_mwu_p</code> / <code>codex_pd1_cd4_lmm_p</code></td>
+                            
+                              <td>0.833333 / 0.114286 / 0.003290</td>
+                            
+                              <td>144 sparse pre-tx cells (4 R, 6 NR); LMM sig, MWU underpowered</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>CODEX CD8+ comparison</td>
+                            
+                              <td><code>codex_cd8_patient_auroc</code> / <code>codex_cd8_patient_mwu_p</code></td>
+                            
+                              <td>0.285714 / 0.234266</td>
+                            
+                              <td>1,571 pre-tx cells (13 pts); <code>codex_pd1_cd8_patient_auroc</code> = 0.4000 (p = 0.662338); NS, no direct contrast test</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 3 · Patient-Level Deletion Checks and Cell-Subsampling Stability</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/figures/fig3_layer3_robustness_rates.png" data-zoom-title="Figure 3 · Patient-Level Deletion Checks and Cell-Subsampling Stability" data-zoom-caption="All 14/14 leave-one-patient-out deletion significance checks remain p < 0.05 under patient-level Mann-Whitney U (max p=0.0082) and random-intercept LMM, and 98% (50% cells) to 100% (75% cells) of 100 cell subsamples remain significant at the patient level (distinct from held-out classification)." aria-label="Enlarge figure: Figure 3 · Patient-Level Deletion Checks and Cell-Subsampling Stability">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/figures/fig3_layer3_robustness_rates.png" alt="Figure 3 · Patient-Level Deletion Checks and Cell-Subsampling Stability" loading="lazy">
+                    </button>
+                    
+                      <figcaption>All 14/14 leave-one-patient-out deletion significance checks remain p < 0.05 under patient-level Mann-Whitney U (max p=0.0082) and random-intercept LMM, and 98% (50% cells) to 100% (75% cells) of 100 cell subsamples remain significant at the patient level (distinct from held-out classification).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Phillips et al., <em>Nature Communications</em> (2021), DOI <code>10.1038/s41467-021-26974-6</code>, PMCID <code>PMC8602403</code>.</li><li><strong>Official PMC Open Data source:</strong> <code>PMC8602403.1</code> Supplementary Data 3–5 (<code>41467_2021_26974_MOESM5_ESM.xlsx</code>, <code>MOESM6_ESM.xlsx</code>, <code>MOESM7_ESM.xlsx</code>).</li><li><strong>Privacy &amp; redistribution policy:</strong> Public outputs (<code>audit_metrics.json</code>, <code>intermediate_results.json</code>, figures) contain cohort-level aggregates and provenance only; no individual patient rows are exported.</li></ul>
+<h4>2. Model Specifications &amp; Seeds</h4>
+<ul><li><strong>Patient-level non-parametric inference:</strong> Two-sided <code>scipy.stats.mannwhitneyu</code> and <code>sklearn.metrics.roc_auc_score</code> on per-patient mean, median, log-mean (<code>log(clip(x, 1e-9))</code>), spot-averaged, and RNA-seq-matched summaries; 2,000-draw patient-level bootstrap (<code>np.random.default_rng(42)</code>) for 95% AUROC CI.</li><li><strong>Mixed-effects modeling:</strong> REML random-intercept patient LMM (<code>statsmodels.formula.api.mixedlm(&#x27;SpatialScore_num ~ C(Groups)&#x27;, ..., groups=Patients)</code>).</li><li><strong>Stability &amp; cutoff validation:</strong> 14-fold LOPO (both MWU and LMM), 100-iteration cell subsampling at 50% and 75% (<code>default_rng(42)</code>), and 14-fold LOO-CV balanced-accuracy midpoint cutoff refitting.</li></ul>
+<h4>3. Reproducible Commands &amp; Scope Boundary</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_08
+uv run --frozen python case_08/reproduce_audit.py
+uv run --frozen python case_08/make_figures.py</code></pre>
+<ul><li><strong>Scope boundary:</strong> Single-trial CITN-10 CTCL cohort (N = 14 patients); Vectra mIHC was profiled on serial sections of the same TMA rather than an independent external hospital cohort.</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Phillips et al., Nature Communications (2021)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_08/case_08_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">66 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "codex_all_cd4_cell_nr_pre": 0.686806,
+  "codex_all_cd4_cell_r_pre": 0.349782,
+  "codex_all_cd4_lmm_p": 0.000249,
+  "codex_all_cd4_patient_auroc": 0.916667,
+  "codex_all_cd4_patient_mwu_p": 0.015152,
+  "codex_all_cd4_pre_cells": 698,
+  "codex_all_cd4_pre_patients": 12,
+  "codex_cd8_patient_auroc": 0.285714,
+  "codex_cd8_patient_mwu_p": 0.234266,
+  "codex_cd8_pre_cells": 1571,
+  "codex_pd1_cd4_cell_nr_pre": 0.735477,
+  "codex_pd1_cd4_cell_r_pre": 0.280368,
+  "codex_pd1_cd4_lmm_p": 0.00329,
+  "codex_pd1_cd4_patient_auroc": 0.833333,
+  "codex_pd1_cd4_patient_mwu_p": 0.114286,
+  "codex_pd1_cd4_pre_cells": 144,
+  "codex_pd1_cd4_pre_patients": 10,
+  "codex_pd1_cd8_patient_auroc": 0.4,
+  "codex_pd1_cd8_patient_mwu_p": 0.662338,
+  "moesm5_rnaseq_spots": 64,
+  "moesm6_codex_imaging_only_spots": 3,
+  "moesm6_codex_label_conflicts": 0,
+  "moesm6_codex_rnaseq_matched_spots": 63,
+  "moesm6_codex_scored_cells": 116451,
+  "moesm6_codex_unique_spots": 66,
+  "moesm7_vectra_imaging_only_spots": 5,
+  "moesm7_vectra_label_conflicts": 0,
+  "moesm7_vectra_rnaseq_matched_spots": 62,
+  "moesm7_vectra_scored_cells": 2957,
+  "moesm7_vectra_unique_spots": 67,
+  "n_nonresponders": 7,
+  "n_patients_total": 14,
+  "n_responders": 7,
+  "vectra_cell_mean_nr_post": 0.9626,
+  "vectra_cell_mean_nr_pre": 0.764329,
+  "vectra_cell_mean_r_post": 0.142455,
+  "vectra_cell_mean_r_pre": 0.349572,
+  "vectra_insample_cutoff_acc": 0.928571,
+  "vectra_insample_cutoff_correct": 13,
+  "vectra_lmm_4group_pre_p": 0.008559,
+  "vectra_lmm_pre_p": 0.005137,
+  "vectra_loocv_cutoff_acc": 0.785714,
+  "vectra_loocv_cutoff_correct": 11,
+  "vectra_lopo_lmm_sig_of_14": 14,
+  "vectra_lopo_min_auroc": 0.928571,
+  "vectra_lopo_mwu_max_p": 0.008159,
+  "vectra_lopo_mwu_sig_of_14": 14,
+  "vectra_patient_auroc": 0.938776,
+  "vectra_patient_auroc_ci95_hi": 1.0,
+  "vectra_patient_auroc_ci95_lo": 0.75,
+  "vectra_patient_logmean_auroc": 0.959184,
+  "vectra_patient_logmean_mwu_p": 0.002331,
+  "vectra_patient_mean_nr_pre": 1.522704,
+  "vectra_patient_mean_r_pre": 0.314545,
+  "vectra_patient_median_auroc": 0.959184,
+  "vectra_patient_median_mwu_p": 0.002331,
+  "vectra_patient_mwu_p": 0.004079,
+  "vectra_pre_n_cells": 1385,
+  "vectra_pre_nr_cells": 609,
+  "vectra_pre_r_cells": 776,
+  "vectra_rnaseq_matched_auroc": 0.897959,
+  "vectra_rnaseq_matched_mwu_p": 0.011072,
+  "vectra_spot_avg_auroc": 0.938776,
+  "vectra_spot_avg_mwu_p": 0.004079,
+  "vectra_subsample50_patient_sig_rate": 0.98,
+  "vectra_subsample75_patient_sig_rate": 1.0
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="codex_all_cd4_cell_nr_pre 0.686806">
+                    <td><code>codex_all_cd4_cell_nr_pre</code></td>
+                    <td class="metric-val"><code>0.686806</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_all_cd4_cell_r_pre 0.349782">
+                    <td><code>codex_all_cd4_cell_r_pre</code></td>
+                    <td class="metric-val"><code>0.349782</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_all_cd4_lmm_p 0.000249">
+                    <td><code>codex_all_cd4_lmm_p</code></td>
+                    <td class="metric-val"><code>0.000249</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_all_cd4_patient_auroc 0.916667">
+                    <td><code>codex_all_cd4_patient_auroc</code></td>
+                    <td class="metric-val"><code>0.916667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_all_cd4_patient_mwu_p 0.015152">
+                    <td><code>codex_all_cd4_patient_mwu_p</code></td>
+                    <td class="metric-val"><code>0.015152</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_all_cd4_pre_cells 698">
+                    <td><code>codex_all_cd4_pre_cells</code></td>
+                    <td class="metric-val"><code>698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_all_cd4_pre_patients 12">
+                    <td><code>codex_all_cd4_pre_patients</code></td>
+                    <td class="metric-val"><code>12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_cd8_patient_auroc 0.285714">
+                    <td><code>codex_cd8_patient_auroc</code></td>
+                    <td class="metric-val"><code>0.285714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_cd8_patient_mwu_p 0.234266">
+                    <td><code>codex_cd8_patient_mwu_p</code></td>
+                    <td class="metric-val"><code>0.234266</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_cd8_pre_cells 1571">
+                    <td><code>codex_cd8_pre_cells</code></td>
+                    <td class="metric-val"><code>1571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_pd1_cd4_cell_nr_pre 0.735477">
+                    <td><code>codex_pd1_cd4_cell_nr_pre</code></td>
+                    <td class="metric-val"><code>0.735477</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_pd1_cd4_cell_r_pre 0.280368">
+                    <td><code>codex_pd1_cd4_cell_r_pre</code></td>
+                    <td class="metric-val"><code>0.280368</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_pd1_cd4_lmm_p 0.00329">
+                    <td><code>codex_pd1_cd4_lmm_p</code></td>
+                    <td class="metric-val"><code>0.00329</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_pd1_cd4_patient_auroc 0.833333">
+                    <td><code>codex_pd1_cd4_patient_auroc</code></td>
+                    <td class="metric-val"><code>0.833333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_pd1_cd4_patient_mwu_p 0.114286">
+                    <td><code>codex_pd1_cd4_patient_mwu_p</code></td>
+                    <td class="metric-val"><code>0.114286</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_pd1_cd4_pre_cells 144">
+                    <td><code>codex_pd1_cd4_pre_cells</code></td>
+                    <td class="metric-val"><code>144</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_pd1_cd4_pre_patients 10">
+                    <td><code>codex_pd1_cd4_pre_patients</code></td>
+                    <td class="metric-val"><code>10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_pd1_cd8_patient_auroc 0.4">
+                    <td><code>codex_pd1_cd8_patient_auroc</code></td>
+                    <td class="metric-val"><code>0.4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="codex_pd1_cd8_patient_mwu_p 0.662338">
+                    <td><code>codex_pd1_cd8_patient_mwu_p</code></td>
+                    <td class="metric-val"><code>0.662338</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm5_rnaseq_spots 64">
+                    <td><code>moesm5_rnaseq_spots</code></td>
+                    <td class="metric-val"><code>64</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm6_codex_imaging_only_spots 3">
+                    <td><code>moesm6_codex_imaging_only_spots</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm6_codex_label_conflicts 0">
+                    <td><code>moesm6_codex_label_conflicts</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm6_codex_rnaseq_matched_spots 63">
+                    <td><code>moesm6_codex_rnaseq_matched_spots</code></td>
+                    <td class="metric-val"><code>63</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm6_codex_scored_cells 116451">
+                    <td><code>moesm6_codex_scored_cells</code></td>
+                    <td class="metric-val"><code>116451</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm6_codex_unique_spots 66">
+                    <td><code>moesm6_codex_unique_spots</code></td>
+                    <td class="metric-val"><code>66</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm7_vectra_imaging_only_spots 5">
+                    <td><code>moesm7_vectra_imaging_only_spots</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm7_vectra_label_conflicts 0">
+                    <td><code>moesm7_vectra_label_conflicts</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm7_vectra_rnaseq_matched_spots 62">
+                    <td><code>moesm7_vectra_rnaseq_matched_spots</code></td>
+                    <td class="metric-val"><code>62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm7_vectra_scored_cells 2957">
+                    <td><code>moesm7_vectra_scored_cells</code></td>
+                    <td class="metric-val"><code>2957</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="moesm7_vectra_unique_spots 67">
+                    <td><code>moesm7_vectra_unique_spots</code></td>
+                    <td class="metric-val"><code>67</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_nonresponders 7">
+                    <td><code>n_nonresponders</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_patients_total 14">
+                    <td><code>n_patients_total</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_responders 7">
+                    <td><code>n_responders</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_cell_mean_nr_post 0.9626">
+                    <td><code>vectra_cell_mean_nr_post</code></td>
+                    <td class="metric-val"><code>0.9626</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_cell_mean_nr_pre 0.764329">
+                    <td><code>vectra_cell_mean_nr_pre</code></td>
+                    <td class="metric-val"><code>0.764329</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_cell_mean_r_post 0.142455">
+                    <td><code>vectra_cell_mean_r_post</code></td>
+                    <td class="metric-val"><code>0.142455</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_cell_mean_r_pre 0.349572">
+                    <td><code>vectra_cell_mean_r_pre</code></td>
+                    <td class="metric-val"><code>0.349572</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_insample_cutoff_acc 0.928571">
+                    <td><code>vectra_insample_cutoff_acc</code></td>
+                    <td class="metric-val"><code>0.928571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_insample_cutoff_correct 13">
+                    <td><code>vectra_insample_cutoff_correct</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_lmm_4group_pre_p 0.008559">
+                    <td><code>vectra_lmm_4group_pre_p</code></td>
+                    <td class="metric-val"><code>0.008559</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_lmm_pre_p 0.005137">
+                    <td><code>vectra_lmm_pre_p</code></td>
+                    <td class="metric-val"><code>0.005137</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_loocv_cutoff_acc 0.785714">
+                    <td><code>vectra_loocv_cutoff_acc</code></td>
+                    <td class="metric-val"><code>0.785714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_loocv_cutoff_correct 11">
+                    <td><code>vectra_loocv_cutoff_correct</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_lopo_lmm_sig_of_14 14">
+                    <td><code>vectra_lopo_lmm_sig_of_14</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_lopo_min_auroc 0.928571">
+                    <td><code>vectra_lopo_min_auroc</code></td>
+                    <td class="metric-val"><code>0.928571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_lopo_mwu_max_p 0.008159">
+                    <td><code>vectra_lopo_mwu_max_p</code></td>
+                    <td class="metric-val"><code>0.008159</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_lopo_mwu_sig_of_14 14">
+                    <td><code>vectra_lopo_mwu_sig_of_14</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_auroc 0.938776">
+                    <td><code>vectra_patient_auroc</code></td>
+                    <td class="metric-val"><code>0.938776</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_auroc_ci95_hi 1">
+                    <td><code>vectra_patient_auroc_ci95_hi</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_auroc_ci95_lo 0.75">
+                    <td><code>vectra_patient_auroc_ci95_lo</code></td>
+                    <td class="metric-val"><code>0.75</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_logmean_auroc 0.959184">
+                    <td><code>vectra_patient_logmean_auroc</code></td>
+                    <td class="metric-val"><code>0.959184</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_logmean_mwu_p 0.002331">
+                    <td><code>vectra_patient_logmean_mwu_p</code></td>
+                    <td class="metric-val"><code>0.002331</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_mean_nr_pre 1.5227">
+                    <td><code>vectra_patient_mean_nr_pre</code></td>
+                    <td class="metric-val"><code>1.5227</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_mean_r_pre 0.314545">
+                    <td><code>vectra_patient_mean_r_pre</code></td>
+                    <td class="metric-val"><code>0.314545</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_median_auroc 0.959184">
+                    <td><code>vectra_patient_median_auroc</code></td>
+                    <td class="metric-val"><code>0.959184</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_median_mwu_p 0.002331">
+                    <td><code>vectra_patient_median_mwu_p</code></td>
+                    <td class="metric-val"><code>0.002331</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_patient_mwu_p 0.004079">
+                    <td><code>vectra_patient_mwu_p</code></td>
+                    <td class="metric-val"><code>0.004079</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_pre_n_cells 1385">
+                    <td><code>vectra_pre_n_cells</code></td>
+                    <td class="metric-val"><code>1385</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_pre_nr_cells 609">
+                    <td><code>vectra_pre_nr_cells</code></td>
+                    <td class="metric-val"><code>609</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_pre_r_cells 776">
+                    <td><code>vectra_pre_r_cells</code></td>
+                    <td class="metric-val"><code>776</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_rnaseq_matched_auroc 0.897959">
+                    <td><code>vectra_rnaseq_matched_auroc</code></td>
+                    <td class="metric-val"><code>0.897959</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_rnaseq_matched_mwu_p 0.011072">
+                    <td><code>vectra_rnaseq_matched_mwu_p</code></td>
+                    <td class="metric-val"><code>0.011072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_spot_avg_auroc 0.938776">
+                    <td><code>vectra_spot_avg_auroc</code></td>
+                    <td class="metric-val"><code>0.938776</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_spot_avg_mwu_p 0.004079">
+                    <td><code>vectra_spot_avg_mwu_p</code></td>
+                    <td class="metric-val"><code>0.004079</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_subsample50_patient_sig_rate 0.98">
+                    <td><code>vectra_subsample50_patient_sig_rate</code></td>
+                    <td class="metric-val"><code>0.98</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vectra_subsample75_patient_sig_rate 1">
+                    <td><code>vectra_subsample75_patient_sig_rate</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_08 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_08 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_08/README.md" target="_blank" rel="noopener"><code>case_08/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_08/reproduce_audit.py" target="_blank" rel="noopener"><code>case_08/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_08/make_figures.py" target="_blank" rel="noopener"><code>case_08/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_08/audit_metrics.json" target="_blank" rel="noopener"><code>case_08/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_08/explore.ipynb" target="_blank" rel="noopener"><code>case_08/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener"><code>case_08/case_08_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>SpatialScore/README.md</code></td>
+                      <td class="nowrap">3.8 KB</td>
+                      <td><code title="d3956912a472e7958b396fd0fc88c41b4617eba1515fb153e4296f8adc5ef2c7">d3956912a472&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/SpatialScore_test_data.csv</code></td>
+                      <td class="nowrap">419.5 KB</td>
+                      <td><code title="2c591ba01791d4f2fccf01f96c24576369faebb3f0f8e9c7e15c06ecfd000821">2c591ba01791&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/dt.txt</code></td>
+                      <td class="nowrap">640.0 KB</td>
+                      <td><code title="e0b332d4752f55719eb77f821e7a50527205e9120ce660cbcc0dc0ad0336408b">e0b332d4752f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/dt_celldist_pixel.txt</code></td>
+                      <td class="nowrap">2.4 MB</td>
+                      <td><code title="9f70b1e5d5a0defa3caff017379b62b8d4d8d6fcad6f651a1c4cec9fc9bc3879">9f70b1e5d5a0&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/dt_celldist_ratios_byGroup_meth1.txt</code></td>
+                      <td class="nowrap">119.0 KB</td>
+                      <td><code title="12952863dc599d0c0ef930b68e28db5c955c235f46551dd97e23fc6ebbf99e12">12952863dc59&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/dt_celldist_ratios_bySpot_meth1.txt</code></td>
+                      <td class="nowrap">605.6 KB</td>
+                      <td><code title="dc079ed163528ea69a58f1c1ecf625c2a179c4d98f1b431b3fd5317fb65ee815">dc079ed16352&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/dt_celldist_ratios_meth2.txt</code></td>
+                      <td class="nowrap">486.6 KB</td>
+                      <td><code title="ce695d83ffadc37ca97d85ebd703961281af15485f0ad69b8adcc79d4424c1bc">ce695d83ffad&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/dt_celldist_um.txt</code></td>
+                      <td class="nowrap">2.4 MB</td>
+                      <td><code title="8c02acc37f3c344a83baff750a47185caedb1bbcb4a051f423a4cea204474e20">8c02acc37f3c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/dt_celldist_um_signif_byGroups.txt</code></td>
+                      <td class="nowrap">20.8 KB</td>
+                      <td><code title="4996b3b5235dc6a6588a2ff58ff81af0c5ee841aea95ddbcfb8a7db88e8c465e">4996b3b5235d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/dt_celldist_um_signif_bySpots.txt</code></td>
+                      <td class="nowrap">105.5 KB</td>
+                      <td><code title="230fba154d6ee94944a95d9f7b437d1ed54212b0b2e0368aebc87d7e8bebd977">230fba154d6e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/dt_with_clusters.txt</code></td>
+                      <td class="nowrap">215.5 KB</td>
+                      <td><code title="f369fc9fc40b2450d087eb86242920b94a86d0004b6dc3942ec751e8a714764e">f369fc9fc40b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>SpatialScore/spatial_analytics.R</code></td>
+                      <td class="nowrap">82.6 KB</td>
+                      <td><code title="d8bce66454e93dd2a1173499dee4c7c04c774ddaf2af3ab3bbc5f6f857259ba6">d8bce66454e9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nolanlab/SpatialScore.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/PMC8602403/1_41467_2021_26974_MOESM10_ESM.xlsx.bioc.json</code></td>
+                      <td class="nowrap">389.1 KB</td>
+                      <td><code title="29587e1718895094bb5ee19192ab9886d7c9d4b3762c39a8093177142224da0a">29587e171889&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8602403/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/PMC8602403/2_41467_2021_26974_MOESM11_ESM.pdf.bioc.json</code></td>
+                      <td class="nowrap">16.9 KB</td>
+                      <td><code title="953f0c18a1a16f1edc1637c86c0a2cd646192e5c516fbca7ce6a846c20deb380">953f0c18a1a1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8602403/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/PMC8602403/5_41467_2021_26974_MOESM9_ESM.xlsx.bioc.json</code></td>
+                      <td class="nowrap">536.7 KB</td>
+                      <td><code title="448d339ef24312c3815192231e1ef13a5c9f3f69dc8e8ac4a3ed540e1a4c28c4">448d339ef243&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8602403/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>pmc_open_data/41467_2021_26974_MOESM5_ESM.xlsx</code></td>
+                      <td class="nowrap">10.6 KB</td>
+                      <td><code title="8cad98104e7dabe33d013e6bac82940ccd2cc15db9dd76492dc800c4eb1f1283">8cad98104e7d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC8602403.1/41467_2021_26974_MOESM5_ESM.xlsx" target="_blank" rel="noopener">pmc-oa-opendata.s3.amazonaws.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>pmc_open_data/41467_2021_26974_MOESM6_ESM.xlsx</code></td>
+                      <td class="nowrap">31.2 MB</td>
+                      <td><code title="1eecdcbcd709c32a8bda76a26e634603594198e3d1c89f6429b23090dcc4dc6c">1eecdcbcd709&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC8602403.1/41467_2021_26974_MOESM6_ESM.xlsx" target="_blank" rel="noopener">pmc-oa-opendata.s3.amazonaws.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>pmc_open_data/41467_2021_26974_MOESM7_ESM.xlsx</code></td>
+                      <td class="nowrap">265.7 KB</td>
+                      <td><code title="d5af05391039dcb0551f69d307763cb9fa4ad51e79610e2a27c823324e2a0173">d5af05391039&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC8602403.1/41467_2021_26974_MOESM7_ESM.xlsx" target="_blank" rel="noopener">pmc-oa-opendata.s3.amazonaws.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_07/index.html">
+            <span class="pager-dir">&larr; Previous in Clinical ML Biomarkers</span>
+            <span class="pager-title">case_07 &middot; Lehmann et al., Nature Communications (2021)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_09/index.html">
+            <span class="pager-dir">Next in Clinical ML Biomarkers &rarr;</span>
+            <span class="pager-title">case_09 &middot; Freeman et al., Cell Reports Medicine (2022)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_08</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

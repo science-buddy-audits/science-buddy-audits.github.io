@@ -1,0 +1,1582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Denkert et al., Cell Reports Medicine (2024) (case_06) — Science Buddy Audits</title>
+  <meta name="description" content="Immune-pathway survival (91 events/326 patients) and external immunotherapy response groupings (11/15 vs. 2/15) reproduce cleanly, but 0/2,543 genes pass BH-FDR for durvalumab survival (0/2,523 for arm interaction), 76.2% (1,932/2,535) shift below HR 1.0 (vs. 2,537 valid placebo ">
+  <meta property="og:title" content="Denkert et al., Cell Reports Medicine (2024) (case_06) — Science Buddy Audits">
+  <meta property="og:description" content="Immune-pathway survival (91 events/326 patients) and external immunotherapy response groupings (11/15 vs. 2/15) reproduce cleanly, but 0/2,543 genes pass BH-FDR for durvalumab survival (0/2,523 for arm interaction), 76.2% (1,932/2,535) shift below HR 1.0 (vs. 2,537 valid placebo ">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_06/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_06</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Molecular adaptation to neoadjuvant immunotherapy in triple-negative breast cancer</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Denkert et al., Cell Reports Medicine (2024)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1016/j.xcrm.2024.101825" target="_blank" rel="noopener">doi:10.1016/j.xcrm.2024.101825 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11604547/" target="_blank" rel="noopener">PMC11604547 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/case_06_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_06" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_06 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_06/index.html. Auditing DOI: 10.1016/j.xcrm.2024.101825.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_06%5D%20Feedback%20/%20Right%20of%20Reply%20%28Denkert%20et%20al.%2C%20Cell%20Reports%20Medicine%20%282024%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Immune-pathway signals hold across external cohorts, but single-gene survival hits fail false-positive control and supporting-tissue shifts depend on tissue composition.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Single-gene survival</div>
+                <div class="kpi-value">0/2,543 & 0/2,523</div>
+                
+                  <div class="kpi-sub">0 of 2,543 genes cleared false-positive control for drug-arm survival (best adjusted score 0.475) and 0 of 2,523 for drug-vs-placebo differences (0.297).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Panel-wide shift</div>
+                <div class="kpi-value">76% below 1.0</div>
+                
+                  <div class="kpi-sub">1,932 of 2,535 valid drug-arm genes had survival risk ratios below 1.0 (median 0.71 vs. 1.13 across 2,537 placebo genes), ahead of growth genes (0.80).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Immune pathway</div>
+                <div class="kpi-value">11/15 vs 2/15 rate</div>
+                
+                  <div class="kpi-sub">Complete responses were 11/15 (73.3%) vs. 2/15 (13.3%) in one external group; separately, immune scores tracked survival in 326 people (91 deaths).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The study&#x27;s broad immune-pathway biology held up across two separate external cohorts—complete-response groupings (11/15 vs. 2/15) in one cohort and immune-score survival (91 deaths among 326 people) in another—and the authors transparently noted exploratory unadjusted testing in their limitations. However, individual-gene survival claims do not survive standard false-positive adjustment across thousands of tests (0 of 2,543 genes for drug-arm survival and 0 of 2,523 for whether a gene&#x27;s effect differed between drug and placebo), three-quarters of valid genes (1,932 of 2,535) shifted toward lower relapse risk (survival risk ratios below 1.0; median 0.71 vs. 1.13 across 2,537 placebo genes)—putting growth-related (proliferation) genes behind the panel median (0.80 vs. 0.71)—and supporting-tissue (stromal) changes faded after adjusting for a tumor-versus-supporting-tissue composition proxy.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (61)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the multiplicity checks, panel-baseline tests, and external cohorts.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Triple-negative breast cancer is an aggressive form of breast cancer that is increasingly treated with chemotherapy plus immunotherapy (such as durvalumab) before surgery to shrink the tumor. Doctors measure success both by <strong>complete tumor disappearance at surgery</strong> (a <em>complete response</em>) and by <strong>long-term survival without distant relapse</strong>.</p>
+<p>In the GeparNuevo clinical trial, patients were randomly assigned to receive chemotherapy plus either durvalumab or a placebo. Researchers analyzed tumor gene activity to identify three biological themes—<strong>immune activity</strong>, <strong>cell growth speed</strong> (often called <em>proliferation</em>), and <strong>supporting connective tissue</strong> around the tumor (often called <em>stromal</em> tissue)—that might predict who responds best to immunotherapy.</p>
+<p>Because GeparNuevo is a randomized trial with a placebo control arm, it is designed to look for <strong>treatment-predictive</strong> markers (who benefits specifically from adding immunotherapy), not just <strong>prognostic</strong> markers (who does better overall).</p>
+<h4>What was measured and how</h4>
+<p>Due to clinical-trial legal restrictions, individual patient records from the 148-patient GeparNuevo trial could not be publicly released. Instead, our audit examined:</p>
+<ul><li><strong>The official 2,549-gene GeparNuevo trial summary table</strong>, containing per-gene response, survival, and before-versus-after treatment changes across both arms. (Our deterministic script recalculates gene-level counts and false-positive adjustments directly from this table; it does <strong>not</strong> rerun the paper&#x27;s pathway-level gene-set enrichment analysis, or GSEA.)</li><li><strong>Three external patient-level validation studies:</strong> <strong>55 patients</strong> treated with pre-surgery immunotherapy (MEDI4736), <strong>482 patients</strong> treated with chemotherapy alone (BrighTNess), and <strong>326 patients</strong> (with <strong>91 survival events</strong>) followed for overall survival without immunotherapy (SCAN-B).</li></ul>
+<p>We also credit the authors&#x27; <em>Limitations</em> section for openly noting that many single-gene results were exploratory and unadjusted.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions explain why broad immune signals held up while individual-gene and supporting-tissue claims were fragile:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Complete response at surgery</strong></td>
+                          
+                            <td>No invasive cancer cells left in the breast or lymph nodes when the tumor is surgically removed after pre-surgery drug therapy.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Relative event rate (hazard ratio)</strong></td>
+                          
+                            <td>Compares how quickly relapse or death occurs per step up in a gene&#x27;s activity: 1.0 means no link, below 1.0 means slower relapse (better outlook), and above 1.0 means faster relapse.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>0–1 pairwise ranking score (AUC)</strong></td>
+                          
+                            <td>Measures how often a score ranks a responding patient above a non-responder on a 0 to 1 scale: 0.50 is chance (a coin flip), 1.00 is perfect separation, and values below 0.50 are possible (meaning the ranking leans in the opposite direction).</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>High/low subgroup groupings (quadrants)</strong></td>
+                          
+                            <td>Splitting patients into four boxes (high or low on two biological scores at once) to compare complete-response fractions—for example, high immune / low supporting tissue (11/15) vs. low immune / high supporting tissue (2/15).</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Multiple-testing control</strong></td>
+                          
+                            <td>When you test 2,543 genes at once, roughly 127 genes look significant by luck at a 5% cutoff. False-discovery control filters out those random coincidences across each separate test family.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Panel-wide median shift</strong></td>
+                          
+                            <td>If 76.2% of valid drug-arm genes (1,932/2,535) already sit below relative event rate 1.0 (panel median 0.71 vs. 1.13 across 2,537 valid placebo genes), then a gene group with median 0.80 is weaker than a typical gene on the panel—even though 0.80 is below 1.0.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Tissue-composition proxy</strong></td>
+                          
+                            <td>A biopsy mixes cancer cells with surrounding supporting (stromal) tissue. As treatment kills cancer cells, the remaining sample holds a higher share of supporting tissue. A gene-level tissue-composition proxy estimates how much of the before-versus-after shift tracks that mix rather than true pathway activation.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We independently audited the 2,549-gene trial summary workbook and all three patient-level validation cohorts. Four findings stand out:</p>
+<ol><li><strong>Broad immune-pathway signals and external response groupings held up.</strong> The exact trial nominal gene counts reproduced (while published GSEA pathway enrichment was kept distinct and not rerun). In the 55-patient external immunotherapy cohort (MEDI4736), the immune score achieved a <strong>0.736</strong> pairwise ranking score (on a 0 to 1 scale where 0.50 is chance). Patients with high immune and low supporting-tissue (stromal) scores achieved a <strong>73.3% complete-response rate (11/15)</strong> compared with <strong>13.3% (2/15)</strong> for low-immune / high-stromal patients, and <strong>77.8% (14/18)</strong> for high-immune / high-proliferation patients. In the 326-patient non-immunotherapy cohort (SCAN-B, <strong>91 survival events</strong>), the immune signature also strongly predicted better overall survival.</li><li><strong>Zero individual genes survived multiple-testing control for survival in either test family.</strong> Although <strong>181</strong> genes crossed a raw 5% cutoff for distant-relapse-free survival in the durvalumab arm, <strong>0 of 2,543</strong> valid genes passed even a lenient 25% false-discovery threshold (lowest adjusted value 0.4745). Likewise, <strong>180</strong> genes crossed a raw 5% cutoff for the approximate drug-versus-placebo interaction, but <strong>0 of 2,523</strong> valid genes passed (lowest adjusted value 0.2972). The highlighted PD-L1 gene ranked #19 out of 2,543.</li><li><strong>Three-quarters of valid drug-arm genes leaned favorable.</strong> In the durvalumab arm, <strong>76.2% of valid genes (1,932 of 2,535)</strong> had relative event rates (hazard ratios) below 1.0, with a panel <strong>median of 0.71</strong>—compared with a <strong>median of 1.13</strong> across <strong>2,537 valid placebo genes</strong>. Against that drug-arm panel median, growth-related (proliferation) genes actually had a weaker <strong>median hazard ratio (0.80)</strong> than the rest of the panel.</li><li><strong>Supporting-tissue (stromal) changes faded after tissue-composition proxy adjustment and depended on how two separate cohorts were modeled.</strong> A gene-level tissue-composition proxy explained nearly a third (<strong>31.5%</strong>) of before-versus-after gene changes across arms; once that compositional proxy was removed, the supporting-tissue (stromal) shift disappeared. In the 55-patient external immunotherapy cohort, the inverse supporting-tissue pairwise ranking score was <strong>0.615</strong> (on a 0 to 1 scale, with uncertainty range 0.457–0.783 crossing 0.50 chance and values below 0.50 possible), and the supporting-tissue score was not statistically significant on its own (only after adjusting for immune and growth scores). Pooling the 55-patient immunotherapy cohort with the 482-patient chemotherapy cohort tests a non-randomized <strong>cohort-by-stromal interaction</strong> (comparing two different studies, not randomized treatment modification): that interaction was non-significant unadjusted and became significant only in a multivariable model.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The broad immune-pathway biology, external complete-response groupings (11/15 vs. 2/15, and 14/18), and non-immunotherapy survival (91 events among 326 patients) held up cleanly.</p>
+<p>However, individual-gene survival hits do not survive multiple-testing adjustment (0/2,543 for durvalumab survival and 0/2,523 for arm interaction), proliferation survival medians (0.80) sit behind the durvalumab panel median (0.71), and supporting-tissue (stromal) shifts are sensitive to tissue-composition proxy adjustment and non-randomized cohort modeling.</p>
+<p>Our verdict is <strong>Fragile</strong>. Pathway-level immune biology is solid, while single-gene and stromal claims remain exploratory.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Denkert et al.</em> (<em>Cell Reports Medicine</em>, 2024; PMC11604547), which investigates transcriptomic adaptation and immune, proliferation, and stromal signatures in the Phase II GeparNuevo randomized neoadjuvant durvalumab trial in triple-negative breast cancer (TNBC). <em>Scope disclosure:</em> due to GBG legal restrictions, GeparNuevo patient-level data (n = 148) are unstaged and audited via the official 2,549-gene trial summary workbook, whereas external validation cohorts MEDI4736 (N = 55), BrighTNess (N = 482), and non-IO SCAN-B (N = 326) audit patient-level RNA-seq. We credit the authors&#x27; <em>Limitations</em> section for transparently noting exploratory unadjusted p-values and cross-trial caveats.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect" data-zoom-caption="76.2% of valid durvalumab genes (1,932/2,535) have DDFS HR < 1.0 (panel median 0.71 vs. 1.13 across 2,537 valid placebo genes); proliferation genes (median 0.80) sit above the durvalumab panel median." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect" loading="lazy">
+                    </button>
+                    
+                      <figcaption>76.2% of valid durvalumab genes (1,932/2,535) have DDFS HR < 1.0 (panel median 0.71 vs. 1.13 across 2,537 valid placebo genes); proliferation genes (median 0.80) sit above the durvalumab panel median.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically, this study asks which baseline and on-treatment gene programs predict pathological complete response (pCR) and distant disease-free survival (DDFS) specifically under neoadjuvant durvalumab versus placebo, and whether supporting-tissue (stromal) and proliferation signatures add independent predictive value alongside immune infiltration.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Recalculated nominal gene counts and external immune-quadrant separation:</strong> Exact GeparNuevo nominal gene counts (317 durvalumab pCR, 181 DDFS; 148 placebo pCR, 84 DDFS) reproduce cleanly from the summary workbook <em>(distinct from the paper&#x27;s published GSEA pathway-level multiplicity framing, which our deterministic script does not rerun)</em>. In MEDI4736 (N = 55), the immune signature reaches a 0–1 pairwise ranking AUC of <strong>0.736</strong> (0.50 = chance), ImmHi/StrLo pCR reaches <strong>73.3% (11/15)</strong> vs. <strong>13.3% (2/15)</strong> for ImmLo/StrHi (ImmHi/ProHi <strong>77.8%, 14/18</strong>), and multivariable-adjusted stromal pCR is significant (<strong>OR = 0.472, p = 0.030</strong>).</li><li><strong>Non-IO prognostic immune signal:</strong> In SCAN-B (<strong>91 OS events among 326</strong> non-IO TNBC patients), the immune signature strongly predicts overall survival (<strong>HR = 0.698, p = 3.8 × 10⁻⁴</strong>), whereas proliferation (HR = 0.942, p = 0.552) and stromal (HR = 1.004, p = 0.969) scores are null.</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Individual-gene DDFS and interaction collapse under BH-FDR (see Figure 2A):</strong> Across 2,543 genes with valid durvalumab DDFS p-values, 181 nominal hits collapse to <strong>0 of 2,543</strong> at BH-FDR q &lt; 0.25 (minimum <strong>q = 0.4745</strong>). Separately, summary-data Wald arm-by-gene interaction approximations (2,523 valid genes) yield 180 nominal p &lt; 0.05 hits but <strong>0 of 2,523</strong> at q &lt; 0.25 (minimum <strong>q = 0.2972</strong>); highlighted CD274 ranks #19/2,543 (durvalumab HR = 0.42, p = 0.0091, approx. interaction p = 0.047).</li><li><strong>Panel-wide durvalumab HR shift undermines proliferation specificity (see Figure 1):</strong> In the durvalumab arm, <strong>76.2% (1,932/2,535)</strong> of valid genes have HR &lt; 1.0 (panel median <strong>0.71</strong> vs. <strong>1.13</strong> across <strong>2,537</strong> valid placebo genes). Proliferation genes have median HR = <strong>0.80</strong>—<em>above</em> (weaker than) the durvalumab panel median of 0.71 (unadjusted competitive Mann–Whitney p = <strong>0.023</strong>; note inter-gene correlation is not modeled in competitive tests).</li><li><strong>GeoMx compartment-proxy sensitivity and cohort-by-stromal interaction dependence (see Figure 2B):</strong> Regressing on-treatment A→B durvalumab-minus-placebo log2 changes on the GeoMx PanCK−/PanCK+ compartment-expression proxy yields gene-level <strong>R² = 0.315</strong> (p = 2.2 × 10⁻⁷⁹). After this gene-level proxy residualization (not patient-level cellularity adjustment), the non-immune stromal shift attenuates to <strong>−0.017 (p = 0.407)</strong>. In MEDI4736, univariate stromal pCR is non-significant (OR = <strong>0.618, p = 0.103</strong>; inverse-stromal 0–1 pairwise ranking AUC <strong>0.615</strong>, 95% CI [0.457, 0.783], crossing 0.50 chance with &lt; 0.50 possible). Pooling MEDI4736 and BrighTNess tests a non-randomized <strong>cohort-by-stromal interaction</strong> (not a common stromal OR and not randomized treatment modification): the univariate interaction is non-significant (<strong>OR = 0.745, p = 0.342</strong>), turning significant only in a multivariable interaction model (<strong>OR = 0.377, p = 0.0074</strong>) amid a sharp cross-cohort Prolif–Stromal correlation shift (r = −0.045 in MEDI vs. −0.581 in BrighTNess).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, baseline immune infiltration remains a reproducible correlate of pCR and survival in TNBC, but individual-gene DDFS markers and stromal/proliferation adaptation claims from GeparNuevo are strictly exploratory and not ready for treatment selection. For editors, separating published GSEA pathway interpretation from unadjusted single-gene counts, keeping the 2,543 vs. 2,523 denominators distinct, and highlighting the panel-wide durvalumab HR median (0.71) prevents over-interpretation of proliferation hazard ratios.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Resolving the Fragile verdict requires: (1) patient-level multivariable and interaction re-analysis of GeparNuevo (n = 148) adjusting for tumor cellularity, (2) prospective randomized IO vs. chemotherapy trials testing pre-locked immune/stromal/proliferation signatures with formal multiplicity control, and (3) patient-level spatial deconvolution of on-treatment biopsies.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because core immune-pathway associations, MEDI4736 quadrant pCR rates (11/15 [73.3%] vs. 2/15 [13.3%]; 14/18 [77.8%]), multivariable stromal OR (0.472, p = 0.030), and SCAN-B immune survival (91 events in 326 patients, HR 0.698) reproduce cleanly—and the authors&#x27; <em>Limitations</em> section flags exploratory p-values. However, 0/2,543 individual genes pass durvalumab DDFS BH-FDR (0/2,523 for arm interaction), 76.2% (1,932/2,535) of durvalumab genes sit below HR 1.0 (placing proliferation median 0.80 above panel median 0.71 vs. placebo 1.13 across 2,537 valid genes), GeoMx proxy residualization attenuates stromal shifts to p = 0.407, and univariate stromal and cohort-by-stromal interaction models are non-significant.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the five independent verification checks reproduced offline by <code>case_06/reproduce_audit.py</code> (<code>audit_metrics.json</code>) against <code>tkarn/G9-HTG</code> (GeparNuevo 2,549-gene summary workbook plus patient-level <code>MEDI4736</code>, <code>BrighTNess</code>, and <code>SCAN-B</code> cohorts; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Audit Check</th>
+                        
+                          <th scope="col">Cohort / Scope</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Control / Stress Test</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>MEDI4736 &amp; SCAN-B Immune</strong></td>
+                          
+                            <td>MEDI4736 N = 55; SCAN-B 91/326</td>
+                          
+                            <td>ImmHi/StrLo <strong>11/15 (73.3%)</strong> vs <strong>2/15 (13.3%)</strong>; Imm AUC <strong>0.736</strong></td>
+                          
+                            <td>Non-IO <code>SCAN-B</code> Immune HR <strong>0.698</strong> (p = 3.8 × 10⁻⁴)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>GeparNuevo DDFS Multiplicity</strong></td>
+                          
+                            <td>2,543 DDFS; 2,523 interaction</td>
+                          
+                            <td>Durva: 181 nom., <strong>0 / 2,543</strong> q &lt; 0.25 (min <strong>0.4745</strong>)</td>
+                          
+                            <td>Arm×gene int.: 180 nom., <strong>0 / 2,523</strong> q &lt; 0.25 (min <strong>0.2972</strong>)</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Panel-Wide Durva HR Shift</strong></td>
+                          
+                            <td>2,535 durva; 2,537 placebo HR</td>
+                          
+                            <td><strong>76.2%</strong> (1,932/2,535) durva HR &lt; 1 (med <strong>0.71</strong> vs plac <strong>1.13</strong>)</td>
+                          
+                            <td>Prolif med HR <strong>0.80</strong> &gt; durva panel med <strong>0.71</strong> (p = 0.023)</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>GeoMx Compartment Proxy</strong></td>
+                          
+                            <td>Gene-level PanCK−/PanCK+ proxy</td>
+                          
+                            <td>Proxy R² = <strong>0.315</strong> (p = 2.2 × 10⁻⁷⁹)</td>
+                          
+                            <td>Proxy-residual Stromal Δ = <strong>−0.017</strong> (p = <strong>0.407</strong>)</td>
+                          
+                            <td>Proxy-Sens.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Stromal pCR &amp; Cohort×Stromal</strong></td>
+                          
+                            <td>MEDI4736 &amp; pooled non-rand.</td>
+                          
+                            <td>MEDI univ OR <strong>0.618</strong> (p = 0.103); <strong>MV OR 0.472 (p = 0.030)</strong></td>
+                          
+                            <td>Pooled cohort×stromal univ OR <strong>0.745</strong> (p = 0.342); MV <strong>0.377</strong> (p = 0.0074)</td>
+                          
+                            <td>Sensitive</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · DDFS Multiplicity Collapse & Patient-Level External Cohort Verification</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/figures/fig2_layer2_fdr_and_cohorts.png" data-zoom-title="Figure 2 · DDFS Multiplicity Collapse & Patient-Level External Cohort Verification" data-zoom-caption="Left: Durvalumab DDFS yields 181 nominal hits and 0/2,543 BH-FDR discoveries (q < 0.25, min q = 0.4745); approximate arm-by-gene interactions yield 180 nominal hits and 0/2,523 discoveries (min q = 0.2972). Right: Non-IO SCAN-B (91 events/326 patients) confirms immune OS (HR = 0.698, p = 3.8e-4) while proliferation and stromal scores are null; pooled univariate cohort-by-stromal interaction OR = 0.745 (p = 0.342) reflects cross-cohort differences rather than a common stromal OR or randomized treatment modification (multivariable interaction OR = 0.377, p = 0.0074)." aria-label="Enlarge figure: Figure 2 · DDFS Multiplicity Collapse & Patient-Level External Cohort Verification">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/figures/fig2_layer2_fdr_and_cohorts.png" alt="Figure 2 · DDFS Multiplicity Collapse & Patient-Level External Cohort Verification" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Durvalumab DDFS yields 181 nominal hits and 0/2,543 BH-FDR discoveries (q < 0.25, min q = 0.4745); approximate arm-by-gene interactions yield 180 nominal hits and 0/2,523 discoveries (min q = 0.2972). Right: Non-IO SCAN-B (91 events/326 patients) confirms immune OS (HR = 0.698, p = 3.8e-4) while proliferation and stromal scores are null; pooled univariate cohort-by-stromal interaction OR = 0.745 (p = 0.342) reflects cross-cohort differences rather than a common stromal OR or randomized treatment modification (multivariable interaction OR = 0.377, p = 0.0074).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. GeparNuevo Single-Gene DDFS Multiplicity &amp; Interaction Approximations</h4>
+<ul><li><strong>Question answered:</strong> Do individual-gene DDFS associations or arm-by-gene interactions in the 2,549-gene GeparNuevo summary workbook survive Benjamini–Hochberg false-discovery control?</li><li><strong>What happened:</strong> Recalculating directly from the summary workbook confirms <strong>317</strong> nominal p &lt; 0.05 genes for durvalumab pCR, <strong>181</strong> for durvalumab DDFS, <strong>148</strong> for placebo pCR, and <strong>84</strong> for placebo DDFS <em>(distinct from the paper&#x27;s published GSEA pathway-level interpretation, which our deterministic script does not rerun)</em>. Applying BH-FDR across all <strong>2,543</strong> genes with valid durvalumab DDFS p-values yields <strong>0 of 2,543 genes at q &lt; 0.25</strong> (minimum <strong>q = 0.4745</strong>). Constructing summary-data Wald z-tests for arm-by-gene DDFS interaction (<code>(log HR_durva − log HR_plac) / sqrt(SE_d² + SE_p²)</code>) across <strong>2,523</strong> valid genes yields <strong>180</strong> nominal p &lt; 0.05 genes but <strong>0 of 2,523 at q &lt; 0.25</strong> (minimum <strong>q = 0.2972</strong>). Highlighted <code>CD274</code> (PD-L1) ranks <strong>#19/2,543</strong> (HR = 0.42, p = 0.0091, approx. interaction p = 0.0472).</li></ul>
+<h4>2. Panel-Wide Durvalumab HR Shift vs. Proliferation Genes</h4>
+<ul><li><strong>Question answered:</strong> Are proliferation genes unusually protective in the durvalumab arm, or does the entire HTG panel shift below HR = 1.0?</li><li><strong>Functional explanation:</strong> When an entire 2,535-gene panel shifts below HR = 1.0 in one trial arm (reflecting arm-level event structure or global tumor-burden/cellularity shifts), testing whether a gene set has HR &lt; 1.0 against a null of 1.0 conflates pathway specificity with the panel-wide baseline.</li><li><strong>What happened:</strong> Across <strong>2,535</strong> valid durvalumab HR estimates, <strong>1,932 (76.21%)</strong> have durvalumab DDFS HR &lt; 1.0, with panel median <strong>0.71</strong>—versus panel median <strong>1.13</strong> across <strong>2,537</strong> valid placebo HR estimates. Proliferation genes have median durvalumab HR = <strong>0.80</strong>—actually <em>higher</em> (less protective) than the durvalumab panel median of 0.71 (unadjusted competitive Mann–Whitney p = 0.02284; centered arm-difference shift −0.1589, p = 0.00249). <em>(Qualification: unadjusted competitive gene-level tests do not model inter-gene correlation.)</em></li></ul>
+<h4>3. GeoMx Compartment-Expression Proxy Residualization</h4>
+<ul><li><strong>Question answered:</strong> How much of the on-treatment A→B (durvalumab minus placebo) log2 expression shift is explained by tumor-versus-stroma compartment abundance?</li><li><strong>What happened:</strong> Regressing gene-level A→B <code>(Durva − Plac)</code> log2 changes on the GeoMx <code>PanCK−/PanCK+</code> baseline compartment-expression difference yields <strong>R² = 0.315</strong> (p = 2.22 × 10⁻⁷⁹). After residualizing out this compartment proxy at the gene level, Immune (+0.0452) and Proliferation (−0.0471) retain direction, while the non-immune Stromal shift attenuates to <strong>−0.0168</strong> (p = 0.4068). <em>(Qualification: this is a gene-level compartment-expression proxy adjustment rather than patient-level cellularity modeling.)</em></li></ul>
+<h4>4. External Patient-Level Cohorts (<code>MEDI4736</code>, <code>BrighTNess</code>, <code>SCAN-B</code>)</h4>
+<ul><li><strong>Question answered:</strong> Do the immune, proliferation, and stromal signatures replicate in external patient-level IO (<code>MEDI4736</code>, N = 55) and non-IO (<code>BrighTNess</code>, N = 482; <code>SCAN-B</code>, N = 326 with 91 OS events) cohorts?</li><li><strong>What happened:</strong> In <code>MEDI4736</code>, Immune achieves a 0–1 pairwise ranking AUC of <strong>0.736</strong> (0.50 = chance) and quadrant pCR rates separate sharply (<code>ImmHi/StrLo</code> <strong>11/15 [73.3%]</strong> vs. <code>ImmLo/StrHi</code> <strong>2/15 [13.3%]</strong>; <code>ImmHi/ProHi</code> <strong>14/18 [77.8%]</strong>). Inverse-stromal 0–1 pairwise ranking AUC is <strong>0.6147</strong> (95% bootstrap CI [0.457, 0.783], crossing 0.50 chance with &lt; 0.50 possible); univariate stromal logistic regression is non-significant (OR = 0.6175, p = 0.1033), becoming significant only in the multivariable model with Immune and Proliferation (OR = 0.4721, p = 0.0295). Pooling <code>MEDI4736</code> and <code>BrighTNess</code> (N = 537) estimates a non-randomized <strong>cohort-by-stromal interaction</strong> (Figure 2B)—not a common stromal OR and not randomized treatment modification: the univariate interaction is non-significant (<strong>OR = 0.7448, p = 0.3420</strong>), while the multivariable interaction (<strong>OR = 0.3767, p = 0.0074</strong>) operates across a large cross-cohort shift in Prolif–Stromal correlation (r = −0.045 in <code>MEDI4736</code> vs. −0.581 in <code>BrighTNess</code>). In non-IO <code>SCAN-B</code> (<strong>91 OS events among 326 patients</strong>), Immune predicts OS (HR = 0.6979, p = 0.000379) while Proliferation (HR = 0.9415, p = 0.5515) and Stromal (HR = 1.0042, p = 0.9692) are null.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_06/reproduce_audit.py</code> against <code>data/case_06/</code> (<code>tkarn/G9-HTG</code>; SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (61 metrics) and <code>intermediate_results.json</code>. Published GSEA pathway enrichment from the manuscript is not rerun by this deterministic script.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Dataset</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Endpoint / Scope</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>GeparNuevo summary workbook</td>
+                            
+                              <td>2,549 genes (2,543 DDFS p; 2,535 durva HR; 2,537 plac HR; 2,523 int)</td>
+                            
+                              <td>pCR OR &amp; DDFS HR summary stats</td>
+                            
+                              <td>BH-FDR multiplicity, arm×gene interaction, panel HR shift</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>GeoMx compartment proxy</td>
+                            
+                              <td>943 genes with PanCK−/PanCK+ &amp; A→B diff</td>
+                            
+                              <td>On-treatment log2 shift</td>
+                            
+                              <td>Gene-level compartment proxy regression &amp; residualization</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>MEDI4736</code> external IO cohort</td>
+                            
+                              <td>55 patients (25 pCR; 11/15, 2/15, 14/18)</td>
+                            
+                              <td>pCR (patient-level RNA-seq)</td>
+                            
+                              <td>Quadrant pCR rates, Immune AUC, Stromal univ vs. MV Logit</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>BrighTNess</code> external non-IO cohort</td>
+                            
+                              <td>482 patients (236 pCR)</td>
+                            
+                              <td>pCR (patient-level RNA-seq)</td>
+                            
+                              <td>Non-IO comparator &amp; pooled cohort×stromal interaction (N = 537)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>SCAN-B</code> external non-IO cohort</td>
+                            
+                              <td>326 patients (91 OS events)</td>
+                            
+                              <td>Overall survival (OS)</td>
+                            
+                              <td>Non-IO prognostic Cox check for Immune, Prolif, Stromal</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Nominal GeparNuevo hits (p &lt; 0.05)</td>
+                            
+                              <td><code>g9_pcr_durva_n</code> / <code>g9_ddfs_durva_n</code></td>
+                            
+                              <td>317 / 181</td>
+                            
+                              <td>Placebo: <code>g9_pcr_plac_n</code> = 148, <code>g9_ddfs_plac_n</code> = 84</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Durvalumab DDFS BH-FDR (q &lt; 0.25)</td>
+                            
+                              <td><code>g9_ddfs_durva_q25_n</code> / <code>g9_ddfs_durva_min_q</code></td>
+                            
+                              <td>0 / 0.4745</td>
+                            
+                              <td>0 of 2,543 genes pass BH-FDR q &lt; 0.25</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Arm×gene DDFS interaction (2,523 genes)</td>
+                            
+                              <td><code>g9_ddfs_int_p05_n</code> / <code>g9_ddfs_int_q25_n</code> / <code>g9_ddfs_int_min_q</code></td>
+                            
+                              <td>180 / 0 / 0.2972</td>
+                            
+                              <td>Summary-data Wald approximation; 0 pass q &lt; 0.25</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>CD274</code> (PD-L1) durvalumab DDFS</td>
+                            
+                              <td><code>cd274_rank</code> / <code>cd274_hr_durva</code> / <code>cd274_p_durva</code></td>
+                            
+                              <td>19 / 0.42 / 0.009074</td>
+                            
+                              <td>Rank #19/2,543; <code>cd274_int_p</code> = 0.0472</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Panel-wide durvalumab HR &lt; 1 shift</td>
+                            
+                              <td><code>g9_durva_hr_lt1_frac</code> / <code>g9_med_hr_durva</code> / <code>g9_med_hr_plac</code> / <code>g9_plac_hr_valid_n</code></td>
+                            
+                              <td>0.7621 / 0.71 / 1.13 / 2,537</td>
+                            
+                              <td>1,932 / 2,535 valid durva HR &lt; 1 vs. 2,537 valid placebo HR; <code>g9_prolif_med_hr_durva</code> = 0.80 (<code>g9_prolif_comp_p</code> = 0.02284)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>GeoMx compartment proxy &amp; Stromal resid</td>
+                            
+                              <td><code>geomx_ab_dp_r2</code> / <code>geomx_adj_str_ni_dp</code> / <code>geomx_adj_str_ni_p</code></td>
+                            
+                              <td>0.315 / −0.0168 / 0.4068</td>
+                            
+                              <td><code>geomx_ab_dp_p</code> = 2.217 × 10⁻⁷⁹; Imm +0.0452, Pro −0.0471</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>MEDI4736</code> (N = 55) Immune &amp; quadrants</td>
+                            
+                              <td><code>medi_imm_auc</code> / <code>medi_pcr_immhi_strlo</code> / <code>medi_pcr_immlo_strhi</code></td>
+                            
+                              <td>0.736 / 0.7333 (11/15) / 0.1333 (2/15)</td>
+                            
+                              <td><code>medi_pcr_immhi_prohi</code> = 0.7778 (14/18); <code>medi_str_inv_auc</code> = 0.6147 ([0.457, 0.783])</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>MEDI4736</code> Stromal univ vs. MV Logit</td>
+                            
+                              <td><code>medi_str_univ_or</code> (<code>medi_str_univ_p</code>) / <code>medi_str_mv_or</code> (<code>medi_str_mv_p</code>)</td>
+                            
+                              <td>0.6175 (0.1033) / 0.4721 (0.0295)</td>
+                            
+                              <td>Significance requires adjusting for Immune &amp; Proliferation</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Pooled cohort×stromal interaction (N = 537)</td>
+                            
+                              <td><code>pool_univ_io_str_or</code> (<code>pool_univ_io_str_p</code>) / <code>pool_mv_io_str_or</code> (<code>pool_mv_io_str_p</code>)</td>
+                            
+                              <td>0.7448 (0.3420) / 0.3767 (0.0074)</td>
+                            
+                              <td>Non-randomized cross-cohort interaction (not common stromal OR); <code>r_pro_str_medi</code> = −0.045 vs. <code>r_pro_str_brtn</code> = −0.581</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>SCAN-B</code> (N = 326, 91 OS events) non-IO Cox</td>
+                            
+                              <td><code>scanb_imm_hr</code> / <code>scanb_pro_hr</code> / <code>scanb_str_hr</code></td>
+                            
+                              <td>0.6979 / 0.9415 / 1.0042</td>
+                            
+                              <td>p-values: Immune 0.000379, Prolif 0.5515, Stromal 0.9692</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Denkert et al., <em>Cell Reports Medicine</em> (2024), DOI <code>10.1016/j.xcrm.2024.101825</code>, PMCID <code>PMC11604547</code>.</li><li><strong>Deposited repository:</strong> https://github.com/tkarn/G9-HTG (Zenodo 13833943).</li><li><strong>Staged files:</strong> <code>G9_combined_results_all_genes_24JUL2023.xlsx</code>, <code>signature-immune-genes.csv</code>, <code>signature-proliferation-genes.csv</code>, <code>signature-stromal-genes.csv</code>, and <code>valid_datasets_HTG.RData</code> (<code>medi.htg.*</code>, <code>brtn.htg.*</code>, <code>scanb.htg.*</code>).</li></ul>
+<h4>2. Model Specifications &amp; Seeds</h4>
+<ul><li><strong>Summary-table multiplicity &amp; interaction (<code>audit_geparnuevo_summary_and_fdr</code>):</strong> BH-FDR (<code>statsmodels.stats.multitest.multipletests</code>) on 2,543 non-NA durvalumab DDFS p-values and 2,523 summary-data Wald interaction z-tests derived from log-HRs and CI-derived SEs (<code>(log hi − log lo) / (2 * 1.959964)</code>).</li><li><strong>GeoMx proxy residualization (<code>audit_geomx_and_external_cohorts</code>):</strong> OLS (<code>scipy.stats.linregress</code>) of <code>meanlog2Diff_AB_durva − meanlog2Diff_AB_plac</code> on <code>GeoMx PanCK-_PanCK+_A_mean_log2_difference</code>, followed by one-sample t-tests on pathway residuals.</li><li><strong>External cohort models:</strong> Within-cohort gene-wise z-scored signature averages (<code>ddof=1</code>), <code>statsmodels.api.Logit</code> for univariate and multivariable pCR models, <code>lifelines.CoxPHFitter</code> for <code>SCAN-B</code> OS, and 1,000-draw bootstrap (<code>np.random.default_rng(42)</code>) for <code>MEDI4736</code> stromal inverse-AUC 95% CI.</li></ul>
+<h4>3. Reproducible Commands &amp; Unstaged Scope</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_06
+uv run --frozen python case_06/reproduce_audit.py
+uv run --frozen python case_06/make_figures.py</code></pre>
+<ul><li><strong>Unstaged artifacts:</strong> Patient-level GeparNuevo clinical and expression records (n = 148) are restricted under GBG legal agreements.</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/case_06_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/case_06_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_06/case_06_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Denkert et al., Cell Reports Medicine (2024)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_06/case_06_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">61 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "brtn_n": 482,
+  "brtn_str_mv_or": 1.2639,
+  "brtn_str_mv_p": 0.0557,
+  "brtn_str_univ_or": 0.829,
+  "brtn_str_univ_p": 0.0422,
+  "cd274_hr_durva": 0.42,
+  "cd274_int_p": 0.0472,
+  "cd274_p_durva": 0.009074,
+  "cd274_rank": 19,
+  "g9_ddfs_durva_min_q": 0.4745,
+  "g9_ddfs_durva_n": 181,
+  "g9_ddfs_durva_q25_n": 0,
+  "g9_ddfs_int_min_q": 0.2972,
+  "g9_ddfs_int_p05_n": 180,
+  "g9_ddfs_int_q25_n": 0,
+  "g9_ddfs_int_valid_n": 2523,
+  "g9_ddfs_plac_n": 84,
+  "g9_durva_hr_lt1_frac": 0.7621,
+  "g9_durva_hr_lt1_n": 1932,
+  "g9_durva_hr_valid_n": 2535,
+  "g9_med_hr_durva": 0.71,
+  "g9_med_hr_plac": 1.13,
+  "g9_pcr_durva_n": 317,
+  "g9_pcr_plac_n": 148,
+  "g9_plac_hr_valid_n": 2537,
+  "g9_prolif_centered_diff": -0.1589,
+  "g9_prolif_comp_p": 0.02284,
+  "g9_prolif_diff_comp_p": 0.00249,
+  "g9_prolif_med_hr_durva": 0.8,
+  "geomx_ab_dp_p": 2.217e-79,
+  "geomx_ab_dp_r2": 0.315,
+  "geomx_adj_imm_dp": 0.0452,
+  "geomx_adj_pro_dp": -0.0471,
+  "geomx_adj_str_ni_dp": -0.0168,
+  "geomx_adj_str_ni_p": 0.4068,
+  "medi_imm_auc": 0.736,
+  "medi_n": 55,
+  "medi_pcr_immhi_prohi": 0.7778,
+  "medi_pcr_immhi_strlo": 0.7333,
+  "medi_pcr_immlo_strhi": 0.1333,
+  "medi_str_inv_auc": 0.6147,
+  "medi_str_inv_auc_boot95": [
+    0.457,
+    0.783
+  ],
+  "medi_str_mv_or": 0.4721,
+  "medi_str_mv_p": 0.0295,
+  "medi_str_univ_or": 0.6175,
+  "medi_str_univ_p": 0.1033,
+  "pool_mv_io_str_or": 0.3767,
+  "pool_mv_io_str_p": 0.0074,
+  "pool_univ_io_str_or": 0.7448,
+  "pool_univ_io_str_p": 0.342,
+  "r_pro_str_brtn": -0.581,
+  "r_pro_str_medi": -0.045,
+  "rho_g9d_brtn": 0.567,
+  "rho_g9d_medi": 0.453,
+  "scanb_imm_hr": 0.6979,
+  "scanb_imm_p": 0.000379,
+  "scanb_n": 326,
+  "scanb_pro_hr": 0.9415,
+  "scanb_pro_p": 0.5515,
+  "scanb_str_hr": 1.0042,
+  "scanb_str_p": 0.9692
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="brtn_n 482">
+                    <td><code>brtn_n</code></td>
+                    <td class="metric-val"><code>482</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brtn_str_mv_or 1.2639">
+                    <td><code>brtn_str_mv_or</code></td>
+                    <td class="metric-val"><code>1.2639</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brtn_str_mv_p 0.0557">
+                    <td><code>brtn_str_mv_p</code></td>
+                    <td class="metric-val"><code>0.0557</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brtn_str_univ_or 0.829">
+                    <td><code>brtn_str_univ_or</code></td>
+                    <td class="metric-val"><code>0.829</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brtn_str_univ_p 0.0422">
+                    <td><code>brtn_str_univ_p</code></td>
+                    <td class="metric-val"><code>0.0422</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cd274_hr_durva 0.42">
+                    <td><code>cd274_hr_durva</code></td>
+                    <td class="metric-val"><code>0.42</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cd274_int_p 0.0472">
+                    <td><code>cd274_int_p</code></td>
+                    <td class="metric-val"><code>0.0472</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cd274_p_durva 0.009074">
+                    <td><code>cd274_p_durva</code></td>
+                    <td class="metric-val"><code>0.009074</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cd274_rank 19">
+                    <td><code>cd274_rank</code></td>
+                    <td class="metric-val"><code>19</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_ddfs_durva_min_q 0.4745">
+                    <td><code>g9_ddfs_durva_min_q</code></td>
+                    <td class="metric-val"><code>0.4745</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_ddfs_durva_n 181">
+                    <td><code>g9_ddfs_durva_n</code></td>
+                    <td class="metric-val"><code>181</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_ddfs_durva_q25_n 0">
+                    <td><code>g9_ddfs_durva_q25_n</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_ddfs_int_min_q 0.2972">
+                    <td><code>g9_ddfs_int_min_q</code></td>
+                    <td class="metric-val"><code>0.2972</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_ddfs_int_p05_n 180">
+                    <td><code>g9_ddfs_int_p05_n</code></td>
+                    <td class="metric-val"><code>180</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_ddfs_int_q25_n 0">
+                    <td><code>g9_ddfs_int_q25_n</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_ddfs_int_valid_n 2523">
+                    <td><code>g9_ddfs_int_valid_n</code></td>
+                    <td class="metric-val"><code>2523</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_ddfs_plac_n 84">
+                    <td><code>g9_ddfs_plac_n</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_durva_hr_lt1_frac 0.7621">
+                    <td><code>g9_durva_hr_lt1_frac</code></td>
+                    <td class="metric-val"><code>0.7621</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_durva_hr_lt1_n 1932">
+                    <td><code>g9_durva_hr_lt1_n</code></td>
+                    <td class="metric-val"><code>1932</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_durva_hr_valid_n 2535">
+                    <td><code>g9_durva_hr_valid_n</code></td>
+                    <td class="metric-val"><code>2535</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_med_hr_durva 0.71">
+                    <td><code>g9_med_hr_durva</code></td>
+                    <td class="metric-val"><code>0.71</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_med_hr_plac 1.13">
+                    <td><code>g9_med_hr_plac</code></td>
+                    <td class="metric-val"><code>1.13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_pcr_durva_n 317">
+                    <td><code>g9_pcr_durva_n</code></td>
+                    <td class="metric-val"><code>317</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_pcr_plac_n 148">
+                    <td><code>g9_pcr_plac_n</code></td>
+                    <td class="metric-val"><code>148</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_plac_hr_valid_n 2537">
+                    <td><code>g9_plac_hr_valid_n</code></td>
+                    <td class="metric-val"><code>2537</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_prolif_centered_diff -0.1589">
+                    <td><code>g9_prolif_centered_diff</code></td>
+                    <td class="metric-val"><code>-0.1589</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_prolif_comp_p 0.02284">
+                    <td><code>g9_prolif_comp_p</code></td>
+                    <td class="metric-val"><code>0.02284</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_prolif_diff_comp_p 0.00249">
+                    <td><code>g9_prolif_diff_comp_p</code></td>
+                    <td class="metric-val"><code>0.00249</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="g9_prolif_med_hr_durva 0.8">
+                    <td><code>g9_prolif_med_hr_durva</code></td>
+                    <td class="metric-val"><code>0.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="geomx_ab_dp_p 2.217e-79">
+                    <td><code>geomx_ab_dp_p</code></td>
+                    <td class="metric-val"><code>2.217e-79</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="geomx_ab_dp_r2 0.315">
+                    <td><code>geomx_ab_dp_r2</code></td>
+                    <td class="metric-val"><code>0.315</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="geomx_adj_imm_dp 0.0452">
+                    <td><code>geomx_adj_imm_dp</code></td>
+                    <td class="metric-val"><code>0.0452</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="geomx_adj_pro_dp -0.0471">
+                    <td><code>geomx_adj_pro_dp</code></td>
+                    <td class="metric-val"><code>-0.0471</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="geomx_adj_str_ni_dp -0.0168">
+                    <td><code>geomx_adj_str_ni_dp</code></td>
+                    <td class="metric-val"><code>-0.0168</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="geomx_adj_str_ni_p 0.4068">
+                    <td><code>geomx_adj_str_ni_p</code></td>
+                    <td class="metric-val"><code>0.4068</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_imm_auc 0.736">
+                    <td><code>medi_imm_auc</code></td>
+                    <td class="metric-val"><code>0.736</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_n 55">
+                    <td><code>medi_n</code></td>
+                    <td class="metric-val"><code>55</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_pcr_immhi_prohi 0.7778">
+                    <td><code>medi_pcr_immhi_prohi</code></td>
+                    <td class="metric-val"><code>0.7778</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_pcr_immhi_strlo 0.7333">
+                    <td><code>medi_pcr_immhi_strlo</code></td>
+                    <td class="metric-val"><code>0.7333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_pcr_immlo_strhi 0.1333">
+                    <td><code>medi_pcr_immlo_strhi</code></td>
+                    <td class="metric-val"><code>0.1333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_str_inv_auc 0.6147">
+                    <td><code>medi_str_inv_auc</code></td>
+                    <td class="metric-val"><code>0.6147</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_str_inv_auc_boot95 [0.457, 0.783]">
+                    <td><code>medi_str_inv_auc_boot95</code></td>
+                    <td class="metric-val"><code>[0.457, 0.783]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_str_mv_or 0.4721">
+                    <td><code>medi_str_mv_or</code></td>
+                    <td class="metric-val"><code>0.4721</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_str_mv_p 0.0295">
+                    <td><code>medi_str_mv_p</code></td>
+                    <td class="metric-val"><code>0.0295</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_str_univ_or 0.6175">
+                    <td><code>medi_str_univ_or</code></td>
+                    <td class="metric-val"><code>0.6175</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="medi_str_univ_p 0.1033">
+                    <td><code>medi_str_univ_p</code></td>
+                    <td class="metric-val"><code>0.1033</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pool_mv_io_str_or 0.3767">
+                    <td><code>pool_mv_io_str_or</code></td>
+                    <td class="metric-val"><code>0.3767</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pool_mv_io_str_p 0.0074">
+                    <td><code>pool_mv_io_str_p</code></td>
+                    <td class="metric-val"><code>0.0074</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pool_univ_io_str_or 0.7448">
+                    <td><code>pool_univ_io_str_or</code></td>
+                    <td class="metric-val"><code>0.7448</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pool_univ_io_str_p 0.342">
+                    <td><code>pool_univ_io_str_p</code></td>
+                    <td class="metric-val"><code>0.342</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r_pro_str_brtn -0.581">
+                    <td><code>r_pro_str_brtn</code></td>
+                    <td class="metric-val"><code>-0.581</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r_pro_str_medi -0.045">
+                    <td><code>r_pro_str_medi</code></td>
+                    <td class="metric-val"><code>-0.045</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rho_g9d_brtn 0.567">
+                    <td><code>rho_g9d_brtn</code></td>
+                    <td class="metric-val"><code>0.567</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rho_g9d_medi 0.453">
+                    <td><code>rho_g9d_medi</code></td>
+                    <td class="metric-val"><code>0.453</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scanb_imm_hr 0.6979">
+                    <td><code>scanb_imm_hr</code></td>
+                    <td class="metric-val"><code>0.6979</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scanb_imm_p 0.000379">
+                    <td><code>scanb_imm_p</code></td>
+                    <td class="metric-val"><code>0.000379</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scanb_n 326">
+                    <td><code>scanb_n</code></td>
+                    <td class="metric-val"><code>326</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scanb_pro_hr 0.9415">
+                    <td><code>scanb_pro_hr</code></td>
+                    <td class="metric-val"><code>0.9415</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scanb_pro_p 0.5515">
+                    <td><code>scanb_pro_p</code></td>
+                    <td class="metric-val"><code>0.5515</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scanb_str_hr 1.0042">
+                    <td><code>scanb_str_hr</code></td>
+                    <td class="metric-val"><code>1.0042</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="scanb_str_p 0.9692">
+                    <td><code>scanb_str_p</code></td>
+                    <td class="metric-val"><code>0.9692</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_06 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_06 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_06/README.md" target="_blank" rel="noopener"><code>case_06/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_06/reproduce_audit.py" target="_blank" rel="noopener"><code>case_06/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_06/make_figures.py" target="_blank" rel="noopener"><code>case_06/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_06/audit_metrics.json" target="_blank" rel="noopener"><code>case_06/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_06/explore.ipynb" target="_blank" rel="noopener"><code>case_06/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_06/case_06_audit_brief.pdf" target="_blank" rel="noopener"><code>case_06/case_06_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>G9-HTG/2024-10-18-G9-HTG-Suppl.R</code></td>
+                      <td class="nowrap">67.1 KB</td>
+                      <td><code title="5eb8ce6d694b4083a5877982d3c417bebd27ea5a5cc3c137febb537175fe55ac">5eb8ce6d694b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/2024-10-18-G9-HTG-Suppl.pdf</code></td>
+                      <td class="nowrap">1.0 MB</td>
+                      <td><code title="df0dd7d761da9c9c40acc0e0f094e0c8b4857f501fff959edbc370df2c23848a">df0dd7d761da&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/README.md</code></td>
+                      <td class="nowrap">2.2 KB</td>
+                      <td><code title="9194bb129ec48ca48396e46129d3bf6fac1898535e3112e6b52147d104f498b3">9194bb129ec4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/input/G9_combined_results_all_genes_24JUL2023.xlsx</code></td>
+                      <td class="nowrap">741.8 KB</td>
+                      <td><code title="f5643847b9cd2acb7036d0bbce5335586c70e0d0a61c241612a6aea0dfa16abb">f5643847b9cd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/input/valid_datasets_HTG.RData</code></td>
+                      <td class="nowrap">14.8 MB</td>
+                      <td><code title="6d7dfeb305aecac6de7442588b63fef699f4c676b8ea468b97293f24d4f53252">6d7dfeb305ae&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Change_A_vs_B_stromal_epithelial.pdf</code></td>
+                      <td class="nowrap">4.9 KB</td>
+                      <td><code title="9d581a7c8db407f03e6ba8ef28f896943809ef5e9b59c1729f3bc80c075dfcdf">9d581a7c8db4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Change_A_vs_C_stromal_epithelial.pdf</code></td>
+                      <td class="nowrap">5.0 KB</td>
+                      <td><code title="352e4121a869c80ee0bf4eb8c59a036e037c4c5177b289265659dbbf3cbff015">352e4121a869&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig3a_Venn-pCR.pdf</code></td>
+                      <td class="nowrap">7.4 KB</td>
+                      <td><code title="e469d1731a3a6a92a1342a569918fd16b5d5e50099747562430efdeefce12cd3">e469d1731a3a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig3b_Venn-DDFS.pdf</code></td>
+                      <td class="nowrap">7.3 KB</td>
+                      <td><code title="efb54376247b4327c9ed2eccb5a77cec54574b0e0f6152bb3e2daa0a3824f285">efb54376247b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig3d_Venn-pCR-DDFS.pdf</code></td>
+                      <td class="nowrap">9.6 KB</td>
+                      <td><code title="dbff47acf159e87054769600966405d13ba3e3fcc547d3ed6c52f38a34c725fa">dbff47acf159&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig4a-immune_Venn-pCR.pdf</code></td>
+                      <td class="nowrap">9.5 KB</td>
+                      <td><code title="8a2b8974e89f44364dfcc94886a3ff0bc3753732f7fad9e490e7f16eac274bc9">8a2b8974e89f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig4a-prolif_Venn-pCR.pdf</code></td>
+                      <td class="nowrap">9.5 KB</td>
+                      <td><code title="d0ebb52c89da001c4854d7a5bc8ebec47191e2eab980c3d0657f5da4dda69214">d0ebb52c89da&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig4a-stromal_Venn-pCR.pdf</code></td>
+                      <td class="nowrap">9.6 KB</td>
+                      <td><code title="18c878caf0fd858b46d61ccffbe9bcb650b84765f01a2690ef03bde726dd79de">18c878caf0fd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig4c-immune_Venn-DDFS.pdf</code></td>
+                      <td class="nowrap">9.5 KB</td>
+                      <td><code title="023ea2dc1404946cd898a8e7031692b2747b665eb4a5c3ffc22942851d3a8a44">023ea2dc1404&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig4c-prolif_Venn-DDFS.pdf</code></td>
+                      <td class="nowrap">9.6 KB</td>
+                      <td><code title="52038b829883b4c7d9f34173ac3f9cd8e1c02b7c6df3dd2a4d6d77f75c534352">52038b829883&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig4c-stromal_Venn-DDFS.pdf</code></td>
+                      <td class="nowrap">9.5 KB</td>
+                      <td><code title="b2aff82e569f1259591a4a95306e79da3565a602d19812e7d2b1dcad9ae2380c">b2aff82e569f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig6a_Scatter-pCR-DDFS-Durva.pdf</code></td>
+                      <td class="nowrap">16.5 KB</td>
+                      <td><code title="9cd0b5a724f20c8c178d9e1ae02d888a0366397eff9ca6259e3ca09da98d0162">9cd0b5a724f2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig6b_Scatter-pCR-DDFS-Plac.pdf</code></td>
+                      <td class="nowrap">16.1 KB</td>
+                      <td><code title="fd253ed42c22da4eb732d0100056d850436ed6f748424cb5558633e9dfe9d79c">fd253ed42c22&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig7a_Scatter-pCR-Durva-Plac-G9.pdf</code></td>
+                      <td class="nowrap">16.7 KB</td>
+                      <td><code title="6bb410a034f445c255f18ed7141d9c987dd5354721357bf70eb98aa9a37a90e6">6bb410a034f4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig7b_Scatter-pCR-Durva-MEDI-NonDurva-Brightn.pdf</code></td>
+                      <td class="nowrap">16.3 KB</td>
+                      <td><code title="c2cde5623e1cb2fc47b010658fcb74e0e3eb5044421650629f827aa82de89d0a">c2cde5623e1c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig7c_Scatter-pCR-DDFS-MEDI-SCANB.pdf</code></td>
+                      <td class="nowrap">16.4 KB</td>
+                      <td><code title="9c58ea251b6592ede27a937d8b4ca09e908826ae44107b63079fb420bf6de1f3">9c58ea251b65&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig7d_Scatter-pCR-DDFS-BRTN-SCANB.pdf</code></td>
+                      <td class="nowrap">15.8 KB</td>
+                      <td><code title="688f9a08d1aaefc965be0e96d75e92d40b4cb4f23e1a1f2639db633fab9d9421">688f9a08d1aa&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig7e_G9Durva_g1sca_vs_g4sca_SigScatter.pdf</code></td>
+                      <td class="nowrap">10.0 KB</td>
+                      <td><code title="fdd245bff4f7c406bb9a75c5870c115e53ed3535c940b4fc01fb5a4140e951b0">fdd245bff4f7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig7f_MEDI_g1sca_vs_g4sca_SigScatter.pdf</code></td>
+                      <td class="nowrap">8.6 KB</td>
+                      <td><code title="e1496222732dc0e345b13ac4c4b2cc0ec3403fc58498d7531e31e2e01f53dac4">e1496222732d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>G9-HTG/out/Fig7g_G9Durva_g1sca_vs_g2sca_SigScatter.pdf</code></td>
+                      <td class="nowrap">10.0 KB</td>
+                      <td><code title="9c51562f57c93322c307c6651ae7d9292272c4a1abc8a5e4e752ff4c7e26c73a">9c51562f57c9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/tkarn/G9-HTG.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 44 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_05/index.html">
+            <span class="pager-dir">&larr; Previous in Clinical ML Biomarkers</span>
+            <span class="pager-title">case_05 &middot; Cheong et al., Nature Communications (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_07/index.html">
+            <span class="pager-dir">Next in Clinical ML Biomarkers &rarr;</span>
+            <span class="pager-title">case_07 &middot; Lehmann et al., Nature Communications (2021)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_06</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

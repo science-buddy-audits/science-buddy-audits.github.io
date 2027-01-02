@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gihawi et al., mBio (2023) (case_10) — Science Buddy Audits</title>
+  <meta name="description" content="Independent reanalysis comparing Gihawi et al.'s released tables against Poore et al.'s original TCGA matrices reproduces Table 2's ≥10× read-count gap to the exact integer (92.9%–98.5%) and confirms that zero raw counts with varying adjusted values yield 0.82–0.88 median one-ver">
+  <meta property="og:title" content="Gihawi et al., mBio (2023) (case_10) — Science Buddy Audits">
+  <meta property="og:description" content="Independent reanalysis comparing Gihawi et al.'s released tables against Poore et al.'s original TCGA matrices reproduces Table 2's ≥10× read-count gap to the exact integer (92.9%–98.5%) and confirms that zero raw counts with varying adjusted values yield 0.82–0.88 median one-ver">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_10/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_10/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_10</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-holds">Holds</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Major data analysis errors invalidate cancer microbiome findings</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Gihawi et al., mBio (2023)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1128/mbio.01607-23" target="_blank" rel="noopener">doi:10.1128/mbio.01607-23 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10653788/" target="_blank" rel="noopener">PMC10653788 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_10" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_10 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_10/index.html. Auditing DOI: 10.1128/mbio.01607-23.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_10%5D%20Feedback%20/%20Right%20of%20Reply%20%28Gihawi%20et%20al.%2C%20mBio%20%282023%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Original microbial read counts exceeded human-filtered reanalyzed counts by ≥10× across 235,374 pairs (reproducing Table 2 to the exact integer), and zero raw counts with varying adjusted values still separated 32 cancers.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">10× count gap</div>
+                <div class="kpi-value">93% to 99% exact</div>
+                
+                  <div class="kpi-sub">Original counts were ≥10× higher than human-filtered reanalyzed counts, matching Table 2 to the exact integer across 235,374 pairs in 728 samples.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Zero-raw ranking</div>
+                <div class="kpi-value">0.82 to 0.88 score</div>
+                
+                  <div class="kpi-sub">Median one-cancer-versus-rest ranking across 32 cancers from zero raw counts with varying adjusted values (0.50 = chance).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Zero-read marker</div>
+                <div class="kpi-value">0.995 magnitude</div>
+                
+                  <div class="kpi-sub">Lower adjusted values of a zero-read microbe separated 46 kidney tumors from 38 normals (direct ranking score 0.005; direction-free magnitude 0.995).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>Comparing Poore et al.&#x27;s original microbial read counts against Gihawi et al.&#x27;s stricter human-filtered reanalyzed counts confirmed both core findings of Gihawi et al.&#x27;s critique: the ≥10× count inflation in Table 2 reproduced to the exact integer across all three tested cancers (728 samples; 235,374 eligible sample–genus pairs), and zero raw counts with varying adjusted values still separated 32 cancer types in pairwise ranking after the earlier study&#x27;s scaling and batch-correction steps. Upstream sequencing and read-alignment operations were not independently repeated from raw sequence files.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (98)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>In 2020, Poore et al. claimed machine-learning models could diagnose 32 cancer types from microbial DNA in tumors. In 2023, Gihawi et al. reanalyzed a subset of those tumors with stricter human-DNA filtering and argued that Poore et al.&#x27;s signatures reflected two errors: (1) original microbial read counts were vastly higher than the human-filtered reanalyzed counts because human DNA was mislabeled as microbes, and (2) batch correction turned strictly zero raw counts into varying adjusted values that carried cancer-type clues. We audited Gihawi et al.&#x27;s released numbers under the same independent verification checks.</p>
+<h4>What was measured and how</h4>
+<p>We compared Gihawi et al.&#x27;s released human-filtered reanalyzed count tables directly against Poore et al.&#x27;s original raw and adjusted matrices (upstream DNA sequencing and raw-file read alignment were not independently repeated):</p>
+<ul><li><strong>Original vs. reanalyzed counts (Table 2):</strong> <strong>728 samples</strong> (<strong>156 bladder</strong>, <strong>334 head-and-neck</strong>, <strong>238 breast</strong>) yielding <strong>235,374 eligible sample-by-microbe pairs</strong> where the original study reported ≥10 reads (because each sample contributes many microbe pairs, pairs are not statistically independent).</li><li><strong>Zero raw counts with varying adjusted values:</strong> <strong>13,508 primary tumors</strong> (9,630 patients) across <strong>32 cancers</strong> restricted to 24 microbes with zero raw reads (V24), plus a 34-microbe subset across <strong>12,862 samples</strong> (9,412 patients, 32 cancers; V34) and a single-center subset of <strong>8,347 samples</strong> across <strong>28 cancers</strong>.</li><li><strong>Single-microbe check:</strong> <strong>84 kidney samples</strong> (<strong>46 tumors</strong> and <strong>38 normal tissues</strong>) where <em>Thiorhodospira</em> had zero raw reads in every sample.</li></ul>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Human DNA contamination</strong></td>
+                          
+                            <td>When human genetic fragments are not fully filtered out before searching for microbes, incomplete microbial databases can mistakenly count human DNA as bacteria or viruses.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>10-fold read inflation</strong></td>
+                          
+                            <td>When the earlier study reported at least 10 times as many microbial DNA reads as the stricter, human-filtered reanalysis found for the exact same sample and microbe.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>All-zero matrix test</strong></td>
+                          
+                            <td>Selecting only microbes that had strictly zero raw reads in a set of tumors. Because zero reads carry no microbial biology, any remaining ability to tell cancers apart must come from the mathematical scaling step itself.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>One-versus-rest ranking score (0.00 to 1.00)</strong></td>
+                          
+                            <td>For a given cancer type, how often a model gives a higher score to a tumor of that cancer type than to a tumor of another cancer type. On this 0.00-to-1.00 scale, 0.50 is random guessing, 1.00 is perfect separation, and scores below 0.50 indicate inverted predictions. A median of 0.82 across 32 cancers measures typical pairwise separation—not that 82% of all samples were assigned the single right cancer out of 32.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Database restriction check</strong></td>
+                          
+                            <td>Limiting the comparison strictly to microbes verified to exist in the newer reference database, ensuring lower read counts are not just caused by missing microbes.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>In our cross-check of the released count matrices and reanalysis tables, both central findings held up:</p>
+<ol><li><strong>Table 2&#x27;s 10-fold read inflation reproduced to the exact integer.</strong> Across <strong>728 samples</strong> (<strong>235,374 eligible sample–genus pairs</strong> with ≥10 original reads; repeated samples limit independence across pairs), every published count matched exactly: <strong>98.5%</strong> in bladder (<strong>36,714 of 37,258</strong>), <strong>92.9%</strong> in head-and-neck (<strong>106,544 of 114,640</strong>), and <strong>97.9%</strong> in breast (<strong>81,736 of 83,476</strong>) had original counts ≥10× the reanalyzed counts.</li><li><strong>The inflation persisted under the broader database check.</strong> Expanding bladder cancer from 760 shared genera to all <strong>1,353</strong> genera verified in the newer database (<strong>47,031 pairs</strong>, filling absent reanalysis columns with zero) gave <strong>98.8%</strong> inflation; rates persisted across bacteria (<strong>92%–98%</strong>), viruses (<strong>98%–100%</strong>), and archaea (<strong>99.9%–100%</strong>).</li><li><strong>Zero raw counts with varying adjusted values still separated 32 cancers in pairwise ranking.</strong> Using only 24 microbes with <strong>zero raw reads</strong> across <strong>13,508 tumors</strong> (9,630 patients, 32 cancers), a simple classifier achieved a median one-versus-rest ranking score of <strong>0.82</strong> (<strong>0.86</strong> for 34 microbes across 12,862 samples / 9,412 patients; <strong>0.88</strong> using batch-linked components)—meaning a typical cancer ranked above another cancer 82%–88% of the time in pairwise comparisons, not that 82%–88% of all samples were assigned the single right cancer out of 32. Inside one sequencing center (<strong>8,347 tumors</strong>, <strong>28 cancers</strong>), median ranking stayed <strong>0.77</strong>; six batch variables explained <strong>99.97%</strong> of full-cohort component variance, while tissue source site alone explained <strong>90.40%</strong> within that single center.</li><li><strong>The single-microbe example replicated closely, with lower adjusted values identifying tumors.</strong> Across <strong>84 all-zero kidney samples</strong> (46 tumors, 38 normals) for <em>Thiorhodospira</em>, <strong>lower</strong> adjusted values identified tumors: direct tumor-positive AUROC was <strong>0.005</strong> post-correction (<strong>0.000</strong> pre-correction), giving direction-free separation magnitudes of <strong>0.995</strong> and <strong>1.000</strong> when scored without fixing direction in advance. One minor prose caveat: for <em>Nitrospira</em> in lung cancer, raw counts already ranked at <strong>0.80</strong> vs. <strong>0.76</strong> after transformation.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Across the released count matrices and reanalysis tables audited here, both core findings of Gihawi et al.&#x27;s critique replicated directly: Table 2&#x27;s 10-fold read inflation matched to the exact integer, and strictly zero-read entries still separated 32 cancers after scaling and batch correction. Upstream sequencing and read alignment were not independently repeated.</p>
+<p>Our verdict is <strong>Holds</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Gihawi et al.</em> (<em>mBio</em>, 2023, PMC10653788), a critique of Poore et al. (2020), tested under the same independent verification protocol. <em>Scope disclosure:</em> this audit compared the publicly released raw and normalized cancer-microbiome count matrices from Poore et al. (17,625 samples by 1,993 microbial genera) against Gihawi et al.&#x27;s released reanalyzed whole-genome sequencing count tables across three cancer types; upstream raw sequencing and read-alignment pipelines were not independently repeated.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Exact Reproduction of Poore ≥10× Read Inflation</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_10/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Exact Reproduction of Poore ≥10× Read Inflation" data-zoom-caption="Gihawi et al.'s Table 2 raw-count inflation reproduces to the exact integer across BLCA (98.54%), BRCA (97.92%), and HNSC (92.94%), and persists at 98.84% across the 1,353 genera verified present in the KrakenUniq database (zero-filling absent Table S8 columns)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Exact Reproduction of Poore ≥10× Read Inflation">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_10/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Exact Reproduction of Poore ≥10× Read Inflation" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Gihawi et al.'s Table 2 raw-count inflation reproduces to the exact integer across BLCA (98.54%), BRCA (97.92%), and HNSC (92.94%), and persists at 98.84% across the 1,353 genera verified present in the KrakenUniq database (zero-filling absent Table S8 columns).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Poore et al. (2020) reported near-perfect pan-cancer microbiome diagnostics across 32 TCGA cancer types. Gihawi et al. (2023) argued that those findings were invalidated by (1) massive human-read misclassification in Poore&#x27;s raw Kraken counts and (2) normalization leakage in Poore&#x27;s Voom-SNM pipeline that assigned cancer-type-specific non-zero values to strictly zero raw counts. Auditing Gihawi et al. tests whether the critique&#x27;s own released tables, numbers, and mechanistic demonstrations reproduce directly.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Exact integer reproduction of Table 2 ≥10× read inflation:</strong> Comparing Poore original raw Kraken counts (≥10 reads) against Gihawi&#x27;s human-filtered KrakenUniq tables across <strong>728 samples</strong> (156 BLCA, 334 HNSC, 238 BRCA; <strong>235,374 eligible sample–genus pairs</strong>, where repeated samples limit pair independence) reproduces every Table 2 count to the exact integer: <strong>BLCA 98.54%</strong> (36,714 / 37,258), <strong>HNSC 92.94%</strong> (106,544 / 114,640), and <strong>BRCA 97.92%</strong> (81,736 / 83,476; see Figure 1). Paired one-sided Wilcoxon tests compare <strong>summed counts per sample</strong> (not pair inflation proportions): BLCA p = 1.19 × 10⁻²⁷, HNSC p = 8.37 × 10⁻⁵⁷, BRCA p = 4.27 × 10⁻⁴¹. Pairs ≥100 reads show <strong>95.35%–99.41%</strong> ≥10× inflation.</li><li><strong>Database-presence and kingdom-wide persistence:</strong> Expanding BLCA beyond the 760 shared genera to all <strong>1,353 / 1,993</strong> Poore genera verified present in the KrakenUniq reference database (<strong>47,031 pairs</strong>, zero-filling absent Table S8 columns) yields <strong>98.84%</strong> ≥10× inflation, showing persistence under this database check. Inflation spans Bacteria (<strong>92.5%–98.5%</strong>), Viruses (<strong>98.5%–99.8%</strong>), and Archaea (<strong>99.9%–100.0%</strong>).</li><li><strong>Zero raw counts with varying adjusted values separate 32 cancer types:</strong> Taking 24 genera (V24: <strong>13,508 samples / 9,630 case IDs</strong>, <strong>32 eligible types</strong>) or 34 genera (V34: <strong>12,862 samples / 9,412 case IDs</strong>, <strong>32 eligible types</strong>) with strictly zero raw reads in Poore&#x27;s Voom-SNM Full matrix yields median patient-grouped 3-fold CV one-versus-rest <strong>AUROC = 0.8211</strong> (V24), <strong>0.8616</strong> (V34), and <strong>0.8818</strong> (PC2–24; all p = 2.33 × 10⁻¹⁰; note SVD precedes CV splitting). Inside a single homogeneous batch (UNC RNA-Seq HiSeq: <strong>8,347 rows</strong>, <strong>28 eligible types</strong>), median AUROC remains <strong>0.7666</strong> (PC2–24 <strong>0.8591</strong>). Across full V24, six batch variables explain <strong>99.97%</strong> (R² = 0.999729) of PC2–24 variance, whereas within UNC alone tissue source site explains <strong>90.40%</strong> (R² = 0.904022; see Figure 2).</li><li><strong>All-zero single-genus artifact (lower values = tumor) and tumor-vs-normal drop:</strong> In kidney chromophobe WGS (KICH, N = 84 all-zero samples: <strong>46 tumors, 38 normals</strong>), <strong>lower</strong> adjusted <em>Thiorhodospira</em> values identify tumors (direct tumor-positive AUROC = <strong>0.005149</strong> on Voom-SNM and <strong>0.000000</strong> on the pre-SNM library-size step; corresponding direction-free separation magnitudes = <strong>0.9949</strong> and <strong>1.0000</strong>, with two-sided Mann–Whitney p = 4.16 × 10⁻¹⁵ attached strictly to the pre-SNM comparison; see Layers 2–3 for the offset and orientation formula). In HNSC WGS primary tumor vs. solid tissue normal (<strong>194 samples / 156 case IDs</strong>), patient-grouped Random Forest AUROC is <strong>0.8757</strong> on Poore raw counts vs. <strong>0.6322</strong> on Gihawi&#x27;s reanalyzed counts (separate model p-values do not directly test the difference between models).</li></ul>
+<h4>3. Minor bounded prose caveat</h4>
+<ul><li><strong><em>Nitrospira</em> in LUSC:</strong> Contrary to a secondary prose remark implying no raw right-shift, raw Poore counts for <em>Nitrospira</em> already separate TCGA-LUSC primary tumors (AUROC = 0.8034, p = 1.55 × 10⁻¹²⁷) slightly more strongly than Voom-SNM (0.7600). Also, within shared Harvard HG19 WGS primary tumors, Gihawi&#x27;s reanalyzed relative abundances still separate BLCA/HNSC/BRCA at 0.988–1.000 AUROC alongside large sequencing-depth differences (median reads 577 vs. 4,637 vs. 11,997), underscoring that even cleaned counts retain technical depth structure.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For editors, reviewers, and oncology researchers, both core quantitative claims evaluated in this audit are reproduced directly from the released count matrices and reanalysis tables: massive raw-count inflation and Voom-SNM zero-imputation leakage genuinely undermine the original pan-cancer microbial classification claims.</p>
+<h4>5. What additional evidence would extend the evaluation</h4>
+<p>Independent raw-FASTQ re-alignment across all 32 TCGA cohorts was outside the scope of this matrix-level audit and beyond the three WGS cancers released by Gihawi et al., though the released tables and full-TCGA all-zero Voom-SNM analysis already substantiate both core mechanisms.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Holds'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Holds</strong> because both core empirical checks evaluated from the released matrices—Table 2&#x27;s ≥10× raw-count inflation across BLCA, HNSC, and BRCA (reproduced to the exact integer across 235,374 pairs in 728 samples and persisting under the 1,353-genus KrakenUniq-DB check) and Voom-SNM normalization leakage into zero raw counts with varying adjusted values (median one-vs-rest AUROC 0.8211–0.8818 across 32 cancers; KICH <em>Thiorhodospira</em> separation magnitude 0.9949 with lower values identifying tumors)—replicated directly.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All computed benchmarks below are reproduced offline by <code>case_10/reproduce_audit.py</code> (<code>audit_metrics.json</code>) by comparing <code>yge15/Cancer_Microbiome_Reanalyzed</code> released tables against Poore et al.&#x27;s TCGA Kraken raw and Voom-SNM Full matrices without re-running upstream FASTQ alignment (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Test</th>
+                        
+                          <th scope="col">Cohort / Scope</th>
+                        
+                          <th scope="col">Reconstructed Audit Result</th>
+                        
+                          <th scope="col">Stress Test / Control</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Table 2 BLCA Inflation</strong></td>
+                          
+                            <td>N = 156, 37,258 pairs ≥10</td>
+                          
+                            <td><strong>36,714 / 37,258 (98.54%)</strong> ≥10× (p = 1.19 × 10⁻²⁷)</td>
+                          
+                            <td><code>KrakenUniq</code>-DB verified 1,353 genera: <strong>98.84%</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Table 2 HNSC Inflation</strong></td>
+                          
+                            <td>N = 334, 114,640 pairs ≥10</td>
+                          
+                            <td><strong>106,544 / 114,640 (92.94%)</strong> ≥10× (p = 8.37 × 10⁻⁵⁷)</td>
+                          
+                            <td>≥100-read pairs: <strong>95.35%</strong>; Archaea <strong>99.86%</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Table 2 BRCA Inflation</strong></td>
+                          
+                            <td>N = 238, 83,476 pairs ≥10</td>
+                          
+                            <td><strong>81,736 / 83,476 (97.92%)</strong> ≥10× (p = 4.27 × 10⁻⁴¹)</td>
+                          
+                            <td>≥100-read pairs: <strong>99.26%</strong>; Viruses <strong>99.71%</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>All-Zero Voom-SNM (V24/V34)</strong></td>
+                          
+                            <td>V24 13,508/9,630 IDs (32); V34 12,862/9,412 (32)</td>
+                          
+                            <td>Patient 3-CV med OVR AUROC <strong>0.8211</strong> (V24) / <strong>0.8616</strong> (V34)</td>
+                          
+                            <td>PC2–24 <strong>0.8818</strong>; single-batch UNC <strong>0.7666</strong> (8,347 rows, 28 types)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong><em>Thiorhodospira</em> KICH All-Zero</strong></td>
+                          
+                            <td>KICH WGS (N = 84: 46 PT, 38 STN)</td>
+                          
+                            <td>Lower = tumor; direct <strong>0.0051</strong>, |AUC| <strong>0.9949</strong></td>
+                          
+                            <td>Pre-SNM <code>voom0</code> direct <strong>0.0000</strong>, |AUC| <strong>1.0000</strong> (p = 4.16 × 10⁻¹⁵)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Kingdom-Wide Inflation & All-Zero Voom-SNM Ranking Verification</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_10/figures/fig2_layer2_kingdoms_and_zeros.png" data-zoom-title="Figure 2 · Kingdom-Wide Inflation & All-Zero Voom-SNM Ranking Verification" data-zoom-caption="Left (restricted axis, 90%–100%): ≥10× inflation persists across Bacteria (92.5%–98.5%), Viruses (98.5%–99.8%), and Archaea (99.9%–100.0%). Right (0–1 scale): Zero raw counts with varying adjusted values in Poore's Voom-SNM Full matrix yield median one-versus-rest AUROC 0.821–0.882 across 32 cancers (and 0.995 direction-free separation magnitude for Thiorhodospira in KICH, where lower adjusted values identify tumors)." aria-label="Enlarge figure: Figure 2 · Kingdom-Wide Inflation & All-Zero Voom-SNM Ranking Verification">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_10/figures/fig2_layer2_kingdoms_and_zeros.png" alt="Figure 2 · Kingdom-Wide Inflation & All-Zero Voom-SNM Ranking Verification" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left (restricted axis, 90%–100%): ≥10× inflation persists across Bacteria (92.5%–98.5%), Viruses (98.5%–99.8%), and Archaea (99.9%–100.0%). Right (0–1 scale): Zero raw counts with varying adjusted values in Poore's Voom-SNM Full matrix yield median one-versus-rest AUROC 0.821–0.882 across 32 cancers (and 0.995 direction-free separation magnitude for Thiorhodospira in KICH, where lower adjusted values identify tumors).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Exact Table 2 Read-Inflation Verification and Database/Kingdom Controls</h4>
+<ul><li><strong>Question answered:</strong> Do Gihawi et al.&#x27;s Table 2 ≥10× inflation counts reproduce against Poore&#x27;s raw Kraken matrix, and do they persist under a broader database-presence check and across microbial kingdoms?</li><li><strong>Method and result:</strong> Aligning Poore&#x27;s raw Kraken counts (17,625 × 1,993, 60.00% exact zeros) with Gihawi&#x27;s <code>TableS8_BLCA.all.xlsx</code> (N = 156 samples, 760 shared genera), <code>TableS9_HNSC_all.xlsx</code> (N = 334 samples, 1,070 shared genera), and <code>TableS10_BRCA_WGS.xlsx</code> (N = 238 samples, 848 shared genera) reproduces every ≥10-read pair count across <strong>728 samples</strong> (<strong>235,374 eligible pairs</strong>; repeated samples limit pair independence) to the exact integer: <strong>BLCA 98.54%</strong> (36,714/37,258, only 90 within 50%), <strong>HNSC 92.94%</strong> (106,544/114,640, 1,190 within 50%), and <strong>BRCA 97.92%</strong> (81,736/83,476, 172 within 50%). Paired one-sided Wilcoxon tests compare <strong>summed counts per sample</strong> rather than pair inflation proportions (BLCA p = 1.19 × 10⁻²⁷, HNSC p = 8.37 × 10⁻⁵⁷, BRCA p = 4.27 × 10⁻⁴¹). Spot-checking sample <code>s2707</code> confirms <em>Streptococcus</em> <strong>327,985 → 1</strong>; <em>Waddlia</em> is absent from the <code>TableS8</code> header, so <strong>20,673 → 0</strong> uses a coded zero fallback. Expanding BLCA beyond the 760 shared genera to all <strong>1,353</strong> Poore genera verified in <code>Suppl_data_file_2_kdb20200816_allgenera.txt</code> (<strong>47,031 pairs</strong>, zero-filling absent reanalysis columns) yields <strong>98.84%</strong> ≥10× inflation, demonstrating persistence under this database check. Inflation holds across Bacteria (92.46%–98.46%), Viruses (98.50%–99.81%), and Archaea (99.86%–100.00%).</li></ul>
+<h4>2. Zero Raw Counts with Varying Adjusted Values: SVD &amp; Patient-Grouped Classification</h4>
+<ul><li><strong>Question answered:</strong> Can zero raw-count submatrices with varying adjusted values in Poore&#x27;s <code>Voom-SNM</code> matrix rank 32 cancer types above chance in one-versus-rest evaluation, and what technical variables explain the injected non-zero variance?</li><li><strong>Functional mechanism:</strong> Adding a +0.5 pseudocount before log2-CPM (<code>voom</code>) converts every raw zero into a library-size-dependent number <code>voom0</code> = log2(0.5 / (lib + 1) × 10⁶), and subsequent supervised normalization (<code>SNM</code>) adjusts each genus for batch covariates while protecting disease type—imprinting technical batch and cancer-type structure directly onto zero raw-count entries.</li><li><strong>SVD &amp; classifier results:</strong> Across <strong>V24</strong> (24 ultra-sparse genera with zero raw reads in <strong>13,508 samples / 9,630 case IDs</strong>, <strong>32 eligible cancer types</strong>), PC1 captures <strong>99.96%</strong> of variance, while PC2–24 are <strong>99.97%</strong> explained (R² = 0.999729) by 6 batch variables (center, strategy, platform, reference genome, FFPE, tissue source site). Inside a single technical batch (UNC RNA-Seq HiSeq: <strong>8,347 rows</strong>, <strong>28 eligible cancer types</strong>), tissue source site alone explains <strong>90.40%</strong> (R² = 0.904022) of PC2–24 (99.97% with <code>voom0</code> + FFPE). Note that SVD is computed on the full submatrix prior to cross-validation splitting (fold-specific scaling and logistic fitting do not make the SVD itself out-of-sample). Under patient-grouped 3-fold CV (<code>StratifiedGroupKFold</code> on <code>case_uuid</code>), balanced logistic regression achieves median one-versus-rest AUROC <strong>0.8211</strong> (V24, 32 types), <strong>0.8616</strong> (V34: <strong>12,862 samples / 9,412 case IDs</strong>, 32 types), <strong>0.8818</strong> (V24 PC2–24), <strong>0.5946</strong> (1D <code>voom0</code>), and <strong>0.7666</strong> (single-batch UNC V24, 28 types; <strong>0.8591</strong> on PC2–24). Under <strong>grouped center holdout</strong> (M8/M9: <strong>8</strong> centers grouped into <strong>5</strong> folds of <strong>1/1/1/2/3</strong> centers with ≥5 positives per side, leaving <strong>24</strong> evaluable cancer types), median AUROC is <strong>0.5912</strong> (V24) and <strong>0.7115</strong> (PC2–24).</li></ul>
+<h4>3. Single-Genus Examples and Reanalyzed WGS Classifiers</h4>
+<ul><li><strong><em>Thiorhodospira</em> (KICH WGS, N = 84 all-zero: 46 PT, 38 STN):</strong> <strong>Lower</strong> adjusted values identify tumors. With tumor coded positive, direct pre-SNM <code>voom0</code> AUROC is <strong>0.000000</strong> and direct Voom-SNM AUROC is <strong>0.005149</strong> (0.0051487414). Applying retrospective direction selection (<code>max(AUC, 1 − AUC)</code>) yields direction-free separation magnitudes of <strong>1.000000</strong> (pre-SNM, two-sided Mann–Whitney p = 4.16 × 10⁻¹⁵ attached strictly to the pre-SNM comparison) and <strong>0.994851</strong> (Voom-SNM).</li><li><strong><em>Nitrospira</em> (LUSC PT) &amp; viral zeros:</strong> Raw Poore counts for <em>Nitrospira</em> already achieve AUROC = 0.8034 (CPM 0.8174, Voom-SNM 0.7600); <em>Hepandensovirus</em> is zero in 17,624 / 17,625 samples and <em>Mulikevirus</em> has 0 non-zero HNSC samples.</li><li><strong>Reanalyzed HNSC WGS (194 samples / 156 case IDs):</strong> Patient-grouped Random Forest PT vs. STN AUROC is <strong>0.875735</strong> (p = 1.33 × 10⁻⁹) on Poore raw counts and <strong>0.632230</strong> (p = 0.0182) on Gihawi&#x27;s human-filtered counts; these separate one-sided rank tests on pooled predictions do not formally test the difference between the two models.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics are produced offline by <code>case_10/reproduce_audit.py</code> against released matrices in <code>data/case_10/</code> (<code>data_manifest.json</code> SHA-256 pinned; upstream FASTQ alignment not re-run) and written to <code>audit_metrics.json</code> (98 metrics).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Dataset / Subset</th>
+                          
+                            <th scope="col">Source File</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Poore raw Kraken matrix</td>
+                            
+                              <td><code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code></td>
+                            
+                              <td>17,625 samples × 1,993 genera (60.00% zeros)</td>
+                            
+                              <td>Baseline counts &amp; DB overlap (1,353 genera)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table 2 BLCA / HNSC / BRCA</td>
+                            
+                              <td><code>TableS8</code>–<code>TableS10</code></td>
+                            
+                              <td>156 / 334 / 238 WGS samples (235,374 pairs ≥10)</td>
+                            
+                              <td>Exact Table 2 ≥10× inflation &amp; kingdom audit</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Zero-raw V24 / V34 / UNC batch</td>
+                            
+                              <td><code>Kraken-TCGA-Voom-SNM-Full-Data.csv</code></td>
+                            
+                              <td>13,508 (9,630 IDs, 32) / 12,862 (9,412 IDs, 32) / 8,347 (28)</td>
+                            
+                              <td>SVD (pre-CV) batch R² &amp; patient-grouped CV</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>KICH WGS <em>Thiorhodospira</em></td>
+                            
+                              <td>Poore raw + Voom-SNM</td>
+                            
+                              <td>84 all-zero samples (46 PT, 38 STN)</td>
+                            
+                              <td>Lower = tumor; direct 0.0000 / 0.005149; |AUC| 1.0000 / 0.9949</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Table 2 BLCA ≥10× inflation</td>
+                            
+                              <td><code>table2_blca_rate10</code> / <code>blca_db1353_rate10</code></td>
+                            
+                              <td>0.985399 / 0.988433</td>
+                            
+                              <td>36,714/37,258 shared; 47,031 pairs in 1,353 DB genera</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table 2 HNSC / BRCA ≥10× inflation</td>
+                            
+                              <td><code>table2_hnsc_rate10</code> / <code>table2_brca_rate10</code></td>
+                            
+                              <td>0.929379 / 0.979156</td>
+                            
+                              <td>106,544/114,640 (HNSC) &amp; 81,736/83,476 (BRCA)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Zero-raw V24 / V34 median OVR AUROC</td>
+                            
+                              <td><code>clf_m1_v24_med_auc</code> / <code>clf_m2_v34_med_auc</code></td>
+                            
+                              <td>0.821124 / 0.861615</td>
+                            
+                              <td>32 cancers, patient 3-CV (p = 2.33e-10); PC2–24 = 0.881788</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Single-batch UNC V24 / PC2–24</td>
+                            
+                              <td><code>clf_m5_sb_v24_med_auc</code> / <code>clf_m6_sb_pc2to24_med_auc</code></td>
+                            
+                              <td>0.766626 / 0.859110</td>
+                            
+                              <td>UNC RNA-Seq HiSeq (8,347 rows, 28 types, p = 3.73e-09)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Zero-raw V24 PC2–24 batch R²</td>
+                            
+                              <td><code>v24_pc2to24_r2_6batch</code> / <code>v24_sb_pc2to24_r2_tss</code></td>
+                            
+                              <td>0.999729 / 0.904022</td>
+                            
+                              <td>Full V24 6-batch R² = 0.999729; within-UNC TSS alone = 0.904022</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>KICH <em>Thiorhodospira</em> (<code>voom0</code> / <code>Voom-SNM</code>)</td>
+                            
+                              <td><code>kich_wgs_thiorhodospira_voom0_auc</code> / <code>kich_wgs_thiorhodospira_voom_auc</code></td>
+                            
+                              <td>1.000000 / 0.994851</td>
+                            
+                              <td>N = 84 (46 PT, 38 STN); lower = tumor (direct 0.0000 / 0.005149; |AUC| via max(AUC, 1−AUC); pre-SNM p = 4.16e-15)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>HNSC WGS PT vs. STN (Poore vs. Gihawi)</td>
+                            
+                              <td><code>clf_poore_raw_hnsc_pt_vs_stn_auc</code> / <code>clf_rean_hnsc_pt_vs_stn_auc</code></td>
+                            
+                              <td>0.875735 / 0.632230</td>
+                            
+                              <td>194 samples / 156 IDs, patient 3-CV RF (separate p = 1.33e-09, 0.0182)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts, Specifications &amp; Baseline Reconciliation</h4>
+<ul><li><strong>Provenance:</strong> Gihawi et al., <em>mBio</em> (2023), DOI <code>10.1128/mbio.01607-23</code>, <code>PMC10653788</code>; <code>yge15/Cancer_Microbiome_Reanalyzed</code> (<code>TableS8</code>–<code>TableS10</code>, <code>Suppl_data_file_2_kdb20200816_allgenera.txt</code>) and Poore et al. TCGA matrices (<code>Metadata</code>, <code>Raw-Data</code>, <code>Voom-SNM-Full-Data</code>).</li><li><strong>Classifiers:</strong> Zero-raw-count Voom-SNM (<code>_eval_lr_cv</code>): in-fold <code>StandardScaler</code> + balanced <code>LogisticRegression(C=1.0, max_iter=200)</code> with 3-fold <code>StratifiedGroupKFold</code> (<code>case_uuid</code>) or grouped center holdout <code>GroupKFold(n_splits=5)</code> across 8 centers grouped into 5 folds of 1/1/1/2/3 centers (24 evaluable types with ≥5 positives per side); SVD precedes CV splitting. One-sided Wilcoxon tests check median OVR AUROC &gt; 0.5 (cancer-level tests share controls). WGS RF: <code>RandomForestClassifier(n_estimators=100, max_depth=6, class_weight=&#x27;balanced&#x27;, random_state=42)</code> on <code>log1p</code> counts (HNSC: 194 samples / 156 case IDs) and relative abundance (Harvard HG19).</li><li><strong>Reconciliation of <code>clf_m2_v34_med_auc</code>:</strong> Two clean single-threaded runs (<code>OPENBLAS/VECLIB/OMP/MKL/NUMEXPR_NUM_THREADS=1</code>) in the active supported environment (<code>Python 3.11.11</code>, <code>NumPy 2.4.6</code>, <code>SciPy 1.16.0</code>, <code>scikit-learn 1.7.0</code>) deterministically reproduced <code>clf_m2_v34_med_auc = 0.861615</code> (vs. 0.861937 in the prior saved baseline, Δ = −0.000322) while matching all other 97/98 metrics identically; <code>audit_metrics.json</code> and all displayed values were reconciled to 0.861615 (0.8616) without speculating on internal solver causes.</li></ul>
+<h4>2. Reproducible Commands</h4>
+<pre><code>uv sync --frozen &amp;&amp; uv run --frozen python download_data.py --case case_10
+uv run --frozen python case_10/reproduce_audit.py &amp;&amp; uv run --frozen python case_10/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Gihawi et al., mBio (2023)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_10/case_10_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">98 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "blca_db1353_n10": 47031,
+  "blca_db1353_rate10": 0.988433,
+  "blca_db1353_wilcoxon_p": 1.1887836441292889e-27,
+  "clf_m1_v24_med_auc": 0.821124,
+  "clf_m1_v24_p": 2.3283064365386963e-10,
+  "clf_m2_v34_med_auc": 0.861615,
+  "clf_m2_v34_p": 2.3283064365386963e-10,
+  "clf_m3_v24_pc2to24_med_auc": 0.881788,
+  "clf_m3_v24_pc2to24_p": 2.3283064365386963e-10,
+  "clf_m4_voom0_1d_med_auc": 0.594579,
+  "clf_m4_voom0_1d_p": 1.1641532182693481e-09,
+  "clf_m5_sb_v24_med_auc": 0.766626,
+  "clf_m5_sb_v24_p": 3.725290298461914e-09,
+  "clf_m6_sb_pc2to24_med_auc": 0.85911,
+  "clf_m6_sb_pc2to24_p": 3.725290298461914e-09,
+  "clf_m7_sb_pc1only_med_auc": 0.558539,
+  "clf_m7_sb_pc1only_p": 2.0489096641540527e-07,
+  "clf_m8_lco_v24_med_auc": 0.591201,
+  "clf_m8_lco_v24_p": 0.003960251808166504,
+  "clf_m9_lco_pc2to24_med_auc": 0.711542,
+  "clf_m9_lco_pc2to24_p": 8.7738037109375e-05,
+  "clf_poore_raw_hnsc_pt_vs_stn_auc": 0.875735,
+  "clf_poore_raw_hnsc_pt_vs_stn_p": 1.3250726019686657e-09,
+  "clf_rean_hnsc_pt_vs_stn_auc": 0.63223,
+  "clf_rean_hnsc_pt_vs_stn_p": 0.018161039542960604,
+  "db_overlap_genera": 1353,
+  "harvard_hg19_blca_auc": 0.987934,
+  "harvard_hg19_blca_med_reads": 577.0,
+  "harvard_hg19_brca_auc": 1.0,
+  "harvard_hg19_brca_med_reads": 4637.0,
+  "harvard_hg19_hnsc_auc": 0.990252,
+  "harvard_hg19_hnsc_med_reads": 11997.0,
+  "hepandensovirus_zero_samples": 17624,
+  "kich_wgs_thiorhodospira_voom0_auc": 1.0,
+  "kich_wgs_thiorhodospira_voom0_p": 4.158155560919429e-15,
+  "kich_wgs_thiorhodospira_voom_auc": 0.994851,
+  "kich_wgs_thiorhodospira_zero_n": 84,
+  "mulikevirus_hnsc_nonzero_samples": 0,
+  "nitrospira_lusc_cpm_auc": 0.817446,
+  "nitrospira_lusc_raw_auc": 0.803351,
+  "nitrospira_lusc_raw_p": 1.5530768063762994e-127,
+  "nitrospira_lusc_voom_auc": 0.76003,
+  "nitrospira_lusc_voom_p": 1.0355165686903732e-93,
+  "raw_n_genera": 1993,
+  "raw_n_samples": 17625,
+  "raw_zero_prop": 0.599951,
+  "s2707_strep_gihawi": 1,
+  "s2707_strep_poore": 327985,
+  "s2707_waddlia_gihawi": 0,
+  "s2707_waddlia_poore": 20673,
+  "table2_blca_archaea_ge10x": 1.0,
+  "table2_blca_bacteria_ge10x": 0.984587,
+  "table2_blca_ge10_10": 36714,
+  "table2_blca_ge10_100": 16869,
+  "table2_blca_n10": 37258,
+  "table2_blca_n100": 16969,
+  "table2_blca_n_inter": 760,
+  "table2_blca_n_samples": 156,
+  "table2_blca_rate10": 0.985399,
+  "table2_blca_rate100": 0.994107,
+  "table2_blca_viruses_ge10x": 0.99811,
+  "table2_blca_w50_10": 90,
+  "table2_blca_wilcoxon_p": 1.1887836441292889e-27,
+  "table2_brca_archaea_ge10x": 0.999485,
+  "table2_brca_bacteria_ge10x": 0.978432,
+  "table2_brca_ge10_10": 81736,
+  "table2_brca_ge10_100": 45686,
+  "table2_brca_n10": 83476,
+  "table2_brca_n100": 46025,
+  "table2_brca_n_inter": 848,
+  "table2_brca_n_samples": 238,
+  "table2_brca_rate10": 0.979156,
+  "table2_brca_rate100": 0.992634,
+  "table2_brca_viruses_ge10x": 0.997129,
+  "table2_brca_w50_10": 172,
+  "table2_brca_wilcoxon_p": 4.2677530930849587e-41,
+  "table2_hnsc_archaea_ge10x": 0.998638,
+  "table2_hnsc_bacteria_ge10x": 0.924622,
+  "table2_hnsc_ge10_10": 106544,
+  "table2_hnsc_ge10_100": 52689,
+  "table2_hnsc_n10": 114640,
+  "table2_hnsc_n100": 55259,
+  "table2_hnsc_n_inter": 1070,
+  "table2_hnsc_n_samples": 334,
+  "table2_hnsc_rate10": 0.929379,
+  "table2_hnsc_rate100": 0.953492,
+  "table2_hnsc_viruses_ge10x": 0.984993,
+  "table2_hnsc_w50_10": 1190,
+  "table2_hnsc_wilcoxon_p": 8.370960679286944e-57,
+  "v24_n_samples": 13508,
+  "v24_pc1_r2_voom0": 0.091088,
+  "v24_pc1_var": 0.999565,
+  "v24_pc2to24_r2_6batch": 0.999729,
+  "v24_pc2to24_r2_disease": 0.137135,
+  "v24_sb_n_samples": 8347,
+  "v24_sb_pc2to24_r2_tss": 0.904022,
+  "v24_sb_pc2to24_r2_vtf": 0.9997,
+  "v34_n_samples": 12862
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="blca_db1353_n10 47031">
+                    <td><code>blca_db1353_n10</code></td>
+                    <td class="metric-val"><code>47031</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="blca_db1353_rate10 0.988433">
+                    <td><code>blca_db1353_rate10</code></td>
+                    <td class="metric-val"><code>0.988433</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="blca_db1353_wilcoxon_p 1.18878e-27">
+                    <td><code>blca_db1353_wilcoxon_p</code></td>
+                    <td class="metric-val"><code>1.18878e-27</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m1_v24_med_auc 0.821124">
+                    <td><code>clf_m1_v24_med_auc</code></td>
+                    <td class="metric-val"><code>0.821124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m1_v24_p 2.32831e-10">
+                    <td><code>clf_m1_v24_p</code></td>
+                    <td class="metric-val"><code>2.32831e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m2_v34_med_auc 0.861615">
+                    <td><code>clf_m2_v34_med_auc</code></td>
+                    <td class="metric-val"><code>0.861615</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m2_v34_p 2.32831e-10">
+                    <td><code>clf_m2_v34_p</code></td>
+                    <td class="metric-val"><code>2.32831e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m3_v24_pc2to24_med_auc 0.881788">
+                    <td><code>clf_m3_v24_pc2to24_med_auc</code></td>
+                    <td class="metric-val"><code>0.881788</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m3_v24_pc2to24_p 2.32831e-10">
+                    <td><code>clf_m3_v24_pc2to24_p</code></td>
+                    <td class="metric-val"><code>2.32831e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m4_voom0_1d_med_auc 0.594579">
+                    <td><code>clf_m4_voom0_1d_med_auc</code></td>
+                    <td class="metric-val"><code>0.594579</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m4_voom0_1d_p 1.16415e-09">
+                    <td><code>clf_m4_voom0_1d_p</code></td>
+                    <td class="metric-val"><code>1.16415e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m5_sb_v24_med_auc 0.766626">
+                    <td><code>clf_m5_sb_v24_med_auc</code></td>
+                    <td class="metric-val"><code>0.766626</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m5_sb_v24_p 3.72529e-09">
+                    <td><code>clf_m5_sb_v24_p</code></td>
+                    <td class="metric-val"><code>3.72529e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m6_sb_pc2to24_med_auc 0.85911">
+                    <td><code>clf_m6_sb_pc2to24_med_auc</code></td>
+                    <td class="metric-val"><code>0.85911</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m6_sb_pc2to24_p 3.72529e-09">
+                    <td><code>clf_m6_sb_pc2to24_p</code></td>
+                    <td class="metric-val"><code>3.72529e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m7_sb_pc1only_med_auc 0.558539">
+                    <td><code>clf_m7_sb_pc1only_med_auc</code></td>
+                    <td class="metric-val"><code>0.558539</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m7_sb_pc1only_p 2.04891e-07">
+                    <td><code>clf_m7_sb_pc1only_p</code></td>
+                    <td class="metric-val"><code>2.04891e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m8_lco_v24_med_auc 0.591201">
+                    <td><code>clf_m8_lco_v24_med_auc</code></td>
+                    <td class="metric-val"><code>0.591201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m8_lco_v24_p 0.00396025">
+                    <td><code>clf_m8_lco_v24_p</code></td>
+                    <td class="metric-val"><code>0.00396025</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m9_lco_pc2to24_med_auc 0.711542">
+                    <td><code>clf_m9_lco_pc2to24_med_auc</code></td>
+                    <td class="metric-val"><code>0.711542</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_m9_lco_pc2to24_p 8.7738e-05">
+                    <td><code>clf_m9_lco_pc2to24_p</code></td>
+                    <td class="metric-val"><code>8.7738e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_poore_raw_hnsc_pt_vs_stn_auc 0.875735">
+                    <td><code>clf_poore_raw_hnsc_pt_vs_stn_auc</code></td>
+                    <td class="metric-val"><code>0.875735</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_poore_raw_hnsc_pt_vs_stn_p 1.32507e-09">
+                    <td><code>clf_poore_raw_hnsc_pt_vs_stn_p</code></td>
+                    <td class="metric-val"><code>1.32507e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_rean_hnsc_pt_vs_stn_auc 0.63223">
+                    <td><code>clf_rean_hnsc_pt_vs_stn_auc</code></td>
+                    <td class="metric-val"><code>0.63223</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="clf_rean_hnsc_pt_vs_stn_p 0.018161">
+                    <td><code>clf_rean_hnsc_pt_vs_stn_p</code></td>
+                    <td class="metric-val"><code>0.018161</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="db_overlap_genera 1353">
+                    <td><code>db_overlap_genera</code></td>
+                    <td class="metric-val"><code>1353</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="harvard_hg19_blca_auc 0.987934">
+                    <td><code>harvard_hg19_blca_auc</code></td>
+                    <td class="metric-val"><code>0.987934</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="harvard_hg19_blca_med_reads 577">
+                    <td><code>harvard_hg19_blca_med_reads</code></td>
+                    <td class="metric-val"><code>577</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="harvard_hg19_brca_auc 1">
+                    <td><code>harvard_hg19_brca_auc</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="harvard_hg19_brca_med_reads 4637">
+                    <td><code>harvard_hg19_brca_med_reads</code></td>
+                    <td class="metric-val"><code>4637</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="harvard_hg19_hnsc_auc 0.990252">
+                    <td><code>harvard_hg19_hnsc_auc</code></td>
+                    <td class="metric-val"><code>0.990252</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="harvard_hg19_hnsc_med_reads 11997">
+                    <td><code>harvard_hg19_hnsc_med_reads</code></td>
+                    <td class="metric-val"><code>11997</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hepandensovirus_zero_samples 17624">
+                    <td><code>hepandensovirus_zero_samples</code></td>
+                    <td class="metric-val"><code>17624</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kich_wgs_thiorhodospira_voom0_auc 1">
+                    <td><code>kich_wgs_thiorhodospira_voom0_auc</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kich_wgs_thiorhodospira_voom0_p 4.15816e-15">
+                    <td><code>kich_wgs_thiorhodospira_voom0_p</code></td>
+                    <td class="metric-val"><code>4.15816e-15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kich_wgs_thiorhodospira_voom_auc 0.994851">
+                    <td><code>kich_wgs_thiorhodospira_voom_auc</code></td>
+                    <td class="metric-val"><code>0.994851</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kich_wgs_thiorhodospira_zero_n 84">
+                    <td><code>kich_wgs_thiorhodospira_zero_n</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mulikevirus_hnsc_nonzero_samples 0">
+                    <td><code>mulikevirus_hnsc_nonzero_samples</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nitrospira_lusc_cpm_auc 0.817446">
+                    <td><code>nitrospira_lusc_cpm_auc</code></td>
+                    <td class="metric-val"><code>0.817446</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nitrospira_lusc_raw_auc 0.803351">
+                    <td><code>nitrospira_lusc_raw_auc</code></td>
+                    <td class="metric-val"><code>0.803351</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nitrospira_lusc_raw_p 1.55308e-127">
+                    <td><code>nitrospira_lusc_raw_p</code></td>
+                    <td class="metric-val"><code>1.55308e-127</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nitrospira_lusc_voom_auc 0.76003">
+                    <td><code>nitrospira_lusc_voom_auc</code></td>
+                    <td class="metric-val"><code>0.76003</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nitrospira_lusc_voom_p 1.03552e-93">
+                    <td><code>nitrospira_lusc_voom_p</code></td>
+                    <td class="metric-val"><code>1.03552e-93</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_n_genera 1993">
+                    <td><code>raw_n_genera</code></td>
+                    <td class="metric-val"><code>1993</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_n_samples 17625">
+                    <td><code>raw_n_samples</code></td>
+                    <td class="metric-val"><code>17625</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_zero_prop 0.599951">
+                    <td><code>raw_zero_prop</code></td>
+                    <td class="metric-val"><code>0.599951</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2707_strep_gihawi 1">
+                    <td><code>s2707_strep_gihawi</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2707_strep_poore 327985">
+                    <td><code>s2707_strep_poore</code></td>
+                    <td class="metric-val"><code>327985</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2707_waddlia_gihawi 0">
+                    <td><code>s2707_waddlia_gihawi</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2707_waddlia_poore 20673">
+                    <td><code>s2707_waddlia_poore</code></td>
+                    <td class="metric-val"><code>20673</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_archaea_ge10x 1">
+                    <td><code>table2_blca_archaea_ge10x</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_bacteria_ge10x 0.984587">
+                    <td><code>table2_blca_bacteria_ge10x</code></td>
+                    <td class="metric-val"><code>0.984587</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_ge10_10 36714">
+                    <td><code>table2_blca_ge10_10</code></td>
+                    <td class="metric-val"><code>36714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_ge10_100 16869">
+                    <td><code>table2_blca_ge10_100</code></td>
+                    <td class="metric-val"><code>16869</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_n10 37258">
+                    <td><code>table2_blca_n10</code></td>
+                    <td class="metric-val"><code>37258</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_n100 16969">
+                    <td><code>table2_blca_n100</code></td>
+                    <td class="metric-val"><code>16969</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_n_inter 760">
+                    <td><code>table2_blca_n_inter</code></td>
+                    <td class="metric-val"><code>760</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_n_samples 156">
+                    <td><code>table2_blca_n_samples</code></td>
+                    <td class="metric-val"><code>156</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_rate10 0.985399">
+                    <td><code>table2_blca_rate10</code></td>
+                    <td class="metric-val"><code>0.985399</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_rate100 0.994107">
+                    <td><code>table2_blca_rate100</code></td>
+                    <td class="metric-val"><code>0.994107</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_viruses_ge10x 0.99811">
+                    <td><code>table2_blca_viruses_ge10x</code></td>
+                    <td class="metric-val"><code>0.99811</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_w50_10 90">
+                    <td><code>table2_blca_w50_10</code></td>
+                    <td class="metric-val"><code>90</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_blca_wilcoxon_p 1.18878e-27">
+                    <td><code>table2_blca_wilcoxon_p</code></td>
+                    <td class="metric-val"><code>1.18878e-27</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_archaea_ge10x 0.999485">
+                    <td><code>table2_brca_archaea_ge10x</code></td>
+                    <td class="metric-val"><code>0.999485</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_bacteria_ge10x 0.978432">
+                    <td><code>table2_brca_bacteria_ge10x</code></td>
+                    <td class="metric-val"><code>0.978432</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_ge10_10 81736">
+                    <td><code>table2_brca_ge10_10</code></td>
+                    <td class="metric-val"><code>81736</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_ge10_100 45686">
+                    <td><code>table2_brca_ge10_100</code></td>
+                    <td class="metric-val"><code>45686</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_n10 83476">
+                    <td><code>table2_brca_n10</code></td>
+                    <td class="metric-val"><code>83476</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_n100 46025">
+                    <td><code>table2_brca_n100</code></td>
+                    <td class="metric-val"><code>46025</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_n_inter 848">
+                    <td><code>table2_brca_n_inter</code></td>
+                    <td class="metric-val"><code>848</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_n_samples 238">
+                    <td><code>table2_brca_n_samples</code></td>
+                    <td class="metric-val"><code>238</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_rate10 0.979156">
+                    <td><code>table2_brca_rate10</code></td>
+                    <td class="metric-val"><code>0.979156</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_rate100 0.992634">
+                    <td><code>table2_brca_rate100</code></td>
+                    <td class="metric-val"><code>0.992634</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_viruses_ge10x 0.997129">
+                    <td><code>table2_brca_viruses_ge10x</code></td>
+                    <td class="metric-val"><code>0.997129</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_w50_10 172">
+                    <td><code>table2_brca_w50_10</code></td>
+                    <td class="metric-val"><code>172</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_brca_wilcoxon_p 4.26775e-41">
+                    <td><code>table2_brca_wilcoxon_p</code></td>
+                    <td class="metric-val"><code>4.26775e-41</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_archaea_ge10x 0.998638">
+                    <td><code>table2_hnsc_archaea_ge10x</code></td>
+                    <td class="metric-val"><code>0.998638</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_bacteria_ge10x 0.924622">
+                    <td><code>table2_hnsc_bacteria_ge10x</code></td>
+                    <td class="metric-val"><code>0.924622</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_ge10_10 106544">
+                    <td><code>table2_hnsc_ge10_10</code></td>
+                    <td class="metric-val"><code>106544</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_ge10_100 52689">
+                    <td><code>table2_hnsc_ge10_100</code></td>
+                    <td class="metric-val"><code>52689</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_n10 114640">
+                    <td><code>table2_hnsc_n10</code></td>
+                    <td class="metric-val"><code>114640</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_n100 55259">
+                    <td><code>table2_hnsc_n100</code></td>
+                    <td class="metric-val"><code>55259</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_n_inter 1070">
+                    <td><code>table2_hnsc_n_inter</code></td>
+                    <td class="metric-val"><code>1070</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_n_samples 334">
+                    <td><code>table2_hnsc_n_samples</code></td>
+                    <td class="metric-val"><code>334</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_rate10 0.929379">
+                    <td><code>table2_hnsc_rate10</code></td>
+                    <td class="metric-val"><code>0.929379</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_rate100 0.953492">
+                    <td><code>table2_hnsc_rate100</code></td>
+                    <td class="metric-val"><code>0.953492</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_viruses_ge10x 0.984993">
+                    <td><code>table2_hnsc_viruses_ge10x</code></td>
+                    <td class="metric-val"><code>0.984993</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_w50_10 1190">
+                    <td><code>table2_hnsc_w50_10</code></td>
+                    <td class="metric-val"><code>1190</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_hnsc_wilcoxon_p 8.37096e-57">
+                    <td><code>table2_hnsc_wilcoxon_p</code></td>
+                    <td class="metric-val"><code>8.37096e-57</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="v24_n_samples 13508">
+                    <td><code>v24_n_samples</code></td>
+                    <td class="metric-val"><code>13508</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="v24_pc1_r2_voom0 0.091088">
+                    <td><code>v24_pc1_r2_voom0</code></td>
+                    <td class="metric-val"><code>0.091088</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="v24_pc1_var 0.999565">
+                    <td><code>v24_pc1_var</code></td>
+                    <td class="metric-val"><code>0.999565</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="v24_pc2to24_r2_6batch 0.999729">
+                    <td><code>v24_pc2to24_r2_6batch</code></td>
+                    <td class="metric-val"><code>0.999729</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="v24_pc2to24_r2_disease 0.137135">
+                    <td><code>v24_pc2to24_r2_disease</code></td>
+                    <td class="metric-val"><code>0.137135</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="v24_sb_n_samples 8347">
+                    <td><code>v24_sb_n_samples</code></td>
+                    <td class="metric-val"><code>8347</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="v24_sb_pc2to24_r2_tss 0.904022">
+                    <td><code>v24_sb_pc2to24_r2_tss</code></td>
+                    <td class="metric-val"><code>0.904022</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="v24_sb_pc2to24_r2_vtf 0.9997">
+                    <td><code>v24_sb_pc2to24_r2_vtf</code></td>
+                    <td class="metric-val"><code>0.9997</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="v34_n_samples 12862">
+                    <td><code>v34_n_samples</code></td>
+                    <td class="metric-val"><code>12862</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_10 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_10 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_10/README.md" target="_blank" rel="noopener"><code>case_10/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_10/reproduce_audit.py" target="_blank" rel="noopener"><code>case_10/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_10/make_figures.py" target="_blank" rel="noopener"><code>case_10/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_10/audit_metrics.json" target="_blank" rel="noopener"><code>case_10/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_10/explore.ipynb" target="_blank" rel="noopener"><code>case_10/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener"><code>case_10/case_10_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>poore_tcga/Metadata-TCGA-Kraken-17625-Samples.csv</code></td>
+                      <td class="nowrap">10.9 MB</td>
+                      <td><code title="25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701">25661502631b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Metadata-TCGA-Kraken-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>poore_tcga/Kraken-TCGA-Raw-Data-17625-Samples.csv</code></td>
+                      <td class="nowrap">76.8 MB</td>
+                      <td><code title="4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67">4aa0b7a9b9b5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Raw-Data-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>poore_tcga/Kraken-TCGA-Voom-SNM-Full-Data.csv</code></td>
+                      <td class="nowrap">535.3 MB</td>
+                      <td><code title="5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122">5598335f7bf4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Full-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/1_mbio.01607-23-s0001.txt.bioc.json</code></td>
+                      <td class="nowrap">1.2 MB</td>
+                      <td><code title="b5708eee020c5722ab0a7921db94a8f9b30f020e7eb13571471a1b8d96d208fb">b5708eee020c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/2_mbio.01607-23-s0002.txt.bioc.json</code></td>
+                      <td class="nowrap">183.5 KB</td>
+                      <td><code title="8635ec6b1ee12e19494503d7f235159a3d3bffb30a2429ebce854ab5f20d943e">8635ec6b1ee1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/3_mbio.01607-23-s0003.docx.bioc.json</code></td>
+                      <td class="nowrap">11.2 KB</td>
+                      <td><code title="51f4794e94b03ee6258c04756f2c607ad87693fa8dbeba7743d790e3a06651dc">51f4794e94b0&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/4_mbio.01607-23-s0004.xlsx.bioc.json</code></td>
+                      <td class="nowrap">1.5 MB</td>
+                      <td><code title="1e91bd47ceb54a2da38e4d71ccd6c474450751e42c05fb502d19d39f30b786c6">1e91bd47ceb5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/6_mbio.01607-23-s0006.xlsx.bioc.json</code></td>
+                      <td class="nowrap">2.8 MB</td>
+                      <td><code title="31edfdaaf3b824432d04aeff562f5a72b6c62407ee26c6d28edd9d1798f2fd1f">31edfdaaf3b8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/7_mbio.01607-23-s0007.xlsx.bioc.json</code></td>
+                      <td class="nowrap">318.9 KB</td>
+                      <td><code title="e2787478a3c799e1303272cced9f9405a323b839b7c5798d730211d3b03ef6df">e2787478a3c7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Cancer_Microbiome_Reanalyzed/README.md</code></td>
+                      <td class="nowrap">1.8 KB</td>
+                      <td><code title="317bff7ad35b1ea652011e474f7bda1b7d2d9614c4bd0d4a5cd349533ca5d5f9">317bff7ad35b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Cancer_Microbiome_Reanalyzed/Suppl_data_file_1_kdb20200816_allspecies.txt</code></td>
+                      <td class="nowrap">419.3 KB</td>
+                      <td><code title="e64ff9af9d417b7a97c0ba0718257797ca0f7c316861973b512ff7937745471b">e64ff9af9d41&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Cancer_Microbiome_Reanalyzed/Suppl_data_file_2_kdb20200816_allgenera.txt</code></td>
+                      <td class="nowrap">41.9 KB</td>
+                      <td><code title="edf26ae746d7ee9dec4b2f8155e07bbf6526216ca642f7c480ff635779f7a0c5">edf26ae746d7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Cancer_Microbiome_Reanalyzed/Suppl_data_file_3_kdb20200816_NCBI_sequenceIDs.txt</code></td>
+                      <td class="nowrap">13.8 MB</td>
+                      <td><code title="2375c4346bb7414906ac1950cb13bdb29d493fa99efc7fd929e41d9b38ff9154">2375c4346bb7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Cancer_Microbiome_Reanalyzed/TableS10_BRCA_WGS.xlsx</code></td>
+                      <td class="nowrap">892.6 KB</td>
+                      <td><code title="8a6059c0f3d8b9e03e6a5ee09fafeb1ee2bf6a22ce2e4518b1791857ec8f67c4">8a6059c0f3d8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Cancer_Microbiome_Reanalyzed/TableS11_machine_learning_models.xlsx</code></td>
+                      <td class="nowrap">101.5 KB</td>
+                      <td><code title="bd8dd84a1e518cfb76300d628589e567f840ff0bbe9a998547dae26a615b3c28">bd8dd84a1e51&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Cancer_Microbiome_Reanalyzed/TableS8_BLCA.all.xlsx</code></td>
+                      <td class="nowrap">416.0 KB</td>
+                      <td><code title="93cbd9beea8b8c0934616547202596e85e72793b30a4a08b585119f1cc32e0fb">93cbd9beea8b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Cancer_Microbiome_Reanalyzed/TableS9_HNSC_all.xlsx</code></td>
+                      <td class="nowrap">1.6 MB</td>
+                      <td><code title="aff68ddec48364711d1f80b35aa03f83323211e2740383de89fc5498e210e9ed">aff68ddec483&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_09/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_09 &middot; Li et al., Genome Biology (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_12/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_12 &middot; Brick, McDowell, & Freeman, Royal Society Open Science (2020)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_10</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

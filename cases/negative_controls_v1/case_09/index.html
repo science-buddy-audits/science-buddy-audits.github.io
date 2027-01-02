@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Li et al., Genome Biology (2022) (case_09) — Science Buddy Audits</title>
+  <meta name="description" content="The rank-based test yielded 0 discoveries across 20 matched-distribution simulation families (1,000 genes each, n=50/group) and 0.0 mean discoveries across balanced TCGA shuffles, but a confirmed NOISeq script mismatch, 100% unmodeled donor pairing across 401 pairs (802 samples),">
+  <meta property="og:title" content="Li et al., Genome Biology (2022) (case_09) — Science Buddy Audits">
+  <meta property="og:description" content="The rank-based test yielded 0 discoveries across 20 matched-distribution simulation families (1,000 genes each, n=50/group) and 0.0 mean discoveries across balanced TCGA shuffles, but a confirmed NOISeq script mismatch, 100% unmodeled donor pairing across 401 pairs (802 samples),">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_09/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_09/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_09</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Exaggerated false positives by popular differential expression methods when analyzing human population samples</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Li et al., Genome Biology (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1186/s13059-022-02648-4" target="_blank" rel="noopener">doi:10.1186/s13059-022-02648-4 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8922736/" target="_blank" rel="noopener">PMC8922736 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_09" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_09 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_09/index.html. Auditing DOI: 10.1186/s13059-022-02648-4.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_09%5D%20Feedback%20/%20Right%20of%20Reply%20%28Li%20et%20al.%2C%20Genome%20Biology%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">The rank-based test produced zero discoveries in our matched-distribution runs and balanced shuffles, but unmodeled donor pairing, a script flag mismatch, and spread sensitivity weaken the broader comparison.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Matched-null runs</div>
+                <div class="kpi-value">0 of 20 families</div>
+                
+                  <div class="kpi-sub">The rank-based test produced zero discoveries across 20 identical-distribution simulation families and balanced shuffles.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Unmodeled pairing</div>
+                <div class="kpi-value">401 of 401 pairs</div>
+                
+                  <div class="kpi-sub">All 802 cancer and normal samples came from matched donor pairs but were analyzed as unrelated groups.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Spread sensitivity</div>
+                <div class="kpi-value">73% to 100% flagged</div>
+                
+                  <div class="kpi-sub">When two groups had the same average but different spread, the rank test flagged most genes as different.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>In our finite checks, the rank-based test recommended by this paper produced zero discoveries across 20 identical-distribution simulation families (1,000 genes each, 50/group) and averaged zero discoveries on balanced cancer shuffles. However, its broad case against standard gene-expression tools is fragile: all 401 staged cancer-versus-normal donor pairs (802 samples) were analyzed as unpaired, one real-data script called the wrong tool flag, two headline cohorts were unavailable locally, and the rank test flagged 73.1% (50/group) to 100.0% (200/group) of equal-average genes when group spread differed.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (31)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>When biologists compare gene activity between large groups—such as tumor versus healthy tissue—they usually rely on specialized gene-count software. Li and colleagues argued that two popular tools produce far too many false alarms in large human studies and recommended a classic rank-based test instead. We audited their public code and staged cancer datasets to see what holds up and where hidden assumptions limit it.</p>
+<h4>What was measured and how</h4>
+<p>We audited three public sources (note: an immunotherapy dataset and a healthy-tissue reference dataset were outside the staged files, and parametric count checks used an approximate Python count proxy rather than the original R packages):</p>
+<ul><li><strong>Six staged cancer datasets &amp; scripts:</strong> <strong>802 tissue samples</strong> (401 tumor + 401 normal from the same <strong>401 patients</strong>), a 100-gene example dataset, and line-by-line review of the public analysis and plotting scripts.</li><li><strong>Controlled simulations:</strong> <strong>20 independent matched-distribution families</strong> of <strong>1,000 genes</strong> each at <strong>50/group</strong> (drawn from identical distributions) vs. a stress test (<strong>1 family of 1,000 genes</strong> per sample size) with the <strong>exact same average</strong> (100) but different spread.</li></ul>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Rank-based test</strong></td>
+                          
+                            <td>A statistical test that lines up all measurements from lowest to highest and asks whether one group tends to rank higher than the other, rather than comparing their averages directly.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Identical-distribution (exchangeable) null</strong></td>
+                          
+                            <td>A baseline test where both groups are drawn from the exact same underlying distribution—so every feature of the distribution (not just the average and spread, which can match even when two distributions have different shapes) is identical and there is no real difference between groups.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Paired donor samples</strong></td>
+                          
+                            <td>When both a tumor sample and a normal tissue sample come from the same patient. Treating paired samples as unrelated strangers ignores patient-to-patient variation.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Same average, different spread</strong></td>
+                          
+                            <td>Two groups can have the exact same average value (say, 100) while one group clusters tightly around 100 and the other swings wildly between 0 and 500. A rank-based test can flag that shape difference even though the averages are identical.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Script discrepancy vs. design choice</strong></td>
+                          
+                            <td>Separating an unambiguous coding mismatch (passing the wrong tool option) from a deliberate, documented analysis choice or a sensitivity setting.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<ol><li><strong>Zero discoveries in our matched-distribution runs and balanced shuffles.</strong> On 15 central and 15 random shuffles per liver and lung cancer cohort, the rank test averaged <strong>0.0 discoveries</strong>, and across <strong>20 independent matched-distribution families of 1,000 genes at 50/group</strong> it produced <strong>0 discoveries</strong> (0.0% of families)—empirical results on these finite runs rather than a universal guarantee of population false-discovery control.</li><li><strong>One confirmed script mismatch—distinct from three other caveats.</strong> Code review found <strong>1 confirmed mismatch</strong> (passing the wrong method flag on real cancer data while passing the right flag on shuffled data), kept distinct from 1 documented design choice, 1 sensitivity setting left off, and 1 unresolved plotting-filename mismatch.</li><li><strong>All 401 patient pairs were analyzed as unrelated groups.</strong> Across all six staged cohorts, <strong>100% of samples (401 tumor + 401 normal from 401 donors; 802 total)</strong> were paired yet analyzed unpaired. On <strong>15 deliberately extreme-overlap lung shuffles</strong>, <strong>14 produced zero discoveries and 1 produced 144</strong> (mean <strong>9.6</strong>, median <strong>0</strong>)—rejections driven by residual tumor–normal signal rather than verified false positives. Separately, <strong>10 within-pair label flips</strong> averaged <strong>2.1 discoveries</strong> under an approximate Python count proxy.</li><li><strong>Different spread with the same average triggered massive flagging.</strong> In one stress family of 1,000 genes per sample size sharing the exact same average (100) but differing in spread, the rank test flagged <strong>73.1%</strong> vs. <strong>1.5%</strong> for an average-comparing test at <strong>50/group</strong>, and <strong>100.0%</strong> vs. <strong>0.0%</strong> at <strong>200/group</strong>, because rank tests detect shape differences even when averages match.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The rank-based test produced zero discoveries in our 20 matched-distribution simulation families and balanced shuffles, and the authors deserve credit for highlighting false-alarm risks in large human studies.</p>
+<p>However, unmodeled patient pairing across 401 donor pairs, a confirmed script mismatch, missing local headline datasets, and high sensitivity to unequal group spread make the paper&#x27;s sweeping recommendation against standard gene-expression tools <strong>Fragile</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Li et al.</em> (<em>Genome Biology</em>, 2022, PMC8922736), which argued that DESeq2 and edgeR produce exaggerated false positives on large human population RNA-seq cohorts and recommended the non-parametric Wilcoxon rank-sum test instead. The study was audited directly against the authors&#x27; public analysis archive and permuted TCGA datasets. <em>Scope disclosure:</em> GSE91061 and GTEx matrices were outside the staged local inputs, and parametric Negative Binomial checks used an approximate Python method-of-moments count proxy (<code>NB-Log</code>) rather than re-executing R Bioconductor DESeq2/edgeR.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Matched-Null Discovery Check vs. Unequal-Dispersion Estimand Sensitivity</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_09/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Matched-Null Discovery Check vs. Unequal-Dispersion Estimand Sensitivity" data-zoom-caption="In 20 independent identical-distribution NB families of 1,000 genes at n=50/group (rank probability 0.500), both Wilcoxon and Welch produced 0 discoveries (0/20 families; finite empirical check, not universal FDR proof). In the equal-mean unequal-dispersion stress test (1 family of 1,000 genes per sample size; disp 0.2 vs 2.0; exact tie-adjusted rank probability 0.657953), Wilcoxon rejects 73.1% vs. 1.5% for Welch at n=50/group and 100.0% vs. 0.0% for Welch at n=200/group (BH<0.05), reflecting stochastic-equality vs. mean-equality estimands." aria-label="Enlarge figure: Figure 1 · Matched-Null Discovery Check vs. Unequal-Dispersion Estimand Sensitivity">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_09/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Matched-Null Discovery Check vs. Unequal-Dispersion Estimand Sensitivity" loading="lazy">
+                    </button>
+                    
+                      <figcaption>In 20 independent identical-distribution NB families of 1,000 genes at n=50/group (rank probability 0.500), both Wilcoxon and Welch produced 0 discoveries (0/20 families; finite empirical check, not universal FDR proof). In the equal-mean unequal-dispersion stress test (1 family of 1,000 genes per sample size; disp 0.2 vs 2.0; exact tie-adjusted rank probability 0.657953), Wilcoxon rejects 73.1% vs. 1.5% for Welch at n=50/group and 100.0% vs. 0.0% for Welch at n=200/group (BH<0.05), reflecting stochastic-equality vs. mean-equality estimands.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Large-sample bulk RNA-seq studies (such as TCGA tumor-versus-normal or population cohorts) routinely use parametric Negative Binomial generalized linear models (DESeq2, edgeR) to identify differentially expressed genes (DEGs). Li et al. claimed that these parametric tools suffer severe false-positive inflation on human population cohorts and recommended replacing them with the Wilcoxon rank-sum test whenever sample size exceeds roughly 8 per group.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Zero observed discoveries in finite matched-distribution and balanced-shuffle checks:</strong> On staged TCGA-LIHC (N = 100) and TCGA-LUAD (N = 114), Wilcoxon averaged <strong>0.0 discoveries</strong> across the 15 central (IQR) and 15 random shuffles per cohort (BH &lt; 0.01), and <strong>0.060 discoveries</strong> across 200 shuffles of the 100-gene example matrix (BH &lt; 0.05). In our matched-distribution simulation (identical NB(μ = 100, size = 1.0) in both groups; <strong>20 independent families of 1,000 genes at n = 50/group</strong>), Wilcoxon produced <strong>0 discoveries</strong> (0.0% per-gene rejection and <strong>0.0%</strong> of families with any discovery; 0/20 families; see Figure 1). <em>Calibration note:</em> these finite-run observations and mean real-data discovery counts support calm null behavior in the tested regimes but do not by themselves establish universal population FDR control.</li></ul>
+<h4>3. What weakens the broad comparative recommendation</h4>
+<ul><li><strong>Evidence-based author-script taxonomy (1 confirmed discrepancy + 3 distinct caveats):</strong> Line-level inspection of the public analysis archive preserves a single confirmed discrepancy distinct from three caveats: (i) <strong>1 confirmed implementation discrepancy</strong>—<code>dataProcessing.sh</code> line <strong>286</strong> passes <code>-s=l</code> (<code>limma-voom</code>) instead of <code>-s=n</code> (<code>NOISeq</code>) for the TCGA real-data NOISeq call, whereas line <strong>308</strong> (TCGA permutations) uses <code>-s=n</code>; (ii) <strong>1 documented methodological choice</strong>—running DESeq2 without <code>filterByExpr</code>, consistent with manuscript Methods; (iii) <strong>1 sensitivity concern</strong>—running edgeR without <code>robust=TRUE</code> despite diagnosing outliers as the root cause; and (iv) <strong>1 unresolved provenance inconsistency</strong>—two plotting scripts reference differently named permutation result sets (see Figure 2).</li><li><strong>100% unmodeled TCGA donor pairing and residual-signal shuffles:</strong> Across all 6 staged TCGA cohorts (<strong>802 samples</strong> = 401 tumor + 401 matched normal), <strong>401 of 401 donor pairs (100%)</strong> are matched yet analyzed unpaired with unrestricted shuffles. Replaying the <strong>15 deliberately extreme-overlap TCGA-LUAD shuffles</strong> yielded <strong>14 zeros and one result of 144 discoveries</strong> (mean <strong>9.6</strong>, median <strong>0</strong>)—rejections under residual tumor–normal signal rather than verified false positives. Separately, <strong>10 within-pair sign-flips</strong> averaged <strong>2.1 discoveries</strong> under our approximate Python <code>NB-Log</code> count proxy (vs. 0.0 on balanced shuffles).</li><li><strong>Estimand sensitivity under unequal dispersion (not exchangeable-null Type I error):</strong> When two groups share an identical mean (100) but differ in dispersion (size 5.0 [dispersion 0.2] vs. size 0.5 [dispersion 2.0]), the exact tie-adjusted rank probability P(X &gt; Y) + 0.5·P(X = Y) is <strong>0.657953</strong> (far from 0.5). In <strong>1 simulated stress family of 1,000 genes per sample size</strong>, Wilcoxon rejects <strong>73.1%</strong> vs. <strong>1.5%</strong> for Welch&#x27;s raw t-test at <strong>n = 50/group</strong>, and <strong>100.0%</strong> vs. <strong>0.0%</strong> at <strong>n = 200/group</strong> (BH &lt; 0.05; Figure 1). This reflects Wilcoxon&#x27;s stochastic-equality estimand (noted by the authors in Discussion) rather than exchangeable-null Type I error. As exploratory context only, <strong>75.5%</strong> (TCGA-LIHC) and <strong>58.1%</strong> (TCGA-LUAD) of genes not rejected by Welch log2-CPM (BH ≥ 0.05) show &gt;2× log2-CPM variance ratios.</li><li><strong>Unstaged headline cohorts:</strong> GSE91061 and GTEx were unavailable in the staged local bundle.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For bioinformaticians and editors, Wilcoxon rank-sum showed zero discoveries in our identical-distribution runs, but it tests stochastic dominance rather than equality of means and cannot natively adjust for paired donors, batch covariates, or complex designs. Treating Wilcoxon as a drop-in replacement for DESeq2/edgeR without accounting for donor pairing or variance heterogeneity risks conflating dispersion shifts with mean expression changes.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Staging GSE91061 and GTEx, correcting the TCGA real-data NOISeq dispatch flag (<code>dataProcessing.sh</code> line 286), clarifying figure file provenance, and re-benchmarking robust edgeR and paired-donor designs directly in R Bioconductor would resolve the remaining comparative uncertainties.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because Wilcoxon produced 0 discoveries across our 20 matched-distribution simulation families (1,000 genes each, n = 50/group) and 0.0 mean discoveries on balanced TCGA shuffles, while the broad comparative indictment of parametric DEG tools is weakened by 1 confirmed NOISeq script discrepancy (<code>dataProcessing.sh</code> L286 vs. L308), 100% unmodeled donor pairing across 401 pairs (802 samples), unstaged GSE91061/GTEx cohorts, and Wilcoxon&#x27;s 73.1%–100.0% rejection under equal-mean unequal-dispersion estimand sensitivity.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All computed benchmarks below are reproduced offline by <code>case_09/reproduce_audit.py</code> (<code>audit_metrics.json</code>) on <code>xihuimeijing/DEGs_Analysis_FDR</code> and Zenodo record 6326786 (<code>permuted_datasets_TCGA.zip</code>; see Figures 1 and 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Audit Check</th>
+                        
+                          <th scope="col">Input / Scope</th>
+                        
+                          <th scope="col">Observed Result</th>
+                        
+                          <th scope="col">Control / Comparison</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Wilcoxon Balanced Shuffles</strong></td>
+                          
+                            <td><code>TCGA-LIHC</code> (N = 100), <code>LUAD</code> (N = 114)</td>
+                          
+                            <td>15 IQR &amp; 15 random/cohort: <strong>0.0</strong> mean discoveries (BH &lt; 0.01)</td>
+                          
+                            <td>100-gene example (200 shuffles, BH &lt; 0.05): <strong>0.060</strong> mean</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Identical-Distribution NB Null</strong></td>
+                          
+                            <td>20 families × 1,000 genes (n = 50/grp)</td>
+                          
+                            <td><strong>0</strong> discoveries (<strong>0.0%</strong> per-gene, <strong>0.0%</strong> = 0/20 families)</td>
+                          
+                            <td>Identical NB(μ=100, size=1.0), rank prob <strong>0.500</strong>; Welch <strong>0.0%</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Estimand-Sensitivity Stress Test</strong></td>
+                          
+                            <td>1 family × 1,000 genes/size; NB(μ=100, disp 0.2 vs 2.0)</td>
+                          
+                            <td>n=50: Wilc <strong>73.1%</strong> vs Welch <strong>1.5%</strong>; n=200: <strong>100.0%</strong> vs <strong>0.0%</strong></td>
+                          
+                            <td>Exact tie-adjusted rank prob <strong>0.657953</strong> (≠ 0.5); BH &lt; 0.05</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>TCGA Donor Pairing &amp; Shuffles</strong></td>
+                          
+                            <td>6 staged TCGA cohorts (<strong>802</strong> samples)</td>
+                          
+                            <td><strong>401 / 401 (100%)</strong> exact donor pairs analyzed unpaired</td>
+                          
+                            <td>15 ext-overlap <code>LUAD</code>: 14×0 &amp; 1×144 (mean <strong>9.6</strong>, med 0); 10 paired flips <code>NB-Log</code> <strong>2.1</strong></td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Author-Script Taxonomy (4 checks)</strong></td>
+                          
+                            <td><code>xihuimeijing/DEGs_Analysis_FDR</code></td>
+                          
+                            <td><strong>1 Confirmed</strong> discrepancy (<code>dataProcessing.sh:286</code> <code>-s=l</code> vs <code>L308 -s=n</code>)</td>
+                          
+                            <td>Distinct from 1 choice (<code>DESeq2</code>), 1 sensitivity (<code>edgeR</code>), 1 provenance (<code>1st-3rd</code>)</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Exploratory TCGA Variance Ratios</strong></td>
+                          
+                            <td>Welch-nonsig log2-CPM genes (BH ≥ 0.05)</td>
+                          
+                            <td><code>LIHC</code> <strong>75.5%</strong>, <code>LUAD</code> <strong>58.1%</strong> have log2-CPM var ratio &gt; 2×</td>
+                          
+                            <td>Exploratory heterogeneity context only; not proof of raw-count NB model</td>
+                          
+                            <td>Context</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · TCGA Shuffle Discoveries & Evidence-Based Author-Script Taxonomy</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_09/figures/fig2_layer2_perm_and_pairing.png" data-zoom-title="Figure 2 · TCGA Shuffle Discoveries & Evidence-Based Author-Script Taxonomy" data-zoom-caption="Left: Mean discoveries (not universal FDR proof): Wilcoxon averaged 0.00 across 15 central and 15 random shuffles per cohort (BH<0.01) and 0.060 across 200 example shuffles (BH<0.05); the 15 extreme-overlap TCGA-LUAD shuffles yielded 14 zeros and one 144 (mean 9.60, median 0; rejections under residual signal, not verified false positives); 10 within-pair sign-flips averaged 2.10 under the approximate Python NB-Log proxy. Right: 4 audited script checks separate 1 confirmed NOISeq -s=l discrepancy (dataProcessing.sh L286 vs. -s=n at L308) from 3 distinct caveats." aria-label="Enlarge figure: Figure 2 · TCGA Shuffle Discoveries & Evidence-Based Author-Script Taxonomy">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_09/figures/fig2_layer2_perm_and_pairing.png" alt="Figure 2 · TCGA Shuffle Discoveries & Evidence-Based Author-Script Taxonomy" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Mean discoveries (not universal FDR proof): Wilcoxon averaged 0.00 across 15 central and 15 random shuffles per cohort (BH<0.01) and 0.060 across 200 example shuffles (BH<0.05); the 15 extreme-overlap TCGA-LUAD shuffles yielded 14 zeros and one 144 (mean 9.60, median 0; rejections under residual signal, not verified false positives); 10 within-pair sign-flips averaged 2.10 under the approximate Python NB-Log proxy. Right: 4 audited script checks separate 1 confirmed NOISeq -s=l discrepancy (dataProcessing.sh L286 vs. -s=n at L308) from 3 distinct caveats.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Matched-Distribution Null Runs vs. Equal-Mean Estimand Sensitivity</h4>
+<ul><li><strong>Question answered:</strong> How many discoveries does Wilcoxon produce in finite identical-distribution simulations, and what happens when two groups have equal means (μ₁ = μ₂ = 100) but unequal Negative Binomial dispersion?</li><li><strong>Functional explanation before notation:</strong> A rank-sum test does not test whether two group averages are equal; it tests whether a random observation from Group 1 is equally likely to exceed a random observation from Group 2 (P(X &gt; Y) + 0.5·P(X = Y) = 0.5). Under a skewed count distribution like the Negative Binomial, changing the dispersion while holding the mean fixed shifts the median and skews the ranks—so P(X &gt; Y) + 0.5·P(X = Y) moves away from 0.5 even though the true mean difference is zero.</li><li><strong>Results:</strong> In our matched-distribution simulation (identical X, Y ~ NB(μ = 100, size = 1.0), exact rank probability 0.500) across <strong>20 independent families of 1,000 genes at n = 50/group</strong>, both Wilcoxon and Welch raw t-tests yielded <strong>0 discoveries</strong> (0.0% per-gene rejection and 0/20 families with any BH &lt; 0.05 discovery)—an empirical observation on 20 finite families rather than a general proof of population FDR control. By contrast, in the equal-mean unequal-dispersion stress test (<strong>1 family of 1,000 genes per sample size</strong>; size = 5.0 [disp 0.2] vs. size = 0.5 [disp 2.0], exact tie-adjusted rank probability <strong>0.657953</strong>), Wilcoxon rejects <strong>73.1%</strong> vs. <strong>1.5%</strong> for Welch raw t-test at <strong>n = 50/group</strong>, and <strong>100.0%</strong> vs. <strong>0.0%</strong> at <strong>n = 200/group</strong> (BH &lt; 0.05). This is a <strong>non-null estimand sensitivity</strong> (distinct from exchangeable-null Type I error). As exploratory real-data context, <strong>75.5%</strong> (<code>TCGA-LIHC</code>) and <strong>58.1%</strong> (<code>TCGA-LUAD</code>) of genes not rejected by Welch log2-CPM (BH ≥ 0.05) exhibit &gt;2× log2-CPM variance ratios.</li></ul>
+<h4>2. TCGA Donor Pairing and Shuffle Regimes</h4>
+<ul><li><strong>Question answered:</strong> Are the six staged TCGA cohorts paired by donor, and how do balanced, extreme-overlap, and within-pair sign-flip shuffles behave?</li><li><strong>Result:</strong> Inspecting patient barcodes across all 6 staged TCGA cohorts (<code>TCGA-BRCA</code>, <code>KIRC</code>, <code>LIHC</code>, <code>LUAD</code>, <code>PRAD</code>, <code>THCA</code>) confirms <strong>802 samples = 401 tumor + 401 matched normal from 401 / 401 (100%) exact donor pairs</strong>, all analyzed unpaired. On <code>TCGA-LIHC</code> (N = 100) and <code>TCGA-LUAD</code> (N = 114), the 15 central (IQR) and 15 random shuffles per cohort averaged <strong>0.0 discoveries</strong> (BH &lt; 0.01) for both Wilcoxon and our approximate Python <code>NB-Log</code> count proxy (distinct from R Bioconductor <code>DESeq2</code>/<code>edgeR</code>), and the 100-gene example averaged <strong>0.060 discoveries</strong> across 200 shuffles at BH &lt; 0.05; mean real-data discovery counts do not by themselves prove population FDR control. Replaying the <strong>15 deliberately extreme-overlap <code>TCGA-LUAD</code> shuffles</strong> produced <strong>14 zeros and one result of 144 discoveries</strong> (mean <strong>9.6</strong>, median <strong>0</strong>)—rejections under residual tumor–normal signal, not verified false positives. Separately, <strong>10 within-pair sign-flips</strong> respecting donor pairing averaged <strong>2.1 discoveries</strong> for the approximate Python <code>NB-Log</code> count proxy.</li></ul>
+<h4>3. Evidence-Based Author-Script Taxonomy</h4>
+<ul><li><strong>Question answered:</strong> What exact code issues exist in <code>xihuimeijing/DEGs_Analysis_FDR</code>, keeping the single confirmed dispatch discrepancy distinct from the other three caveats?</li><li><strong>Four distinct categories verified programmatically:</strong></li></ul>
+<ol><li><strong>Confirmed implementation discrepancy (1):</strong> <code>dataProcessing.sh</code> line <strong>286</strong> passes <code>-s=l</code> (<code>limma-voom</code>) instead of <code>-s=n</code> (<code>NOISeq</code>) when generating TCGA real-data NOISeq results, whereas line <strong>308</strong> (TCGA permutations) correctly passes <code>-s=n</code>.</li><li><strong>Documented methodological choice (1):</strong> <code>mydeseq2</code> in <code>syntheticdata.R</code> omits <code>filterByExpr</code>, consistent with the manuscript Methods.</li><li><strong>Sensitivity concern (1):</strong> <code>DEGs.R</code> and <code>syntheticdata.R</code> call <code>edgeR::glmQLFit</code> without <code>robust=TRUE</code> despite attributing false positives to outliers.</li><li><strong>Unresolved provenance inconsistency (1):</strong> <code>figure1Plots.R</code> references <code>1st-3rd</code> files whereas <code>scripts_plot/Figure 1.R</code> and <code>Fig S6-17.R</code> reference <code>1000Perm</code> files.</li></ol></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed audit metrics below are deterministically produced offline by <code>uv run --frozen python case_09/reproduce_audit.py</code> against <code>data/case_09/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (31 flat metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Dataset / Simulation</th>
+                          
+                            <th scope="col">Source</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>6 staged TCGA cohorts</td>
+                            
+                              <td><code>permuted_datasets_TCGA.zip</code></td>
+                            
+                              <td>802 samples = 401 tumor + 401 normal (401 pairs)</td>
+                            
+                              <td>Exact donor-pairing audit (100% paired)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>TCGA-LIHC</code> &amp; <code>TCGA-LUAD</code></td>
+                            
+                              <td><code>permuted_datasets_TCGA.zip</code></td>
+                            
+                              <td>100 &amp; 114 samples (15/10 shuffles per stratum)</td>
+                            
+                              <td>Balanced, extreme-overlap &amp; within-pair flip shuffles</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>RMarkdown example matrix</td>
+                            
+                              <td><code>examples.countMatrix.tsv</code></td>
+                            
+                              <td>100 genes × 114 samples (200 shuffles)</td>
+                            
+                              <td>Baseline Wilcoxon shuffle check (BH &lt; 0.05)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Matched-distribution NB null</td>
+                            
+                              <td>Synthetic (<code>default_rng(109)</code>)</td>
+                            
+                              <td>20 independent families × 1,000 genes (n = 50/grp)</td>
+                            
+                              <td>Empirical discovery check (0/20 families)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Heteroskedastic NB stress test</td>
+                            
+                              <td>Synthetic (<code>default_rng(42)</code>)</td>
+                            
+                              <td>1 family × 1,000 genes/size (n = 50, 200/grp)</td>
+                            
+                              <td>Equal-mean unequal-dispersion estimand sensitivity</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Author-script taxonomy counts</td>
+                            
+                              <td><code>confirmed_implementation_discrepancy_count</code></td>
+                            
+                              <td>1</td>
+                            
+                              <td><code>dataProcessing.sh</code> L286 <code>-s=l</code> vs L308 <code>-s=n</code>; distinct from 3 caveats</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>6-cohort TCGA donor pairing</td>
+                            
+                              <td><code>tcga_6cohort_paired_donors</code> / <code>tcga_6cohort_prop_paired</code></td>
+                            
+                              <td>401 / 1.0</td>
+                            
+                              <td>802 total samples (<code>tcga_6cohort_total_samples</code>); 100% paired</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Balanced TCGA shuffles (Wilc / <code>NB-Log</code>)</td>
+                            
+                              <td><code>tcga_iqr_rand_wilc_mean_fp</code> / <code>tcga_iqr_rand_nblog_mean_fp</code></td>
+                            
+                              <td>0.0 / 0.0</td>
+                            
+                              <td>Mean discoveries (BH &lt; 0.01); example 200-shuffle <code>example_wilc_200perm_mean_fp</code> = 0.060</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LUAD extreme-overlap &amp; within-pair flips</td>
+                            
+                              <td><code>luad_extreme_overlap_wilc_mean_fp</code> / <code>luad_paired_flip_nblog_mean_fp</code></td>
+                            
+                              <td>9.6 / 2.1</td>
+                            
+                              <td>15 ext-overlap: 14×0 &amp; 1×144 (med 0; residual signal); 10 paired flips (<code>NB-Log</code> proxy)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Matched-distribution NB null (Wilc / Welch)</td>
+                            
+                              <td><code>exch_nb_n50_wilc_family_fdr</code> / <code>exch_nb_n50_welch_raw_family_fdr</code></td>
+                            
+                              <td>0.0 / 0.0</td>
+                            
+                              <td>0 discoveries across 20 independent families × 1,000 genes (n = 50/grp)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Heteroskedastic NB (n = 50 Wilc / Welch)</td>
+                            
+                              <td><code>het_nb_n50_wilc_bh05</code> / <code>het_nb_n50_welch_raw_bh05</code></td>
+                            
+                              <td>0.731 / 0.015</td>
+                            
+                              <td>1 family × 1,000 genes; exact rank prob <code>het_nb_tie_adj_rank_prob</code> = 0.657953</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Heteroskedastic NB (n = 200 Wilc / Welch)</td>
+                            
+                              <td><code>het_nb_n200_wilc_bh05</code> / <code>het_nb_n200_welch_raw_bh05</code></td>
+                            
+                              <td>1.0 / 0.0</td>
+                            
+                              <td>1 family × 1,000 genes; Wilcoxon 100.0% vs Welch 0.0%</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Exploratory log2-CPM variance ratios &gt; 2×</td>
+                            
+                              <td><code>lihc_welch_nonsig_lcpm_var_ratio_gt2</code> / <code>luad_welch_nonsig_lcpm_var_ratio_gt2</code></td>
+                            
+                              <td>0.755485 / 0.580528</td>
+                            
+                              <td>Exploratory context among Welch BH ≥ 0.05 genes only</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts, Provenance &amp; Scope Boundaries</h4>
+<ul><li><strong>Manuscript:</strong> Li et al., <em>Genome Biology</em> (2022), DOI <code>10.1186/s13059-022-02648-4</code>, PMCID <code>PMC8922736</code>.</li><li><strong>Deposited code &amp; data:</strong> <code>xihuimeijing/DEGs_Analysis_FDR</code> (<code>dataProcessing.sh</code>, <code>scripts/DEGs.R</code>, <code>syntheticdata.R</code>, <code>figure1Plots.R</code>, <code>scripts_plot/*</code>, <code>RMarkdown_Wilcoxon/examples/*</code>) and Zenodo record 6326786 (<code>permuted_datasets_TCGA.zip</code>).</li><li><strong>Explicit scope boundaries:</strong> <code>GSE91061</code> and <code>GTEx</code> matrices were outside the staged local inputs; parametric Negative Binomial checks used an approximate Python method-of-moments count proxy (<code>NB-Log</code> via <code>_nb_mom_tests</code>), not R Bioconductor <code>DESeq2</code>/<code>edgeR</code>.</li></ul>
+<h4>2. Model Specifications &amp; Seeds</h4>
+<ul><li><strong>Matched-distribution null (<code>default_rng(109)</code>):</strong> 20 independent families × 1,000 genes, n = 50/group, identical NB(μ = 100, size = 1.0) in both groups, BH &lt; 0.05 (finite empirical check; 0/20 families with discoveries).</li><li><strong>Estimand-sensitivity stress test (<code>default_rng(42)</code>):</strong> 1 family × 1,000 genes per sample size at n = 50 and n = 200/group, NB(μ = 100, size = 5.0) vs. NB(μ = 100, size = 0.5), exact tie-adjusted rank probability 0.657953, BH &lt; 0.05.</li><li><strong>TCGA shuffle strata (<code>default_rng(123)</code>):</strong> 15 central (IQR), 15 random, 15 extreme-overlap (LUAD: 14 zeros and one 144; mean 9.6, median 0), and 10 within-pair sign-flip shuffles (Python <code>NB-Log</code> proxy mean 2.1) at BH &lt; 0.01; 100-gene example uses 200 shuffles (<code>default_rng(42)</code>, BH &lt; 0.05, mean 0.060).</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_09
+uv run --frozen python case_09/reproduce_audit.py
+uv run --frozen python case_09/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Li et al., Genome Biology (2022)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_09/case_09_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">31 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "confirmed_implementation_discrepancy_count": 1,
+  "deseq2_no_filter_by_expr_choice": true,
+  "edger_no_robust_sensitivity": true,
+  "example_wilc_200perm_mean_fp": 0.06,
+  "exch_nb_n50_welch_raw_family_fdr": 0.0,
+  "exch_nb_n50_welch_raw_per_gene_rej": 0.0,
+  "exch_nb_n50_wilc_family_fdr": 0.0,
+  "exch_nb_n50_wilc_per_gene_rej": 0.0,
+  "exch_nb_n_genes_per_family": 1000,
+  "exch_nb_n_independent_families": 20,
+  "het_nb_n200_welch_raw_bh05": 0.0,
+  "het_nb_n200_wilc_bh05": 1.0,
+  "het_nb_n50_welch_raw_bh05": 0.015,
+  "het_nb_n50_wilc_bh05": 0.731,
+  "het_nb_n_genes_per_family": 1000,
+  "het_nb_n_independent_families": 1,
+  "het_nb_tie_adj_rank_prob": 0.657953,
+  "lihc_welch_nonsig_lcpm_var_ratio_gt2": 0.755485,
+  "luad_extreme_overlap_wilc_mean_fp": 9.6,
+  "luad_paired_flip_nblog_mean_fp": 2.1,
+  "luad_welch_nonsig_lcpm_var_ratio_gt2": 0.580528,
+  "methodological_choice_count": 1,
+  "noiseq_tcga_real_s_l_discrepancy": true,
+  "perm_1st3rd_vs_1000perm_provenance": true,
+  "sensitivity_concern_count": 1,
+  "tcga_6cohort_paired_donors": 401,
+  "tcga_6cohort_prop_paired": 1.0,
+  "tcga_6cohort_total_samples": 802,
+  "tcga_iqr_rand_nblog_mean_fp": 0.0,
+  "tcga_iqr_rand_wilc_mean_fp": 0.0,
+  "unresolved_provenance_inconsistency_count": 1
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="confirmed_implementation_discrepancy_count 1">
+                    <td><code>confirmed_implementation_discrepancy_count</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="deseq2_no_filter_by_expr_choice true">
+                    <td><code>deseq2_no_filter_by_expr_choice</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="edger_no_robust_sensitivity true">
+                    <td><code>edger_no_robust_sensitivity</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="example_wilc_200perm_mean_fp 0.06">
+                    <td><code>example_wilc_200perm_mean_fp</code></td>
+                    <td class="metric-val"><code>0.06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="exch_nb_n50_welch_raw_family_fdr 0">
+                    <td><code>exch_nb_n50_welch_raw_family_fdr</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="exch_nb_n50_welch_raw_per_gene_rej 0">
+                    <td><code>exch_nb_n50_welch_raw_per_gene_rej</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="exch_nb_n50_wilc_family_fdr 0">
+                    <td><code>exch_nb_n50_wilc_family_fdr</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="exch_nb_n50_wilc_per_gene_rej 0">
+                    <td><code>exch_nb_n50_wilc_per_gene_rej</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="exch_nb_n_genes_per_family 1000">
+                    <td><code>exch_nb_n_genes_per_family</code></td>
+                    <td class="metric-val"><code>1000</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="exch_nb_n_independent_families 20">
+                    <td><code>exch_nb_n_independent_families</code></td>
+                    <td class="metric-val"><code>20</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="het_nb_n200_welch_raw_bh05 0">
+                    <td><code>het_nb_n200_welch_raw_bh05</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="het_nb_n200_wilc_bh05 1">
+                    <td><code>het_nb_n200_wilc_bh05</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="het_nb_n50_welch_raw_bh05 0.015">
+                    <td><code>het_nb_n50_welch_raw_bh05</code></td>
+                    <td class="metric-val"><code>0.015</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="het_nb_n50_wilc_bh05 0.731">
+                    <td><code>het_nb_n50_wilc_bh05</code></td>
+                    <td class="metric-val"><code>0.731</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="het_nb_n_genes_per_family 1000">
+                    <td><code>het_nb_n_genes_per_family</code></td>
+                    <td class="metric-val"><code>1000</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="het_nb_n_independent_families 1">
+                    <td><code>het_nb_n_independent_families</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="het_nb_tie_adj_rank_prob 0.657953">
+                    <td><code>het_nb_tie_adj_rank_prob</code></td>
+                    <td class="metric-val"><code>0.657953</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lihc_welch_nonsig_lcpm_var_ratio_gt2 0.755485">
+                    <td><code>lihc_welch_nonsig_lcpm_var_ratio_gt2</code></td>
+                    <td class="metric-val"><code>0.755485</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_extreme_overlap_wilc_mean_fp 9.6">
+                    <td><code>luad_extreme_overlap_wilc_mean_fp</code></td>
+                    <td class="metric-val"><code>9.6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_paired_flip_nblog_mean_fp 2.1">
+                    <td><code>luad_paired_flip_nblog_mean_fp</code></td>
+                    <td class="metric-val"><code>2.1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_welch_nonsig_lcpm_var_ratio_gt2 0.580528">
+                    <td><code>luad_welch_nonsig_lcpm_var_ratio_gt2</code></td>
+                    <td class="metric-val"><code>0.580528</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="methodological_choice_count 1">
+                    <td><code>methodological_choice_count</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="noiseq_tcga_real_s_l_discrepancy true">
+                    <td><code>noiseq_tcga_real_s_l_discrepancy</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="perm_1st3rd_vs_1000perm_provenance true">
+                    <td><code>perm_1st3rd_vs_1000perm_provenance</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sensitivity_concern_count 1">
+                    <td><code>sensitivity_concern_count</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_6cohort_paired_donors 401">
+                    <td><code>tcga_6cohort_paired_donors</code></td>
+                    <td class="metric-val"><code>401</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_6cohort_prop_paired 1">
+                    <td><code>tcga_6cohort_prop_paired</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_6cohort_total_samples 802">
+                    <td><code>tcga_6cohort_total_samples</code></td>
+                    <td class="metric-val"><code>802</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_iqr_rand_nblog_mean_fp 0">
+                    <td><code>tcga_iqr_rand_nblog_mean_fp</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_iqr_rand_wilc_mean_fp 0">
+                    <td><code>tcga_iqr_rand_wilc_mean_fp</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unresolved_provenance_inconsistency_count 1">
+                    <td><code>unresolved_provenance_inconsistency_count</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_09 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_09 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/README.md" target="_blank" rel="noopener"><code>case_09/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/reproduce_audit.py" target="_blank" rel="noopener"><code>case_09/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/make_figures.py" target="_blank" rel="noopener"><code>case_09/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/audit_metrics.json" target="_blank" rel="noopener"><code>case_09/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/explore.ipynb" target="_blank" rel="noopener"><code>case_09/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_09/case_09_audit_brief.pdf" target="_blank" rel="noopener"><code>case_09/case_09_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>zenodo/permuted_datasets_TCGA.zip</code></td>
+                      <td class="nowrap">39.5 MB</td>
+                      <td><code title="039de623545cf8c8ee24a67ab8af37b38c3997b531237e0a79cc8d4dbccc5bac">039de623545c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/6326786/files/permuted%20datasets_TCGA.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>zenodo/Codes_data_processing.zip</code></td>
+                      <td class="nowrap">11.2 KB</td>
+                      <td><code title="932f4cf359080c3c27ffa149e0c547b1cc9ede4e748a50f535f67f07682694eb">932f4cf35908&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://zenodo.org/records/6326786/files/Codes_data_processing.zip?download=1" target="_blank" rel="noopener">zenodo.org &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/1_13059_2022_2648_MOESM1_ESM.pdf.bioc.json</code></td>
+                      <td class="nowrap">48.5 KB</td>
+                      <td><code title="afe19a6792b7455d008550355a438323e8993a465c2da4b15d0cb978976f34c9">afe19a6792b7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8922736/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/3_13059_2022_2648_MOESM3_ESM.docx.bioc.json</code></td>
+                      <td class="nowrap">90.2 KB</td>
+                      <td><code title="fb869c30105023c057b61c03397f70a199adc325b27363d8e3d0c1f090c070d0">fb869c301050&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8922736/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/README.md</code></td>
+                      <td class="nowrap">600 B</td>
+                      <td><code title="ca6414289a5b153eaa3a27600fd35e34b3311e61edee60b4f41819296846e462">ca6414289a5b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/RMarkdown_Wilcoxon/WilcoxonTestForDEGs.Rmd</code></td>
+                      <td class="nowrap">2.4 KB</td>
+                      <td><code title="7b4f98f6fb0ee458fc37a14c2e9e544a31d6eafb55957c44c7da62e4414d1ffb">7b4f98f6fb0e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/RMarkdown_Wilcoxon/WilcoxonTestForDEGs.html</code></td>
+                      <td class="nowrap">617.9 KB</td>
+                      <td><code title="c16df76dd6f43134d77e17dc6278ad1548f7ea10eb8dad697a91afafe101223a">c16df76dd6f4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.WilcoxonTest.rst.tsv</code></td>
+                      <td class="nowrap">4.6 KB</td>
+                      <td><code title="aff3d4e930c346a2e4b36e876bb53d2f2a3fd70c114ff795b3755b1ccdd23529">aff3d4e930c3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.conditions.tsv</code></td>
+                      <td class="nowrap">1.2 KB</td>
+                      <td><code title="5059523cc2cabf3bdfedfcbd68360fe4c3cd2d2197e86000980ce2ce1d5d9397">5059523cc2ca&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.countMatrix.tsv</code></td>
+                      <td class="nowrap">49.2 KB</td>
+                      <td><code title="221fd6685c6103316243a29f279f2d936642b926e1f1909c98eff67324ba5bc5">221fd6685c61&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/dataProcessing.sh</code></td>
+                      <td class="nowrap">25.6 KB</td>
+                      <td><code title="dbe6e62843cebfdbc87b76834c76000996098ff5dd1d36f427fa268e460440f9">dbe6e62843ce&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/figure1Plots.R</code></td>
+                      <td class="nowrap">26.9 KB</td>
+                      <td><code title="076892c0ee228cc1133c817e3d858f3a5d30371efc7cefa08bed325a73c68f86">076892c0ee22&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/figure2Plots.R</code></td>
+                      <td class="nowrap">24.6 KB</td>
+                      <td><code title="006b60a8e6805c4266c47f90c63a89e60f868b25d579609e088eeb5d6acdb090">006b60a8e680&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts/DEGs.R</code></td>
+                      <td class="nowrap">7.0 KB</td>
+                      <td><code title="61cd4aa6bc45060559abaf2eca463aa75f9fa00202d4fcfeebe60673c3e0bbd4">61cd4aa6bc45&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts/columnSelect.R</code></td>
+                      <td class="nowrap">2.1 KB</td>
+                      <td><code title="9ea32ee9cb51a6e8ca30d7793cafda615b8f51a3056406ac3f37a5395b0064f4">9ea32ee9cb51&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts/geneEnrichAnalysis.R</code></td>
+                      <td class="nowrap">6.0 KB</td>
+                      <td><code title="d5052e183df6b389a6a04e99b407c9032782ea3f8412ed6dd3de2d3bbb23d855">d5052e183df6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts/join.pl</code></td>
+                      <td class="nowrap">3.2 KB</td>
+                      <td><code title="8b1bb4414bb974060e528ca6e1ec7f5c25664973136a90e0a9941486cf313375">8b1bb4414bb9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts/quantile_summary.R</code></td>
+                      <td class="nowrap">1.3 KB</td>
+                      <td><code title="330767ffd7c52478898ddc6307e733c860de3acbf28c37c2a187f48d4db34578">330767ffd7c5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts/shuffledLabel_ratio.R</code></td>
+                      <td class="nowrap">1.7 KB</td>
+                      <td><code title="ace88a6354283227e39d907c1623913b2ebfa89addf4bbad1b747c4b6def42f6">ace88a635428&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts_plot/Fig S1.R</code></td>
+                      <td class="nowrap">1.6 KB</td>
+                      <td><code title="065b396088be40e044cf25cea32e0de9e15c84ad223960196fb0f32f410fed82">065b396088be&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts_plot/Fig S2.R</code></td>
+                      <td class="nowrap">704 B</td>
+                      <td><code title="3a25bc4a36ccd07fa51c4ff25e962db6b0b71a389452efeec669ab37b4320e6a">3a25bc4a36cc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts_plot/Fig S6-17.R</code></td>
+                      <td class="nowrap">15.9 KB</td>
+                      <td><code title="e57ee568800526573d921f1dc76d447460d327220d67daf2305588fa347ad9c2">e57ee5688005&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/scripts_plot/Figure 1.R</code></td>
+                      <td class="nowrap">11.6 KB</td>
+                      <td><code title="da0df5b77184664c760acf04818f35ba582f70a3b28606640e29c0d3ef1e0a1f">da0df5b77184&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/synthetic_subsample.R</code></td>
+                      <td class="nowrap">12.0 KB</td>
+                      <td><code title="f0167e0527cc327b7b71aaeab28a19195f2f3cc2bcb4a08c08806776800c5240">f0167e0527cc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DEGs_Analysis_FDR/syntheticdata.R</code></td>
+                      <td class="nowrap">18.9 KB</td>
+                      <td><code title="a5624cd2d3725727bc23917542d3f744bec563e72d463c9e0ed9e2c2653bd045">a5624cd2d372&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/xihuimeijing/DEGs_Analysis_FDR.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_08/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_08 &middot; Squair et al., Nature Communications (2021)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_10/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_10 &middot; Gihawi et al., mBio (2023)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_09</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

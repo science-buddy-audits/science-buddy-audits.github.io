@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hällqvist et al., Nature Communications (2024) (case_01) — Science Buddy Audits</title>
+  <meta name="description" content="Strong separation of diagnosed Parkinson's cases from healthy controls survives reanalysis, but processing sensitivity, poor specificity and missing individual outcomes undermine the seven-year prediction claim.">
+  <meta property="og:title" content="Hällqvist et al., Nature Communications (2024) (case_01) — Science Buddy Audits">
+  <meta property="og:description" content="Strong separation of diagnosed Parkinson's cases from healthy controls survives reanalysis, but processing sensitivity, poor specificity and missing individual outcomes undermine the seven-year prediction claim.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/community_requests_v1/case_01/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/community-requested-audits/case_01/figures/fig1_layer1_self_zscore_artifact.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=community_requests_v1#registry">Community Requests</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_01</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+          
+            <a class="nomination-pill" href="https://github.com/science-buddy-audits/audit-requests/issues/1" target="_blank" rel="noopener">Community request by @aminamos &#8599;</a>
+          
+        
+      </div>
+
+      <h1 class="case-title">Plasma proteomics identify biomarkers predicting Parkinson's disease up to 7 years before symptom onset</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Hällqvist et al., Nature Communications (2024)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41467-024-48961-3" target="_blank" rel="noopener">doi:10.1038/s41467-024-48961-3 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11189460/" target="_blank" rel="noopener">PMC11189460 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/community-requested-audits/commit/65d92accf4c593076bec140b286fa3ea40e5d754" target="_blank" rel="noopener" class="muted">commit <code>65d92ac</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/community-requested-audits/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/community-requested-audits/tree/main/case_01" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_01 Audit Dossier in Community Requests (commit 65d92ac). https://science-buddy-audits.github.io/cases/community_requests_v1/case_01/index.html. Auditing DOI: 10.1038/s41467-024-48961-3.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/community-requested-audits/issues/new?title=%5Bcase_01%5D%20Feedback%20/%20Right%20of%20Reply%20%28H%C3%A4llqvist%20et%20al.%2C%20Nature%20Communications%20%282024%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Strong evidence for distinguishing existing cases. Early prediction remains unverified.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">What held up</div>
+                <div class="kpi-value">95%</div>
+                
+                  <div class="kpi-sub">Average success across both groups in repeated internal checks of diagnosed Parkinson's patients and healthy volunteers.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">What went wrong</div>
+                <div class="kpi-value">26 of 36</div>
+                
+                  <div class="kpi-sub">Healthy volunteers flagged in a deliberate stress test of how the computer processes blood measurements.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">What remains unknown</div>
+                <div class="kpi-value">7 years (unverified)</div>
+                
+                  <div class="kpi-sub">Public files omit individual links, so we could not verify how early the test predicted disease in any person.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The blood measurements distinguished people already diagnosed with Parkinson&#x27;s from healthy volunteers remarkably well. But the public evidence does not establish whether the test can reliably predict who will develop Parkinson&#x27;s years later.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (48)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Parkinson&#x27;s disease can cause shaking, stiffness, and difficulty moving. Doctors often recognize it after these symptoms appear.</p>
+<p>Researchers wanted to know whether a blood test could reveal signs of the disease earlier. They studied people who already had Parkinson&#x27;s and people with a sleep disorder—where individuals physically act out vivid dreams—that can sometimes appear years before Parkinson&#x27;s or a related brain illness.</p>
+<p>To judge what this study actually shows, it helps to separate <strong>three different questions</strong>:</p>
+<ol><li><strong>Existing disease:</strong> Can blood samples from people already diagnosed with Parkinson&#x27;s be distinguished from healthy volunteers?</li><li><strong>Group resemblance:</strong> Do blood samples from people with that sleep disorder resemble blood from Parkinson&#x27;s patients?</li><li><strong>Individual future prediction:</strong> Can the test accurately predict <em>which</em> individual people will develop Parkinson&#x27;s or a related illness, and <em>when</em>?</li></ol>
+<p>Our audit found strong evidence for the first question, exploratory evidence for the second, and no way to independently verify the third from the public files.</p>
+<h4>What was measured and how</h4>
+<p>The researchers measured tiny amounts of specific proteins floating in blood samples. Starting from a larger pool of candidate proteins, they narrowed down to 32 proteins their lab instrument could measure reliably, and then used a computer program to find a group of <strong>8 proteins</strong> whose combined pattern best separated two main groups in their initial study:</p>
+<ul><li><strong>99 people</strong> with newly diagnosed Parkinson&#x27;s disease, and</li><li><strong>36 healthy volunteers</strong> of similar age.</li></ul>
+<p>The researchers also tested the blood pattern in several additional groups:</p>
+<ul><li><strong>18 people</strong> with the sleep disorder in the initial study.</li><li><strong>41 people</strong> with other brain or movement conditions (such as essential tremor or other Parkinson&#x27;s-like illnesses) in the public data file, to check whether the test is specific to Parkinson&#x27;s or reacts to brain illness more broadly.</li><li><strong>54 people</strong> with the sleep disorder in a longer follow-up study. Because many of those volunteers gave blood multiple times over several years, those <strong>54 people supplied 146 blood samples</strong> in total. According to the paper, <strong>16 of those people</strong> eventually developed Parkinson&#x27;s disease or a closely related condition called dementia with Lewy bodies.</li></ul>
+<p>Keeping <strong>samples</strong> separate from <strong>people</strong> is essential here. When one person contributes several blood draws over time, 146 samples are not 146 independent people—and seeing 78% of samples flagged as &quot;Parkinson&#x27;s-like&quot; does not mean 78% of those people went on to develop Parkinson&#x27;s.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions will help you read the rest of this summary:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Protein</strong></td>
+                          
+                            <td>A microscopic building block and messenger molecule in the body. Changes in blood protein levels can reflect inflammation or stress inside cells.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Biomarker / group of proteins</strong></td>
+                          
+                            <td>A measurable biological clue in blood. Looking at 8 proteins together works like a multi-clue fingerprint rather than relying on a single measurement.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Training versus testing</strong></td>
+                          
+                            <td>To check whether a computer learned a real pattern instead of memorizing familiar patients, researchers teach it on one slice of people and grade it on a separate &quot;fresh exam&quot; slice it has not seen. Here, all &quot;fresh-exam&quot; checks are internal—re-splitting the same initial study cohort with overlapping splits rather than testing an external hospital cohort.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Balanced accuracy</strong></td>
+                          
+                            <td>The average percentage of people the test gets right in each group. This matters when one group is much larger than the other: here, 99 people had Parkinson&#x27;s and only 36 were healthy, so a useless test that guessed &quot;Parkinson&#x27;s&quot; for everyone would still look 73% right overall—but only 50% in <em>balanced</em> accuracy.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>False alarms</strong></td>
+                          
+                            <td>When a test flags someone as having Parkinson&#x27;s even though they do not—whether that person is healthy or has a different neurological illness.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Rescaling measurements</strong></td>
+                          
+                            <td>Before a computer scores new blood samples, the numbers must be lined up on the same measuring stick used when the test was built. Resetting the measuring stick using only the new group shifts the scale and can distort the results. (This is different from probability calibration, which estimates how likely an individual is to get sick.)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Sample versus person</strong></td>
+                          
+                            <td>One person can give blood several times. Here, 54 people supplied 146 samples. Counting positive samples does not tell us how many people will become ill.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Parkinson&#x27;s-like</strong></td>
+                          
+                            <td>The computer found a pattern resembling blood from people with Parkinson&#x27;s. That alone does not establish that the person has the disease or will develop it.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We independently reconstructed the main analyses from the publicly released spreadsheets and computer code. Four main takeaways stand out:</p>
+<ol><li><strong>The blood samples showed a real difference between the two main groups.</strong> In repeated internal &quot;fresh-exam&quot; checks (overlapping splits of the same initial study), the blood-protein pattern separated newly diagnosed Parkinson&#x27;s patients from healthy volunteers with roughly <strong>95% balanced accuracy</strong>. That core difference between existing Parkinson&#x27;s patients and healthy volunteers held up cleanly.</li><li><strong>The computer could give misleading results when new samples were processed differently.</strong> In the reconstructed training split (69 Parkinson&#x27;s cases and 25 healthy controls, fit without class weighting), the resulting model had a positive baseline score, leaning toward calling an average-looking blood sample &quot;Parkinson&#x27;s-like.&quot; To test what could go wrong, we took 36 healthy volunteers and deliberately processed their measurements using the same separate-rescaling approach written in the follow-up code. The computer then labeled <strong>26 of those 36 healthy volunteers (72%)</strong> as Parkinson&#x27;s-like—and even flagged <strong>6,719 of 10,000 simulated random inputs (67%)</strong> the same way. This stress test demonstrates a weakness in the calculation (it does not tell us how often healthy people would get a false alarm in routine screening). When we instead scored the follow-up samples using the numbers already stored in the public file, 114 of 146 samples (78%) were flagged as Parkinson&#x27;s-like, suggesting a group-level blood pattern worth studying further—though not yet verified early-warning biology.</li><li><strong>Other neurological illnesses often produced similar results.</strong> Roughly <strong>half</strong> of the 41 patients with other brain or movement conditions—24 of 41 under the original-style model (59%) and 20 of 41 under an alternative balanced model (49%)—were also labeled Parkinson&#x27;s-like. That means the test may be reacting to broader neurological illness rather than something unique to Parkinson&#x27;s.</li><li><strong>We could not verify the seven-year prediction.</strong> The public files do not include the ID key linking individual blood samples to the 16 people who later developed Parkinson&#x27;s disease or dementia with Lewy bodies. Without that link, an independent reviewer cannot verify which individuals were flagged or how many years before diagnosis those flags occurred.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The researchers found a promising blood pattern in people who already had Parkinson&#x27;s. We confirmed that this difference was strong.</p>
+<p>The test also gave Parkinson&#x27;s-like results for many people with other neurological illnesses. We found a problem in how the computer processes new measurements, and the public files did not let us verify the claim that the test can predict disease seven years early.</p>
+<p>Our verdict is <strong>Fragile</strong>. The finding deserves further research. The available evidence does not establish a reliable early screening test.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Hällqvist et al.</em> (<em>Nature Communications</em>, 2024), which proposes an 8-protein targeted mass-spectrometry blood test to distinguish newly diagnosed Parkinson&#x27;s disease from healthy controls and to identify at-risk individuals with isolated REM-sleep behavior disorder (<code>iRBD</code>) up to 7 years before motor onset. <em>Scope disclosure:</em> primary targeted proteomics matrices (194 Phase I plasma samples; 146 Phase II longitudinal <code>iRBD</code> serum samples from 54 individuals) and figure source sheets are publicly available, whereas subject-level Phase I clinical scores and the key linking Phase II samples to the 16 clinical phenoconverters (11 Parkinson&#x27;s disease, 5 dementia with Lewy bodies) are not publicly deposited.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · How changing the calculation affects who gets flagged</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/community-requested-audits/case_01/figures/fig1_layer1_self_zscore_artifact.png" data-zoom-title="Figure 1 · How changing the calculation affects who gets flagged" data-zoom-caption="Comparison of positive ('Parkinson's-like') classification rates across observed workbook evaluations, reconstructed separate standardization, deliberate preprocessing stress tests, and simulated Gaussian inputs. All bars use the reconstructed original-style classifier (trained on 69 PD vs. 25 healthy controls). Applying separate standardization to 36 healthy controls (26/36 = 72.2%) is a deliberate stress test demonstrating calculation sensitivity, not a clinical screening false-positive rate; simulated Gaussian inputs (6,719/10,000 = 67.2%) are synthetic draws, not patients." aria-label="Enlarge figure: Figure 1 · How changing the calculation affects who gets flagged">
+                      <img src="https://science-buddy-audits.github.io/community-requested-audits/case_01/figures/fig1_layer1_self_zscore_artifact.png" alt="Figure 1 · How changing the calculation affects who gets flagged" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Comparison of positive ('Parkinson's-like') classification rates across observed workbook evaluations, reconstructed separate standardization, deliberate preprocessing stress tests, and simulated Gaussian inputs. All bars use the reconstructed original-style classifier (trained on 69 PD vs. 25 healthy controls). Applying separate standardization to 36 healthy controls (26/36 = 72.2%) is a deliberate stress test demonstrating calculation sensitivity, not a clinical screening false-positive rate; simulated Gaussian inputs (6,719/10,000 = 67.2%) are synthetic draws, not patients.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically, this study addresses two distinct questions that must not be conflated: <strong>(a) diagnostic separation</strong> of already-diagnosed, drug-naïve Parkinson&#x27;s patients (N = 99) from healthy controls (N = 36), and <strong>(b) prospective early prediction</strong> of which individual high-risk <code>iRBD</code> patients will convert to motor Parkinson&#x27;s or dementia with Lewy bodies and how many years before diagnosis. Strong performance on existing cases does not by itself establish a reliable prospective screening test.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Strong internal separation between existing Parkinson&#x27;s and healthy controls:</strong> Re-running internal validation across 30 outer 70/30 splits with nested 32-protein feature selection and class-balanced fitting achieves <strong>95.0% balanced accuracy</strong> (ROC AUC 0.991). As a secondary benchmark on the preselected 8-protein panel across 200 outer splits, balanced accuracy is 99.4% (ROC AUC 1.000), though repeated splits of a panel originally selected on the same cohort cannot independently validate its initial selection.</li><li><strong>Author cross-validation score was understated by a minor indexing bug:</strong> The paper&#x27;s modest 82% repeated cross-validation balanced accuracy reflects a column-offset bug in the authors&#x27; cross-validation loop; correcting that indexing offset raises 6×10 repeated cross-validation balanced accuracy from <strong>81.6% to 95.4%</strong>.</li><li><strong>Group-level protein pattern in follow-up serum:</strong> Across the 31 proteins measured in both phases, the average Phase II <code>iRBD</code> shift relative to Phase I controls correlates with the Phase I Parkinson&#x27;s shift (r = 0.905), and evaluating the stored Phase II workbook values flags 114 of 146 samples (78.1%). This provides exploratory group-level support worthy of further investigation, though it does not establish individual prospective accuracy.</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Unreconciled Phase II code and published figure (71.2% vs. 78.1% vs. 79%):</strong> The deposited code and published figure do not fully reconcile. Applying the code&#x27;s separate follow-up standardization step produced <strong>104/146 (71.2%)</strong> positive classifications in our reconstruction. Using the workbook&#x27;s stored values produced <strong>114/146 (78.1%)</strong>, matching the figure&#x27;s underlying count (while the paper prose reports <strong>79%</strong>). We cannot establish which exact processing sequence generated the published predictions, nor match individual samples between the protein matrix and the figure sheet due to unlinked identifiers.</li><li><strong>Severe sensitivity to single-group rescaling:</strong> In the reconstructed 70/30 training split (69 Parkinson&#x27;s vs. 25 controls, unweighted fit), the original-style classifier has a positive fitted intercept (+0.8231; normalized offset +0.4484), so its default decision score for a zero-centered input leans strongly toward Parkinson&#x27;s (though class imbalance alone is not isolated as the sole cause). In deliberate preprocessing stress tests of the separate-standardization step, <strong>26 of 36 healthy controls (72.2%)</strong>, <strong>6,719 of 10,000 simulated Gaussian noise inputs (67.2%)</strong>, and <strong>91 of 146 sign-flipped follow-up samples (62.3%)</strong> were flagged as Parkinson&#x27;s-like (see Figure 1). While these stress tests diagnose calculation fragility rather than clinical false-positive rates, they show that the deposited follow-up preprocessing code cannot be safely deployed.</li><li><strong>Poor specificity against other neurological disorders:</strong> In the public Phase I workbook (N = 41 patients with other neurological conditions such as vascular parkinsonism, essential tremor, progressive supranuclear palsy, and multiple system atrophy; paper prose cites 26/42), <strong>24 of 41 (58.5%)</strong> test positive under the original-style reconstruction and <strong>20 of 41 (48.8%)</strong> remain positive under an alternative midpoint-centered, class-balanced refit.</li><li><strong>Unverifiable 7-year lead time and reporting discrepancies:</strong> Public files omit the participant-ID mapping needed to audit individual phenoconversion lead times, and published Table 2 reports negative correlation signs (−0.97, −0.34) where the Figure 8 source matrix is positive (+0.967, +0.344).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, these results indicate that the 8-protein blood panel is <strong>not ready for diagnostic or prodromal screening</strong>: roughly half of patients with non-Parkinson&#x27;s neurological disorders test positive, and individual prospective predictive value remains unverified. For editors and reviewers, the study warrants transparent clarification of (1) the exact Phase II preprocessing pipeline that produced Figure 7, (2) the Table 2 versus Figure 8 correlation sign discrepancy, and (3) the distinction between sample-level classification rates (146 longitudinal samples from 54 people) and person-level conversion prediction.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Resolving the Fragile verdict requires: (1) releasing the linked longitudinal phenoconversion outcomes and exact frozen preprocessing parameters so person-level time-to-conversion accuracy can be audited, (2) independent external validation in an unseen multi-center cohort with prespecified reference scaling (not single-cohort restandardization), and (3) head-to-head specificity testing against clinically relevant differential diagnoses in neurology clinics.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because the core Phase I plasma separation between newly diagnosed Parkinson&#x27;s and healthy controls holds up under repeated internal nested validation (95.0% balanced accuracy) and exploratory group-level shifts appear in Phase II serum. However, the deposited Phase II prediction code fails basic preprocessing stress tests, does not fully reconcile with the published 79% figure, misclassifies roughly half of other neurological disorder controls, and lacks public links to verify the headline 7-year early-prediction claim.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough explains each independent check reconstructed from the public source workbook (<code>41467_2024_48961_MOESM4_ESM.xlsx</code>) and deposited script (<code>jchallqvist/DNP_Pub</code>). All computed benchmarks below are produced offline by <code>case_01/reproduce_audit.py</code> (<code>audit_metrics.json</code>; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Check / Category</th>
+                        
+                          <th scope="col">Evidence Type</th>
+                        
+                          <th scope="col">Published / Source Benchmark</th>
+                        
+                          <th scope="col">Reconstructed Audit Result</th>
+                        
+                          <th scope="col">Interpretation</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Nested 32-protein validation</strong> (main internal estimate)</td>
+                          
+                            <td>Internal reanalysis (30 outer splits)</td>
+                          
+                            <td>Holdout Acc 100% (N = 41)</td>
+                          
+                            <td>Balanced Acc <strong>0.950</strong>; ROC AUC <strong>0.991</strong> (Acc 0.950)</td>
+                          
+                            <td>Strong internal PD vs. HC separation holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Fixed 8-protein panel</strong> (secondary benchmark)</td>
+                          
+                            <td>Internal reanalysis (200 outer splits)</td>
+                          
+                            <td>Holdout Acc 100% (N = 41)</td>
+                          
+                            <td>Balanced Acc <strong>0.994</strong>; ROC AUC <strong>1.000</strong> (Acc 0.992)</td>
+                          
+                            <td>High, but panel was preselected on same cohort</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Repeated-CV indexing offset</strong> (line 174)</td>
+                          
+                            <td>Code bug reconstruction (6×10 CV)</td>
+                          
+                            <td>Supp. Fig. 3 mean <strong>0.819</strong> (6×40 CV)</td>
+                          
+                            <td>Offset <strong>0.816</strong> → Corrected <strong>0.954</strong> (ROC AUC 0.992)</td>
+                          
+                            <td>Close approximation; bug understated paper&#x27;s CV</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Separate-scaling stress tests</strong> (line 135)</td>
+                          
+                            <td>Deliberate stress test &amp; simulation</td>
+                          
+                            <td>Analytical baseline <strong>67.3%</strong></td>
+                          
+                            <td>HC <strong>26/36 (72.2%)</strong>; Noise <strong>6,719/10,000 (67.2%)</strong>; −X <strong>62.3%</strong></td>
+                          
+                            <td>Exposes severe calculation sensitivity, not clinical FPR</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>OND specificity challenge</strong> (N = 41)</td>
+                          
+                            <td>Reconstructed &amp; alternative refit</td>
+                          
+                            <td>Paper prose <strong>26/42</strong> (workbook N = 41)</td>
+                          
+                            <td>Original-style <strong>24/41 (58.5%)</strong>; Refit <strong>20/41 (48.8%)</strong></td>
+                          
+                            <td>Weak specificity against non-PD neurological disease</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                      <p class="brief-table-caption">Total positive counts agree at 114/146 for stored-scale evaluations, but separate follow-up standardization yields 104/146 and opaque workbook IDs prevent sample-level verification against Figure 7.</p>
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Source / Model Variant</th>
+                          
+                            <th scope="col">Input Scale</th>
+                          
+                            <th scope="col">Positive Count</th>
+                          
+                            <th scope="col">Positive Rate</th>
+                          
+                            <th scope="col">Reconciliation Note</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Paper abstract &amp; prose</td>
+                            
+                              <td>Reported SVM output</td>
+                            
+                              <td>Not stated as fraction</td>
+                            
+                              <td><strong>79%</strong></td>
+                            
+                              <td>Published headline figure</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Figure 7 source sheet (<code>Figure_07</code>)</td>
+                            
+                              <td>Published per-row labels</td>
+                            
+                              <td>114 / 146</td>
+                            
+                              <td><strong>78.1%</strong></td>
+                            
+                              <td>Aggregate count only; IDs unlinked to protein matrix</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Original-style reconstruction + separate scaling (<code>line 135</code>)</td>
+                            
+                              <td>Follow-up self-standardized</td>
+                            
+                              <td>104 / 146</td>
+                            
+                              <td><strong>71.2%</strong></td>
+                            
+                              <td>Does not match Figure 7 count (114/146)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Original-style reconstruction on stored values</td>
+                            
+                              <td>Stored workbook scale</td>
+                            
+                              <td>114 / 146</td>
+                            
+                              <td><strong>78.1%</strong></td>
+                            
+                              <td>Matches Figure 7 total count; sample-level match unverifiable</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Midpoint-centered, class-balanced refit</td>
+                            
+                              <td>Stored workbook scale</td>
+                            
+                              <td>114 / 146</td>
+                            
+                              <td><strong>78.1%</strong></td>
+                            
+                              <td>Alternative refit (N = 135); also yields 114/146 total</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Phase I Internal Validation, Indexing-Offset Fix, and Non-PD Neurological Specificity</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/community-requested-audits/case_01/figures/fig2_layer2_cv_bug_and_ond_specificity.png" data-zoom-title="Figure 2 · Phase I Internal Validation, Indexing-Offset Fix, and Non-PD Neurological Specificity" data-zoom-caption="A. Dot plot on a restricted high-performance axis (0.75–1.00) distinguishing ordinary holdout accuracy (square) from balanced accuracy across repeated internal splits (circles). Nested 32-protein selection achieves 0.950 balanced accuracy across 30 outer splits; correcting the line-174 column-offset bug raises 6×10 repeated-CV balanced accuracy from 0.816 to 0.954. B. Positive classification rates across high-risk sleep-disorder cohorts (left of divider: 17/18 Phase I iRBD people; 114/146 Phase II longitudinal samples from 54 people) versus the specificity challenge on Other Neurological Disorders (right of divider: 24/41 original-style; 20/41 midpoint-centered, class-balanced refit)." aria-label="Enlarge figure: Figure 2 · Phase I Internal Validation, Indexing-Offset Fix, and Non-PD Neurological Specificity">
+                      <img src="https://science-buddy-audits.github.io/community-requested-audits/case_01/figures/fig2_layer2_cv_bug_and_ond_specificity.png" alt="Figure 2 · Phase I Internal Validation, Indexing-Offset Fix, and Non-PD Neurological Specificity" loading="lazy">
+                    </button>
+                    
+                      <figcaption>A. Dot plot on a restricted high-performance axis (0.75–1.00) distinguishing ordinary holdout accuracy (square) from balanced accuracy across repeated internal splits (circles). Nested 32-protein selection achieves 0.950 balanced accuracy across 30 outer splits; correcting the line-174 column-offset bug raises 6×10 repeated-CV balanced accuracy from 0.816 to 0.954. B. Positive classification rates across high-risk sleep-disorder cohorts (left of divider: 17/18 Phase I iRBD people; 114/146 Phase II longitudinal samples from 54 people) versus the specificity challenge on Other Neurological Disorders (right of divider: 24/41 original-style; 20/41 midpoint-centered, class-balanced refit).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Public Data Scope, Cohort Accounting, and Limitations</h4>
+<ul><li><strong>Question answered:</strong> What exact cohorts and matrices are publicly available, and what claims lie outside public verification?</li><li><strong>Data used:</strong> The public workbook provides <strong>Phase I plasma</strong> (194 samples across 32 proteins: 99 newly diagnosed PD, 36 healthy controls, 18 <code>iRBD</code>, and 41 <code>OND</code>) and <strong>Phase II longitudinal serum</strong> (146 samples from 54 <code>iRBD</code> participants across 31 proteins overlapping Phase I, including all 8 panel proteins). In the reconstructed original-style 70/30 holdout split (<code>random_state=0</code>), 94 eligible PD+HC samples form the training set (<strong>69 PD vs. 25 HC</strong>) and <strong>41 samples</strong> (30 PD, 11 HC) form the holdout test set.</li><li><strong>Important scope boundaries:</strong> The Phase I workbook stores protein intensities that were <em>already globally standardized before publication</em>, so no independent reanalysis of raw unstandardized Phase I intensities is possible from this file. In addition, the public workbook omits subject-level clinical scores and the key linking Phase II numeric <code>Primary ID</code> values to the <code>iRBD_001</code>–<code>iRBD_040</code> rows in Figure 7 or the 16 phenoconverters (11 PD, 5 dementia with Lewy bodies). Consequently, all internal splits reuse the same source cohort, and <strong>no independent external clinical validation</strong> was performed.</li></ul>
+<h4>2. Internal Validation, Leakage Qualifications, and the Line-174 Indexing Bug</h4>
+<ul><li><strong>Question answered:</strong> Does the strong Phase I PD vs. HC separation survive when preprocessing and feature selection are moved inside training splits, and why was the paper&#x27;s repeated cross-validation score (0.82) so much lower than its 100% holdout score?</li><li><strong>What was changed and why it matters:</strong> In the deposited script, the 8-protein panel was selected on training data inside a single pre-standardized 70/30 split. We constructed two internal benchmarks fitting median imputation, scaling, and a class-balanced linear classifier inside each outer 70/30 training split: (1) <strong>nested 32-protein recursive feature elimination</strong> across 30 outer splits (our <strong>main internal estimate</strong>: balanced accuracy <strong>0.9502</strong>, ROC AUC <strong>0.9910</strong>), and (2) <strong>fixed 8-protein evaluation</strong> across 200 outer splits (secondary benchmark: balanced accuracy <strong>0.9935</strong>, ROC AUC <strong>1.0000</strong>). Note two strict qualifications: first, repeated testing of a preselected panel does not independently validate its initial selection; second, in our nested implementation, median imputation and scaling are fitted on each outer training split prior to the inner 3-fold feature-selection folds, and all splits draw from the pre-standardized Phase I workbook.</li><li><strong>Indexing-bug experiment:</strong> The authors&#x27; repeated stratified cross-validation used 6 folds × 40 repeats and reported balanced accuracy 0.82 ± 0.12 (Supplementary Figure 3 mean <strong>0.8192</strong>). At line 174, after dropping two metadata columns to build the feature table, the script still sliced <code>columns[2:]</code> when mapping selected feature flags back to protein names, shifting every selected protein by two columns. Reconstructing this offset on the globally prepared feature matrix using 6 folds × 10 repeats reproduces a close approximation (<strong>0.8161</strong>); correcting the slice to <code>columns[0:]</code> on the exact same splits raises balanced accuracy to <strong>0.9537</strong> (ROC AUC <strong>0.9921</strong>).</li></ul>
+<h4>3. Why Separate Follow-Up Standardization Creates Calculation Bias (Code Line 135)</h4>
+<ul><li><strong>Functional explanation before notation:</strong> A linear classifier assigns each blood sample a numerical score by weighting its 8 protein levels and adding a baseline starting score. Samples with a score above zero are labeled &quot;Parkinson&#x27;s-like.&quot; In the reconstructed 70/30 training split (69 Parkinson&#x27;s cases vs. 25 healthy controls, fit without class weighting), the resulting model has a large positive starting score—meaning an &quot;average&quot; sample with all protein values near zero already lands on the Parkinson&#x27;s side of the cutoff before any biology is considered. While the 69/25 split and unweighted fit are observed alongside this positive intercept, the alternative refit below changes training population, centering, class weights, and fitted coefficients simultaneously and therefore cannot isolate class imbalance as the sole cause.</li><li><strong>Mathematical mechanism:</strong> Under the reconstructed original-style <code>LinearSVC</code>, the fitted intercept is <code>b = +0.8231</code> and the normalized offset is <code>b / ||w|| = +0.4484</code>. If an input vector <code>X</code> has independent standard-normal features <code>X ~ N(0, I)</code>, the linear score <code>wᵀX + b</code> is positive with analytical probability <code>Φ(b / ||w||) = 67.31%</code> (assuming feature independence and zero mean / unit variance).</li><li><strong>Deliberate stress tests (not clinical screening rates):</strong> At line 135 of the deposited script, the all-<code>iRBD</code> Phase II cohort is standardized to its own mean of zero and unit variance rather than to Phase I reference statistics. To test how sensitive the classifier is to that operation, we ran four deliberate stress tests using the reconstructed original-style model:</li></ul>
+<ol><li><strong>Simulated Gaussian inputs (10,000 draws, not patients):</strong> <strong>6,719 / 10,000 (67.19%)</strong> classified as PD-like, closely matching the 67.31% analytical prediction.</li><li><strong>Phase I Healthy Controls (N = 36) deliberately restandardized on their own:</strong> Positive calls jump from <strong>0/36 (0.0%)</strong> on the original Phase I scale to <strong>26/36 (72.22%)</strong>. Because some of these 36 controls also contributed to training and the cohort was artificially restandardized in isolation, this is a preprocessing stress test—not a population false-positive rate.</li><li><strong>Column-wise independent permutation of restandardized Phase II features:</strong> Independently permuting each protein column across the 146 samples destroys cross-protein structure yet still yields <strong>72.60%</strong> PD-like calls.</li><li><strong>Sign inversion (<code>−X</code>) of restandardized Phase II features:</strong> Reversing the biological direction of every protein still yields <strong>91/146 (62.33%)</strong> PD-like calls.</li></ol>
+<h4>4. Reconciling Published vs. Reconstructed Phase II Results and Alternative Refit</h4>
+<ul><li><strong>Question answered:</strong> How do the paper&#x27;s 79% claim, Figure 7&#x27;s 78.1% count, and our 71.2% separate-standardization reconstruction relate—and what happens under a balanced alternative model?</li><li><strong>Reconciliation:</strong> As summarized in Table 2.2 below, applying the deposited script&#x27;s separate standardization step yields <strong>104/146 (71.23%)</strong> positive calls, whereas scoring the stored workbook values directly yields <strong>114/146 (78.08%)</strong>—matching the total positive count in Figure 7 (<code>114/146 = 78.08%</code>), while the paper prose rounds or reports <strong>79%</strong>. Because <code>Targeted MassSpec FollowUpStudy</code> uses opaque floating-point <code>Primary ID</code> values and <code>Figure_07</code> uses <code>iRBD_001</code>–<code>iRBD_040</code> without a linking table, <strong>we cannot match predictions sample-by-sample</strong>; agreement is established only at the aggregate count level (114/146), and we cannot establish which exact processing sequence generated the published predictions.</li><li><strong>Midpoint-centered, class-balanced refit:</strong> To check whether Phase II samples still score PD-like under a balanced alternative model, we fit a refit that computes the midpoint between the Phase I PD and HC group means across the 8 proteins, centers all 135 eligible Phase I PD+HC observations around that midpoint, and fits a new class-weighted <code>LinearSVC</code> (retaining a fitted intercept). Because this alternative refit changes training population (135 vs. 94), centering, class weights, and fitted coefficients simultaneously, it cannot isolate class imbalance as the sole cause of the original positive intercept. As an observed result of that refit, simulated <code>N(0, 1)</code> noise drops to <strong>50.42%</strong> positive calls, yet stored-scale Phase II samples still yield <strong>114/146 (78.08%)</strong> positive calls.</li><li><strong>Qualified biological interpretation:</strong> Across the 31 overlapping proteins, the Phase II <code>iRBD</code> vs. Phase I HC mean-shift vector correlates with the Phase I PD vs. HC mean-shift vector (r = 0.9054), and a balanced Phase I transfer model achieves AUC = 0.9422 separating stored Phase II samples from Phase I healthy controls. Both findings represent <strong>exploratory group-level similarity</strong>, not verified prospective prediction: (a) both mean-shift vectors subtract the exact same Phase I healthy-control reference, (b) the comparison spans plasma (Phase I) and serum (Phase II), (c) the 146 Phase II samples include repeated draws from 54 people, and (d) the 0.9422 transfer AUC compares follow-up samples against the same Phase I healthy controls used to fit the transfer model rather than predicting which <code>iRBD</code> individuals convert.</li></ul>
+<h4>5. OND Specificity, Differential Expression, and Reporting Discrepancies</h4>
+<ul><li><strong>Other Neurological Disorders (<code>OND</code>):</strong> The public workbook contains <strong>41</strong> <code>OND</code> samples (paper prose cites 26/42). Under the original-style reconstruction, <strong>24/41 (58.54%)</strong> classify as PD-like; under the midpoint-centered, class-balanced refit, <strong>20/41 (48.78%)</strong> still classify as PD-like (<code>OND</code> vs. HC transfer AUC = 0.8259), demonstrating substantial overlap with non-PD neurological disorders.</li><li><strong>Unresolved reporting discrepancies:</strong> Two-sided Mann–Whitney U testing at 5% BH-FDR on the 32 Phase I proteins yields <strong>25</strong> significant proteins for PD vs. HC (paper reports <strong>23</strong>), <strong>6</strong> for <code>iRBD</code> vs. HC (matches paper), and <strong>9</strong> for <code>OND</code> vs. HC (paper reports <strong>6</strong>); the available materials do not establish a definitive explanation for these count differences. Separately, published Table 2 reports negative Spearman correlations (<code>−0.97</code> for UPDRS III vs. UPDRS total; <code>−0.34</code> for C3 vs. UPDRS III) where the <code>Figure_08</code> source sheet contains positive values (<code>+0.9669</code> and <code>+0.3441</code>); we report this sign discrepancy without assuming its cause.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed audit metrics below are deterministically produced offline by <code>uv run --frozen python case_01/reproduce_audit.py</code> against <code>data/case_01/41467_2024_48961_MOESM4_ESM.xlsx</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (48 metrics) and <code>intermediate_results.json</code>. Published claims and original-source counts are labeled separately from computed audit outputs.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Subset</th>
+                          
+                            <th scope="col">Source Sheet</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Phase I Total</td>
+                            
+                              <td><code>Targeted MassSpec Initial Study</code></td>
+                            
+                              <td>194 people (32 proteins)</td>
+                            
+                              <td>Pre-standardized plasma cohort</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase I PD vs. HC (eligible)</td>
+                            
+                              <td><code>Targeted MassSpec Initial Study</code></td>
+                            
+                              <td>135 people (99 PD, 36 HC)</td>
+                            
+                              <td>Nested CV, fixed-panel CV, refit (<code>m_mid</code>), transfer model</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Original-style 70/30 split</td>
+                            
+                              <td><code>Targeted MassSpec Initial Study</code></td>
+                            
+                              <td>94 train (69 PD, 25 HC); 41 test (30 PD, 11 HC)</td>
+                            
+                              <td>Original-style holdout &amp; <code>m_auth</code> intercept (<code>b = +0.8231</code>)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase I iRBD</td>
+                            
+                              <td><code>Targeted MassSpec Initial Study</code></td>
+                            
+                              <td>18 people</td>
+                            
+                              <td>Initial prodromal cohort evaluation</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase I OND</td>
+                            
+                              <td><code>Targeted MassSpec Initial Study</code></td>
+                            
+                              <td>41 people (paper prose cites 42)</td>
+                            
+                              <td>Non-PD neurological specificity challenge</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase II Longitudinal iRBD</td>
+                            
+                              <td><code>Targeted MassSpec FollowUpStudy</code></td>
+                            
+                              <td>146 samples from 54 people (31 shared proteins)</td>
+                            
+                              <td>Follow-up reconciliation, stress tests, 31-protein profile correlation</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Simulated Gaussian null</td>
+                            
+                              <td>Synthetic (<code>default_rng(42)</code>)</td>
+                            
+                              <td>10,000 draws × 8 features</td>
+                            
+                              <td>Analytical vs. empirical offset verification (not patients)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Original-style holdout accuracy</td>
+                            
+                              <td><code>auth_holdout_acc</code></td>
+                            
+                              <td>1.000000</td>
+                            
+                              <td>Single 70/30 split (N = 41 test); ROC AUC 1.000000, PR AUC 1.000000</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Nested 32-protein balanced accuracy</td>
+                            
+                              <td><code>lf_nested_bac</code></td>
+                            
+                              <td>0.950202</td>
+                            
+                              <td>Main internal estimate: mean of 30 outer splits (Acc 0.949593)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Nested 32-protein ROC AUC</td>
+                            
+                              <td><code>lf_nested_roc</code></td>
+                            
+                              <td>0.991010</td>
+                            
+                              <td>Mean of 30 outer splits; in-fold balanced <code>LinearSVC</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fixed 8-protein balanced accuracy</td>
+                            
+                              <td><code>lf_panel8_bac</code></td>
+                            
+                              <td>0.993530</td>
+                            
+                              <td>Secondary benchmark: 200 outer splits (Acc 0.991585, ROC AUC 1.000000)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>6×10 CV with <code>columns[2:]</code> offset</td>
+                            
+                              <td><code>cv_colshift_bug_bac</code></td>
+                            
+                              <td>0.816125</td>
+                            
+                              <td>Close approximation to <code>SupplementaryFigure_03</code> mean (<code>suppfig3_saved_bac</code> = 0.819202)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>6×10 CV with corrected <code>columns[0:]</code></td>
+                            
+                              <td><code>cv_fixed_bac</code></td>
+                            
+                              <td>0.953697</td>
+                            
+                              <td>Same 6×10 splits with corrected mapping (<code>cv_fixed_roc</code> = 0.992085)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Original-style fitted intercept</td>
+                            
+                              <td><code>auth_intercept</code></td>
+                            
+                              <td>+0.823077</td>
+                            
+                              <td>Normalized offset <code>auth_b_over_wnorm</code> = +0.448352 (<code>m_auth</code>)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Analytical Gaussian null rate</td>
+                            
+                              <td><code>noise_n01_theo_pd_rate</code></td>
+                            
+                              <td>0.673050</td>
+                            
+                              <td>Exact <code>Phi(b / ||w||)</code> for <code>X ~ N(0, I)</code> under <code>m_auth</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Empirical Gaussian null (<code>m_auth</code>)</td>
+                            
+                              <td><code>noise_n01_auth_pd_rate</code></td>
+                            
+                              <td>0.671900</td>
+                            
+                              <td>6,719 / 10,000 simulated draws; alternative refit <code>noise_n01_mid0_pd_rate</code> = 0.504200</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase I HC reference vs. self-scaled</td>
+                            
+                              <td><code>p1_hc_pd_rate</code> / <code>p1_hc_selfz_pd_rate</code></td>
+                            
+                              <td>0.000000 → 0.722222</td>
+                            
+                              <td>0/36 → 26/36 under deliberate single-group standardization stress test</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase II self-standardized (<code>m_auth</code>)</td>
+                            
+                              <td><code>p2_selfz_auth_pd_rate</code></td>
+                            
+                              <td>0.712329</td>
+                            
+                              <td>104/146 samples (alternative refit <code>p2_selfz_mid0_pd_rate</code> = 0.575342)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase II column-permuted / sign-flipped</td>
+                            
+                              <td><code>p2_perm_pd_rate</code> / <code>p2_flip_pd_rate</code></td>
+                            
+                              <td>0.726027 / 0.623288</td>
+                            
+                              <td>Independent column permutation (106/146) and <code>−X</code> inversion (91/146)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase II stored-scale (<code>m_auth</code> &amp; <code>m_mid</code>)</td>
+                            
+                              <td><code>p2_asis_auth_pd_rate</code> / <code>p2_asis_mid_pd_rate</code></td>
+                            
+                              <td>0.780822 / 0.780822</td>
+                            
+                              <td>114/146 samples; matches <code>fig7_svm_pd_rate</code> = 0.780822 in aggregate count</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase II transfer AUC &amp; 31-protein shift</td>
+                            
+                              <td><code>p2_asis_auc</code> / <code>profile31_r_p2_pd</code></td>
+                            
+                              <td>0.942161 / 0.905376</td>
+                            
+                              <td>Transfer AUC vs. Phase I HC; 31-protein mean-shift Pearson r (<code>p = 2.62 × 10⁻¹²</code>)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Check</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Comparison to Published Text / Table</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Phase I OND positive rate (<code>m_auth</code> / <code>m_mid</code>)</td>
+                            
+                              <td><code>p1_ond_auth_pd_rate</code> / <code>p1_ond_mid_pd_rate</code></td>
+                            
+                              <td>0.585366 / 0.487805</td>
+                            
+                              <td>24/41 and 20/41 (paper prose cites 26/42); <code>p1_ond_auc</code> = 0.825881</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Phase I iRBD positive rate &amp; AUC</td>
+                            
+                              <td><code>p1_irbd_pd_rate</code> / <code>p1_irbd_auc</code></td>
+                            
+                              <td>0.944444 / 1.000000</td>
+                            
+                              <td>17/18 people flagged as PD-like</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Differential expression (5% BH-FDR, 32 prots)</td>
+                            
+                              <td><code>de_pd_vs_hc_count</code> / <code>de_irbd_vs_hc_count</code> / <code>de_ond_vs_hc_count</code></td>
+                            
+                              <td>25 / 6 / 9</td>
+                            
+                              <td>Paper reports 23 (PD), 6 (iRBD), 6 (OND); cause of PD/OND count difference unresolved</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Figure 8 vs. Table 2 Spearman correlations</td>
+                            
+                              <td><code>fig8_rho_updrs3_total</code> / <code>fig8_rho_c3_updrs3</code></td>
+                            
+                              <td>+0.966912 / +0.344119</td>
+                            
+                              <td>Published Table 2 prints −0.97 and −0.34 (sign discrepancy)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts, Provenance &amp; Nomination</h4>
+<ul><li><strong>Manuscript:</strong> Hällqvist et al., <em>Nature Communications</em> (2024), DOI <code>10.1038/s41467-024-48961-3</code>, PMCID <code>PMC11189460</code>.</li><li><strong>Community nomination:</strong> Public issue <a href="https://github.com/science-buddy-audits/audit-requests/issues/1" target="_blank"><code>audit-requests#1</code></a> nominated by <code>@aminamos</code>.</li><li><strong>Deposited code &amp; data:</strong> GitHub repository <code>jchallqvist/DNP_Pub</code> and supplementary workbook <code>41467_2024_48961_MOESM4_ESM.xlsx</code> (sheets <code>Targeted MassSpec Initial Study</code>, <code>Targeted MassSpec FollowUpStudy</code>, <code>Figure_07</code>, <code>Figure_08</code>, and <code>SupplementaryFigure_03</code>).</li><li><strong>Preselected 8-protein panel (<code>PANEL8</code>):</strong> <code>GRN</code>, <code>MASP2</code>, <code>HSPA5</code>, <code>PTGDS</code>, <code>ICAM1</code>, <code>C3</code>, <code>DKK3</code>, <code>SERPING1</code> (all 8 present among the 31 proteins shared by Phase I and Phase II).</li></ul>
+<h4>2. Model Specifications, Preprocessing &amp; Departures from Original Code</h4>
+<ul><li><strong>Original-style reconstruction (<code>m_auth</code>):</strong> Re-standardizes all 194 rows of <code>Targeted MassSpec Initial Study</code> via sample-SD z-scoring (<code>ddof=1</code>, matching <code>jh_zscore</code>), filters to <code>Control</code> and <code>DeNovoPD</code> (135 rows), fills missing values with cohort column medians, splits 70/30 (<code>train_test_split(..., test_size=0.3, random_state=0)</code>: 94 train [69 PD, 25 HC], 41 test [30 PD, 11 HC]), and fits <code>LinearSVC(dual=True, max_iter=5000, random_state=0)</code> on <code>PANEL8</code> (note: original authors&#x27; code performed training-data feature selection; our original-style reconstruction uses the published fixed <code>PANEL8</code> list).</li><li><strong>Main internal nested validation (<code>lf_nested_*</code>):</strong> 30 stratified 70/30 outer splits (<code>random_state=0..29</code>) of the 135 Phase I PD+HC rows. Inside each outer training split, fits median imputation and <code>StandardScaler</code>, runs inner 3-fold <code>StratifiedKFold(3, shuffle=True, random_state=0)</code> <code>RFECV(LinearSVC(dual=True, random_state=0), step=1)</code> across all 32 proteins, and fits <code>LinearSVC(dual=True, max_iter=5000, class_weight=&#x27;balanced&#x27;, random_state=0)</code> on selected features. <em>(Qualification: imputation and scaling occur on the outer training split prior to inner RFECV folds, and the source Phase I sheet is already pre-standardized.)</em></li><li><strong>Secondary fixed-panel validation (<code>lf_panel8_*</code>):</strong> 200 stratified 70/30 outer splits (<code>random_state=0..199</code>) on <code>PANEL8</code> with in-fold median imputation, <code>StandardScaler</code>, and class-balanced <code>LinearSVC</code>.</li><li><strong>Repeated-CV indexing experiment (<code>cv_colshift_bug_bac</code>, <code>cv_fixed_bac</code>):</strong> <code>RepeatedStratifiedKFold(n_splits=6, n_repeats=10, random_state=0)</code> on the globally prepared 135-row Phase I matrix (vs. original paper&#x27;s 6 folds × 40 repeats), comparing <code>columns[2:]</code> against <code>columns[0:]</code> when mapping <code>RFECV.support_</code>.</li><li><strong>Midpoint-centered, class-balanced refit (<code>m_mid</code>):</strong> Computes <code>midpoint = 0.5 * (mean_HC + mean_PD)</code> on <code>PANEL8</code> across all 135 eligible Phase I PD+HC rows, centers <code>X - midpoint</code>, and fits a new <code>LinearSVC(dual=True, max_iter=5000, class_weight=&#x27;balanced&#x27;, random_state=0)</code> retaining a fitted intercept.</li><li><strong>Transfer-AUC model (<code>clf_tf</code>):</strong> Fits <code>StandardScaler</code> and class-balanced <code>LinearSVC</code> on all 135 Phase I PD+HC rows (<code>PANEL8</code>) and computes ROC AUC separating each comparator group (<code>Phase I iRBD</code>, <code>Phase II stored</code>, <code>Phase I OND</code>) from the same 36 Phase I healthy controls.</li><li><strong>Stress-test RNG (<code>np.random.default_rng(42)</code>):</strong> Generates 10,000 synthetic <code>N(0, 1)</code> draws across 8 features and performs independent column-wise permutation of restandardized Phase II features.</li></ul>
+<h4>3. Reproducible Commands &amp; Unverified Scope</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_01
+uv run --frozen python case_01/reproduce_audit.py
+uv run --frozen python case_01/make_figures.py</code></pre>
+<ul><li><strong>Unavailable public artifacts:</strong> Unstandardized raw Phase I intensities, subject-level Phase I clinical scores (<code>UPDRS</code>, <code>MMSE</code>), and the ID crosswalk linking Phase II <code>Primary ID</code> values to <code>Figure_07</code> (<code>iRBD_001</code>–<code>iRBD_040</code>) and Supplementary Table 3 phenoconverters (11 PD, 5 DLB).</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/community-requested-audits/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/community-requested-audits/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Hällqvist et al., Nature Communications (2024)"
+              data-src="https://science-buddy-audits.github.io/community-requested-audits/case_01/case_01_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">48 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "auth_b_over_wnorm": 0.448352,
+  "auth_holdout_acc": 1.0,
+  "auth_holdout_pr": 1.0,
+  "auth_holdout_roc": 1.0,
+  "auth_intercept": 0.823077,
+  "cv_colshift_bug_bac": 0.816125,
+  "cv_fixed_bac": 0.953697,
+  "cv_fixed_roc": 0.992085,
+  "de_irbd_vs_hc_count": 6,
+  "de_ond_vs_hc_count": 9,
+  "de_pd_vs_hc_count": 25,
+  "fig7_svm_pd_rate": 0.780822,
+  "fig8_rho_c3_updrs3": 0.344119,
+  "fig8_rho_updrs3_total": 0.966912,
+  "lf_nested_acc": 0.949593,
+  "lf_nested_bac": 0.950202,
+  "lf_nested_roc": 0.99101,
+  "lf_panel8_acc": 0.991585,
+  "lf_panel8_bac": 0.99353,
+  "lf_panel8_roc": 1.0,
+  "n_holdout_test": 41,
+  "n_phase1_hc": 36,
+  "n_phase1_irbd": 18,
+  "n_phase1_ond": 41,
+  "n_phase1_pd": 99,
+  "n_phase1_pd_hc": 135,
+  "n_phase1_total": 194,
+  "n_phase2_irbd": 146,
+  "noise_n01_auth_pd_rate": 0.6719,
+  "noise_n01_mid0_pd_rate": 0.5042,
+  "noise_n01_theo_pd_rate": 0.67305,
+  "p1_hc_pd_rate": 0.0,
+  "p1_hc_selfz_pd_rate": 0.722222,
+  "p1_irbd_auc": 1.0,
+  "p1_irbd_pd_rate": 0.944444,
+  "p1_ond_auc": 0.825881,
+  "p1_ond_auth_pd_rate": 0.585366,
+  "p1_ond_mid_pd_rate": 0.487805,
+  "p2_asis_auc": 0.942161,
+  "p2_asis_auth_pd_rate": 0.780822,
+  "p2_asis_mid_pd_rate": 0.780822,
+  "p2_flip_pd_rate": 0.623288,
+  "p2_perm_pd_rate": 0.726027,
+  "p2_selfz_auth_pd_rate": 0.712329,
+  "p2_selfz_mid0_pd_rate": 0.575342,
+  "profile31_p_p2_pd": 2.623470767635898e-12,
+  "profile31_r_p2_pd": 0.905376,
+  "suppfig3_saved_bac": 0.819202
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="auth_b_over_wnorm 0.448352">
+                    <td><code>auth_b_over_wnorm</code></td>
+                    <td class="metric-val"><code>0.448352</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="auth_holdout_acc 1">
+                    <td><code>auth_holdout_acc</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="auth_holdout_pr 1">
+                    <td><code>auth_holdout_pr</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="auth_holdout_roc 1">
+                    <td><code>auth_holdout_roc</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="auth_intercept 0.823077">
+                    <td><code>auth_intercept</code></td>
+                    <td class="metric-val"><code>0.823077</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cv_colshift_bug_bac 0.816125">
+                    <td><code>cv_colshift_bug_bac</code></td>
+                    <td class="metric-val"><code>0.816125</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cv_fixed_bac 0.953697">
+                    <td><code>cv_fixed_bac</code></td>
+                    <td class="metric-val"><code>0.953697</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cv_fixed_roc 0.992085">
+                    <td><code>cv_fixed_roc</code></td>
+                    <td class="metric-val"><code>0.992085</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_irbd_vs_hc_count 6">
+                    <td><code>de_irbd_vs_hc_count</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_ond_vs_hc_count 9">
+                    <td><code>de_ond_vs_hc_count</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="de_pd_vs_hc_count 25">
+                    <td><code>de_pd_vs_hc_count</code></td>
+                    <td class="metric-val"><code>25</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig7_svm_pd_rate 0.780822">
+                    <td><code>fig7_svm_pd_rate</code></td>
+                    <td class="metric-val"><code>0.780822</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig8_rho_c3_updrs3 0.344119">
+                    <td><code>fig8_rho_c3_updrs3</code></td>
+                    <td class="metric-val"><code>0.344119</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig8_rho_updrs3_total 0.966912">
+                    <td><code>fig8_rho_updrs3_total</code></td>
+                    <td class="metric-val"><code>0.966912</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lf_nested_acc 0.949593">
+                    <td><code>lf_nested_acc</code></td>
+                    <td class="metric-val"><code>0.949593</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lf_nested_bac 0.950202">
+                    <td><code>lf_nested_bac</code></td>
+                    <td class="metric-val"><code>0.950202</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lf_nested_roc 0.99101">
+                    <td><code>lf_nested_roc</code></td>
+                    <td class="metric-val"><code>0.99101</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lf_panel8_acc 0.991585">
+                    <td><code>lf_panel8_acc</code></td>
+                    <td class="metric-val"><code>0.991585</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lf_panel8_bac 0.99353">
+                    <td><code>lf_panel8_bac</code></td>
+                    <td class="metric-val"><code>0.99353</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lf_panel8_roc 1">
+                    <td><code>lf_panel8_roc</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_holdout_test 41">
+                    <td><code>n_holdout_test</code></td>
+                    <td class="metric-val"><code>41</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_phase1_hc 36">
+                    <td><code>n_phase1_hc</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_phase1_irbd 18">
+                    <td><code>n_phase1_irbd</code></td>
+                    <td class="metric-val"><code>18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_phase1_ond 41">
+                    <td><code>n_phase1_ond</code></td>
+                    <td class="metric-val"><code>41</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_phase1_pd 99">
+                    <td><code>n_phase1_pd</code></td>
+                    <td class="metric-val"><code>99</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_phase1_pd_hc 135">
+                    <td><code>n_phase1_pd_hc</code></td>
+                    <td class="metric-val"><code>135</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_phase1_total 194">
+                    <td><code>n_phase1_total</code></td>
+                    <td class="metric-val"><code>194</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_phase2_irbd 146">
+                    <td><code>n_phase2_irbd</code></td>
+                    <td class="metric-val"><code>146</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="noise_n01_auth_pd_rate 0.6719">
+                    <td><code>noise_n01_auth_pd_rate</code></td>
+                    <td class="metric-val"><code>0.6719</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="noise_n01_mid0_pd_rate 0.5042">
+                    <td><code>noise_n01_mid0_pd_rate</code></td>
+                    <td class="metric-val"><code>0.5042</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="noise_n01_theo_pd_rate 0.67305">
+                    <td><code>noise_n01_theo_pd_rate</code></td>
+                    <td class="metric-val"><code>0.67305</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p1_hc_pd_rate 0">
+                    <td><code>p1_hc_pd_rate</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p1_hc_selfz_pd_rate 0.722222">
+                    <td><code>p1_hc_selfz_pd_rate</code></td>
+                    <td class="metric-val"><code>0.722222</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p1_irbd_auc 1">
+                    <td><code>p1_irbd_auc</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p1_irbd_pd_rate 0.944444">
+                    <td><code>p1_irbd_pd_rate</code></td>
+                    <td class="metric-val"><code>0.944444</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p1_ond_auc 0.825881">
+                    <td><code>p1_ond_auc</code></td>
+                    <td class="metric-val"><code>0.825881</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p1_ond_auth_pd_rate 0.585366">
+                    <td><code>p1_ond_auth_pd_rate</code></td>
+                    <td class="metric-val"><code>0.585366</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p1_ond_mid_pd_rate 0.487805">
+                    <td><code>p1_ond_mid_pd_rate</code></td>
+                    <td class="metric-val"><code>0.487805</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p2_asis_auc 0.942161">
+                    <td><code>p2_asis_auc</code></td>
+                    <td class="metric-val"><code>0.942161</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p2_asis_auth_pd_rate 0.780822">
+                    <td><code>p2_asis_auth_pd_rate</code></td>
+                    <td class="metric-val"><code>0.780822</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p2_asis_mid_pd_rate 0.780822">
+                    <td><code>p2_asis_mid_pd_rate</code></td>
+                    <td class="metric-val"><code>0.780822</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p2_flip_pd_rate 0.623288">
+                    <td><code>p2_flip_pd_rate</code></td>
+                    <td class="metric-val"><code>0.623288</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p2_perm_pd_rate 0.726027">
+                    <td><code>p2_perm_pd_rate</code></td>
+                    <td class="metric-val"><code>0.726027</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p2_selfz_auth_pd_rate 0.712329">
+                    <td><code>p2_selfz_auth_pd_rate</code></td>
+                    <td class="metric-val"><code>0.712329</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p2_selfz_mid0_pd_rate 0.575342">
+                    <td><code>p2_selfz_mid0_pd_rate</code></td>
+                    <td class="metric-val"><code>0.575342</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="profile31_p_p2_pd 2.62347e-12">
+                    <td><code>profile31_p_p2_pd</code></td>
+                    <td class="metric-val"><code>2.62347e-12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="profile31_r_p2_pd 0.905376">
+                    <td><code>profile31_r_p2_pd</code></td>
+                    <td class="metric-val"><code>0.905376</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="suppfig3_saved_bac 0.819202">
+                    <td><code>suppfig3_saved_bac</code></td>
+                    <td class="metric-val"><code>0.819202</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/community-requested-audits.git
+cd community-requested-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_01 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/community-requested-audits.git
+cd community-requested-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_01 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_01/README.md" target="_blank" rel="noopener"><code>case_01/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_01/reproduce_audit.py" target="_blank" rel="noopener"><code>case_01/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_01/make_figures.py" target="_blank" rel="noopener"><code>case_01/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_01/audit_metrics.json" target="_blank" rel="noopener"><code>case_01/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_01/explore.ipynb" target="_blank" rel="noopener"><code>case_01/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/community-requested-audits/blob/main/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener"><code>case_01/case_01_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>41467_2024_48961_MOESM1_ESM.pdf</code></td>
+                      <td class="nowrap">959.9 KB</td>
+                      <td><code title="1bc2843cfd50c3936de4d8a0dbb4f3576c413a84a487a851c43a821ba64355a8">1bc2843cfd50&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-48961-3/MediaObjects/41467_2024_48961_MOESM1_ESM.pdf" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>41467_2024_48961_MOESM4_ESM.xlsx</code></td>
+                      <td class="nowrap">939.0 KB</td>
+                      <td><code title="50592bca96801d6e4beab883f8ad76d55cd7947156e8accb1d37d45ec85d681d">50592bca9680&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-48961-3/MediaObjects/41467_2024_48961_MOESM4_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DNP_Pub/Code_NCOMMS_Predictive_PD_Markers.py</code></td>
+                      <td class="nowrap">18.9 KB</td>
+                      <td><code title="ec598c1d132a5887f1d6ab3fdd178b61870e787122752d8ce09bbb125747cab2">ec598c1d132a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jchallqvist/DNP_Pub.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DNP_Pub/JH_function_zScore.py</code></td>
+                      <td class="nowrap">657 B</td>
+                      <td><code title="e46b0f5754e4d2e0f59d45c9ed07d240aab9e9f8899950916aac98405ea375d4">e46b0f5754e4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jchallqvist/DNP_Pub.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>DNP_Pub/README.md</code></td>
+                      <td class="nowrap">865 B</td>
+                      <td><code title="1e1120002f235dec9588c441fd5c9efa70f8b89e0bdb62f44e341fd2d1c0cb49">1e1120002f23&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/jchallqvist/DNP_Pub.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=community_requests_v1#registry">All Community Requests</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/community_requests_v1/case_02/index.html">
+            <span class="pager-dir">Next in Community Requests &rarr;</span>
+            <span class="pager-title">case_02 &middot; Ahmad et al., PLOS One (2026)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Community Requests &middot; case_01</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/community-requested-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

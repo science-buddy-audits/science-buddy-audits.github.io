@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drexler et al., Nature Medicine (2024) (case_02) — Science Buddy Audits</title>
+  <meta name="description" content="The public glioblastoma repository omits the 363-patient discovery cohort and follow-up times for 36 living validation patients (plus 1 row missing vital status and duration), shows wide uncertainty around a flat continuous linear survival estimate in 84 deceased cases, detects 0">
+  <meta property="og:title" content="Drexler et al., Nature Medicine (2024) (case_02) — Science Buddy Audits">
+  <meta property="og:description" content="The public glioblastoma repository omits the 363-patient discovery cohort and follow-up times for 36 living validation patients (plus 1 row missing vital status and duration), shows wide uncertainty around a flat continuous linear survival estimate in 84 deceased cases, detects 0">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_02/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_02</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">A prognostic neural epigenetic signature in high-grade glioma</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Drexler et al., Nature Medicine (2024)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41591-024-02969-w" target="_blank" rel="noopener">doi:10.1038/s41591-024-02969-w &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11186787/" target="_blank" rel="noopener">PMC11186787 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_02" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_02 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_02/index.html. Auditing DOI: 10.1038/s41591-024-02969-w.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_02%5D%20Feedback%20/%20Right%20of%20Reply%20%28Drexler%20et%20al.%2C%20Nature%20Medicine%20%282024%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Public files omit the 363-patient discovery cohort and living-patient survival follow-up; staged mutation, proteomics, and single-profile cell-type checks remain uncertain.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Survival follow-up</div>
+                <div class="kpi-value">84 of 121 usable</div>
+                
+                  <div class="kpi-sub">Public table has 84 deaths, 36 living patients lacking follow-up, and 1 missing status/duration; continuous linear HR is 1.00 (CI 0.70–1.43).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Mutations & proteins</div>
+                <div class="kpi-value">0 of 11 genes</div>
+                
+                  <div class="kpi-sub">0/11 adjusted mutation tests detected differences; proteomics has 28 rows (22 RTKI/II overlap OR 42; 27 in 19-module WGCNA).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Single-profile check</div>
+                <div class="kpi-value">29% → 6% neurons</div>
+                
+                  <div class="kpi-sub">On the repository's 1 example tumor profile, estimated neuron share dropped 4.9× with a tumor-aware reference.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>In the public files for this brain-tumor study, a binary high-versus-low neural cutoff still separated survival among 84 deceased validation patients after adjusting for age and sex. However, the public repository omits the main 363-patient discovery cohort and provides only 121 validation rows (84 observed deaths, 36 living patients lacking follow-up times, and 1 row missing vital status and duration) rather than the paper&#x27;s 187-patient cohort. Within those 84 deceased cases, the continuous neural score provided no clear evidence of a linear trend (with a wide uncertainty interval), 0 of 11 adjusted mutation tests detected differences, the small proteomics study overlapped existing tumor subtypes, and a single-profile cell-type check shifted nearly fivefold depending on the reference library.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (37)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the survival models, mutation checks, and reference sensitivity tests.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Glioblastoma is an aggressive form of brain cancer with limited treatment options. Doctors and scientists have noticed that some glioblastomas interact closely with surrounding nerve cells (neurons), potentially helping tumors grow faster.</p>
+<p>The authors of this study created a chemical-tag score—called a &quot;neural epigenetic signature&quot;—measured from tumor DNA. They proposed that tumors with a &quot;high-neural&quot; score carry a worse survival outlook, have distinct gene mutations, produce different nerve-related proteins, and contain more neuron-like signals.</p>
+<p>Note that this is a <strong>prognostic</strong> marker question: it asks whether a tumor&#x27;s score predicts how long patients survive overall, not whether a specific drug works better in one group.</p>
+<h4>What was measured and how</h4>
+<p>The researchers measured chemical tags attached to DNA (called DNA methylation) across thousands of spots on the genome to calculate a neural score for each tumor, and then split patients into &quot;high-neural&quot; and &quot;low-neural&quot; groups.</p>
+<p>Crucially, <strong>not all patient data from the paper were included in the public repository</strong> we audited:</p>
+<ul><li><strong>Missing from the public files:</strong> The main 363-patient discovery cohort, a separate 72-patient pediatric/midline glioma cohort, and the full 187-patient TCGA validation survival cohort. Instead, the public validation table has <strong>121 rows</strong>: <strong>84 observed deaths</strong> with positive survival times, <strong>36 living patients</strong> lacking usable follow-up times, and <strong>1 row with missing vital status and duration</strong>.</li><li><strong>Available to audit:</strong> Those 121 validation rows (yielding an 84-patient deceased-only survival check, and 76 complete cases for full subtype adjustment), mutation records for 11 cancer genes, a small protein study with <strong>28 metadata rows</strong> (<strong>22</strong> in the RTKI/RTKII subtype overlap check and <strong>27</strong> in the 19-module protein-network check), and <strong>1 example tumor profile</strong> used to test how sensitive neuron-fraction estimates are to the reference library.</li></ul>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions explain why our audit found the public evidence incomplete and uncertain:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>DNA methylation</strong></td>
+                          
+                            <td>Tiny chemical tags placed on DNA that help switch genes on or off. Different cell types—such as neurons versus tumor cells—carry distinct tag patterns.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Survival follow-up &amp; censoring</strong></td>
+                          
+                            <td>In a survival study, some patients are still alive when the study ends. Recording how long they were followed (&quot;censoring&quot;) is essential; dropping living patients leaves only deceased cases and can distort survival estimates.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cutoff vs. continuous score</strong></td>
+                          
+                            <td>Splitting a continuous score into just &quot;high&quot; and &quot;low&quot; can look different from testing the score step-by-step across its full range, especially when a small sample leaves wide uncertainty.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Hazard ratio (HR)</strong></td>
+                          
+                            <td>A relative rate comparing how quickly deaths occur in one group versus another over time. An HR of 1.0 means no difference; an HR of 1.8 means an 80% higher instantaneous death rate (it is not a direct percentage difference in who survives).</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Multiple-testing adjustment</strong></td>
+                          
+                            <td>When testing many genes or protein groups at once, adjusting for the number of tests helps separate real findings from chance coincidences.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Subtype overlap</strong></td>
+                          
+                            <td>If almost all &quot;high-neural&quot; tumors in a small study already belong to one known tumor subtype and &quot;low-neural&quot; tumors belong to another, it is hard to tell whether protein differences reflect the new score or the known subtype.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cell-type deconvolution</strong></td>
+                          
+                            <td>A mathematical recipe that estimates what percentage of a mixed tumor sample comes from neurons versus other cells by comparing it to a reference library. Changing the reference library can sharply change the answer.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Using every dataset present in the public repository, we checked the survival validation, gene mutations, protein clusters, and single-profile neuron-fraction calculation. Four findings stand out:</p>
+<ol><li><strong>Public survival validation is incomplete and leaves substantial uncertainty.</strong> Because 36 living patients lack usable follow-up times and 1 row lacks vital status and duration, the paper&#x27;s 187-person analysis cannot be reconstructed here; we could only evaluate <strong>84 deceased patients</strong>. In those 84 patients, unadjusted median survival was <strong>8.35 vs. 12.39 months</strong> (a borderline unadjusted difference), while the age- and sex-adjusted binary split reached statistical significance (HR 1.80). Adding known tumor subtypes and diagnosis year also reduced the sample to <strong>76 complete cases</strong> and weakened the estimate below standard significance (HR 1.53). Testing the <strong>continuous neural score</strong> step-by-step gave a flat point estimate (<strong>HR 1.00</strong> per 10% increase) with a wide uncertainty range (<strong>0.70 to 1.43</strong>), which provides no clear evidence of a linear trend in these 84 deceased cases without ruling out an association.</li><li><strong>0 of 11 adjusted mutation tests detected differences.</strong> Across all 11 major brain-tumor genes in the public validation mutation file, none passed multiple-testing adjustment between high- and low-neural tumors.</li><li><strong>The small protein study overlapped known tumor subtypes and weakened after multiple-testing adjustment.</strong> Among 28 protein metadata rows (with 19.5% missing protein values), 22 RTKI/RTKII tumors lined up strongly with high- versus low-neural labels (odds ratio 42). Across the <strong>27 samples</strong> in the saved 19-module protein-network tables, the highlighted nerve-related module (<code>MEblue</code>) did not survive multiple-testing adjustment, though another module (<code>MEbrown</code>) did.</li><li><strong>A single-profile neuron-fraction check shifted nearly fivefold with a brain-tumor reference.</strong> On the repository&#x27;s <strong>1 example tumor profile</strong>, a general whole-body reference estimated <strong>28.7% neurons</strong>, whereas a glioblastoma-aware reference estimated <strong>5.8%</strong> (a 4.9-fold drop). Because only one profile is staged, this is a single-profile reference-sensitivity check rather than a patient-population estimate.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>In the public validation files, a binary high-versus-low neural split still associated with shorter survival among 84 deceased glioblastoma patients after adjusting for age and sex.</p>
+<p>However, the main 363-patient discovery dataset is unstaged, the 121-row validation table omits follow-up for 36 living patients plus 1 row with missing status/duration, the continuous linear estimate in 84 decedents has wide uncertainty (0.70–1.43), 0 of 11 adjusted mutation tests detected differences, the small proteomics study overlapped RTKI/II subtypes (22 samples) with MEblue failing 19-module FDR (27 samples), and the single-profile neuron estimate shifted 4.9× across references.</p>
+<p>Our verdict is <strong>Fragile</strong>. Independent prognostic and mechanistic robustness cannot be established from the public artifacts without complete right-censored follow-up and subtype-controlled analyses.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Drexler et al.</em> (<em>Nature Medicine</em>, 2024; PMC11186787), which proposes a DNA-methylation &quot;neural epigenetic signature&quot; for prognostic stratification and biological characterization of high-grade glioma. <em>Scope disclosure:</em> the primary clinical discovery cohort (n = 363 GSE240704 methylation and survival data), the H3K27-altered DMG cohort (n = 72), and the full published N = 187 TCGA-GBM survival cohort are not staged in the public repository. The staged TCGA CSV contains <strong>121 rows</strong>: <strong>84 observed deaths</strong> with positive durations, <strong>36 living patients</strong> lacking usable follow-up, and <strong>1 row with missing vital status and duration</strong>; TCGA survival checks therefore evaluate a deceased-only N = 84 proxy (and N = 76 complete cases for full subtype adjustment).</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Staged TCGA Survival Estimates by Model and Sample Size</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Staged TCGA Survival Estimates by Model and Sample Size" data-zoom-caption="In the staged TCGA-GBM deceased-only proxy (84 observed deaths of 121 rows; 36 living lack follow-up and 1 lacks vital status/duration), binary age/sex-adjusted HR=1.8009 (N=84, p=0.0119) attenuates under full methylation+year adjustment as the sample drops to N=76 (HR=1.5334, p=0.0902), and the continuous linear score yields HR=1.0004 per +0.10 unit (N=84, approx. 95% CI 0.70–1.43, p=0.9982; no clear linear evidence, without ruling out an association)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Staged TCGA Survival Estimates by Model and Sample Size">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Staged TCGA Survival Estimates by Model and Sample Size" loading="lazy">
+                    </button>
+                    
+                      <figcaption>In the staged TCGA-GBM deceased-only proxy (84 observed deaths of 121 rows; 36 living lack follow-up and 1 lacks vital status/duration), binary age/sex-adjusted HR=1.8009 (N=84, p=0.0119) attenuates under full methylation+year adjustment as the sample drops to N=76 (HR=1.5334, p=0.0902), and the continuous linear score yields HR=1.0004 per +0.10 unit (N=84, approx. 95% CI 0.70–1.43, p=0.9982; no clear linear evidence, without ruling out an association).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinically, this study proposes a <strong>prognostic</strong> epigenetic biomarker separating high-grade gliomas into &quot;high-neural&quot; and &quot;low-neural&quot; groups with distinct survival, somatic mutation profiles, synaptic proteomic modules, and inferred neuronal content. For clinical adoption, a prognostic signature must add independent survival information beyond standard molecular subtypes and remain robust across continuous scoring, multiple-testing control, and reference assumptions.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Binary age/sex-adjusted survival separation in the deceased TCGA proxy:</strong> Within the 84 deceased TCGA-GBM patients with positive survival durations, the binary high- versus low-neural cutoff reproduces a statistically significant age- and sex-adjusted survival association (<strong>HR 1.8009</strong>, p = <strong>0.011928</strong>; proportional-hazards minimum p = 0.4064), and a centered squared neural-score term in an IDH-wildtype model reaches nominal significance (<strong>exp(β) = 1.5363</strong>, p = <strong>0.017901</strong>).</li><li><strong>Negative-direction WGCNA brown module:</strong> Among the 19 WGCNA proteomics modules (n = 27 from saved correlation/p-value tables), the negatively correlated MEbrown module (r = −0.5596) survives Benjamini–Hochberg FDR control (<strong>q = 0.04574</strong>).</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Incomplete TCGA survival data and uncertain continuous/subtype-adjusted estimates (see Figure 1):</strong> Because 36 living patients lack usable follow-up and 1 row has missing vital status and duration, the published N = 187 survival analysis cannot be reconstructed here. Within the N = 84 deceased-only proxy, unadjusted medians are <strong>8.345 vs. 12.386 months</strong> (log-rank <strong>p = 0.077156</strong>; unadjusted binary Cox HR = 1.4952, p = 0.078240). Adding full DNA-methylation subclass and diagnosis year both adjusts for covariates and drops the sample to <strong>N = 76</strong> complete cases, attenuating the binary estimate to <strong>HR 1.5334</strong> (<strong>p = 0.090201</strong>; adjustment alone does not explain the attenuation). Replacing the binary cutoff with a <strong>continuous linear neural score</strong> per +0.10 unit (N = 84) yields <strong>HR 1.0004</strong> (approximate 95% CI <strong>0.70–1.43</strong>, <strong>p = 0.998188</strong>)—providing no clear linear evidence in these selected decedents, though the wide interval cannot rule out an association.</li><li><strong>0 of 11 adjusted TCGA somatic mutation tests detected differences (see Figure 2):</strong> Across all 11 tested driver genes, none pass Benjamini–Hochberg FDR control (PIK3CA OR = <strong>0.58</strong>, p = 0.404, q = 0.810; TP53 OR = <strong>2.22</strong>, p = 0.146, q = 0.529).</li><li><strong>FFPE proteomics (28 metadata rows) overlaps RTKI/II (22 samples) and MEblue fails 19-module FDR (27 samples):</strong> Across the 28-row proteomics cohort (19.5% missing protein-matrix entries), neural group status closely tracks RTKI versus RTKII methylation subclasses across <strong>22 RTK samples</strong> (<strong>OR = 42.0</strong>, p = <strong>0.001492</strong>—indicating strong collinearity rather than proven causal confounding). In the saved 19-module WGCNA tables (<strong>n = 27</strong>), the highlighted synaptic module MEblue (r = 0.4194, nominal p = 0.029419) fails Benjamini–Hochberg FDR (<strong>q = 0.27948</strong>).</li><li><strong>4.9-fold single-profile reference sensitivity in neuron deconvolution:</strong> On the repository&#x27;s single example glioblastoma methylation profile, non-negative least-squares neuron fraction falls from <strong>28.7%</strong> (0.2866) under the pan-tissue Moss atlas to <strong>5.8%</strong> (0.0584) under a brain- and GBM-aware reference—a single-profile reference-sensitivity check that cannot be generalized to a patient population.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, the public repository does not yet establish that the neural epigenetic score provides robust prognostic value independent of established glioblastoma methylation subclasses (RTKI, RTKII, Mesenchymal-like). For editors and reviewers, depositing complete right-censored follow-up times for living TCGA patients and the primary n = 363 discovery clinical table is essential for independent survival verification, and secondary proteomic/deconvolution claims should be qualified for subtype collinearity, multiplicity, and reference sensitivity.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Resolving the Fragile verdict requires: (1) releasing complete right-censored survival follow-up for the full N = 187 TCGA cohort and the n = 363 discovery cohort (GSE240704) to audit continuous and nonlinear risk models with full censoring, (2) subtype-adjusted multivariable survival models in external cohorts, and (3) cohort-wide deconvolution comparisons using GBM-aware references alongside larger, subtype-balanced proteomics cohorts.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because the primary n = 363 discovery cohort is unstaged and the deceased-TCGA binary age/sex-adjusted Cox signal reproduces (HR 1.80, p = 0.012, N = 84), along with a nominally significant centered squared term in IDH-WT cases (p = 0.0179). However, public TCGA files omit right-censored follow-up for 36 living patients (plus 1 row missing status/duration), the continuous linear estimate shows no clear trend with wide uncertainty (HR 1.0004, CI 0.70–1.43, p = 0.998), full methylation-subclass adjustment (N = 76) attenuates to p = 0.090, 0/11 adjusted mutation tests detect differences, proteomics overlaps RTKI/RTKII (OR 42.0 in n = 22; MEblue q = 0.279 in n = 27), and single-profile neuron deconvolution drops 4.9× across references.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the four independent verification checks reproduced offline by <code>case_02/reproduce_audit.py</code> (<code>audit_metrics.json</code>) against <code>imsb-uke/epigenetic-neural-glioblastoma</code> (exact repository audit plus deceased-only N = 84 / N = 76 TCGA survival proxy; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Audit Check</th>
+                        
+                          <th scope="col">Staged Cohort / Artifact</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Sensitivity / Adjustment</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>TCGA-GBM Survival (Insufficient FU)</strong></td>
+                          
+                            <td>Paper 187; staged 121 (84 dead, 36 alive, 1 missing)</td>
+                          
+                            <td>Unadj med <strong>8.345 vs 12.386 mo</strong> (LR <strong>0.077</strong>); Age+Sex <strong>1.80</strong> (N=84, p=0.012)</td>
+                          
+                            <td>Full meth+year (<strong>N = 76</strong>) HR <strong>1.53</strong> (<strong>p = 0.090</strong>); Quad IDH-WT <strong>p = 0.0179</strong></td>
+                          
+                            <td>Insufficient</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>TCGA Continuous Neural Score</strong></td>
+                          
+                            <td>N = 84 deceased (per +0.10 unit)</td>
+                          
+                            <td>Adj HR = <strong>1.0004</strong> (95% CI <strong>0.70–1.43</strong>, p = <strong>0.998</strong>)</td>
+                          
+                            <td>No clear linear evidence (wide CI); IDH-WT centered squared term 1.5363 (p = 0.0179)</td>
+                          
+                            <td>Uncertain</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>TCGA Somatic Mutations</strong></td>
+                          
+                            <td>11 driver genes (staged TCGA)</td>
+                          
+                            <td><strong>0 / 11</strong> adjusted tests detected differences</td>
+                          
+                            <td><code>PIK3CA</code> OR <strong>0.58</strong> (q = 0.81); <code>TP53</code> OR <strong>2.22</strong> (q = 0.53)</td>
+                          
+                            <td>Null</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>FFPE Proteomics &amp; WGCNA</strong></td>
+                          
+                            <td>28 metadata; 22 RTKI/II; 27 WGCNA (19 modules)</td>
+                          
+                            <td>RTKI/II overlap <strong>OR = 42.0</strong> (n = 22, p = <strong>0.0015</strong>)</td>
+                          
+                            <td><code>MEblue</code> r = 0.419 (n = 27, BH q = <strong>0.279</strong>); <code>MEbrown</code> q = <strong>0.046</strong></td>
+                          
+                            <td>Collinear</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>NNLS Single-Profile Check</strong></td>
+                          
+                            <td>1 example GBM beta profile</td>
+                          
+                            <td>Moss atlas: <strong>0.2866</strong> (<strong>28.7%</strong>)</td>
+                          
+                            <td>Brain/GBM-aware ref: <strong>0.0584</strong> (<strong>5.8%</strong>, 4.9× drop)</td>
+                          
+                            <td>Sensitive</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Single-Profile NNLS Reference Sensitivity & Mutation/Proteomics Multiplicity</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/figures/fig2_layer2_confounding_and_deconv.png" data-zoom-title="Figure 2 · Single-Profile NNLS Reference Sensitivity & Mutation/Proteomics Multiplicity" data-zoom-caption="Left: On 1 example GBM profile, neuron deconvolution drops 4.9× (28.66% → 5.84%) under a GBM-aware reference (single-profile sensitivity check). Right: 0/11 adjusted TCGA mutation tests detect differences, and across 19 WGCNA modules (n=27 saved tables; 28 metadata rows, 22 RTKI/II overlap OR=42.0), MEblue fails BH-FDR (q=0.27948) while MEbrown passes (q=0.04574)." aria-label="Enlarge figure: Figure 2 · Single-Profile NNLS Reference Sensitivity & Mutation/Proteomics Multiplicity">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/figures/fig2_layer2_confounding_and_deconv.png" alt="Figure 2 · Single-Profile NNLS Reference Sensitivity & Mutation/Proteomics Multiplicity" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: On 1 example GBM profile, neuron deconvolution drops 4.9× (28.66% → 5.84%) under a GBM-aware reference (single-profile sensitivity check). Right: 0/11 adjusted TCGA mutation tests detect differences, and across 19 WGCNA modules (n=27 saved tables; 28 metadata rows, 22 RTKI/II overlap OR=42.0), MEblue fails BH-FDR (q=0.27948) while MEbrown passes (q=0.04574).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Staged TCGA-GBM Survival Audit and Censoring Gap</h4>
+<ul><li><strong>Question answered:</strong> Does the neural epigenetic signature robustly predict overall survival in the staged TCGA-GBM table across binary, continuous, nonlinear, and methylation-subclass-adjusted Cox models?</li><li><strong>Data used and scope boundary:</strong> While the manuscript reports TCGA-GBM survival on N = 187, the deposited <code>Allgroups_noDupIDs.csv</code> contains <strong>121 rows</strong>: <strong>84 observed deaths</strong> with positive <code>days to death</code>, <strong>36 living patients</strong> lacking usable follow-up (<code>NaN</code>), and <strong>1 row with missing vital status and duration</strong> (not classified as a confirmed non-event). Because right-censored follow-up times are absent for living patients, the paper&#x27;s 187-person analysis cannot be reconstructed here; all Cox models below evaluate the <strong>N = 84 deceased-only proxy</strong> (dropping to <strong>N = 76</strong> complete cases with methylation-cluster labels).</li><li><strong>What changed and what happened:</strong></li></ul>
+<ol><li><em>Unadjusted binary cutoff (high vs. low, N = 84):</em> Unadjusted median overall survival is <strong>8.345 months</strong> (high-neural) vs. <strong>12.386 months</strong> (low-neural), yielding borderline log-rank <strong>p = 0.077156</strong> and unadjusted Cox HR = <strong>1.4952</strong> (p = <strong>0.078240</strong>). Within the Classical (<code>CL</code>) transcriptome subgroup, log-rank separation reaches p = <strong>0.000949</strong>.</li><li><em>Age and sex adjustment (N = 84):</em> Binary Cox HR increases to <strong>1.8009</strong> (<strong>p = 0.011928</strong>; proportional-hazards minimum rank test p = <strong>0.4064</strong>).</li><li><em>Full methylation-subclass + diagnosis-year adjustment (N = 76):</em> Adding <code>Mesenchymal-like</code>, <code>LGm6-GBM</code>, and diagnosis year also drops the sample from 84 to <strong>76 complete cases</strong>, reducing the binary HR to <strong>1.5334</strong> and attenuating significance to <strong>p = 0.090201</strong>—so both covariate adjustment and sample loss contribute to the attenuation.</li><li><em>Continuous linear vs. centered quadratic neural score:</em> Replacing the binary cutoff with the continuous neural signature score (per +0.10 unit, adjusted for age and sex, N = 84) yields <strong>HR = 1.0004</strong> (approximate 95% CI <strong>0.70–1.43</strong> [0.700–1.431], <strong>p = 0.998188</strong>)—supplying no clear evidence of a linear trend among selected decedents, without ruling out an association. Testing a centered squared term (<code>((ns - mean(ns)) * 10)^2</code>) in an IDH-wildtype model yields an exponentiated coefficient of <strong>1.5363</strong> (<strong>p = 0.017901</strong>), which applies to the centered squared term rather than a constant score increment.</li></ol>
+<h4>2. TCGA Somatic Mutation Multiplicity Audit (11 Driver Genes)</h4>
+<ul><li><strong>Question answered:</strong> Do high- and low-neural glioblastomas differ significantly in somatic mutation frequencies across the 11 staged driver genes (<code>PTEN</code>, <code>EGFR</code>, <code>RB1</code>, <code>TP53</code>, <code>NF1</code>, <code>PIK3R1</code>, <code>ATRX</code>, <code>PIK3CA</code>, <code>TERT</code>, <code>CIC</code>, <code>FUBP1</code>)?</li><li><strong>What happened:</strong> Two-sided Fisher exact tests on valid mutation calls in <code>maf_matched.csv</code> followed by Benjamini–Hochberg FDR control yield <strong>0 of 11</strong> adjusted mutation tests detecting differences. Specifically, <code>PIK3CA</code> shows OR = <strong>0.5758</strong> (p = 0.4036, q = <strong>0.8101</strong>) and <code>TP53</code> shows OR = <strong>2.2167</strong> (p = 0.1460, q = <strong>0.5289</strong>).</li></ul>
+<h4>3. FFPE Proteomics Subtype Collinearity &amp; WGCNA Multiplicity</h4>
+<ul><li><strong>Question answered:</strong> Are the reported synaptic proteomic differences in the FFPE tumor cohort independent of established methylation subclasses and robust to multiple-testing correction?</li><li><strong>What happened:</strong> Across the non-empty protein matrix in <code>Mar23_AG_Rickleffs_GBM_Report.xlsx</code>, <strong>19.46%</strong> of entries are missing. Keeping the three proteomics denominators distinct: <code>metadata.csv</code> has <strong>28 metadata rows</strong>; cross-tabulating neural group status against <code>RTKI</code> and <code>RTKII</code> methylation subtypes across the <strong>22 RTKI/II samples</strong> yields <strong>OR = 42.0</strong> (Fisher exact <strong>p = 0.001492</strong>), indicating strong collinearity rather than proven causal confounding; and applying Benjamini–Hochberg FDR across all <strong>19 WGCNA modules</strong> using saved <code>moduleTraitCor.csv</code> and <code>moduleTraitPvalue.csv</code> tables (<strong>n = 27</strong> samples) leaves <code>MEbrown</code> significant (r = −0.5596, <strong>q = 0.04574</strong>) while the highlighted synaptic module <code>MEblue</code> (r = +0.4194, nominal p = <strong>0.029419</strong>) fails FDR control (<strong>q = 0.27948</strong>).</li></ul>
+<h4>4. CpG Overlap and Single-Profile NNLS Deconvolution Sensitivity</h4>
+<ul><li><strong>Question answered:</strong> How heavily does the epigenetic neural classifier overlap with the pan-tissue Moss reference CpGs, and how sensitive is non-negative least-squares (<code>NNLS</code>) neuron-fraction estimation to swapping in a glioblastoma-aware reference?</li><li><strong>Functional explanation before notation:</strong> Methylation deconvolution solves for non-negative cell-type weights that best reconstruct a tumor&#x27;s methylation profile as a mixture of reference cell signatures. If the reference library omits tumor cells, tumor-specific methylation patterns can be misassigned to whichever reference cell type looks closest—such as cortical neurons.</li><li><strong>What happened:</strong> Among differentially methylated CpGs (<code>diff_CpG_all.csv</code>), <strong>79 CpGs</strong> overlap the Moss atlas (<strong>4.253×</strong> enrichment over background), accounting for <strong>7.93%</strong> of total L1 weight in the deposited <code>logregCV_allCpG.pkl</code> classifier. On the repository&#x27;s single example GBM beta profile (<code>betas.csv</code>), <code>NNLS</code> estimates <strong>28.66%</strong> cortical neurons using <code>moss.csv</code>, dropping <strong>4.9×</strong> to <strong>5.84%</strong> neurons using <code>signature_withGBM.csv</code>. Because only one example profile is staged, this is strictly a single-profile reference-sensitivity check and does not generalize to a patient population.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_02/reproduce_audit.py</code> against <code>data/case_02/</code> (<code>imsb-uke/epigenetic-neural-glioblastoma</code>; SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (37 metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Artifact</th>
+                          
+                            <th scope="col">Source File</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>TCGA-GBM staged table</td>
+                            
+                              <td><code>Allgroups_noDupIDs.csv</code></td>
+                            
+                              <td>121 rows (paper cites 187)</td>
+                            
+                              <td>84 observed deaths (<code>dtd &gt; 0</code>), 36 living lacking follow-up, 1 missing vital status/duration</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TCGA-GBM deceased survival proxy</td>
+                            
+                              <td><code>Allgroups_noDupIDs.csv</code></td>
+                            
+                              <td>84 deceased (76 full-meth complete cases)</td>
+                            
+                              <td>Unadjusted, age+sex (N=84), full-meth+year (N=76), continuous (N=84), and IDH-WT quadratic Cox</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TCGA somatic mutations</td>
+                            
+                              <td><code>maf_matched.csv</code></td>
+                            
+                              <td>11 driver genes</td>
+                            
+                              <td>Two-sided Fisher exact tests + BH-FDR (0/11 detected differences)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>FFPE proteomics &amp; WGCNA</td>
+                            
+                              <td><code>metadata.csv</code>, <code>moduleTrait*.csv</code></td>
+                            
+                              <td>28 metadata rows; 22 RTKI/II; 27 WGCNA (19 modules)</td>
+                            
+                              <td>Missingness, <code>RTKI/RTKII</code> overlap OR (n=22), BH-FDR on saved WGCNA tables (n=27)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Example GBM methylation profile</td>
+                            
+                              <td><code>betas.csv</code></td>
+                            
+                              <td>1 single tumor profile</td>
+                            
+                              <td>Single-profile NNLS neuron-fraction reference sensitivity check</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Staged TCGA cohort counts</td>
+                            
+                              <td><code>tcga_staged_n</code> / <code>tcga_deceased_n</code> / <code>tcga_alive_no_followup_n</code></td>
+                            
+                              <td>121 / 84 / 36 (+ 1 missing)</td>
+                            
+                              <td>84 deaths, 36 living lacking usable follow-up, 1 missing vital status/duration</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Unadjusted median OS (Low vs. High)</td>
+                            
+                              <td><code>tcga_medOS_low_mo</code> / <code>tcga_medOS_high_mo</code></td>
+                            
+                              <td>12.386 / 8.345 mo</td>
+                            
+                              <td>N = 84 deceased proxy; <code>tcga_logrank_p</code> = 0.077156 (<code>tcga_cl_logrank_p</code> = 0.000949)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Unadjusted binary Cox</td>
+                            
+                              <td><code>tcga_unadj_bin_hr</code> / <code>tcga_unadj_bin_p</code></td>
+                            
+                              <td>1.4952 / 0.078240</td>
+                            
+                              <td>N = 84 deceased proxy</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Age + sex adjusted binary Cox</td>
+                            
+                              <td><code>tcga_adj_age_sex_bin_hr</code> / <code>tcga_adj_age_sex_bin_p</code></td>
+                            
+                              <td>1.8009 / 0.011928</td>
+                            
+                              <td>N = 84; PH rank test minimum <code>tcga_ph_min_p</code> = 0.4064</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Full methylation-subclass + year Cox</td>
+                            
+                              <td><code>tcga_adj_full_meth_bin_hr</code> / <code>tcga_adj_full_meth_bin_p</code></td>
+                            
+                              <td>1.5334 / 0.090201</td>
+                            
+                              <td>Complete-case N = 76 (sample also drops from 84 to 76)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Continuous linear score (per +0.10)</td>
+                            
+                              <td><code>tcga_cont10_adj_hr</code> / <code>tcga_cont10_adj_p</code></td>
+                            
+                              <td>1.0004 / 0.998188</td>
+                            
+                              <td>N = 84 age+sex adjusted (approx. 95% CI 0.70–1.43); no clear linear evidence, does not rule out link</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Quadratic IDH-WT neural term</td>
+                            
+                              <td><code>tcga_quad_idhwt_hr</code> / <code>tcga_quad_idhwt_p</code></td>
+                            
+                              <td>1.5363 / 0.017901</td>
+                            
+                              <td>Exponentiated coefficient for centered squared term in IDH-WT model (not constant increment)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>TCGA <code>PIK3CA</code> mutation enrichment</td>
+                            
+                              <td><code>tcga_pik3ca_or</code> / <code>tcga_pik3ca_p</code> / <code>tcga_pik3ca_q</code></td>
+                            
+                              <td>0.5758 / 0.403558 / 0.810078</td>
+                            
+                              <td>0/11 adjusted mutation tests detected differences (BH-FDR &lt; 0.05)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TCGA <code>TP53</code> mutation enrichment</td>
+                            
+                              <td><code>tcga_tp53_or</code> / <code>tcga_tp53_p</code> / <code>tcga_tp53_q</code></td>
+                            
+                              <td>2.2167 / 0.146009 / 0.528933</td>
+                            
+                              <td>Non-significant before and after BH-FDR</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>FFPE proteomics missingness &amp; RTK OR</td>
+                            
+                              <td><code>proteomics_missing_prop</code> / <code>proteomics_rtk_or</code> / <code>proteomics_rtk_p</code></td>
+                            
+                              <td>0.1946 / 42.0 / 0.001492</td>
+                            
+                              <td>28 metadata rows (19.5% missing); <code>RTKI/RTKII</code> Fisher test on n = 22 samples</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>WGCNA <code>MEblue</code> (synaptic module)</td>
+                            
+                              <td><code>wgcna_meblue_r</code> / <code>wgcna_meblue_p</code> / <code>wgcna_meblue_q</code></td>
+                            
+                              <td>0.4194 / 0.029419 / 0.279480</td>
+                            
+                              <td>Fails BH-FDR across 19 modules on saved tables (n = 27)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>WGCNA <code>MEbrown</code> module</td>
+                            
+                              <td><code>wgcna_mebrown_r</code> / <code>wgcna_mebrown_q</code></td>
+                            
+                              <td>-0.5596 / 0.045740</td>
+                            
+                              <td>Survives BH-FDR &lt; 0.05 across 19 modules (n = 27)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>DMP vs. Moss overlap &amp; L1 weight</td>
+                            
+                              <td><code>dmp_moss_overlap_n</code> / <code>dmp_moss_fold</code> / <code>logreg_moss_l1_share</code></td>
+                            
+                              <td>79 / 4.253 / 0.0793</td>
+                            
+                              <td>4.25× enrichment of Moss CpGs; 7.93% of classifier L1 weight</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Single-profile NNLS neuron fraction</td>
+                            
+                              <td><code>nnls_moss_neuron</code> → <code>nnls_withGBM_neuron</code></td>
+                            
+                              <td>0.2866 → 0.0584</td>
+                            
+                              <td>Single-profile reference sensitivity (28.66% → 5.84% on <code>betas.csv</code>)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Drexler et al., <em>Nature Medicine</em> (2024), DOI <code>10.1038/s41591-024-02969-w</code>, PMCID <code>PMC11186787</code>.</li><li><strong>Deposited repository:</strong> https://github.com/imsb-uke/epigenetic-neural-glioblastoma</li><li><strong>Staged files:</strong> <code>TCGA/Allgroups_noDupIDs.csv</code>, <code>TCGA/maf_matched.csv</code>, <code>WGCNA_proteomics/processed/metadata.csv</code>, <code>Mar23_AG_Rickleffs_GBM_Report.xlsx</code>, <code>moduleTraitCor.csv</code>, <code>moduleTraitPvalue.csv</code>, <code>signatures/moss.csv</code>, <code>signature_withGBM.csv</code>, <code>signature_withoutGBM.csv</code>, <code>diff_CpG_all.csv</code>, <code>cpg_dmpfinder_all.csv</code>, <code>features.csv</code>, <code>logregCV_allCpG.pkl</code>, and <code>example_neural_classification/betas.csv</code>.</li></ul>
+<h4>2. Model Specifications &amp; Deterministic Methods</h4>
+<ul><li><strong>Cox proportional hazards (<code>audit_tcga_survival</code>):</strong> <code>lifelines.CoxPHFitter(penalizer=0.0)</code> (all 7 models converged unpenalized) on <code>dtd &gt; 0</code> observed deaths (N = 84 of 121 staged rows; 36 alive lacking usable follow-up; 1 row missing vital status and duration; complete-case full methylation model N = 76). Proportional-hazards check via <code>proportional_hazard_test(..., time_transform=&#x27;rank&#x27;)</code>. Continuous score scaled per +0.10 (<code>ns10 = ns * 10</code>); quadratic IDH-WT term centered as <code>ns10c2 = ((ns - mean(ns)) * 10)^2</code> (exponentiated coefficient applies to the centered squared term).</li><li><strong>Mutation &amp; proteomics checks (<code>audit_mutations_and_proteomics</code>):</strong> Two-sided <code>scipy.stats.fisher_exact</code> across 11 driver genes with <code>statsmodels.stats.multitest.multipletests(..., method=&#x27;fdr_bh&#x27;)</code>; <code>RTKI</code> vs. <code>RTKII</code> Fisher exact test on <strong>n = 22</strong> RTK samples within <strong>28</strong> proteomics metadata rows; BH-FDR across <strong>19</strong> WGCNA modules on saved <code>moduleTraitPvalue.csv[&#x27;high&#x27;]</code> (<strong>n = 27</strong>).</li><li><strong>Deconvolution &amp; CpG overlap (<code>evaluate_deconvolution_and_dmp_overlap</code>):</strong> Enrichment fold of <code>diff_CpG_all</code> vs. <code>moss.csv</code> over <code>cpg_dmpfinder_all</code>; L1 share of <code>logregCV_allCpG.pkl</code> coefficients on Moss CpGs; <code>scipy.optimize.nnls</code> normalized to unit sum on overlapping finite CpGs (single-profile sensitivity check).</li></ul>
+<h4>3. Reproducible Commands &amp; Unstaged Scope</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_02
+uv run --frozen python case_02/reproduce_audit.py
+uv run --frozen python case_02/make_figures.py</code></pre>
+<ul><li><strong>Unstaged artifacts:</strong> Primary n = 363 discovery cohort (<code>GSE240704</code> IDATs and clinical survival table), n = 72 H3K27-altered DMG cohort, and right-censored follow-up times for 36 living TCGA-GBM patients (plus 1 row missing vital status and duration; paper cites N = 187).</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Drexler et al., Nature Medicine (2024)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_02/case_02_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">37 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "dmp_moss_fold": 4.253,
+  "dmp_moss_overlap_n": 79,
+  "logreg_moss_l1_share": 0.0793,
+  "nnls_moss_neuron": 0.2866,
+  "nnls_withGBM_neuron": 0.0584,
+  "proteomics_missing_prop": 0.1946,
+  "proteomics_rtk_or": 42.0,
+  "proteomics_rtk_p": 0.001492,
+  "tcga_adj_age_sex_bin_hr": 1.8009,
+  "tcga_adj_age_sex_bin_p": 0.011928,
+  "tcga_adj_full_meth_bin_hr": 1.5334,
+  "tcga_adj_full_meth_bin_p": 0.090201,
+  "tcga_alive_no_followup_n": 36,
+  "tcga_cl_logrank_p": 0.000949,
+  "tcga_cont10_adj_hr": 1.0004,
+  "tcga_cont10_adj_p": 0.998188,
+  "tcga_deceased_n": 84,
+  "tcga_logrank_p": 0.077156,
+  "tcga_medOS_high_mo": 8.345,
+  "tcga_medOS_low_mo": 12.386,
+  "tcga_ph_min_p": 0.4064,
+  "tcga_pik3ca_or": 0.5758,
+  "tcga_pik3ca_p": 0.403558,
+  "tcga_pik3ca_q": 0.810078,
+  "tcga_quad_idhwt_hr": 1.5363,
+  "tcga_quad_idhwt_p": 0.017901,
+  "tcga_staged_n": 121,
+  "tcga_tp53_or": 2.2167,
+  "tcga_tp53_p": 0.146009,
+  "tcga_tp53_q": 0.528933,
+  "tcga_unadj_bin_hr": 1.4952,
+  "tcga_unadj_bin_p": 0.07824,
+  "wgcna_meblue_p": 0.029419,
+  "wgcna_meblue_q": 0.27948,
+  "wgcna_meblue_r": 0.4194,
+  "wgcna_mebrown_q": 0.04574,
+  "wgcna_mebrown_r": -0.5596
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="dmp_moss_fold 4.253">
+                    <td><code>dmp_moss_fold</code></td>
+                    <td class="metric-val"><code>4.253</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dmp_moss_overlap_n 79">
+                    <td><code>dmp_moss_overlap_n</code></td>
+                    <td class="metric-val"><code>79</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="logreg_moss_l1_share 0.0793">
+                    <td><code>logreg_moss_l1_share</code></td>
+                    <td class="metric-val"><code>0.0793</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nnls_moss_neuron 0.2866">
+                    <td><code>nnls_moss_neuron</code></td>
+                    <td class="metric-val"><code>0.2866</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nnls_withgbm_neuron 0.0584">
+                    <td><code>nnls_withGBM_neuron</code></td>
+                    <td class="metric-val"><code>0.0584</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proteomics_missing_prop 0.1946">
+                    <td><code>proteomics_missing_prop</code></td>
+                    <td class="metric-val"><code>0.1946</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proteomics_rtk_or 42">
+                    <td><code>proteomics_rtk_or</code></td>
+                    <td class="metric-val"><code>42</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proteomics_rtk_p 0.001492">
+                    <td><code>proteomics_rtk_p</code></td>
+                    <td class="metric-val"><code>0.001492</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_adj_age_sex_bin_hr 1.8009">
+                    <td><code>tcga_adj_age_sex_bin_hr</code></td>
+                    <td class="metric-val"><code>1.8009</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_adj_age_sex_bin_p 0.011928">
+                    <td><code>tcga_adj_age_sex_bin_p</code></td>
+                    <td class="metric-val"><code>0.011928</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_adj_full_meth_bin_hr 1.5334">
+                    <td><code>tcga_adj_full_meth_bin_hr</code></td>
+                    <td class="metric-val"><code>1.5334</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_adj_full_meth_bin_p 0.090201">
+                    <td><code>tcga_adj_full_meth_bin_p</code></td>
+                    <td class="metric-val"><code>0.090201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_alive_no_followup_n 36">
+                    <td><code>tcga_alive_no_followup_n</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_cl_logrank_p 0.000949">
+                    <td><code>tcga_cl_logrank_p</code></td>
+                    <td class="metric-val"><code>0.000949</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_cont10_adj_hr 1.0004">
+                    <td><code>tcga_cont10_adj_hr</code></td>
+                    <td class="metric-val"><code>1.0004</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_cont10_adj_p 0.998188">
+                    <td><code>tcga_cont10_adj_p</code></td>
+                    <td class="metric-val"><code>0.998188</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_deceased_n 84">
+                    <td><code>tcga_deceased_n</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_logrank_p 0.077156">
+                    <td><code>tcga_logrank_p</code></td>
+                    <td class="metric-val"><code>0.077156</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_medos_high_mo 8.345">
+                    <td><code>tcga_medOS_high_mo</code></td>
+                    <td class="metric-val"><code>8.345</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_medos_low_mo 12.386">
+                    <td><code>tcga_medOS_low_mo</code></td>
+                    <td class="metric-val"><code>12.386</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_ph_min_p 0.4064">
+                    <td><code>tcga_ph_min_p</code></td>
+                    <td class="metric-val"><code>0.4064</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_pik3ca_or 0.5758">
+                    <td><code>tcga_pik3ca_or</code></td>
+                    <td class="metric-val"><code>0.5758</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_pik3ca_p 0.403558">
+                    <td><code>tcga_pik3ca_p</code></td>
+                    <td class="metric-val"><code>0.403558</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_pik3ca_q 0.810078">
+                    <td><code>tcga_pik3ca_q</code></td>
+                    <td class="metric-val"><code>0.810078</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_quad_idhwt_hr 1.5363">
+                    <td><code>tcga_quad_idhwt_hr</code></td>
+                    <td class="metric-val"><code>1.5363</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_quad_idhwt_p 0.017901">
+                    <td><code>tcga_quad_idhwt_p</code></td>
+                    <td class="metric-val"><code>0.017901</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_staged_n 121">
+                    <td><code>tcga_staged_n</code></td>
+                    <td class="metric-val"><code>121</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_tp53_or 2.2167">
+                    <td><code>tcga_tp53_or</code></td>
+                    <td class="metric-val"><code>2.2167</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_tp53_p 0.146009">
+                    <td><code>tcga_tp53_p</code></td>
+                    <td class="metric-val"><code>0.146009</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_tp53_q 0.528933">
+                    <td><code>tcga_tp53_q</code></td>
+                    <td class="metric-val"><code>0.528933</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_unadj_bin_hr 1.4952">
+                    <td><code>tcga_unadj_bin_hr</code></td>
+                    <td class="metric-val"><code>1.4952</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tcga_unadj_bin_p 0.07824">
+                    <td><code>tcga_unadj_bin_p</code></td>
+                    <td class="metric-val"><code>0.07824</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wgcna_meblue_p 0.029419">
+                    <td><code>wgcna_meblue_p</code></td>
+                    <td class="metric-val"><code>0.029419</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wgcna_meblue_q 0.27948">
+                    <td><code>wgcna_meblue_q</code></td>
+                    <td class="metric-val"><code>0.27948</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wgcna_meblue_r 0.4194">
+                    <td><code>wgcna_meblue_r</code></td>
+                    <td class="metric-val"><code>0.4194</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wgcna_mebrown_q 0.04574">
+                    <td><code>wgcna_mebrown_q</code></td>
+                    <td class="metric-val"><code>0.04574</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="wgcna_mebrown_r -0.5596">
+                    <td><code>wgcna_mebrown_r</code></td>
+                    <td class="metric-val"><code>-0.5596</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_02 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_02 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_02/README.md" target="_blank" rel="noopener"><code>case_02/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_02/reproduce_audit.py" target="_blank" rel="noopener"><code>case_02/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_02/make_figures.py" target="_blank" rel="noopener"><code>case_02/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_02/audit_metrics.json" target="_blank" rel="noopener"><code>case_02/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_02/explore.ipynb" target="_blank" rel="noopener"><code>case_02/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_02/case_02_audit_brief.pdf" target="_blank" rel="noopener"><code>case_02/case_02_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/.gitignore</code></td>
+                      <td class="nowrap">3.0 KB</td>
+                      <td><code title="5e2c671ddc9e301dafc241ad1a7c07aa85a91fef560a17721b41977b9eddba17">5e2c671ddc9e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/LICENSE</code></td>
+                      <td class="nowrap">1.1 KB</td>
+                      <td><code title="5804c9f661e6b9023e3477e96803dc44ce435a8a2341ec2991296fe3faae40cf">5804c9f661e6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/README.md</code></td>
+                      <td class="nowrap">2.3 KB</td>
+                      <td><code title="dcd3535b5c86d417d25622f18e70adf5a537e202e2a2cb4661930c6e90417680">dcd3535b5c86&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/CNV/conumee_wrappers.r</code></td>
+                      <td class="nowrap">17.8 KB</td>
+                      <td><code title="03c46674775d70438874cd39d151b040d58d0f781203f6a5b0ae44f9165ea284">03c46674775d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_DMP/GOBP_clusterProfiler.ipynb</code></td>
+                      <td class="nowrap">772.5 KB</td>
+                      <td><code title="dfd7fe2a60906aaab8f5679aac1bcf76b7bcad46438aa632cc1d5f08253c151f">dfd7fe2a6090&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_DMP/dmp_champ_cl_allCpG.ipynb</code></td>
+                      <td class="nowrap">37.8 KB</td>
+                      <td><code title="38a5948cca6eaf96bc1d50d15d9d59e28b244f24fb510d1d5bcc2cfde10d0118">38a5948cca6e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_DMP/figures/GOBP_top10_high_promoters.pdf</code></td>
+                      <td class="nowrap">7.0 KB</td>
+                      <td><code title="c790c7d7da8694fc71600c95844a1da7c0b521fa2755a0eaa421236a757d1226">c790c7d7da86&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_DMP/figures/GOBP_top10_low_promoters.pdf</code></td>
+                      <td class="nowrap">6.9 KB</td>
+                      <td><code title="5cf04e8cc58b3244aedc74ba2d82888f1879fbf149b8389adc168f923ac2ead2">5cf04e8cc58b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_DMP/figures/GOBP_top20_high_promoters.pdf</code></td>
+                      <td class="nowrap">8.0 KB</td>
+                      <td><code title="32180196454e76cfc7402a46ec2375ab145937e7fcbf06acbe9c90705d9eeafb">32180196454e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_DMP/figures/GOBP_top20_low_promoters.pdf</code></td>
+                      <td class="nowrap">8.3 KB</td>
+                      <td><code title="252225fb1c7105758af15541dfb4984a45119ad050850607811cda97b288a6d6">252225fb1c71&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_DMP/figures/umap_core_GBmap_titled_high_promoters_turbo.pdf</code></td>
+                      <td class="nowrap">261.7 KB</td>
+                      <td><code title="d69fee3f5e1b386fe7757e418d004ee49c1e6a11186804d8cc18e8e26063d95b">d69fee3f5e1b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_DMP/figures/umap_core_GBmap_titled_low_promoters_turbo.pdf</code></td>
+                      <td class="nowrap">260.3 KB</td>
+                      <td><code title="e09a0b2151ada7c93d82edec951bbb19909a27c24a1551c151fe7b96779f30bb">e09a0b2151ad&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_DMP/get_genes_allCpG.ipynb</code></td>
+                      <td class="nowrap">2.8 MB</td>
+                      <td><code title="ee3b86fd7abdccecf62951f4a6da9dad779ecad7aeeb532db335d322f86c3148">ee3b86fd7abd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/cohorts/.gitignore</code></td>
+                      <td class="nowrap">14 B</td>
+                      <td><code title="240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d">240a3e0d37d2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/convert_v2_to_v1.py</code></td>
+                      <td class="nowrap">660 B</td>
+                      <td><code title="e2d704695c4d678f01dc67f5d7fddfa6e351845d7b14ad0bb5e2164cc5325fd0">e2d704695c4d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/deconvolve.py</code></td>
+                      <td class="nowrap">1.5 KB</td>
+                      <td><code title="fd57ad8ae6289196c786175eec31d06faf9c9e418bd3746b59f192b336f81e9c">fd57ad8ae628&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/nnls.py</code></td>
+                      <td class="nowrap">9.7 KB</td>
+                      <td><code title="30c4aa784f6a5ca5adbe1d16504ed9408fa28d089136cac2f113cb6fa0c6457a">30c4aa784f6a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/process_array.R</code></td>
+                      <td class="nowrap">3.6 KB</td>
+                      <td><code title="8d32ee3c428abb037c5b33b8035de193d0bf06ac927cd00a1b201d8858b90d13">8d32ee3c428a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/process_array_epicv2.R</code></td>
+                      <td class="nowrap">8.4 KB</td>
+                      <td><code title="b05cbe9c9bbbfee6918aa6ad702742466e35fcc74ffaf5b14fc555506abc3209">b05cbe9c9bbb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/ref_sample.RData</code></td>
+                      <td class="nowrap">13.1 MB</td>
+                      <td><code title="228906b44bbb7e26f6b471a878d7c37e1b4150c39d3044fca79e9ac4dbe18511">228906b44bbb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/results/.gitignore</code></td>
+                      <td class="nowrap">14 B</td>
+                      <td><code title="240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d">240a3e0d37d2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/separate_arrayTypes.r</code></td>
+                      <td class="nowrap">630 B</td>
+                      <td><code title="312dd894eb69ffa6efa0fafc45d38e139fae89a94771acf49982535639e45d85">312dd894eb69&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/signatures/moss.csv</code></td>
+                      <td class="nowrap">1.4 MB</td>
+                      <td><code title="4b97dd2a8ba7bf41008e20703e8e12df731179e95cee50fdc12c4d2c202f05b1">4b97dd2a8ba7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/signatures/signature_withGBM.csv</code></td>
+                      <td class="nowrap">557.6 KB</td>
+                      <td><code title="36f78968aa76c578de69dd7f5adbe62283f8d44086819f119fccc0fdebf97e34">36f78968aa76&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>epigenetic-neural-glioblastoma/code/DNAm_deconv/signatures/signature_withoutGBM.csv</code></td>
+                      <td class="nowrap">456.0 KB</td>
+                      <td><code title="1a0990141a8bf88ae60e105cdd8f0484c54b6ac3918278c48291674c355d45d9">1a0990141a8b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/imsb-uke/epigenetic-neural-glioblastoma.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 488 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_01/index.html">
+            <span class="pager-dir">&larr; Previous in Clinical ML Biomarkers</span>
+            <span class="pager-title">case_01 &middot; Kong et al., Nature Communications (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_03/index.html">
+            <span class="pager-dir">Next in Clinical ML Biomarkers &rarr;</span>
+            <span class="pager-title">case_03 &middot; Doebley et al., Nature Communications (2022)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_02</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

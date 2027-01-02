@@ -1,0 +1,2245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xu et al., Frontiers in Microbiology (2023) (case_08) — Science Buddy Audits</title>
+  <meta name="description" content="Survival-informed 5-to-2 cluster merging is sensitive to search scope (0.03692 for 8 documented merges; 0.06086 across all 15 bipartitions), unsupervised 2-group clustering showed no detectable survival difference while tracking assay and platform, 0/3 phyla replicated, and raw 5">
+  <meta property="og:title" content="Xu et al., Frontiers in Microbiology (2023) (case_08) — Science Buddy Audits">
+  <meta property="og:description" content="Survival-informed 5-to-2 cluster merging is sensitive to search scope (0.03692 for 8 documented merges; 0.06086 across all 15 bipartitions), unsupervised 2-group clustering showed no detectable survival difference while tracking assay and platform, 0/3 phyla replicated, and raw 5">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/poore_2020/case_08/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=poore_2020#registry">Poore et al. (2020)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_08</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-invalidated">Invalidated</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">The Microbiome Types of Colorectal Tissue Are Potentially Associated with the Prognosis of Patients with Colorectal Cancer</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Xu et al., Frontiers in Microbiology (2023)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.3389/fmicb.2023.1100873" target="_blank" rel="noopener">doi:10.3389/fmicb.2023.1100873 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10072283/" target="_blank" rel="noopener">PMC10072283 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/commit/85fd547986ecb57e625c625199f12da6bce6aa6f" target="_blank" rel="noopener" class="muted">commit <code>85fd547</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_08" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_08 Audit Dossier in Poore et al. (2020) (commit 85fd547). https://science-buddy-audits.github.io/cases/poore_2020/case_08/index.html. Auditing DOI: 10.3389/fmicb.2023.1100873.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/issues/new?title=%5Bcase_08%5D%20Feedback%20/%20Right%20of%20Reply%20%28Xu%20et%20al.%2C%20Frontiers%20in%20Microbiology%20%282023%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Outcome-informed cluster merging weakens the survival claim, clusters track sequencing assays, and raw networks are mostly positive.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Outcome-guided merge</div>
+                <div class="kpi-value">37 vs. 61 / 1,000</div>
+                
+                  <div class="kpi-sub">A split that strong appears in approximately 37 vs. 61 per 1,000 simulated no-link trials (8 documented vs. all 15 merges).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Batch association</div>
+                <div class="kpi-value">Tracks lab & assay</div>
+                
+                  <div class="kpi-sub">Unsupervised 2-group clusters showed no detectable survival gap while strongly tracking DNA vs. RNA and machines.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Bacterial networks</div>
+                <div class="kpi-value">86%–91% positive</div>
+                
+                  <div class="kpi-sub">In the 575-patient RNA cohort, raw within-cluster links were mostly positive—opposite the 87%–88% negative claim.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>This unretracted colorectal-cancer study uses raw bacterial counts from the retracted 2020 dataset to report two prognostic microbiome groups, three survival-linked bacterial phyla, and mostly negative bacterial links. Across linked overlapping colorectal cohorts (575 RNA, 577 primary-tumor, 267 filename-matched; plus 1,050 repeated tumor rows for descriptive assay checks), the paper&#x27;s survival-informed 5-to-2 regrouping is fragile to search scope (approximately 37 vs. 61 per 1,000 simulated no-link trials across 8 documented vs. all 15 merges), unsupervised clustering and all three phyla show no detectable survival difference while tracking sequencing methods, and raw 575-patient RNA networks run mostly positive rather than negative.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (202)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Researchers used colorectal cancer bacterial counts from the retracted 2020 dataset to ask whether tumors fall into two &quot;microbiome types&quot; that predict survival, whether three major bacterial families (phyla) predict survival, and whether bacteria inside each group mostly show negative or positive links.</p>
+<h4>What was measured and how</h4>
+<p>We linked <strong>600 of 617</strong> colorectal patients to public survival records and evaluated three overlapping one-sample-per-patient cohorts: <strong>575 RNA-sequenced</strong> (122 deaths; 561 complete clinical), <strong>577 primary-tumor</strong> DNA+RNA (123 deaths; 563 complete), and <strong>267 exact-filename</strong> patients (53 deaths; 265 complete). We used all <strong>1,050 primary tumor rows</strong> (including repeats) for a descriptive assay check and built bacterial networks inside the <strong>575-patient RNA cohort</strong>.</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Outcome-informed regrouping</strong></td>
+                          
+                            <td>Splitting patients into 5 groups, checking survival, and merging them into 2 camps based on those curves. Trying multiple merges after seeing survival inflates false alarms.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Positive vs. negative microbial links</strong></td>
+                          
+                            <td>A <strong>positive link</strong> means two bacterial families tend to rise and fall together; a <strong>negative link</strong> means when one is high, the other tends to be low.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Sequencing batch effect</strong></td>
+                          
+                            <td>Count shifts tied to DNA vs. RNA sequencing or machine model. Strong batch links show confounding without proving biology plays zero role.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Compositional data (sums to 100%)</strong></td>
+                          
+                            <td>When counts become percentages summing to 100%, one group rising forces others down. Composition-adjusted scaling can change both which links survive and their signs.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Decontamination filtering</strong></td>
+                          
+                            <td>Removing suspected lab contaminants. Robust tumor-microbe markers and survival patterns should persist under standard contaminant filters.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<ol><li><strong>Outcome-informed regrouping weakens the survival split, and direct clustering detected no gap.</strong> The paper merged 5 groups (240, 71, 96, 86, 40; 533 patients) into 2 (326 vs. 207, score 0.0067) using survival. In <strong>50,000 null simulations</strong>, the <strong>8 documented merges</strong> yield a result that strong <strong>3.69%</strong> of the time (0.03692), while an <strong>expanded 15-merge sensitivity check</strong> yields <strong>6.09%</strong> (0.06086; Bonferroni 0.1005)—a sensitivity bound, not proof of the authors&#x27; search history. Direct 2-group clustering without peeking detected no survival difference in any overlapping cohort or contaminant-filtered tier.</li><li><strong>Clusters strongly tracked sequencing methods and machines.</strong> Across 1,050 repeated tumor rows (descriptive), clusters aligned heavily with DNA vs. RNA, and in the 575-patient RNA cohort they tracked machine model—heavy confounding, though not excluding biological contributions.</li><li><strong>None of the three headline phyla replicated.</strong> Neither <em>Proteobacteria</em>, <em>Firmicutes</em>, nor <em>Bacteroidetes</em> predicted survival after clinical adjustment in any cohort, and 8 of 9 named biomarker genera dropped under the strictest contaminant filter.</li><li><strong>Raw 575-patient RNA networks were mostly positive, not negative.</strong> Within-cluster 33-phylum links were <strong>86%–91% positive</strong> across Pearson and Spearman (only 9%–14% negative), opposite the paper&#x27;s 87%–88% negative claim. Composition-adjusted scaling shifts links to 53%–63% negative and alters which edges are retained.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The reported colorectal microbiome survival types do not hold up: the survival split relied on outcome-informed regrouping sensitive to search scope, direct clustering detected no survival gap while tracking sequencing assays and machines, 0 of 3 headline phyla replicated, and raw 575-patient RNA networks ran opposite to what was published.</p>
+<p>Our verdict is <strong>Invalidated</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Xu et al.</em> (<em>Frontiers in Microbiology</em>, 2023; PMC10072283; unretracted), which analyzes Poore et al. (2020) TCGA colorectal cancer (TCGA-COAD/TCGA-READ) raw Kraken matrices (N = 533 reported) to claim two prognostic microbiome types (log-rank p = 0.0067), three survival-associated phyla (<em>Proteobacteria</em>, <em>Firmicutes</em>, <em>Bacteroidetes</em>), and predominantly negative within-cluster bacterial phylum networks (88.4% / 87.0%).</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Raw 575-RNA Microbial Networks Are Mostly Positive</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Raw 575-RNA Microbial Networks Are Mostly Positive" data-zoom-caption="In the 575-patient RNA-Seq cohort, contrary to the paper's 87%–88% negative claim, uncorrected relative percentages yield only 5.6%–12.3% negative links (88%–94% positive), whereas compositionally valid CLR alters the retained edge sets and shifts networks to 53.2%–62.9% negative links." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Raw 575-RNA Microbial Networks Are Mostly Positive">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Raw 575-RNA Microbial Networks Are Mostly Positive" loading="lazy">
+                    </button>
+                    
+                      <figcaption>In the 575-patient RNA-Seq cohort, contrary to the paper's 87%–88% negative claim, uncorrected relative percentages yield only 5.6%–12.3% negative links (88%–94% positive), whereas compositionally valid CLR alters the retained edge sets and shifts networks to 53.2%–62.9% negative links.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Do colorectal tumor microbiota define reproducible, clinically distinct prognostic enterotypes with predominantly negative inter-phylum links, or are the reported findings undermined by survival-informed cluster merging, heavy sequencing-platform confounding, failed phylum replication, and network-direction discrepancies?</p>
+<h4>2. What held up</h4>
+<ul><li><strong>High-precision cohort linkage:</strong> Combining exact Poore filename TCGA barcodes with clinical-signature matching links 600 of 617 CRC cases to UCSC Xena OS (benchmark precision 275/276 = 99.6% among matches from 289 known). However, none of the paper&#x27;s prognostic or network-sign claims replicated in our linked cohorts.</li></ul>
+<h4>3. What invalidates the headline claim</h4>
+<ul><li><strong>Survival-informed 5→2 merge is fragile to search scope, and unsupervised clustering detects no survival gap:</strong> The paper explicitly describes survival-informed merging of 5 clusters (sizes 240, 71, 96, 86, 40; N = 533) into 2 (326 vs. 207, log-rank p = 0.0067). Under a 50,000-replicate correlated Gaussian null, the <strong>8 merges documented in Supplementary Table S1</strong> yield P(min p ≤ 0.0067) = <strong>0.03692</strong>, whereas an <strong>expanded 15-bipartition sensitivity analysis</strong> yields <strong>0.06086</strong> (Bonferroni = <strong>0.1005</strong>; searching all 15 is a sensitivity bound and is not established as the authors&#x27; actual search history). Across our three overlapping deduplicated cohorts, unsupervised PAM k = 2 detects no survival difference: RNA-Seq (N = 575, log-rank p = 0.654; adjusted Cox N = 561, HR = 0.985, p = 0.950), All PT WGS-preferred (N = 577, p = 0.642; adjusted N = 563, HR = 0.666, p = 0.228), and Filename-Only (N = 267, p = 0.572; adjusted N = 265, HR = 1.502, p = 0.397), with 300-permutation 15-merge snooping p = 0.817–0.940. Failure to detect a difference does not prove zero effect, but provides no support for prognostic enterotypes.</li><li><strong>Strong assay and platform confounding:</strong> Across all 1,050 repeated CRC primary tumor rows (treated as a descriptive check due to repeated aliquots per patient), PAM k = 2 aligns strongly with WGS vs. RNA-Seq (χ² = <strong>451.53</strong>, p = 3.4×10⁻¹⁰⁰), and remains strongly associated in deduplicated All PT (N = 577, χ² = 316.1). Within the deduplicated RNA-Seq cohort alone (N = 575), PAM k = 2 strongly tracks Illumina HiSeq vs. Illumina GA platform (χ² = <strong>75.45</strong>, p = 3.8×10⁻¹⁸). While strong batch associations do not exclude biological contributions, they show raw counts are severely confounded.</li><li><strong>Zero of three headline phyla replicate, and all 5 Voom-SNM tiers detect no survival gap:</strong> Full-adjusted Cox models do not replicate survival associations for <em>Proteobacteria</em> (p = 0.165 RNA / 0.310 All PT), <em>Firmicutes</em> (p = 0.930 / 0.590), or <em>Bacteroidetes</em> (p = 0.409 / 0.510). In the 575-patient RNA cohort, PAM k = 2 across all 5 linearized Poore Voom-SNM decontamination tiers likewise detects no survival difference (p = 0.176–0.843), while Most-Stringent retains only <strong>1 of 9</strong> named biomarker genera.</li><li><strong>Within-cluster 33-phylum networks in the 575-patient RNA cohort are 86%–91% positive:</strong> Raw Pearson and Spearman networks within Cluster 0 (N = 473: 16/171 = 9.4% raw Pearson negative, 14.0% Spearman) and Cluster 1 (N = 102: 15/122 = 12.3% raw Pearson negative, 10.9% Spearman) are <strong>86%–91% positive</strong>, directly opposite the paper&#x27;s 87.0%–88.4% negative claim (see Figure 1). Applying centered log-ratio (CLR) transformation shifts networks to 100/159 (62.9%) and 67/126 (53.2%) negative edges and alters the retained edge sets themselves (see Figure 1 and Figure 2).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, these TCGA-derived colorectal microbiome clusters and phylum markers have no demonstrated prognostic value. For editors at <em>Frontiers in Microbiology</em>, the combination of unadjusted survival-informed 5→2 merging, severe assay/platform confounding, non-replicated cluster and phylum survival across linked cohorts and decontamination tiers, and inverted raw network signs invalidates the study&#x27;s central conclusions.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Credible colorectal tumor-microbiome subtyping requires single-platform, host-depleted sequencing with contamination controls, prespecified unsupervised clustering (never outcome-guided cluster merging), adjustment for sequencing platform and tumor stage, and compositionally valid network inference.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>The headline p = 0.0067 survival split relied on survival-informed 5→2 merging (50,000-rep correlated null 0.03692 for the 8 documented merges, rising to 0.06086 across all 15 bipartitions, Bonferroni 0.1005), unsupervised PAM k = 2 detects no survival difference across overlapping linked cohorts or all 5 linearized Voom-SNM tiers (p = 0.176–0.843) while strongly tracking sequencing assay and platform, 0/3 headline phyla replicate, and raw within-cluster 33-phylum networks in the 575-patient RNA cohort are 86%–91% positive.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All checks below are computed offline across three overlapping deduplicated <code>OS.time &gt; 0</code> TCGA-COAD/READ cohorts—RNA-Seq unique (N = 575; adjusted Cox N = 561), All PT WGS-preferred (N = 577; adjusted N = 563), and Filename-Only (N = 267; adjusted N = 265)—plus all 1,050 repeated primary tumor rows (descriptive assay check) and all 5 linearized Poore Voom-SNM decontamination tiers on the 575-patient RNA cohort (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Check / Cohort</th>
+                        
+                          <th scope="col">Paper Claim</th>
+                        
+                          <th scope="col">RNA-Seq (N = 575)</th>
+                        
+                          <th scope="col">All PT WGS-Pref (N = 577)</th>
+                        
+                          <th scope="col">Assessment</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Table S1 5→2 Merge Null</strong></td>
+                          
+                            <td>326 vs. 207 p = 0.0067 (N = 533)</td>
+                          
+                            <td>8 documented merges: <strong>0.03692</strong></td>
+                          
+                            <td>15-merge sensitivity: <strong>0.06086</strong> (Bonf <strong>0.1005</strong>)</td>
+                          
+                            <td>Sensitive to search scope</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Unsupervised PAM k = 2 OS</strong></td>
+                          
+                            <td>Two prognostic enterotypes</td>
+                          
+                            <td>LR <strong>p = 0.654</strong>; Adj HR <strong>0.985</strong> (p = 0.950, N = 561)</td>
+                          
+                            <td>LR <strong>p = 0.642</strong>; Adj HR <strong>0.666</strong> (p = 0.228, N = 563)</td>
+                          
+                            <td>No detected OS gap</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>15-Merge Perm Snooping Test</strong></td>
+                          
+                            <td>Outcome-guided 5→2 merge</td>
+                          
+                            <td>Obs min p = 0.267; <strong>perm p = 0.817</strong></td>
+                          
+                            <td>Obs min p = 0.429; <strong>perm p = 0.940</strong></td>
+                          
+                            <td>No signal under perm</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>PAM k = 2 vs. Batch / Strategy</strong></td>
+                          
+                            <td>Tissue enterotypes</td>
+                          
+                            <td>Platform χ² = <strong>75.45</strong> (p = 3.8×10⁻¹⁸)</td>
+                          
+                            <td>1,050 PT rows (desc.): χ² = <strong>451.53</strong> (3.4×10⁻¹⁰⁰)</td>
+                          
+                            <td>Severe batch confounding</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Headline Phyla Adjusted Cox</strong></td>
+                          
+                            <td>Prot 0.0025, Firm 0.035, Bact 0.048</td>
+                          
+                            <td>Prot <strong>0.165</strong>, Firm <strong>0.930</strong>, Bact <strong>0.409</strong></td>
+                          
+                            <td>Prot <strong>0.310</strong>, Firm <strong>0.590</strong>, Bact <strong>0.510</strong></td>
+                          
+                            <td>0 / 3 phyla replicate</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>All 5 Linearized Voom Tiers</strong></td>
+                          
+                            <td>Prognostic clusters hold</td>
+                          
+                            <td>Full 0.631, Likely 0.187, PC 0.576</td>
+                          
+                            <td>All-Put <strong>0.843</strong>, Most-Str <strong>0.176</strong> (1/9 named)</td>
+                          
+                            <td>No detected OS gap (RNA)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>575-RNA 33-Phyla Networks</strong></td>
+                          
+                            <td>88.4% &amp; 87.0% negative edges</td>
+                          
+                            <td>Clust 0 (N = 473): <strong>16/171 (9.4%) P / 14.0% S</strong></td>
+                          
+                            <td>Clust 1 (N = 102): <strong>15/122 (12.3%) P / 10.9% S</strong></td>
+                          
+                            <td>86%–91% positive (sign swap)</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · CLR Network Sign Flip & Biomarker Attrition (575-Patient RNA Cohort)</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/figures/fig2_layer2_clr_and_biomarkers.png" data-zoom-title="Figure 2 · CLR Network Sign Flip & Biomarker Attrition (575-Patient RNA Cohort)" data-zoom-caption="Left: In the 575-patient RNA cohort, CLR alters retained edge sets (Cluster 0: 171→159; Cluster 1: 122→126) and shifts negative edge share from 5.6%–12.3% to 53.2%–62.9%. Right: Only 1/9 named biomarkers survives Most-Stringent filtering, and PAM-2 detects no survival gap (p=0.18–0.84) at any tier." aria-label="Enlarge figure: Figure 2 · CLR Network Sign Flip & Biomarker Attrition (575-Patient RNA Cohort)">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/figures/fig2_layer2_clr_and_biomarkers.png" alt="Figure 2 · CLR Network Sign Flip & Biomarker Attrition (575-Patient RNA Cohort)" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: In the 575-patient RNA cohort, CLR alters retained edge sets (Cluster 0: 171→159; Cluster 1: 122→126) and shifts negative edge share from 5.6%–12.3% to 53.2%–62.9%. Right: Only 1/9 named biomarkers survives Most-Stringent filtering, and PAM-2 detects no survival gap (p=0.18–0.84) at any tier.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Survival-Informed 5→2 Cluster Merging Multiplicity Audit</h4>
+<ul><li><strong>Question answered:</strong> How robust is the paper&#x27;s log-rank p = 0.0067 (326 vs. 207, N = 533) once multiplicity from survival-informed merging of 5 initial clusters into 2 is accounted for?</li><li><strong>What we found:</strong> Using the exact cluster counts from Supplementary Table S1 (240, 71, 96, 86, 40), a 50,000-replicate correlated Gaussian null yields <strong>0.03692</strong> across the <strong>8 documented Supplementary Table S1 merges</strong>, versus <strong>0.06086</strong> (Bonferroni = <strong>0.1005</strong>) under an <strong>expanded 15-bipartition sensitivity analysis</strong> over all non-empty 5-into-2 splits. Searching all 15 bipartitions is a sensitivity bound rather than proof of the authors&#x27; actual search history, and selection alone does not establish zero true survival difference. Running exact PAM k = 5 followed by a 300-permutation 15-merge snooping test on our overlapping linked cohorts yields snooping-adjusted p = <strong>0.817</strong> (RNA-Seq N = 575), <strong>0.940</strong> (All PT N = 577), and <strong>0.937</strong> (Filename-Only N = 267; adjusted PAM k = 2 HR = 1.502, p = 0.397, N = 265).</li></ul>
+<h4>2. Batch Confounding, Phylum Cox Models &amp; 5-Tier Decontamination</h4>
+<ul><li><strong>Assay &amp; platform confounding:</strong> Exact PAM k = 2 on the 4 dominant phyla tracks WGS vs. RNA-Seq with χ² = <strong>451.53</strong> (p = 3.35×10⁻¹⁰⁰) across all 1,050 repeated primary tumor rows (treated as descriptive because repeated aliquots from the same patients are included), and remains strongly associated in deduplicated All PT (N = 577, χ² = 316.13, p = 1.01×10⁻⁷⁰) and Filename-Only (N = 267, χ² = 194.76). Within the deduplicated RNA-Seq cohort (N = 575), PAM k = 2 tracks Illumina HiSeq vs. Illumina GA (χ² = <strong>75.45</strong>, p = 3.75×10⁻¹⁸). Strong batch associations indicate heavy confounding without excluding biological contributions.</li><li><strong>Phylum &amp; Voom-tier survival:</strong> Neither unadjusted nor full-adjusted Cox models replicate any of the 3 headline phyla across any linked cohort (RNA-Seq N = 561 full-adj: <em>Proteobacteria</em> p = 0.165, <em>Firmicutes</em> p = 0.930, <em>Bacteroidetes</em> p = 0.409). Linearizing (2ˣ) all 5 Poore Voom-SNM decontamination tiers on the 575-patient RNA cohort yields no detected PAM k = 2 OS difference at any tier (p = 0.176–0.843), while <code>Plate-Center</code>/<code>All-Putative</code> drop 5/9 named biomarker genera and <code>Most-Stringent</code> retains only <strong>1/9</strong> (see Figure 2).</li></ul>
+<h4>3. Compositional Network Sign Flip &amp; Scope Boundaries</h4>
+<ul><li><strong>Network sign audit (575-patient RNA cohort):</strong> Computing within-cluster 33-bacterial-phylum correlation networks (<code>|r| &gt; 0.2</code>, p &lt; 0.01) on raw relative abundances yields only <strong>16/171 (9.36%) negative</strong> (Pearson) / <strong>14.04% negative</strong> (Spearman) edges in Cluster 0 (N = 473) and <strong>15/122 (12.30%) / 10.95% negative</strong> in Cluster 1 (N = 102)—so the 86%–91% positive range spans both Pearson and Spearman and runs directly opposite the published 88.4% / 87.0% negative claim. Transforming the same counts with centered log-ratio (CLR) changes both the retained edge sets and their signs: <strong>100/159 (62.89%)</strong> negative in Cluster 0, <strong>67/126 (53.17%)</strong> in Cluster 1, and <strong>61.68%</strong> pooled (see Figure 2).</li><li><strong>Scope qualification:</strong> Because the paper did not deposit its exact 533-sample ID list, we evaluated three overlapping deduplication/linkage definitions (RNA-Seq N = 575, All PT WGS-pref N = 577, Filename-Only N = 267). These overlapping cohorts, the 575-patient RNA network checks, and the five Voom-SNM filtering checks provide sensitivity coverage rather than independent replications.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All 202 computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_08/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using unmodified Poore Kraken matrices and UCSC Xena TCGA-COAD/READ clinical/survival files in <code>data/case_08/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Analysis Unit</th>
+                          
+                            <th scope="col">Unit &amp; Denominator</th>
+                          
+                            <th scope="col">Metric Key(s)</th>
+                          
+                            <th scope="col">Analytical Role</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>TCGA-COAD/READ clinical linkage</td>
+                            
+                              <td>600 / 617 Poore CRC cases linked to Xena OS (benchmark precision 99.64%, 276/289)</td>
+                            
+                              <td><code>linkage_total_crc_cases_in_poore</code>, <code>linkage_linked_crc_cases_with_os</code>, <code>linkage_signature_benchmark_precision</code></td>
+                            
+                              <td>Deterministic patient linkage across filename barcodes + clinical signatures</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>RNA-Seq unique cohort (<code>OS.time &gt; 0</code>)</td>
+                            
+                              <td>N = 575 unique patients (122 deaths; N = 561 complete-case full-adjusted Cox)</td>
+                            
+                              <td><code>rna575_n</code>, <code>rna575_pam2_full_adj_n</code></td>
+                            
+                              <td>Primary single-assay PAM k = 2, phylum Cox, platform χ², &amp; 5-tier Voom audit</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>All PT WGS-preferred &amp; Filename-Only</td>
+                            
+                              <td>All PT: N = 577 (123 deaths, 563 adj.); Filename-Only: N = 267 (53 deaths, 265 adj.)</td>
+                            
+                              <td><code>all577_n</code>, <code>all577_deaths</code>, <code>all577_pam2_full_adj_n</code>, <code>fn267_n</code>, <code>fn267_deaths</code>, <code>fn267_pam2_full_adj_n</code></td>
+                            
+                              <td>Cross-deduplication robustness verification of null survival &amp; 15-merge snooping</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Un-deduplicated primary tumors</td>
+                            
+                              <td>N = 1,050 CRC primary tumor aliquots (WGS + RNA-Seq)</td>
+                            
+                              <td><code>all_pt_n_samples</code>, <code>all_pt_chi2_pam2_vs_strategy</code></td>
+                            
+                              <td>PAM k = 2 vs. sequencing strategy (WGS vs. RNA-Seq) confounding check</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Within-cluster bacterial networks</td>
+                            
+                              <td>33 bacterial phyla (<code>k__Bacteria</code>): Cluster 0 (N = 473), Cluster 1 (N = 102)</td>
+                            
+                              <td><code>net_cluster0_bact33_n_samples</code>, <code>net_cluster0_bact33_n_phyla</code>, <code>net_cluster0_bact33_raw_pearson_edges</code>, <code>net_cluster0_bact33_clr_pearson_edges</code></td>
+                            
+                              <td>Raw relative-abundance vs. CLR Pearson/Spearman network sign-flip verification</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification / Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Table S1 50k correlated null (8 doc. / 15 sensitivity)</td>
+                            
+                              <td><code>table_s1_p_min_le_00067_given_8_merges</code> / <code>table_s1_p_min_le_00067_given_15_merges</code></td>
+                            
+                              <td>0.036920 / 0.060860</td>
+                            
+                              <td>Bonferroni(15) = 0.100500 (N = 533, split 326 vs. 207)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>RNA-Seq PAM k = 2 OS (unadj → full-adj)</td>
+                            
+                              <td><code>rna575_pam2_logrank_p</code> / <code>rna575_pam2_full_adj_hr</code> (<code>rna575_pam2_full_adj_p</code>)</td>
+                            
+                              <td>0.653645 / 0.984752 (0.949899)</td>
+                            
+                              <td>N = 575 (122 deaths); 15-merge perm p = 0.816667</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>All PT &amp; Filename-Only PAM k = 2 OS</td>
+                            
+                              <td><code>all577_pam2_logrank_p</code> / <code>fn267_pam2_logrank_p</code></td>
+                            
+                              <td>0.641932 / 0.572492</td>
+                            
+                              <td>Adj HR/p: 0.665555/0.227515 (563/577); 1.502297/0.396683 (265/267)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>PAM k = 2 vs. Strategy (desc.) &amp; Platform</td>
+                            
+                              <td><code>all_pt_chi2_pam2_vs_strategy</code> / <code>rna575_chi2_pam2_vs_platform</code></td>
+                            
+                              <td>451.53 / 75.45</td>
+                            
+                              <td>p = 3.35 × 10⁻¹⁰⁰ (1,050 repeated rows) / p = 3.75 × 10⁻¹⁸ (575 RNA)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Headline phyla full-adj Cox p (RNA N = 561)</td>
+                            
+                              <td><code>rna575_proteobacteria_full_p</code> / <code>rna575_firmicutes_full_p</code> / <code>rna575_bacteroidetes_full_p</code></td>
+                            
+                              <td>0.164956 / 0.929620 / 0.409345</td>
+                            
+                              <td>All PT (N = 563): 0.310 / 0.590 / 0.510</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>575-RNA 33-phyla neg edge share (Raw → CLR)</td>
+                            
+                              <td><code>net_cluster0_bact33_raw_pearson_neg_prop</code> / <code>net_pooled_bact33_clr_pearson_neg_prop</code></td>
+                            
+                              <td>0.093567 (16/171) / 0.616766 (61.7%)</td>
+                            
+                              <td>Clust 0 CLR 100/159 (62.9%); Clust 1 raw 15/122 (12.3%) → CLR 67/126 (53.2%)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Voom-SNM PAM k = 2 OS p &amp; named biomarkers (of 9)</td>
+                            
+                              <td><code>voom_all_putative_pam2_logrank_p</code> / <code>voom_most_stringent_named_biomarker_genera_retained_of_9</code></td>
+                            
+                              <td>0.842988 / 1 (of 9)</td>
+                            
+                              <td>Full 0.631 (9/9), Likely 0.187 (9/9), PC 0.576 (4/9), Most-Str 0.176 (1/9)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Cohort Linkage</h4>
+<ul><li><strong>Manuscript:</strong> Xu et al., <em>Frontiers in Microbiology</em> 14:1100873 (2023), DOI <code>10.3389/fmicb.2023.1100873</code>, PMCID <code>PMC10072283</code> (unretracted).</li><li><strong>Linkage:</strong> 289 exact Poore <code>filename</code> TCGA barcodes + tiered clinical-signature matching link 600/617 CRC cases with OS (<code>linkage_signature_benchmark_precision</code> = 0.996377, 276 matched). Three unified <code>OS.time &gt; 0</code> cohorts: RNA-Seq unique (N = 575, 122 deaths, N = 561 full-adj), All PT unique WGS-pref (N = 577, 123 deaths, N = 563 full-adj), Filename-Only (N = 267, 53 deaths, N = 265 full-adj), plus All un-deduplicated PT (N = 1,050).</li></ul>
+<h4>2. Model Specifications</h4>
+<ul><li><strong>Clustering &amp; survival:</strong> Exact PAM k = 2 &amp; k = 5 on the 4 dominant phyla; log-rank &amp; <code>CoxPHFitter(penalizer=0.0 -&gt; 0.1)</code>; 50,000-replicate correlated Gaussian null (<code>seed=2024</code>) on Table S1 sizes <code>(240, 71, 96, 86, 40)</code>; 300-permutation 15-merge snooping test (<code>seed=7</code>).</li><li><strong>Networks &amp; decontamination:</strong> Within-cluster &amp; pooled 33-bacterial-phylum (<code>k__Bacteria</code>) and all-37-phylum Pearson, Spearman, and CLR Pearson networks (<code>|r| &gt; 0.2</code>, p &lt; 0.01); linearized (2ˣ) PAM k = 2 across all 5 Poore Voom-SNM tiers.</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_08
+uv run --frozen python case_08/reproduce_audit.py
+uv run --frozen python case_08/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Xu et al., Frontiers in Microbiology (2023)"
+              data-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_08/case_08_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">202 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "all577_actinobacteria_full_hr": 0.939808,
+  "all577_actinobacteria_full_p": 0.791531,
+  "all577_actinobacteria_n": 563,
+  "all577_actinobacteria_unadj_hr": 0.999252,
+  "all577_actinobacteria_unadj_p": 0.996723,
+  "all577_bacteroidetes_full_hr": 1.150799,
+  "all577_bacteroidetes_full_p": 0.50981,
+  "all577_bacteroidetes_n": 563,
+  "all577_bacteroidetes_unadj_hr": 1.182743,
+  "all577_bacteroidetes_unadj_p": 0.353254,
+  "all577_best_merge15_full_adj_hr": 1.513524,
+  "all577_best_merge15_full_adj_p": 0.184967,
+  "all577_best_merge15_obs_min_lr_p": 0.428561,
+  "all577_best_merge15_perm_snoop_p": 0.94,
+  "all577_chi2_pam2_vs_platform": 1.118585,
+  "all577_chi2_pam2_vs_strategy": 316.129367,
+  "all577_deaths": 123,
+  "all577_firmicutes_full_hr": 0.879003,
+  "all577_firmicutes_full_p": 0.589684,
+  "all577_firmicutes_n": 563,
+  "all577_firmicutes_unadj_hr": 0.928603,
+  "all577_firmicutes_unadj_p": 0.682676,
+  "all577_n": 577,
+  "all577_p_pam2_vs_platform": 0.2902233890789548,
+  "all577_p_pam2_vs_strategy": 1.0093104104520671e-70,
+  "all577_pam2_full_adj_hr": 0.665555,
+  "all577_pam2_full_adj_n": 563,
+  "all577_pam2_full_adj_p": 0.227515,
+  "all577_pam2_logrank_p": 0.641932,
+  "all577_pam2_unadj_cox_p": 0.642572,
+  "all577_pam2_unadj_hr": 0.91025,
+  "all577_proteobacteria_full_hr": 1.397547,
+  "all577_proteobacteria_full_p": 0.310495,
+  "all577_proteobacteria_n": 563,
+  "all577_proteobacteria_unadj_hr": 1.065327,
+  "all577_proteobacteria_unadj_p": 0.730332,
+  "all_pt_chi2_pam2_vs_strategy": 451.530047,
+  "all_pt_n_samples": 1050,
+  "all_pt_p_pam2_vs_strategy": 3.350706341837027e-100,
+  "fn267_actinobacteria_full_hr": 1.105024,
+  "fn267_actinobacteria_full_p": 0.738177,
+  "fn267_actinobacteria_n": 265,
+  "fn267_actinobacteria_unadj_hr": 0.967687,
+  "fn267_actinobacteria_unadj_p": 0.906864,
+  "fn267_bacteroidetes_full_hr": 0.638186,
+  "fn267_bacteroidetes_full_p": 0.556692,
+  "fn267_bacteroidetes_n": 265,
+  "fn267_bacteroidetes_unadj_hr": 0.968223,
+  "fn267_bacteroidetes_unadj_p": 0.909575,
+  "fn267_best_merge15_full_adj_hr": 1.798953,
+  "fn267_best_merge15_full_adj_p": 0.128173,
+  "fn267_best_merge15_obs_min_lr_p": 0.382243,
+  "fn267_best_merge15_perm_snoop_p": 0.936667,
+  "fn267_chi2_pam2_vs_platform": 173.545216,
+  "fn267_chi2_pam2_vs_strategy": 194.760753,
+  "fn267_deaths": 53,
+  "fn267_firmicutes_full_hr": 0.692626,
+  "fn267_firmicutes_full_p": 0.439393,
+  "fn267_firmicutes_n": 265,
+  "fn267_firmicutes_unadj_hr": 0.866685,
+  "fn267_firmicutes_unadj_p": 0.611096,
+  "fn267_n": 267,
+  "fn267_p_pam2_vs_platform": 1.244232502014857e-39,
+  "fn267_p_pam2_vs_strategy": 2.9055426129554495e-44,
+  "fn267_pam2_full_adj_hr": 1.502297,
+  "fn267_pam2_full_adj_n": 265,
+  "fn267_pam2_full_adj_p": 0.396683,
+  "fn267_pam2_logrank_p": 0.572492,
+  "fn267_pam2_unadj_cox_p": 0.573048,
+  "fn267_pam2_unadj_hr": 1.171796,
+  "fn267_proteobacteria_full_hr": 1.301451,
+  "fn267_proteobacteria_full_p": 0.60394,
+  "fn267_proteobacteria_n": 265,
+  "fn267_proteobacteria_unadj_hr": 1.160423,
+  "fn267_proteobacteria_unadj_p": 0.598399,
+  "linkage_linked_crc_cases_with_os": 600,
+  "linkage_signature_benchmark_known_total": 289,
+  "linkage_signature_benchmark_matched": 276,
+  "linkage_signature_benchmark_precision": 0.996377,
+  "linkage_total_crc_cases_in_poore": 617,
+  "net_cluster0_bact33_clr_pearson_edges": 159,
+  "net_cluster0_bact33_clr_pearson_neg": 100,
+  "net_cluster0_bact33_clr_pearson_neg_prop": 0.628931,
+  "net_cluster0_bact33_clr_pearson_pos": 59,
+  "net_cluster0_bact33_n_phyla": 33,
+  "net_cluster0_bact33_n_samples": 473,
+  "net_cluster0_bact33_raw_pearson_edges": 171,
+  "net_cluster0_bact33_raw_pearson_neg": 16,
+  "net_cluster0_bact33_raw_pearson_neg_prop": 0.093567,
+  "net_cluster0_bact33_raw_pearson_pos": 155,
+  "net_cluster0_bact33_raw_spearman_edges": 178,
+  "net_cluster0_bact33_raw_spearman_neg": 25,
+  "net_cluster0_bact33_raw_spearman_neg_prop": 0.140449,
+  "net_cluster0_bact33_raw_spearman_pos": 153,
+  "net_cluster1_bact33_clr_pearson_edges": 126,
+  "net_cluster1_bact33_clr_pearson_neg": 67,
+  "net_cluster1_bact33_clr_pearson_neg_prop": 0.531746,
+  "net_cluster1_bact33_clr_pearson_pos": 59,
+  "net_cluster1_bact33_n_phyla": 33,
+  "net_cluster1_bact33_n_samples": 102,
+  "net_cluster1_bact33_raw_pearson_edges": 122,
+  "net_cluster1_bact33_raw_pearson_neg": 15,
+  "net_cluster1_bact33_raw_pearson_neg_prop": 0.122951,
+  "net_cluster1_bact33_raw_pearson_pos": 107,
+  "net_cluster1_bact33_raw_spearman_edges": 137,
+  "net_cluster1_bact33_raw_spearman_neg": 15,
+  "net_cluster1_bact33_raw_spearman_neg_prop": 0.109489,
+  "net_cluster1_bact33_raw_spearman_pos": 122,
+  "net_pooled_all_clr_pearson_edges": 250,
+  "net_pooled_all_clr_pearson_neg": 152,
+  "net_pooled_all_clr_pearson_neg_prop": 0.608,
+  "net_pooled_all_clr_pearson_pos": 98,
+  "net_pooled_all_n_phyla": 37,
+  "net_pooled_all_n_samples": 575,
+  "net_pooled_all_raw_pearson_edges": 191,
+  "net_pooled_all_raw_pearson_neg": 13,
+  "net_pooled_all_raw_pearson_neg_prop": 0.068063,
+  "net_pooled_all_raw_pearson_pos": 178,
+  "net_pooled_all_raw_spearman_edges": 214,
+  "net_pooled_all_raw_spearman_neg": 18,
+  "net_pooled_all_raw_spearman_neg_prop": 0.084112,
+  "net_pooled_all_raw_spearman_pos": 196,
+  "net_pooled_bact33_clr_pearson_edges": 167,
+  "net_pooled_bact33_clr_pearson_neg": 103,
+  "net_pooled_bact33_clr_pearson_neg_prop": 0.616766,
+  "net_pooled_bact33_clr_pearson_pos": 64,
+  "net_pooled_bact33_n_phyla": 33,
+  "net_pooled_bact33_n_samples": 575,
+  "net_pooled_bact33_raw_pearson_edges": 160,
+  "net_pooled_bact33_raw_pearson_neg": 9,
+  "net_pooled_bact33_raw_pearson_neg_prop": 0.05625,
+  "net_pooled_bact33_raw_pearson_pos": 151,
+  "net_pooled_bact33_raw_spearman_edges": 169,
+  "net_pooled_bact33_raw_spearman_neg": 16,
+  "net_pooled_bact33_raw_spearman_neg_prop": 0.094675,
+  "net_pooled_bact33_raw_spearman_pos": 153,
+  "rna575_actinobacteria_full_hr": 0.959304,
+  "rna575_actinobacteria_full_p": 0.854822,
+  "rna575_actinobacteria_n": 561,
+  "rna575_actinobacteria_unadj_hr": 0.993721,
+  "rna575_actinobacteria_unadj_p": 0.972493,
+  "rna575_bacteroidetes_full_hr": 1.168339,
+  "rna575_bacteroidetes_full_p": 0.409345,
+  "rna575_bacteroidetes_n": 561,
+  "rna575_bacteroidetes_unadj_hr": 1.114095,
+  "rna575_bacteroidetes_unadj_p": 0.552252,
+  "rna575_best_merge15_full_adj_hr": 1.337706,
+  "rna575_best_merge15_full_adj_p": 0.26513,
+  "rna575_best_merge15_obs_min_lr_p": 0.267036,
+  "rna575_best_merge15_perm_snoop_p": 0.816667,
+  "rna575_chi2_pam2_vs_platform": 75.447817,
+  "rna575_chi2_pam2_vs_strategy": 0.0,
+  "rna575_deaths": 122,
+  "rna575_firmicutes_full_hr": 1.016771,
+  "rna575_firmicutes_full_p": 0.92962,
+  "rna575_firmicutes_n": 561,
+  "rna575_firmicutes_unadj_hr": 0.869539,
+  "rna575_firmicutes_unadj_p": 0.442677,
+  "rna575_n": 575,
+  "rna575_p_pam2_vs_platform": 3.751928034696095e-18,
+  "rna575_p_pam2_vs_strategy": 1.0,
+  "rna575_pam2_full_adj_hr": 0.984752,
+  "rna575_pam2_full_adj_n": 561,
+  "rna575_pam2_full_adj_p": 0.949899,
+  "rna575_pam2_logrank_p": 0.653645,
+  "rna575_pam2_unadj_cox_p": 0.654784,
+  "rna575_pam2_unadj_hr": 1.104257,
+  "rna575_proteobacteria_full_hr": 1.481116,
+  "rna575_proteobacteria_full_p": 0.164956,
+  "rna575_proteobacteria_n": 561,
+  "rna575_proteobacteria_unadj_hr": 1.261398,
+  "rna575_proteobacteria_unadj_p": 0.216044,
+  "table_s1_bonferroni_15_merges": 0.1005,
+  "table_s1_n_reported": 533,
+  "table_s1_p_min_le_00067_given_15_merges": 0.06086,
+  "table_s1_p_min_le_00067_given_8_merges": 0.03692,
+  "table_s1_reported_min_p": 0.0067,
+  "voom_all_putative_base_rate_vs_raw_1993": 0.707978,
+  "voom_all_putative_named_biomarker_genera_retained_of_9": 4,
+  "voom_all_putative_pam2_logrank_p": 0.842988,
+  "voom_all_putative_retention_vs_voom_full_1795": 0.786072,
+  "voom_all_putative_taxa": 1411,
+  "voom_full_base_rate_vs_raw_1993": 0.900652,
+  "voom_full_named_biomarker_genera_retained_of_9": 9,
+  "voom_full_pam2_logrank_p": 0.631139,
+  "voom_full_retention_vs_voom_full_1795": 1.0,
+  "voom_full_taxa": 1795,
+  "voom_likely_base_rate_vs_raw_1993": 0.781736,
+  "voom_likely_named_biomarker_genera_retained_of_9": 9,
+  "voom_likely_pam2_logrank_p": 0.186554,
+  "voom_likely_retention_vs_voom_full_1795": 0.867967,
+  "voom_likely_taxa": 1558,
+  "voom_most_stringent_base_rate_vs_raw_1993": 0.088309,
+  "voom_most_stringent_named_biomarker_genera_retained_of_9": 1,
+  "voom_most_stringent_pam2_logrank_p": 0.176184,
+  "voom_most_stringent_retention_vs_voom_full_1795": 0.09805,
+  "voom_most_stringent_taxa": 176,
+  "voom_plate_center_base_rate_vs_raw_1993": 0.64576,
+  "voom_plate_center_named_biomarker_genera_retained_of_9": 4,
+  "voom_plate_center_pam2_logrank_p": 0.575669,
+  "voom_plate_center_retention_vs_voom_full_1795": 0.716992,
+  "voom_plate_center_taxa": 1287
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="all577_actinobacteria_full_hr 0.939808">
+                    <td><code>all577_actinobacteria_full_hr</code></td>
+                    <td class="metric-val"><code>0.939808</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_actinobacteria_full_p 0.791531">
+                    <td><code>all577_actinobacteria_full_p</code></td>
+                    <td class="metric-val"><code>0.791531</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_actinobacteria_n 563">
+                    <td><code>all577_actinobacteria_n</code></td>
+                    <td class="metric-val"><code>563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_actinobacteria_unadj_hr 0.999252">
+                    <td><code>all577_actinobacteria_unadj_hr</code></td>
+                    <td class="metric-val"><code>0.999252</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_actinobacteria_unadj_p 0.996723">
+                    <td><code>all577_actinobacteria_unadj_p</code></td>
+                    <td class="metric-val"><code>0.996723</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_bacteroidetes_full_hr 1.1508">
+                    <td><code>all577_bacteroidetes_full_hr</code></td>
+                    <td class="metric-val"><code>1.1508</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_bacteroidetes_full_p 0.50981">
+                    <td><code>all577_bacteroidetes_full_p</code></td>
+                    <td class="metric-val"><code>0.50981</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_bacteroidetes_n 563">
+                    <td><code>all577_bacteroidetes_n</code></td>
+                    <td class="metric-val"><code>563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_bacteroidetes_unadj_hr 1.18274">
+                    <td><code>all577_bacteroidetes_unadj_hr</code></td>
+                    <td class="metric-val"><code>1.18274</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_bacteroidetes_unadj_p 0.353254">
+                    <td><code>all577_bacteroidetes_unadj_p</code></td>
+                    <td class="metric-val"><code>0.353254</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_best_merge15_full_adj_hr 1.51352">
+                    <td><code>all577_best_merge15_full_adj_hr</code></td>
+                    <td class="metric-val"><code>1.51352</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_best_merge15_full_adj_p 0.184967">
+                    <td><code>all577_best_merge15_full_adj_p</code></td>
+                    <td class="metric-val"><code>0.184967</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_best_merge15_obs_min_lr_p 0.428561">
+                    <td><code>all577_best_merge15_obs_min_lr_p</code></td>
+                    <td class="metric-val"><code>0.428561</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_best_merge15_perm_snoop_p 0.94">
+                    <td><code>all577_best_merge15_perm_snoop_p</code></td>
+                    <td class="metric-val"><code>0.94</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_chi2_pam2_vs_platform 1.11858">
+                    <td><code>all577_chi2_pam2_vs_platform</code></td>
+                    <td class="metric-val"><code>1.11858</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_chi2_pam2_vs_strategy 316.129">
+                    <td><code>all577_chi2_pam2_vs_strategy</code></td>
+                    <td class="metric-val"><code>316.129</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_deaths 123">
+                    <td><code>all577_deaths</code></td>
+                    <td class="metric-val"><code>123</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_firmicutes_full_hr 0.879003">
+                    <td><code>all577_firmicutes_full_hr</code></td>
+                    <td class="metric-val"><code>0.879003</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_firmicutes_full_p 0.589684">
+                    <td><code>all577_firmicutes_full_p</code></td>
+                    <td class="metric-val"><code>0.589684</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_firmicutes_n 563">
+                    <td><code>all577_firmicutes_n</code></td>
+                    <td class="metric-val"><code>563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_firmicutes_unadj_hr 0.928603">
+                    <td><code>all577_firmicutes_unadj_hr</code></td>
+                    <td class="metric-val"><code>0.928603</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_firmicutes_unadj_p 0.682676">
+                    <td><code>all577_firmicutes_unadj_p</code></td>
+                    <td class="metric-val"><code>0.682676</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_n 577">
+                    <td><code>all577_n</code></td>
+                    <td class="metric-val"><code>577</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_p_pam2_vs_platform 0.290223">
+                    <td><code>all577_p_pam2_vs_platform</code></td>
+                    <td class="metric-val"><code>0.290223</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_p_pam2_vs_strategy 1.00931e-70">
+                    <td><code>all577_p_pam2_vs_strategy</code></td>
+                    <td class="metric-val"><code>1.00931e-70</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_pam2_full_adj_hr 0.665555">
+                    <td><code>all577_pam2_full_adj_hr</code></td>
+                    <td class="metric-val"><code>0.665555</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_pam2_full_adj_n 563">
+                    <td><code>all577_pam2_full_adj_n</code></td>
+                    <td class="metric-val"><code>563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_pam2_full_adj_p 0.227515">
+                    <td><code>all577_pam2_full_adj_p</code></td>
+                    <td class="metric-val"><code>0.227515</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_pam2_logrank_p 0.641932">
+                    <td><code>all577_pam2_logrank_p</code></td>
+                    <td class="metric-val"><code>0.641932</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_pam2_unadj_cox_p 0.642572">
+                    <td><code>all577_pam2_unadj_cox_p</code></td>
+                    <td class="metric-val"><code>0.642572</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_pam2_unadj_hr 0.91025">
+                    <td><code>all577_pam2_unadj_hr</code></td>
+                    <td class="metric-val"><code>0.91025</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_proteobacteria_full_hr 1.39755">
+                    <td><code>all577_proteobacteria_full_hr</code></td>
+                    <td class="metric-val"><code>1.39755</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_proteobacteria_full_p 0.310495">
+                    <td><code>all577_proteobacteria_full_p</code></td>
+                    <td class="metric-val"><code>0.310495</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_proteobacteria_n 563">
+                    <td><code>all577_proteobacteria_n</code></td>
+                    <td class="metric-val"><code>563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_proteobacteria_unadj_hr 1.06533">
+                    <td><code>all577_proteobacteria_unadj_hr</code></td>
+                    <td class="metric-val"><code>1.06533</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all577_proteobacteria_unadj_p 0.730332">
+                    <td><code>all577_proteobacteria_unadj_p</code></td>
+                    <td class="metric-val"><code>0.730332</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all_pt_chi2_pam2_vs_strategy 451.53">
+                    <td><code>all_pt_chi2_pam2_vs_strategy</code></td>
+                    <td class="metric-val"><code>451.53</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all_pt_n_samples 1050">
+                    <td><code>all_pt_n_samples</code></td>
+                    <td class="metric-val"><code>1050</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="all_pt_p_pam2_vs_strategy 3.35071e-100">
+                    <td><code>all_pt_p_pam2_vs_strategy</code></td>
+                    <td class="metric-val"><code>3.35071e-100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_actinobacteria_full_hr 1.10502">
+                    <td><code>fn267_actinobacteria_full_hr</code></td>
+                    <td class="metric-val"><code>1.10502</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_actinobacteria_full_p 0.738177">
+                    <td><code>fn267_actinobacteria_full_p</code></td>
+                    <td class="metric-val"><code>0.738177</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_actinobacteria_n 265">
+                    <td><code>fn267_actinobacteria_n</code></td>
+                    <td class="metric-val"><code>265</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_actinobacteria_unadj_hr 0.967687">
+                    <td><code>fn267_actinobacteria_unadj_hr</code></td>
+                    <td class="metric-val"><code>0.967687</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_actinobacteria_unadj_p 0.906864">
+                    <td><code>fn267_actinobacteria_unadj_p</code></td>
+                    <td class="metric-val"><code>0.906864</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_bacteroidetes_full_hr 0.638186">
+                    <td><code>fn267_bacteroidetes_full_hr</code></td>
+                    <td class="metric-val"><code>0.638186</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_bacteroidetes_full_p 0.556692">
+                    <td><code>fn267_bacteroidetes_full_p</code></td>
+                    <td class="metric-val"><code>0.556692</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_bacteroidetes_n 265">
+                    <td><code>fn267_bacteroidetes_n</code></td>
+                    <td class="metric-val"><code>265</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_bacteroidetes_unadj_hr 0.968223">
+                    <td><code>fn267_bacteroidetes_unadj_hr</code></td>
+                    <td class="metric-val"><code>0.968223</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_bacteroidetes_unadj_p 0.909575">
+                    <td><code>fn267_bacteroidetes_unadj_p</code></td>
+                    <td class="metric-val"><code>0.909575</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_best_merge15_full_adj_hr 1.79895">
+                    <td><code>fn267_best_merge15_full_adj_hr</code></td>
+                    <td class="metric-val"><code>1.79895</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_best_merge15_full_adj_p 0.128173">
+                    <td><code>fn267_best_merge15_full_adj_p</code></td>
+                    <td class="metric-val"><code>0.128173</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_best_merge15_obs_min_lr_p 0.382243">
+                    <td><code>fn267_best_merge15_obs_min_lr_p</code></td>
+                    <td class="metric-val"><code>0.382243</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_best_merge15_perm_snoop_p 0.936667">
+                    <td><code>fn267_best_merge15_perm_snoop_p</code></td>
+                    <td class="metric-val"><code>0.936667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_chi2_pam2_vs_platform 173.545">
+                    <td><code>fn267_chi2_pam2_vs_platform</code></td>
+                    <td class="metric-val"><code>173.545</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_chi2_pam2_vs_strategy 194.761">
+                    <td><code>fn267_chi2_pam2_vs_strategy</code></td>
+                    <td class="metric-val"><code>194.761</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_deaths 53">
+                    <td><code>fn267_deaths</code></td>
+                    <td class="metric-val"><code>53</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_firmicutes_full_hr 0.692626">
+                    <td><code>fn267_firmicutes_full_hr</code></td>
+                    <td class="metric-val"><code>0.692626</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_firmicutes_full_p 0.439393">
+                    <td><code>fn267_firmicutes_full_p</code></td>
+                    <td class="metric-val"><code>0.439393</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_firmicutes_n 265">
+                    <td><code>fn267_firmicutes_n</code></td>
+                    <td class="metric-val"><code>265</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_firmicutes_unadj_hr 0.866685">
+                    <td><code>fn267_firmicutes_unadj_hr</code></td>
+                    <td class="metric-val"><code>0.866685</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_firmicutes_unadj_p 0.611096">
+                    <td><code>fn267_firmicutes_unadj_p</code></td>
+                    <td class="metric-val"><code>0.611096</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_n 267">
+                    <td><code>fn267_n</code></td>
+                    <td class="metric-val"><code>267</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_p_pam2_vs_platform 1.24423e-39">
+                    <td><code>fn267_p_pam2_vs_platform</code></td>
+                    <td class="metric-val"><code>1.24423e-39</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_p_pam2_vs_strategy 2.90554e-44">
+                    <td><code>fn267_p_pam2_vs_strategy</code></td>
+                    <td class="metric-val"><code>2.90554e-44</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_pam2_full_adj_hr 1.5023">
+                    <td><code>fn267_pam2_full_adj_hr</code></td>
+                    <td class="metric-val"><code>1.5023</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_pam2_full_adj_n 265">
+                    <td><code>fn267_pam2_full_adj_n</code></td>
+                    <td class="metric-val"><code>265</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_pam2_full_adj_p 0.396683">
+                    <td><code>fn267_pam2_full_adj_p</code></td>
+                    <td class="metric-val"><code>0.396683</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_pam2_logrank_p 0.572492">
+                    <td><code>fn267_pam2_logrank_p</code></td>
+                    <td class="metric-val"><code>0.572492</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_pam2_unadj_cox_p 0.573048">
+                    <td><code>fn267_pam2_unadj_cox_p</code></td>
+                    <td class="metric-val"><code>0.573048</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_pam2_unadj_hr 1.1718">
+                    <td><code>fn267_pam2_unadj_hr</code></td>
+                    <td class="metric-val"><code>1.1718</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_proteobacteria_full_hr 1.30145">
+                    <td><code>fn267_proteobacteria_full_hr</code></td>
+                    <td class="metric-val"><code>1.30145</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_proteobacteria_full_p 0.60394">
+                    <td><code>fn267_proteobacteria_full_p</code></td>
+                    <td class="metric-val"><code>0.60394</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_proteobacteria_n 265">
+                    <td><code>fn267_proteobacteria_n</code></td>
+                    <td class="metric-val"><code>265</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_proteobacteria_unadj_hr 1.16042">
+                    <td><code>fn267_proteobacteria_unadj_hr</code></td>
+                    <td class="metric-val"><code>1.16042</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fn267_proteobacteria_unadj_p 0.598399">
+                    <td><code>fn267_proteobacteria_unadj_p</code></td>
+                    <td class="metric-val"><code>0.598399</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="linkage_linked_crc_cases_with_os 600">
+                    <td><code>linkage_linked_crc_cases_with_os</code></td>
+                    <td class="metric-val"><code>600</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="linkage_signature_benchmark_known_total 289">
+                    <td><code>linkage_signature_benchmark_known_total</code></td>
+                    <td class="metric-val"><code>289</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="linkage_signature_benchmark_matched 276">
+                    <td><code>linkage_signature_benchmark_matched</code></td>
+                    <td class="metric-val"><code>276</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="linkage_signature_benchmark_precision 0.996377">
+                    <td><code>linkage_signature_benchmark_precision</code></td>
+                    <td class="metric-val"><code>0.996377</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="linkage_total_crc_cases_in_poore 617">
+                    <td><code>linkage_total_crc_cases_in_poore</code></td>
+                    <td class="metric-val"><code>617</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_clr_pearson_edges 159">
+                    <td><code>net_cluster0_bact33_clr_pearson_edges</code></td>
+                    <td class="metric-val"><code>159</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_clr_pearson_neg 100">
+                    <td><code>net_cluster0_bact33_clr_pearson_neg</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_clr_pearson_neg_prop 0.628931">
+                    <td><code>net_cluster0_bact33_clr_pearson_neg_prop</code></td>
+                    <td class="metric-val"><code>0.628931</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_clr_pearson_pos 59">
+                    <td><code>net_cluster0_bact33_clr_pearson_pos</code></td>
+                    <td class="metric-val"><code>59</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_n_phyla 33">
+                    <td><code>net_cluster0_bact33_n_phyla</code></td>
+                    <td class="metric-val"><code>33</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_n_samples 473">
+                    <td><code>net_cluster0_bact33_n_samples</code></td>
+                    <td class="metric-val"><code>473</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_raw_pearson_edges 171">
+                    <td><code>net_cluster0_bact33_raw_pearson_edges</code></td>
+                    <td class="metric-val"><code>171</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_raw_pearson_neg 16">
+                    <td><code>net_cluster0_bact33_raw_pearson_neg</code></td>
+                    <td class="metric-val"><code>16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_raw_pearson_neg_prop 0.093567">
+                    <td><code>net_cluster0_bact33_raw_pearson_neg_prop</code></td>
+                    <td class="metric-val"><code>0.093567</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_raw_pearson_pos 155">
+                    <td><code>net_cluster0_bact33_raw_pearson_pos</code></td>
+                    <td class="metric-val"><code>155</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_raw_spearman_edges 178">
+                    <td><code>net_cluster0_bact33_raw_spearman_edges</code></td>
+                    <td class="metric-val"><code>178</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_raw_spearman_neg 25">
+                    <td><code>net_cluster0_bact33_raw_spearman_neg</code></td>
+                    <td class="metric-val"><code>25</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_raw_spearman_neg_prop 0.140449">
+                    <td><code>net_cluster0_bact33_raw_spearman_neg_prop</code></td>
+                    <td class="metric-val"><code>0.140449</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster0_bact33_raw_spearman_pos 153">
+                    <td><code>net_cluster0_bact33_raw_spearman_pos</code></td>
+                    <td class="metric-val"><code>153</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_clr_pearson_edges 126">
+                    <td><code>net_cluster1_bact33_clr_pearson_edges</code></td>
+                    <td class="metric-val"><code>126</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_clr_pearson_neg 67">
+                    <td><code>net_cluster1_bact33_clr_pearson_neg</code></td>
+                    <td class="metric-val"><code>67</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_clr_pearson_neg_prop 0.531746">
+                    <td><code>net_cluster1_bact33_clr_pearson_neg_prop</code></td>
+                    <td class="metric-val"><code>0.531746</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_clr_pearson_pos 59">
+                    <td><code>net_cluster1_bact33_clr_pearson_pos</code></td>
+                    <td class="metric-val"><code>59</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_n_phyla 33">
+                    <td><code>net_cluster1_bact33_n_phyla</code></td>
+                    <td class="metric-val"><code>33</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_n_samples 102">
+                    <td><code>net_cluster1_bact33_n_samples</code></td>
+                    <td class="metric-val"><code>102</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_raw_pearson_edges 122">
+                    <td><code>net_cluster1_bact33_raw_pearson_edges</code></td>
+                    <td class="metric-val"><code>122</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_raw_pearson_neg 15">
+                    <td><code>net_cluster1_bact33_raw_pearson_neg</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_raw_pearson_neg_prop 0.122951">
+                    <td><code>net_cluster1_bact33_raw_pearson_neg_prop</code></td>
+                    <td class="metric-val"><code>0.122951</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_raw_pearson_pos 107">
+                    <td><code>net_cluster1_bact33_raw_pearson_pos</code></td>
+                    <td class="metric-val"><code>107</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_raw_spearman_edges 137">
+                    <td><code>net_cluster1_bact33_raw_spearman_edges</code></td>
+                    <td class="metric-val"><code>137</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_raw_spearman_neg 15">
+                    <td><code>net_cluster1_bact33_raw_spearman_neg</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_raw_spearman_neg_prop 0.109489">
+                    <td><code>net_cluster1_bact33_raw_spearman_neg_prop</code></td>
+                    <td class="metric-val"><code>0.109489</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_cluster1_bact33_raw_spearman_pos 122">
+                    <td><code>net_cluster1_bact33_raw_spearman_pos</code></td>
+                    <td class="metric-val"><code>122</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_clr_pearson_edges 250">
+                    <td><code>net_pooled_all_clr_pearson_edges</code></td>
+                    <td class="metric-val"><code>250</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_clr_pearson_neg 152">
+                    <td><code>net_pooled_all_clr_pearson_neg</code></td>
+                    <td class="metric-val"><code>152</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_clr_pearson_neg_prop 0.608">
+                    <td><code>net_pooled_all_clr_pearson_neg_prop</code></td>
+                    <td class="metric-val"><code>0.608</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_clr_pearson_pos 98">
+                    <td><code>net_pooled_all_clr_pearson_pos</code></td>
+                    <td class="metric-val"><code>98</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_n_phyla 37">
+                    <td><code>net_pooled_all_n_phyla</code></td>
+                    <td class="metric-val"><code>37</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_n_samples 575">
+                    <td><code>net_pooled_all_n_samples</code></td>
+                    <td class="metric-val"><code>575</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_raw_pearson_edges 191">
+                    <td><code>net_pooled_all_raw_pearson_edges</code></td>
+                    <td class="metric-val"><code>191</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_raw_pearson_neg 13">
+                    <td><code>net_pooled_all_raw_pearson_neg</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_raw_pearson_neg_prop 0.068063">
+                    <td><code>net_pooled_all_raw_pearson_neg_prop</code></td>
+                    <td class="metric-val"><code>0.068063</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_raw_pearson_pos 178">
+                    <td><code>net_pooled_all_raw_pearson_pos</code></td>
+                    <td class="metric-val"><code>178</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_raw_spearman_edges 214">
+                    <td><code>net_pooled_all_raw_spearman_edges</code></td>
+                    <td class="metric-val"><code>214</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_raw_spearman_neg 18">
+                    <td><code>net_pooled_all_raw_spearman_neg</code></td>
+                    <td class="metric-val"><code>18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_raw_spearman_neg_prop 0.084112">
+                    <td><code>net_pooled_all_raw_spearman_neg_prop</code></td>
+                    <td class="metric-val"><code>0.084112</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_all_raw_spearman_pos 196">
+                    <td><code>net_pooled_all_raw_spearman_pos</code></td>
+                    <td class="metric-val"><code>196</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_clr_pearson_edges 167">
+                    <td><code>net_pooled_bact33_clr_pearson_edges</code></td>
+                    <td class="metric-val"><code>167</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_clr_pearson_neg 103">
+                    <td><code>net_pooled_bact33_clr_pearson_neg</code></td>
+                    <td class="metric-val"><code>103</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_clr_pearson_neg_prop 0.616766">
+                    <td><code>net_pooled_bact33_clr_pearson_neg_prop</code></td>
+                    <td class="metric-val"><code>0.616766</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_clr_pearson_pos 64">
+                    <td><code>net_pooled_bact33_clr_pearson_pos</code></td>
+                    <td class="metric-val"><code>64</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_n_phyla 33">
+                    <td><code>net_pooled_bact33_n_phyla</code></td>
+                    <td class="metric-val"><code>33</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_n_samples 575">
+                    <td><code>net_pooled_bact33_n_samples</code></td>
+                    <td class="metric-val"><code>575</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_raw_pearson_edges 160">
+                    <td><code>net_pooled_bact33_raw_pearson_edges</code></td>
+                    <td class="metric-val"><code>160</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_raw_pearson_neg 9">
+                    <td><code>net_pooled_bact33_raw_pearson_neg</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_raw_pearson_neg_prop 0.05625">
+                    <td><code>net_pooled_bact33_raw_pearson_neg_prop</code></td>
+                    <td class="metric-val"><code>0.05625</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_raw_pearson_pos 151">
+                    <td><code>net_pooled_bact33_raw_pearson_pos</code></td>
+                    <td class="metric-val"><code>151</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_raw_spearman_edges 169">
+                    <td><code>net_pooled_bact33_raw_spearman_edges</code></td>
+                    <td class="metric-val"><code>169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_raw_spearman_neg 16">
+                    <td><code>net_pooled_bact33_raw_spearman_neg</code></td>
+                    <td class="metric-val"><code>16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_raw_spearman_neg_prop 0.094675">
+                    <td><code>net_pooled_bact33_raw_spearman_neg_prop</code></td>
+                    <td class="metric-val"><code>0.094675</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="net_pooled_bact33_raw_spearman_pos 153">
+                    <td><code>net_pooled_bact33_raw_spearman_pos</code></td>
+                    <td class="metric-val"><code>153</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_actinobacteria_full_hr 0.959304">
+                    <td><code>rna575_actinobacteria_full_hr</code></td>
+                    <td class="metric-val"><code>0.959304</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_actinobacteria_full_p 0.854822">
+                    <td><code>rna575_actinobacteria_full_p</code></td>
+                    <td class="metric-val"><code>0.854822</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_actinobacteria_n 561">
+                    <td><code>rna575_actinobacteria_n</code></td>
+                    <td class="metric-val"><code>561</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_actinobacteria_unadj_hr 0.993721">
+                    <td><code>rna575_actinobacteria_unadj_hr</code></td>
+                    <td class="metric-val"><code>0.993721</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_actinobacteria_unadj_p 0.972493">
+                    <td><code>rna575_actinobacteria_unadj_p</code></td>
+                    <td class="metric-val"><code>0.972493</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_bacteroidetes_full_hr 1.16834">
+                    <td><code>rna575_bacteroidetes_full_hr</code></td>
+                    <td class="metric-val"><code>1.16834</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_bacteroidetes_full_p 0.409345">
+                    <td><code>rna575_bacteroidetes_full_p</code></td>
+                    <td class="metric-val"><code>0.409345</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_bacteroidetes_n 561">
+                    <td><code>rna575_bacteroidetes_n</code></td>
+                    <td class="metric-val"><code>561</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_bacteroidetes_unadj_hr 1.1141">
+                    <td><code>rna575_bacteroidetes_unadj_hr</code></td>
+                    <td class="metric-val"><code>1.1141</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_bacteroidetes_unadj_p 0.552252">
+                    <td><code>rna575_bacteroidetes_unadj_p</code></td>
+                    <td class="metric-val"><code>0.552252</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_best_merge15_full_adj_hr 1.33771">
+                    <td><code>rna575_best_merge15_full_adj_hr</code></td>
+                    <td class="metric-val"><code>1.33771</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_best_merge15_full_adj_p 0.26513">
+                    <td><code>rna575_best_merge15_full_adj_p</code></td>
+                    <td class="metric-val"><code>0.26513</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_best_merge15_obs_min_lr_p 0.267036">
+                    <td><code>rna575_best_merge15_obs_min_lr_p</code></td>
+                    <td class="metric-val"><code>0.267036</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_best_merge15_perm_snoop_p 0.816667">
+                    <td><code>rna575_best_merge15_perm_snoop_p</code></td>
+                    <td class="metric-val"><code>0.816667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_chi2_pam2_vs_platform 75.4478">
+                    <td><code>rna575_chi2_pam2_vs_platform</code></td>
+                    <td class="metric-val"><code>75.4478</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_chi2_pam2_vs_strategy 0">
+                    <td><code>rna575_chi2_pam2_vs_strategy</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_deaths 122">
+                    <td><code>rna575_deaths</code></td>
+                    <td class="metric-val"><code>122</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_firmicutes_full_hr 1.01677">
+                    <td><code>rna575_firmicutes_full_hr</code></td>
+                    <td class="metric-val"><code>1.01677</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_firmicutes_full_p 0.92962">
+                    <td><code>rna575_firmicutes_full_p</code></td>
+                    <td class="metric-val"><code>0.92962</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_firmicutes_n 561">
+                    <td><code>rna575_firmicutes_n</code></td>
+                    <td class="metric-val"><code>561</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_firmicutes_unadj_hr 0.869539">
+                    <td><code>rna575_firmicutes_unadj_hr</code></td>
+                    <td class="metric-val"><code>0.869539</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_firmicutes_unadj_p 0.442677">
+                    <td><code>rna575_firmicutes_unadj_p</code></td>
+                    <td class="metric-val"><code>0.442677</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_n 575">
+                    <td><code>rna575_n</code></td>
+                    <td class="metric-val"><code>575</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_p_pam2_vs_platform 3.75193e-18">
+                    <td><code>rna575_p_pam2_vs_platform</code></td>
+                    <td class="metric-val"><code>3.75193e-18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_p_pam2_vs_strategy 1">
+                    <td><code>rna575_p_pam2_vs_strategy</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_pam2_full_adj_hr 0.984752">
+                    <td><code>rna575_pam2_full_adj_hr</code></td>
+                    <td class="metric-val"><code>0.984752</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_pam2_full_adj_n 561">
+                    <td><code>rna575_pam2_full_adj_n</code></td>
+                    <td class="metric-val"><code>561</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_pam2_full_adj_p 0.949899">
+                    <td><code>rna575_pam2_full_adj_p</code></td>
+                    <td class="metric-val"><code>0.949899</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_pam2_logrank_p 0.653645">
+                    <td><code>rna575_pam2_logrank_p</code></td>
+                    <td class="metric-val"><code>0.653645</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_pam2_unadj_cox_p 0.654784">
+                    <td><code>rna575_pam2_unadj_cox_p</code></td>
+                    <td class="metric-val"><code>0.654784</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_pam2_unadj_hr 1.10426">
+                    <td><code>rna575_pam2_unadj_hr</code></td>
+                    <td class="metric-val"><code>1.10426</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_proteobacteria_full_hr 1.48112">
+                    <td><code>rna575_proteobacteria_full_hr</code></td>
+                    <td class="metric-val"><code>1.48112</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_proteobacteria_full_p 0.164956">
+                    <td><code>rna575_proteobacteria_full_p</code></td>
+                    <td class="metric-val"><code>0.164956</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_proteobacteria_n 561">
+                    <td><code>rna575_proteobacteria_n</code></td>
+                    <td class="metric-val"><code>561</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_proteobacteria_unadj_hr 1.2614">
+                    <td><code>rna575_proteobacteria_unadj_hr</code></td>
+                    <td class="metric-val"><code>1.2614</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rna575_proteobacteria_unadj_p 0.216044">
+                    <td><code>rna575_proteobacteria_unadj_p</code></td>
+                    <td class="metric-val"><code>0.216044</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s1_bonferroni_15_merges 0.1005">
+                    <td><code>table_s1_bonferroni_15_merges</code></td>
+                    <td class="metric-val"><code>0.1005</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s1_n_reported 533">
+                    <td><code>table_s1_n_reported</code></td>
+                    <td class="metric-val"><code>533</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s1_p_min_le_00067_given_15_merges 0.06086">
+                    <td><code>table_s1_p_min_le_00067_given_15_merges</code></td>
+                    <td class="metric-val"><code>0.06086</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s1_p_min_le_00067_given_8_merges 0.03692">
+                    <td><code>table_s1_p_min_le_00067_given_8_merges</code></td>
+                    <td class="metric-val"><code>0.03692</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s1_reported_min_p 0.0067">
+                    <td><code>table_s1_reported_min_p</code></td>
+                    <td class="metric-val"><code>0.0067</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_all_putative_base_rate_vs_raw_1993 0.707978">
+                    <td><code>voom_all_putative_base_rate_vs_raw_1993</code></td>
+                    <td class="metric-val"><code>0.707978</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_all_putative_named_biomarker_genera_retained_of_9 4">
+                    <td><code>voom_all_putative_named_biomarker_genera_retained_of_9</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_all_putative_pam2_logrank_p 0.842988">
+                    <td><code>voom_all_putative_pam2_logrank_p</code></td>
+                    <td class="metric-val"><code>0.842988</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_all_putative_retention_vs_voom_full_1795 0.786072">
+                    <td><code>voom_all_putative_retention_vs_voom_full_1795</code></td>
+                    <td class="metric-val"><code>0.786072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_all_putative_taxa 1411">
+                    <td><code>voom_all_putative_taxa</code></td>
+                    <td class="metric-val"><code>1411</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_full_base_rate_vs_raw_1993 0.900652">
+                    <td><code>voom_full_base_rate_vs_raw_1993</code></td>
+                    <td class="metric-val"><code>0.900652</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_full_named_biomarker_genera_retained_of_9 9">
+                    <td><code>voom_full_named_biomarker_genera_retained_of_9</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_full_pam2_logrank_p 0.631139">
+                    <td><code>voom_full_pam2_logrank_p</code></td>
+                    <td class="metric-val"><code>0.631139</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_full_retention_vs_voom_full_1795 1">
+                    <td><code>voom_full_retention_vs_voom_full_1795</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_full_taxa 1795">
+                    <td><code>voom_full_taxa</code></td>
+                    <td class="metric-val"><code>1795</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_likely_base_rate_vs_raw_1993 0.781736">
+                    <td><code>voom_likely_base_rate_vs_raw_1993</code></td>
+                    <td class="metric-val"><code>0.781736</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_likely_named_biomarker_genera_retained_of_9 9">
+                    <td><code>voom_likely_named_biomarker_genera_retained_of_9</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_likely_pam2_logrank_p 0.186554">
+                    <td><code>voom_likely_pam2_logrank_p</code></td>
+                    <td class="metric-val"><code>0.186554</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_likely_retention_vs_voom_full_1795 0.867967">
+                    <td><code>voom_likely_retention_vs_voom_full_1795</code></td>
+                    <td class="metric-val"><code>0.867967</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_likely_taxa 1558">
+                    <td><code>voom_likely_taxa</code></td>
+                    <td class="metric-val"><code>1558</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_most_stringent_base_rate_vs_raw_1993 0.088309">
+                    <td><code>voom_most_stringent_base_rate_vs_raw_1993</code></td>
+                    <td class="metric-val"><code>0.088309</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_most_stringent_named_biomarker_genera_retained_of_9 1">
+                    <td><code>voom_most_stringent_named_biomarker_genera_retained_of_9</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_most_stringent_pam2_logrank_p 0.176184">
+                    <td><code>voom_most_stringent_pam2_logrank_p</code></td>
+                    <td class="metric-val"><code>0.176184</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_most_stringent_retention_vs_voom_full_1795 0.09805">
+                    <td><code>voom_most_stringent_retention_vs_voom_full_1795</code></td>
+                    <td class="metric-val"><code>0.09805</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_most_stringent_taxa 176">
+                    <td><code>voom_most_stringent_taxa</code></td>
+                    <td class="metric-val"><code>176</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_plate_center_base_rate_vs_raw_1993 0.64576">
+                    <td><code>voom_plate_center_base_rate_vs_raw_1993</code></td>
+                    <td class="metric-val"><code>0.64576</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_plate_center_named_biomarker_genera_retained_of_9 4">
+                    <td><code>voom_plate_center_named_biomarker_genera_retained_of_9</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_plate_center_pam2_logrank_p 0.575669">
+                    <td><code>voom_plate_center_pam2_logrank_p</code></td>
+                    <td class="metric-val"><code>0.575669</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_plate_center_retention_vs_voom_full_1795 0.716992">
+                    <td><code>voom_plate_center_retention_vs_voom_full_1795</code></td>
+                    <td class="metric-val"><code>0.716992</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="voom_plate_center_taxa 1287">
+                    <td><code>voom_plate_center_taxa</code></td>
+                    <td class="metric-val"><code>1287</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_08
+uv run --frozen python case_08/reproduce_audit.py
+git diff -- case_08/audit_metrics.json">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_08
+uv run --frozen python case_08/reproduce_audit.py
+git diff -- case_08/audit_metrics.json</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_08/README.md" target="_blank" rel="noopener"><code>case_08/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_08/reproduce_audit.py" target="_blank" rel="noopener"><code>case_08/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_08/make_figures.py" target="_blank" rel="noopener"><code>case_08/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_08/audit_metrics.json" target="_blank" rel="noopener"><code>case_08/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_08/explore.ipynb" target="_blank" rel="noopener"><code>case_08/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_08/case_08_audit_brief.pdf" target="_blank" rel="noopener"><code>case_08/case_08_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Metadata-TCGA-Kraken-17625-Samples.csv</code></td>
+                      <td class="nowrap">10.9 MB</td>
+                      <td><code title="25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701">25661502631b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Metadata-TCGA-Kraken-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code></td>
+                      <td class="nowrap">76.8 MB</td>
+                      <td><code title="4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67">4aa0b7a9b9b5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Raw-Data-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Full-Data.csv</code></td>
+                      <td class="nowrap">535.3 MB</td>
+                      <td><code title="5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122">5598335f7bf4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Full-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">468.6 MB</td>
+                      <td><code title="8c0e3f584cf8600b8fe9a74d83ade6824722c7b0106065b2312905d5941371d1">8c0e3f584cf8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">407.5 MB</td>
+                      <td><code title="81d3b93d7640d51032c9a5f1425cb582968c5790ac674938398215b9e03d0c96">81d3b93d7640&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv</code></td>
+                      <td class="nowrap">373.8 MB</td>
+                      <td><code title="16a66b1f3eb6d75b5fdb97576b271fd3deff85c4bb6675704aa2ceea61b4220d">16a66b1f3eb6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv</code></td>
+                      <td class="nowrap">50.1 MB</td>
+                      <td><code title="d9c04c616d40244867505abcbe1bb0a1701a4268a1840539b8ca8b61883bbac7">d9c04c616d40&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/COAD_HiSeqV2.gz</code></td>
+                      <td class="nowrap">16.7 MB</td>
+                      <td><code title="c6721b7f2db5f10c3836ad2a619ffb87e91713ace8f1306e4b4229ac384a2137">c6721b7f2db5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.COAD.sampleMap/HiSeqV2.gz" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/COAD_clinicalMatrix.tsv</code></td>
+                      <td class="nowrap">510.1 KB</td>
+                      <td><code title="34e7c726fcbbce86c00c43156a874996ad521e4137fa400e00cce50b2581809e">34e7c726fcbb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.COAD.sampleMap/COAD_clinicalMatrix" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/COAD_survival.txt</code></td>
+                      <td class="nowrap">27.9 KB</td>
+                      <td><code title="017384bb2b3a2f31eb6eb61a4e726b69ba19cd5adceae716885e02f9701c04b0">017384bb2b3a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/survival/COAD_survival.txt" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/READ_HiSeqV2.gz</code></td>
+                      <td class="nowrap">5.5 MB</td>
+                      <td><code title="6cbe386c46b76c378e287f6b997c0e564c655acfaf384260066f315a559dbab6">6cbe386c46b7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.READ.sampleMap/HiSeqV2.gz" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/READ_clinicalMatrix.tsv</code></td>
+                      <td class="nowrap">177.8 KB</td>
+                      <td><code title="567a7c9cda22994b8fb54fc5d8957afbe7adcf3f9bbc79fde6b52fe89535b180">567a7c9cda22&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.READ.sampleMap/READ_clinicalMatrix" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/READ_survival.txt</code></td>
+                      <td class="nowrap">9.3 KB</td>
+                      <td><code title="3c40410031cbc434aea9610752d5b8bffc18e77930b0ab6ccd1b45a1fbc03f8d">3c40410031cb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/survival/READ_survival.txt" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/1_Data_Sheet_1.docx.bioc.json</code></td>
+                      <td class="nowrap">2.8 KB</td>
+                      <td><code title="010005498d7191f30306dbde60df0f7147ef6df59e21db76c7e549e87bb78668">010005498d71&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10072283/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/poore_2020/case_07/index.html">
+            <span class="pager-dir">&larr; Previous in Poore et al. (2020)</span>
+            <span class="pager-title">case_07 &middot; Zhou et al., Microbiology Spectrum (2023)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=poore_2020#registry">All Poore et al. (2020)</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/poore_2020/case_09/index.html">
+            <span class="pager-dir">Next in Poore et al. (2020) &rarr;</span>
+            <span class="pager-title">case_09 &middot; Kim et al., Cancer Cell International (2022)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Poore et al. (2020) &middot; case_08</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shi et al., Microbial Cell (2024) (case_03) — Science Buddy Audits</title>
+  <meta name="description" content="An independently constructed 297-gene human immune proxy survival model retains above-chance internal cross-validation discrimination, but headline RNA-based microbe-immune links attenuate in paired DNA from matched patients and most headline bacteria are flagged as candidate con">
+  <meta property="og:title" content="Shi et al., Microbial Cell (2024) (case_03) — Science Buddy Audits">
+  <meta property="og:description" content="An independently constructed 297-gene human immune proxy survival model retains above-chance internal cross-validation discrimination, but headline RNA-based microbe-immune links attenuate in paired DNA from matched patients and most headline bacteria are flagged as candidate con">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/poore_2020/case_03/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=poore_2020#registry">Poore et al. (2020)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_03</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Predictable Regulation of Survival by Intratumoral Microbe-Immune Crosstalk in Patients with Lung Adenocarcinoma</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Shi et al., Microbial Cell (2024)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.15698/mic2024.02.813" target="_blank" rel="noopener">doi:10.15698/mic2024.02.813 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10876218/" target="_blank" rel="noopener">PMC10876218 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/commit/85fd547986ecb57e625c625199f12da6bce6aa6f" target="_blank" rel="noopener" class="muted">commit <code>85fd547</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_03" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_03 Audit Dossier in Poore et al. (2020) (commit 85fd547). https://science-buddy-audits.github.io/cases/poore_2020/case_03/index.html. Auditing DOI: 10.15698/mic2024.02.813.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/issues/new?title=%5Bcase_03%5D%20Feedback%20/%20Right%20of%20Reply%20%28Shi%20et%20al.%2C%20Microbial%20Cell%20%282024%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">An independently constructed host immune-gene proxy survival score holds up internally, while headline microbe-immune links attenuate in paired tumor DNA.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Proxy immune score</div>
+                <div class="kpi-value">Holds on new splits</div>
+                
+                  <div class="kpi-sub">Because the paper's gene list was unreleased, we built an independent proxy score across 502 patients; it stayed above chance in fresh-split checks.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Top microbe in DNA</div>
+                <div class="kpi-value">Near zero in DNA</div>
+                
+                  <div class="kpi-sub">Across 138 matched patients with RNA and DNA aliquots, the flagship bacterium-to-immune link moved from +0.31 in RNA to +0.001 in DNA.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Filter sensitivity</div>
+                <div class="kpi-value">5 of 9 flagged</div>
+                
+                  <div class="kpi-sub">Candidate-contaminant filters from the 2020 source dataset remove five of the paper's nine headline bacteria (0 of 9 survive strictest filtering).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>This unretracted lung-cancer study builds a human immune-gene survival score (using CellMarker 2.0 on 478 patients) and reports crosstalk between tumor bacteria and immune cells. Because the paper&#x27;s exact gene list was not released, we evaluated an independently constructed 297-gene proxy survival model (502 patients, 182 deaths), which remained predictive internally, while headline bacterial links attenuated in paired tumor DNA and proved highly sensitive to candidate-contaminant filters.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (96)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Lung adenocarcinoma is the most common type of lung cancer. Researchers wanted to know whether bacteria living inside lung tumors interact with the body&#x27;s immune cells in a way that helps explain why some patients live longer than others.</p>
+<p>To test this, the paper did two things: first, it built a survival risk score from <strong>human immune genes</strong>; second, it compared bacterial counts from the 2020 cancer-microbiome database against estimated levels of <strong>22 types of immune cells</strong> inside those same tumors.</p>
+<h4>What was measured and how</h4>
+<p>We re-analyzed the public lung-cancer datasets directly on patient records:</p>
+<ul><li><strong>502 lung-cancer patients</strong> (with 182 recorded deaths) used to evaluate an <strong>independently constructed proxy</strong> immune-gene survival model (297 genes chosen by immune gene-name prefixes and variance, because the authors did not release their exact CellMarker 2.0 gene list or 478-patient IDs).</li><li><strong>491 lung-cancer patients</strong> (177 recorded deaths) with matching RNA-based bacterial counts, immune-cell estimates, and survival records—of whom <strong>490</strong> had proxy risk scores for diversity comparisons (1 patient lacked expression-based risk scoring).</li><li><strong>138 matched lung-cancer patients</strong> with both RNA and whole-DNA sequencing from separate aliquots of their tumor (<strong>136</strong> of whom overlap the 491-patient group)—giving an independent cross-assay comparison.</li><li><strong>All six contaminant-filtering levels</strong> released by the original 2020 microbiome authors, to see how sensitive the paper&#x27;s 9 highlighted bacteria are to candidate-contaminant removal.</li></ul>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday ideas help separate the two halves of this study:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Proxy immune-gene survival score</strong></td>
+                          
+                            <td>Because the paper&#x27;s exact 297 CellMarker 2.0 genes were not released, we built an independent substitute score from 297 human immune-prefix genes. It tests whether human immune genes predict survival, not the exact published formula.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Survival ranking score (C-index)</strong></td>
+                          
+                            <td>Measures how often, among comparable pairs of patients (accounting for patients still alive at last follow-up, called censoring), the person predicted to be higher risk died sooner. It runs from 0 to 1, where 0.50 is chance and scores below 0.50 are worse than chance.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Paired RNA vs. DNA check</strong></td>
+                          
+                            <td>Comparing bacterial measurements from RNA readings against whole-DNA readings from separate aliquots of the same 138 patients. Differences across assays weaken confidence, though they do not by themselves prove bacteria are absent.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Candidate-contaminant filter</strong></td>
+                          
+                            <td>A screening step from the 2020 source dataset that flags bacteria commonly linked to laboratory reagents or batch patterns. Being flagged shows filter sensitivity rather than proving contamination in every tumor.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Hospital-site association</strong></td>
+                          
+                            <td>How much overall microbial composition varies across the 31 hospitals that collected the tumors, compared against simple dead-vs.-alive status (without accounting for how long patients lived).</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Re-testing the public lung-cancer data cleanly split the paper&#x27;s findings in two—a predictive human-gene proxy axis, and a fragile microbiome story:</p>
+<ol><li><strong>Our proxy human immune-gene survival score held up internally.</strong> On the 502 patients (182 deaths) used to fit our independently constructed 297-gene proxy, the ranking score was 0.79 in-sample (on a 0-to-1 scale where 0.50 is chance and scores can fall below 0.50). When outcome screening and model fitting were done inside 5-fold splits (after initial gene-list selection and scaling), it settled to <strong>0.66</strong>—above chance, with separate risk-group survival curves also differing clearly.</li><li><strong>The headline M1-macrophage links attenuated in paired tumor DNA.</strong> In RNA-based counts across 491 patients, we reproduced the numerical links between three headline bacteria (<em>Lachnoclostridium</em>, <em>Acinetobacter</em>, and <em>Paenibacillus</em>) and M1 macrophages. <strong>In paired DNA aliquots from 138 matched patients</strong>, <em>Lachnoclostridium</em> moved from <strong>+0.31 in RNA to +0.001 in DNA</strong>, <em>Acinetobacter</em> fell from <strong>+0.24 to +0.12</strong> (non-significant), and <em>Paenibacillus</em> was non-significant in both paired assays. None of the three correlated with themselves between RNA and DNA (though one Treg bacterium, <em>Vibrio</em>, showed a modest nominal link of −0.17 in DNA).</li><li><strong>Five of the nine headline bacteria were removed by candidate-contaminant filters.</strong> Across the 2020 source dataset&#x27;s six filtering tiers, retention dropped from <strong>9/9, 9/9, and 8/9</strong> down to <strong>4/9</strong> under standard candidate-contaminant and plate-center filters, and <strong>0/9</strong> under the strictest filter—demonstrating strong filter sensitivity.</li><li><strong>Microbial diversity tracked hospital site far more than binary death status.</strong> Collection hospital accounted for <strong>12.6%</strong> of overall microbial variation, whereas simple alive-vs.-dead status (without follow-up time) accounted for <strong>0.25%</strong> (consistent with chance). Across the <strong>490</strong> patients with proxy risk scores (242 high-risk vs. 248 low-risk; 1 patient unscored), overall bacterial diversity showed no detectable difference (well within chance), and random 245-vs.-245 half-splits easily produced edge-count gaps as large as the paper&#x27;s 27-edge difference (50.8% of splits).</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>An independently constructed human immune-gene proxy survival score holds up above chance internally across 502 lung-cancer patients, supporting the general biological premise that host immune genes track survival.</p>
+<p>However, the headline claim that specific tumor bacteria drive immune crosstalk does not hold up cleanly under independent checks: M1-macrophage links attenuate in paired DNA aliquots from 138 matched patients, and five of nine highlighted bacteria are removed by standard candidate-contaminant filters. Our verdict is <strong>Fragile</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Shi et al.</em> (<em>Microbial Cell</em>, 2024; PMC10876218; unretracted), which builds a 297-marker CellMarker 2.0 host immune-gene Cox survival score in TCGA lung adenocarcinoma (LUAD, N = 478 in paper) and reports intratumoral microbe–immune crosstalk across 22 CIBERSORT immune cell types and the top 50 bacterial genera from Poore et al. (2020). Because the authors did not deposit their exact CellMarker 2.0 gene list or 478-patient IDs, the survival check evaluates an independently constructed 297-gene proxy model (N = 502, 182 deaths).</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Paired RNA-Seq vs. DNA Microbe–Immune Links</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Paired RNA-Seq vs. DNA Microbe–Immune Links" data-zoom-caption="Across 138 matched lung-cancer patients with both RNA and DNA aliquots, the Lachnoclostridium–M1 macrophage correlation (+0.307 in RNA) is +0.001 in paired DNA, and Acinetobacter (+0.238 to +0.119) and Paenibacillus (+0.130 to +0.090) are non-significant in DNA." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Paired RNA-Seq vs. DNA Microbe–Immune Links">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Paired RNA-Seq vs. DNA Microbe–Immune Links" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Across 138 matched lung-cancer patients with both RNA and DNA aliquots, the Lachnoclostridium–M1 macrophage correlation (+0.307 in RNA) is +0.001 in paired DNA, and Acinetobacter (+0.238 to +0.119) and Paenibacillus (+0.130 to +0.090) are non-significant in DNA.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Do intratumoral lung adenocarcinoma bacteria genuinely regulate antitumor immunity (specifically M1 macrophages and regulatory T cells) and survival, or do the reported microbiome–immune links reflect RNA-Seq-only and un-decontaminated artifacts riding alongside a host immune-gene prognostic axis?</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Independently constructed host immune-gene proxy model holds internally:</strong> On TCGA-LUAD RNA-Seq (N = 502, 182 deaths), our proxy procedure selects 297 immune-prefix genes (SD &gt; 0.1, top 297 variances) and standardizes them before splitting, then runs univariate screening and penalized Cox fitting inside 5 folds. For this proxy procedure, C-index drops from <strong>0.7853</strong> in-sample to <strong>0.6578</strong> under internal 5-fold OOF CV (0–1 ranking scale over comparable censored pairs; 0.50 = chance, values &lt; 0.50 possible). Median-split OOF risk-group separation yields log-rank p = 1.85×10⁻⁷ (a test of risk-group curves, not of C).</li><li><strong>Published RNA-Seq correlations are numerically reproducible in raw counts:</strong> Across N = 491 LUAD patients (177 deaths), all five named RNA-Seq microbe–immune correlations reproduce in the reported direction, including <em>Lachnoclostridium</em> (ρ = +0.332), <em>Acinetobacter</em> (+0.270), and <em>Paenibacillus</em> (+0.207) with M1 macrophages.</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>M1-macrophage links attenuate in paired WGS DNA (N = 138 matched patients, distinct aliquots; 136 overlap the 491 cohort):</strong> In paired RNA-Seq vs. WGS DNA, <em>Lachnoclostridium</em> × M1 shifts from <strong>ρ = +0.3065</strong> (p = 2.56×10⁻⁴) to <strong>ρ = +0.0012</strong> (p = 0.9891; see Figure 1), <em>Acinetobacter</em> shifts from <strong>+0.2379</strong> to <strong>+0.1192</strong> (p = 0.1636), and <em>Paenibacillus</em> is non-significant in both paired assays (p = 0.1295 / 0.2917). Direct RNA-vs-WGS self-concordance for those three genera is non-significant (ρ = −0.112 to +0.110), while <em>Vibrio</em> × Tregs shows a nominal WGS correlation (ρ = −0.1678, p = 0.04922). These paired comparisons involve no direct assay-difference test and do not prove bacterial absence, but they show that the headline M1 links do not replicate in WGS DNA.</li><li><strong>Strong filter sensitivity across Poore&#x27;s 6 decontamination tiers:</strong> Retention of the 9 headline genera drops from <strong>9/9</strong> (Raw, Voom-Full) and <strong>8/9</strong> (Likely) to <strong>4/9</strong> under All-Putative and Plate-Center filters (removing <em>Pseudomonas</em>, <em>Acinetobacter</em>, <em>Paenibacillus</em>, <em>Streptococcus</em>, <em>Escherichia</em> as candidate contaminants), and <strong>0/9</strong> under Most-Stringent. This demonstrates filter sensitivity rather than confirmed contamination.</li><li><strong>Confounder control, beta diversity, and scored Shannon checks:</strong> Approximate rank-residual partial Spearman adjustment for hospital collection site (31 Tissue Source Sites) and total bacterial sequencing depth reduces BH-FDR &lt; 0.05 discoveries across 1,100 pairs from <strong>57 to 23</strong> and pushes <em>Aeromonas</em>/Tregs (FDR 0.165) and <em>Vibrio</em>/Tregs (FDR 0.055) above 5% FDR. Bray-Curtis PERMANOVA (499 permutations, N = 491) associates Tissue Source Site (<strong>R² = 0.1259</strong>, p = 0.002) far more strongly than binary death status without follow-up time adjustment (<strong>R² = 0.0025</strong>, p = 0.250), without implying site causation or excluding survival effects. Across <strong>N = 490</strong> scored patients (242 high-risk vs. 248 low-risk; 1 unscored patient excluded), Shannon diversity shows medians <strong>3.5332 vs. 3.5183</strong> (two-sided Mann–Whitney U = 30318, p = <strong>0.843433</strong>), and 1,000 random 245-vs.-245 half-splits yield tail p = <strong>0.508</strong> for |ΔE| ≥ 27.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians, host immune gene expression remains a credible prognostic axis in LUAD, whereas the proposed bacterial biomarkers (<em>Lachnoclostridium</em>, <em>Acinetobacter</em>, <em>Paenibacillus</em>) lack corroboration in paired WGS DNA and are sensitive to candidate-contaminant filtering. For editors, the paper&#x27;s microbiome–immune conclusions should be flagged as uncorroborated in tumor DNA and dependent on un-decontaminated Poore counts.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Establishing genuine microbe–immune crosstalk in LUAD requires orthogonal confirmation in host-depleted WGS or contamination-controlled 16S/qPCR/imaging assays on the same tumors, with explicit decontamination and hospital-site adjustment, plus release of the authors&#x27; exact 297 CellMarker 2.0 gene list and 478-patient IDs.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because our independently constructed host immune-gene proxy survival model retains above-chance internal 5-fold CV discrimination (C-index = 0.6578) and the paper&#x27;s RNA-Seq correlations are numerically reproducible in Poore&#x27;s raw counts. However, its central biological claim—intratumoral microbe–immune crosstalk—does not replicate in paired WGS DNA (ρ = +0.0012 for <em>Lachnoclostridium</em>), shows strong filter sensitivity (4/9 retained in All-Putative; 0/9 in Most-Stringent), and associates far more strongly with collection site than binary death status.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All checks below use public TCGA-LUAD patient data—host RNA-Seq (<code>HiSeqV2</code>), overall survival, Thorsson et al. (2018) 22-cell CIBERSORT, all 6 Poore decontamination tiers, and 138 separately joined RNA-Seq + WGS DNA patients (distinct aliquots; 136 overlap the 491-patient cohort)—executed offline by <code>case_03/reproduce_audit.py</code> (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Component / Pair</th>
+                        
+                          <th scope="col">Evidence Type</th>
+                        
+                          <th scope="col">Full RNA-Seq (n = 491)</th>
+                        
+                          <th scope="col">Paired RNA vs. WGS (n = 138) / CV</th>
+                        
+                          <th scope="col">Assessment</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Lachnoclostridium × M1</strong></td>
+                          
+                            <td>CIBERSORT + paired WGS</td>
+                          
+                            <td>Raw ρ = +0.332 (FDR 5.1×10⁻¹¹); Partial +0.358</td>
+                          
+                            <td>RNA +0.3065 (p = 2.6×10⁻⁴) → <strong>WGS +0.0012 (p = 0.9891)</strong>; RNA-vs-WGS +0.110 (NS)</td>
+                          
+                            <td>Uncorroborated in paired WGS DNA</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Acinetobacter × M1</strong></td>
+                          
+                            <td>CIBERSORT + paired WGS</td>
+                          
+                            <td>Raw ρ = +0.270 (FDR 6.4×10⁻⁷); Partial +0.259 (FDR 3.303×10⁻⁶)</td>
+                          
+                            <td>RNA +0.2379 (p = 0.0050) → <strong>WGS +0.1192 (p = 0.1636)</strong>; RNA-vs-WGS +0.031 (NS)</td>
+                          
+                            <td>Attenuates to NS in WGS; removed by All-Putative</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Paenibacillus × M1</strong></td>
+                          
+                            <td>CIBERSORT + paired WGS</td>
+                          
+                            <td>Raw ρ = +0.207 (FDR 0.0013); Partial +0.227</td>
+                          
+                            <td>RNA +0.1297 (p = 0.1295) → <strong>WGS +0.0904 (p = 0.2917)</strong>; RNA-vs-WGS −0.112 (NS)</td>
+                          
+                            <td>Non-significant in both paired assays</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Aeromonas / Vibrio × Tregs</strong></td>
+                          
+                            <td>CIBERSORT + TSS control</td>
+                          
+                            <td>Raw −0.148 / −0.190 (FDR 0.029 / 0.005) → Partial <strong>FDR 0.165 / 0.055</strong></td>
+                          
+                            <td>RNA −0.017 / −0.066 (NS); WGS −0.086 (NS) / <strong>−0.1678 (p = 0.04922)</strong></td>
+                          
+                            <td>Above 5% approx. FDR after TSS+depth; nominal Vibrio WGS</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>6-Tier Decontamination</strong></td>
+                          
+                            <td>All 6 Poore tiers</td>
+                          
+                            <td>Raw 9/9 (1,524); Full 9/9 (1,517); Likely 8/9 (1,296)</td>
+                          
+                            <td><strong>All-Putative 4/9 (1,206)</strong>; <strong>Plate-Center 4/9 (1,093)</strong>; Most-Stringent 0/9 (96)</td>
+                          
+                            <td>Strong filter sensitivity (candidate contaminants)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Proxy LUAD Cox Survival</strong></td>
+                          
+                            <td>Proxy model (n = 502, 182 deaths)</td>
+                          
+                            <td>In-sample C = <strong>0.7853</strong> (risk-group p = 9.7×10⁻²³, 124 uni-sig)</td>
+                          
+                            <td><strong>Internal 5-fold OOF C = 0.6578</strong> (risk-group p = 1.85×10⁻⁷)</td>
+                          
+                            <td>Above-chance proxy signal; inflated in-sample</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Beta-Diversity &amp; Scored Shannon</strong></td>
+                          
+                            <td>PERMANOVA n = 491; Shannon n = 490</td>
+                          
+                            <td>PERMANOVA: TSS R² = <strong>0.1259</strong> (p = 0.002) vs. binary OS R² = <strong>0.0025</strong> (p = 0.250)</td>
+                          
+                            <td>Scored Shannon (242 vs 248): 3.5332 vs 3.5183 (<strong>p = 0.843433</strong>); 245-vs-245 splits <strong>p = 0.508</strong></td>
+                          
+                            <td>Strong site association; null binary OS &amp; Shannon</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Decontamination Filter Sensitivity & Paired RNA-vs-WGS Comparisons</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/figures/fig2_layer2_tiers_and_paired_wgs.png" data-zoom-title="Figure 2 · Decontamination Filter Sensitivity & Paired RNA-vs-WGS Comparisons" data-zoom-caption="Retention across Poore decontamination tiers drops from 9/9 (Raw, Voom-Full) and 8/9 (Likely) to 4/9 (All-Putative, Plate-Center) and 0/9 (Most-Stringent). In paired WGS DNA (n=138), M1 correlations attenuate while Vibrio–Tregs shows nominal WGS rho=−0.168 (p=0.049)." aria-label="Enlarge figure: Figure 2 · Decontamination Filter Sensitivity & Paired RNA-vs-WGS Comparisons">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/figures/fig2_layer2_tiers_and_paired_wgs.png" alt="Figure 2 · Decontamination Filter Sensitivity & Paired RNA-vs-WGS Comparisons" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Retention across Poore decontamination tiers drops from 9/9 (Raw, Voom-Full) and 8/9 (Likely) to 4/9 (All-Putative, Plate-Center) and 0/9 (Most-Stringent). In paired WGS DNA (n=138), M1 correlations attenuate while Vibrio–Tregs shows nominal WGS rho=−0.168 (p=0.049).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Paired RNA-Seq + WGS DNA Comparison (n = 138 matched patients; 136 in the 491 cohort)</h4>
+<ul><li><strong>Question answered:</strong> Do RNA-Seq-derived correlations between intratumoral bacteria and CIBERSORT immune fractions also appear when microbial abundance is measured from WGS DNA aliquots of the same patients?</li><li><strong>Functional rationale:</strong> Because CIBERSORT immune fractions are computed from the same host RNA-Seq library as Poore&#x27;s RNA-Seq microbial counts, shared library-depth or host-transcript misalignment can correlate with immune-cell estimates. Checking the 138 matched patients&#x27; WGS DNA aliquots (matched by sample UUID, distinct aliquots; 136 overlap the 491-patient cohort) tests whether those correlations persist across assays.</li><li><strong>What happened:</strong> Across n = 138 paired patients, <em>Lachnoclostridium</em> × M1 moves from ρ = <strong>+0.3065</strong> (p = 2.56×10⁻⁴) in RNA-Seq to <strong>+0.0012</strong> (p = 0.9891) in WGS DNA; <em>Acinetobacter</em> × M1 moves from <strong>+0.2379</strong> (p = 0.0050) to <strong>+0.1192</strong> (p = 0.1636); and <em>Paenibacillus</em> × M1 is non-significant in both paired assays (+0.1297, p = 0.1295 vs. +0.0904, p = 0.2917). Direct RNA-vs-WGS self-concordance for those three genera is non-significant (+0.110, +0.031, −0.112), whereas <em>Vibrio</em> × Tregs shows a nominal negative WGS correlation (ρ = −0.1678, p = 0.04922; see Figure 2). No formal assay-difference test was performed, and these comparisons do not prove bacterial absence.</li></ul>
+<h4>2. Six-Tier Decontamination Filter Sensitivity &amp; Approximate Partial TSS/Depth Controls</h4>
+<ul><li><strong>Decontamination sensitivity:</strong> Retention of the 9 headline genera across the six Poore tiers is <strong>9/9</strong> (<code>Raw</code>, 1,524 genera), <strong>9/9</strong> (<code>Voom-SNM-Full</code>, 1,517), <strong>8/9</strong> (<code>Likely-Contaminants-Removed</code>, 1,296; drops <em>Paenibacillus</em>), <strong>4/9</strong> (<code>All-Putative-Contaminants-Removed</code>, 1,206), <strong>4/9</strong> (<code>Plate-Center-Filtering</code>, 1,093), and <strong>0/9</strong> (<code>Most-Stringent-Filtering</code>, 96; only 7/50 top-50 LUAD genera; see Figure 2). These pan-cancer tiers flag candidate contaminants and establish strong filter sensitivity without confirming contamination in every specimen.</li><li><strong>Approximate confounder control &amp; half-split sensitivity:</strong> Across 1,100 microbe–immune pairs (top 50 genera × 22 CIBERSORT cells, n = 491), we rank-transform each variable, regress out <strong>31 Tissue Source Sites (30 dummy columns + intercept)</strong> plus <code>log1p(total_bacterial_reads)</code> via OLS, apply a second Spearman correlation to the rank residuals using ordinary unadjusted correlation degrees of freedom, and apply BH-FDR across all 1,100 pairs. Under this approximate procedure, BH-FDR &lt; 0.05 discoveries drop from <strong>57 to 23</strong>, and both Treg pairs exceed 5% FDR (<em>Aeromonas</em> 0.1646, <em>Vibrio</em> 0.0548). Separately, 1,000 random <strong>245-vs.-245</strong> half-splits show an edge-count difference SD of 38.52 with tail proportion P(|ΔE| ≥ 27) = <strong>0.508</strong>—a split-noise sensitivity check rather than an exact test of the paper&#x27;s fitted risk groups.</li></ul>
+<h4>3. Proxy Host Immune Cox Survival &amp; Beta-Diversity Partitioning</h4>
+<ul><li><strong>Proxy survival check:</strong> Because the published study did not release its exact 297 <strong>CellMarker 2.0</strong> gene symbols or 478-patient IDs, we evaluated an <strong>independently constructed proxy</strong> on 502 TCGA-LUAD patients (182 deaths). Gene-name prefix filtering, SD &gt; 0.1, top-297 variance selection, and standardization are performed before splitting; univariate screening and multivariate Ridge Cox fitting occur inside 5 folds. For this proxy procedure, C-index drops from <strong>0.7853</strong> in-sample to <strong>0.6578</strong> under internal 5-fold OOF CV (0–1 concordance over comparable censored pairs; 0.50 = chance, values &lt; 0.50 possible). Median-split OOF risk-group separation yields log-rank p = 1.85×10⁻⁷ (testing risk-group survival curves, not C; see Figure 3).</li><li><strong>Beta diversity (N = 491) &amp; scored risk-group Shannon (N = 490):</strong> Bray-Curtis PERMANOVA (499 permutations, n = 491) associates Tissue Source Site (<strong>R² = 0.1259</strong>, p = 0.0020) far more strongly than <strong>binary death status</strong> without follow-up time adjustment (<strong>R² = 0.0025</strong>, p = 0.2500), without inferring site causation or excluding time-to-event survival effects. Explicitly intersecting the 491 diversity records with scored patients from the 502-patient proxy model yields <strong>N = 490</strong> (242 high-risk vs. 248 low-risk; <strong>1</strong> unscored patient excluded), with median Shannon diversity <strong>3.5332 vs. 3.5183</strong> (two-sided Mann–Whitney U = 30318, p = <strong>0.843433</strong>; no detectable difference, not proof of identical distributions; see Figure 3).</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All 96 computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_03/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using unmodified Poore matrices, UCSC Xena TCGA-LUAD RNA-Seq/survival, GDC UUID mapping, and Thorsson et al. (2018) CIBERSORT in <code>data/case_03/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>; see Figure 3).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Decontamination Tier</th>
+                          
+                            <th scope="col">Total Bacterial Genera</th>
+                          
+                            <th scope="col">Headline Retained (of 9)</th>
+                          
+                            <th scope="col">Top-50 Retained (of 50)</th>
+                          
+                            <th scope="col">Metric Keys</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>Raw</code></td>
+                            
+                              <td>1,524</td>
+                            
+                              <td>9 / 9</td>
+                            
+                              <td>50 / 50</td>
+                            
+                              <td><code>tier_raw_headline_retained</code>, <code>tier_raw_top50_retained</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>Voom-SNM-Full</code></td>
+                            
+                              <td>1,517</td>
+                            
+                              <td>9 / 9</td>
+                            
+                              <td>50 / 50</td>
+                            
+                              <td><code>tier_voom_full_headline_retained</code>, <code>tier_voom_full_top50_retained</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>Likely-Contaminants-Removed</code></td>
+                            
+                              <td>1,296</td>
+                            
+                              <td>8 / 9 (<code>Paenibacillus</code> dropped)</td>
+                            
+                              <td>42 / 50</td>
+                            
+                              <td><code>tier_likely_headline_retained</code>, <code>tier_likely_top50_retained</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>All-Putative-Contaminants-Removed</code></td>
+                            
+                              <td>1,206</td>
+                            
+                              <td>4 / 9 (5 dropped)</td>
+                            
+                              <td>32 / 50</td>
+                            
+                              <td><code>tier_all_putative_headline_retained</code>, <code>tier_all_putative_top50_retained</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>Plate-Center-Filtering</code></td>
+                            
+                              <td>1,093</td>
+                            
+                              <td>4 / 9 (5 dropped)</td>
+                            
+                              <td>35 / 50</td>
+                            
+                              <td><code>tier_plate_center_headline_retained</code>, <code>tier_plate_center_top50_retained</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>Most-Stringent-Filtering</code></td>
+                            
+                              <td>96</td>
+                            
+                              <td>0 / 9 (all dropped)</td>
+                            
+                              <td>7 / 50</td>
+                            
+                              <td><code>tier_most_stringent_headline_retained</code>, <code>tier_most_stringent_top50_retained</code></td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification / Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Lachnoclostridium × M1 (paired RNA → WGS)</td>
+                            
+                              <td><code>lachnoclostridium_m1_paired_rna_rho</code> / <code>lachnoclostridium_m1_paired_wgs_rho</code></td>
+                            
+                              <td>+0.3065 / +0.0012</td>
+                            
+                              <td>n = 138; RNA p = 2.56 × 10⁻⁴, WGS p = 0.9891; RNA-vs-WGS +0.1103</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Acinetobacter × M1 (paired RNA → WGS)</td>
+                            
+                              <td><code>acinetobacter_m1_paired_rna_rho</code> / <code>acinetobacter_m1_paired_wgs_rho</code> / <code>acinetobacter_m1_partial_fdr</code></td>
+                            
+                              <td>+0.2379 / +0.1192 / 3.303e-06</td>
+                            
+                              <td>n = 138; RNA p = 0.0050, WGS p = 0.1636; RNA-vs-WGS +0.0313</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Paenibacillus × M1 (paired RNA → WGS)</td>
+                            
+                              <td><code>paenibacillus_m1_paired_rna_rho</code> / <code>paenibacillus_m1_paired_wgs_rho</code></td>
+                            
+                              <td>+0.1297 / +0.0904</td>
+                            
+                              <td>n = 138; RNA p = 0.1295, WGS p = 0.2917; RNA-vs-WGS −0.1115</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>CIBERSORT approx. BH-FDR &lt; 0.05 edges (raw → TSS+reads)</td>
+                            
+                              <td><code>raw_fdr_lt_005_edges</code> → <code>partial_tss_reads_fdr_lt_005_edges</code></td>
+                            
+                              <td>57 → 23</td>
+                            
+                              <td>n = 491, 1,100 pairs (31 sites as 30 dummies + intercept + log1p reads)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Proxy immune Cox C-index (in-sample → 5-fold OOF)</td>
+                            
+                              <td><code>in_sample_c_index</code> → <code>oof_5fold_cv_c_index</code></td>
+                            
+                              <td>0.7853 → 0.6578</td>
+                            
+                              <td>n = 502 (182 OS events); OOF risk-group log-rank p = 1.85 × 10⁻⁷</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Bray-Curtis PERMANOVA (TSS vs. binary OS status)</td>
+                            
+                              <td><code>permanova_tss_r2</code> / <code>permanova_os_r2</code></td>
+                            
+                              <td>0.1259 / 0.0025</td>
+                            
+                              <td>TSS p = 0.0020; binary OS p = 0.2500 (499 perms, n = 491)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Scored OOF Shannon &amp; 245-vs-245 half-split sensitivity</td>
+                            
+                              <td><code>shannon_mwu_p</code> / <code>shannon_mwu_u</code> / <code>shannon_scored_n</code> / <code>shannon_missing_oof_n</code> / <code>shannon_high_n</code> / <code>shannon_low_n</code> / <code>halfsplit_1000perm_p_abs_ge_27</code></td>
+                            
+                              <td>0.843433 / 30318 / 490 / 1 / 242 / 248 / 0.5080</td>
+                            
+                              <td>Medians 3.5332 vs. 3.5183; half-split SD = 38.52</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 3 · Site vs. Binary Death-Status Beta Diversity & Proxy Cox Survival</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/figures/fig3_layer3_permanova_and_cox.png" data-zoom-title="Figure 3 · Site vs. Binary Death-Status Beta Diversity & Proxy Cox Survival" data-zoom-caption="Bray-Curtis PERMANOVA (499 perms, n=491) associates Tissue Source Site (R²=0.1259, p=0.002) more strongly than binary death status (R²=0.0025, p=0.250); the independently constructed proxy immune-gene Cox model (n=502) drops from C=0.7853 in-sample to 0.6578 under 5-fold OOF CV." aria-label="Enlarge figure: Figure 3 · Site vs. Binary Death-Status Beta Diversity & Proxy Cox Survival">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/figures/fig3_layer3_permanova_and_cox.png" alt="Figure 3 · Site vs. Binary Death-Status Beta Diversity & Proxy Cox Survival" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Bray-Curtis PERMANOVA (499 perms, n=491) associates Tissue Source Site (R²=0.1259, p=0.002) more strongly than binary death status (R²=0.0025, p=0.250); the independently constructed proxy immune-gene Cox model (n=502) drops from C=0.7853 in-sample to 0.6578 under 5-fold OOF CV.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Cohort Joins</h4>
+<ul><li><strong>Manuscript:</strong> Shi et al., <em>Microbial Cell</em> 11, 35–48 (2024), DOI <code>10.15698/mic2024.02.813</code>, PMCID <code>PMC10876218</code> (unretracted; published survival model used CellMarker 2.0, 297 markers, 478 patients).</li><li><strong>Patient-level joins (via GDC <code>case_uuid</code> → TCGA barcode):</strong> n = 491 unique LUAD Primary Tumor patients (177 deaths) with Poore RNA-Seq + Thorsson CIBERSORT + OS (<code>OS.time &gt; 0</code>); n = 138 separately joined RNA-Seq + WGS DNA + CIBERSORT patients (distinct aliquots; 136 overlap the 491 cohort); n = 502 TCGA-LUAD patients (182 OS events) with UCSC Xena <code>HiSeqV2</code> + OS; n = 490 scored diversity patients (242 high-risk, 248 low-risk; 1 unscored patient excluded from the 491 diversity records).</li></ul>
+<h4>2. Model Specifications</h4>
+<ul><li><strong>CIBERSORT correlation &amp; approximate partial control:</strong> Spearman rank correlation with BH-FDR across 50 × 22 = 1,100 pairs; OLS rank-residualized partial Spearman regressing out 31 Tissue Source Sites (30 dummy columns + intercept) + <code>log1p(total_bacterial_reads)</code>, followed by a second Spearman correlation using approximate unadjusted correlation degrees of freedom before BH-FDR; 1,000 random 245-vs.-245 half-splits for edge-count split-noise sensitivity.</li><li><strong>Proxy Cox survival (<code>_compute_cox_survival_internal</code>):</strong> Independently constructed proxy selecting genes by immune-name prefix, <code>SD &gt; 0.1</code>, and top 297 variances with pre-split standardization on N = 502; <code>lifelines.CoxPHFitter</code> univariate screen (<code>penalizer=0.01</code>, p &lt; 0.05) and multivariate fit (<code>penalizer=0.1</code>) evaluated in-sample and inside 5-fold <code>KFold(random_state=42)</code>.</li><li><strong>Beta diversity &amp; scored Shannon:</strong> Bray-Curtis PERMANOVA (499 permutations, N = 491) for Tissue Source Site vs. binary death status (without follow-up time adjustment); two-sided Mann–Whitney U on Shannon diversity across scored proxy OOF median risk groups (N = 490: 242 high, 248 low; 1 unscored excluded).</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_03
+uv run --frozen python case_03/reproduce_audit.py
+uv run --frozen python case_03/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Shi et al., Microbial Cell (2024)"
+              data-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_03/case_03_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">96 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "acinetobacter_m1_full_rna_fdr": 6.357e-07,
+  "acinetobacter_m1_full_rna_rho": 0.2702,
+  "acinetobacter_m1_paired_rna_p": 0.004952,
+  "acinetobacter_m1_paired_rna_rho": 0.2379,
+  "acinetobacter_m1_paired_wgs_p": 0.1636,
+  "acinetobacter_m1_paired_wgs_rho": 0.1192,
+  "acinetobacter_m1_partial_fdr": 3.303e-06,
+  "acinetobacter_m1_partial_rho": 0.2587,
+  "acinetobacter_m1_rna_vs_wgs_p": 0.7155,
+  "acinetobacter_m1_rna_vs_wgs_rho": 0.0313,
+  "aeromonas_tregs_full_rna_fdr": 0.02906,
+  "aeromonas_tregs_full_rna_rho": -0.1477,
+  "aeromonas_tregs_paired_rna_p": 0.8433,
+  "aeromonas_tregs_paired_rna_rho": -0.017,
+  "aeromonas_tregs_paired_wgs_p": 0.3185,
+  "aeromonas_tregs_paired_wgs_rho": -0.0855,
+  "aeromonas_tregs_partial_fdr": 0.1646,
+  "aeromonas_tregs_partial_rho": -0.1142,
+  "aeromonas_tregs_rna_vs_wgs_p": 0.05028,
+  "aeromonas_tregs_rna_vs_wgs_rho": 0.167,
+  "halfsplit_1000perm_p_abs_ge_27": 0.508,
+  "halfsplit_1000perm_sd": 38.52,
+  "high_risk_median_shannon": 3.5332,
+  "in_sample_c_index": 0.7853,
+  "in_sample_logrank_p": 9.727e-23,
+  "in_sample_univariate_sig": 124,
+  "lachnoclostridium_m1_full_rna_fdr": 5.083e-11,
+  "lachnoclostridium_m1_full_rna_rho": 0.3315,
+  "lachnoclostridium_m1_paired_rna_p": 0.0002558,
+  "lachnoclostridium_m1_paired_rna_rho": 0.3065,
+  "lachnoclostridium_m1_paired_wgs_p": 0.9891,
+  "lachnoclostridium_m1_paired_wgs_rho": 0.0012,
+  "lachnoclostridium_m1_partial_fdr": 2.844e-13,
+  "lachnoclostridium_m1_partial_rho": 0.3582,
+  "lachnoclostridium_m1_rna_vs_wgs_p": 0.1978,
+  "lachnoclostridium_m1_rna_vs_wgs_rho": 0.1103,
+  "low_risk_median_shannon": 3.5183,
+  "luad_os_events": 182,
+  "luad_rnaseq_os_n": 502,
+  "matched_luad_rna_cibersort_os_n": 491,
+  "n_immune_genes": 297,
+  "oof_5fold_cv_c_index": 0.6578,
+  "oof_5fold_cv_logrank_p": 1.85e-07,
+  "paenibacillus_m1_full_rna_fdr": 0.001336,
+  "paenibacillus_m1_full_rna_rho": 0.2072,
+  "paenibacillus_m1_paired_rna_p": 0.1295,
+  "paenibacillus_m1_paired_rna_rho": 0.1297,
+  "paenibacillus_m1_paired_wgs_p": 0.2917,
+  "paenibacillus_m1_paired_wgs_rho": 0.0904,
+  "paenibacillus_m1_partial_fdr": 0.0001029,
+  "paenibacillus_m1_partial_rho": 0.2269,
+  "paenibacillus_m1_rna_vs_wgs_p": 0.1928,
+  "paenibacillus_m1_rna_vs_wgs_rho": -0.1115,
+  "paired_luad_rna_wgs_cibersort_n": 138,
+  "partial_tss_reads_fdr_lt_005_edges": 23,
+  "partial_tss_reads_p_lt_005_edges": 169,
+  "permanova_os_p": 0.25,
+  "permanova_os_r2": 0.0025,
+  "permanova_tss_p": 0.002,
+  "permanova_tss_r2": 0.1259,
+  "raw_fdr_lt_005_edges": 57,
+  "raw_p_lt_005_edges": 206,
+  "shannon_high_n": 242,
+  "shannon_low_n": 248,
+  "shannon_missing_oof_n": 1,
+  "shannon_mwu_p": 0.843433,
+  "shannon_mwu_u": 30318.0,
+  "shannon_scored_n": 490,
+  "tier_all_putative_headline_retained": 4,
+  "tier_all_putative_top50_retained": 32,
+  "tier_all_putative_total_genera": 1206,
+  "tier_likely_headline_retained": 8,
+  "tier_likely_top50_retained": 42,
+  "tier_likely_total_genera": 1296,
+  "tier_most_stringent_headline_retained": 0,
+  "tier_most_stringent_top50_retained": 7,
+  "tier_most_stringent_total_genera": 96,
+  "tier_plate_center_headline_retained": 4,
+  "tier_plate_center_top50_retained": 35,
+  "tier_plate_center_total_genera": 1093,
+  "tier_raw_headline_retained": 9,
+  "tier_raw_top50_retained": 50,
+  "tier_raw_total_genera": 1524,
+  "tier_voom_full_headline_retained": 9,
+  "tier_voom_full_top50_retained": 50,
+  "tier_voom_full_total_genera": 1517,
+  "vibrio_tregs_full_rna_fdr": 0.005011,
+  "vibrio_tregs_full_rna_rho": -0.1899,
+  "vibrio_tregs_paired_rna_p": 0.4389,
+  "vibrio_tregs_paired_rna_rho": -0.0664,
+  "vibrio_tregs_paired_wgs_p": 0.04922,
+  "vibrio_tregs_paired_wgs_rho": -0.1678,
+  "vibrio_tregs_partial_fdr": 0.05479,
+  "vibrio_tregs_partial_rho": -0.1446,
+  "vibrio_tregs_rna_vs_wgs_p": 0.131,
+  "vibrio_tregs_rna_vs_wgs_rho": 0.1292
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_full_rna_fdr 6.357e-07">
+                    <td><code>acinetobacter_m1_full_rna_fdr</code></td>
+                    <td class="metric-val"><code>6.357e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_full_rna_rho 0.2702">
+                    <td><code>acinetobacter_m1_full_rna_rho</code></td>
+                    <td class="metric-val"><code>0.2702</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_paired_rna_p 0.004952">
+                    <td><code>acinetobacter_m1_paired_rna_p</code></td>
+                    <td class="metric-val"><code>0.004952</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_paired_rna_rho 0.2379">
+                    <td><code>acinetobacter_m1_paired_rna_rho</code></td>
+                    <td class="metric-val"><code>0.2379</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_paired_wgs_p 0.1636">
+                    <td><code>acinetobacter_m1_paired_wgs_p</code></td>
+                    <td class="metric-val"><code>0.1636</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_paired_wgs_rho 0.1192">
+                    <td><code>acinetobacter_m1_paired_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.1192</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_partial_fdr 3.303e-06">
+                    <td><code>acinetobacter_m1_partial_fdr</code></td>
+                    <td class="metric-val"><code>3.303e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_partial_rho 0.2587">
+                    <td><code>acinetobacter_m1_partial_rho</code></td>
+                    <td class="metric-val"><code>0.2587</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_rna_vs_wgs_p 0.7155">
+                    <td><code>acinetobacter_m1_rna_vs_wgs_p</code></td>
+                    <td class="metric-val"><code>0.7155</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="acinetobacter_m1_rna_vs_wgs_rho 0.0313">
+                    <td><code>acinetobacter_m1_rna_vs_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.0313</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_full_rna_fdr 0.02906">
+                    <td><code>aeromonas_tregs_full_rna_fdr</code></td>
+                    <td class="metric-val"><code>0.02906</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_full_rna_rho -0.1477">
+                    <td><code>aeromonas_tregs_full_rna_rho</code></td>
+                    <td class="metric-val"><code>-0.1477</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_paired_rna_p 0.8433">
+                    <td><code>aeromonas_tregs_paired_rna_p</code></td>
+                    <td class="metric-val"><code>0.8433</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_paired_rna_rho -0.017">
+                    <td><code>aeromonas_tregs_paired_rna_rho</code></td>
+                    <td class="metric-val"><code>-0.017</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_paired_wgs_p 0.3185">
+                    <td><code>aeromonas_tregs_paired_wgs_p</code></td>
+                    <td class="metric-val"><code>0.3185</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_paired_wgs_rho -0.0855">
+                    <td><code>aeromonas_tregs_paired_wgs_rho</code></td>
+                    <td class="metric-val"><code>-0.0855</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_partial_fdr 0.1646">
+                    <td><code>aeromonas_tregs_partial_fdr</code></td>
+                    <td class="metric-val"><code>0.1646</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_partial_rho -0.1142">
+                    <td><code>aeromonas_tregs_partial_rho</code></td>
+                    <td class="metric-val"><code>-0.1142</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_rna_vs_wgs_p 0.05028">
+                    <td><code>aeromonas_tregs_rna_vs_wgs_p</code></td>
+                    <td class="metric-val"><code>0.05028</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="aeromonas_tregs_rna_vs_wgs_rho 0.167">
+                    <td><code>aeromonas_tregs_rna_vs_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.167</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="halfsplit_1000perm_p_abs_ge_27 0.508">
+                    <td><code>halfsplit_1000perm_p_abs_ge_27</code></td>
+                    <td class="metric-val"><code>0.508</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="halfsplit_1000perm_sd 38.52">
+                    <td><code>halfsplit_1000perm_sd</code></td>
+                    <td class="metric-val"><code>38.52</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="high_risk_median_shannon 3.5332">
+                    <td><code>high_risk_median_shannon</code></td>
+                    <td class="metric-val"><code>3.5332</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="in_sample_c_index 0.7853">
+                    <td><code>in_sample_c_index</code></td>
+                    <td class="metric-val"><code>0.7853</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="in_sample_logrank_p 9.727e-23">
+                    <td><code>in_sample_logrank_p</code></td>
+                    <td class="metric-val"><code>9.727e-23</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="in_sample_univariate_sig 124">
+                    <td><code>in_sample_univariate_sig</code></td>
+                    <td class="metric-val"><code>124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_full_rna_fdr 5.083e-11">
+                    <td><code>lachnoclostridium_m1_full_rna_fdr</code></td>
+                    <td class="metric-val"><code>5.083e-11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_full_rna_rho 0.3315">
+                    <td><code>lachnoclostridium_m1_full_rna_rho</code></td>
+                    <td class="metric-val"><code>0.3315</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_paired_rna_p 0.0002558">
+                    <td><code>lachnoclostridium_m1_paired_rna_p</code></td>
+                    <td class="metric-val"><code>0.0002558</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_paired_rna_rho 0.3065">
+                    <td><code>lachnoclostridium_m1_paired_rna_rho</code></td>
+                    <td class="metric-val"><code>0.3065</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_paired_wgs_p 0.9891">
+                    <td><code>lachnoclostridium_m1_paired_wgs_p</code></td>
+                    <td class="metric-val"><code>0.9891</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_paired_wgs_rho 0.0012">
+                    <td><code>lachnoclostridium_m1_paired_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.0012</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_partial_fdr 2.844e-13">
+                    <td><code>lachnoclostridium_m1_partial_fdr</code></td>
+                    <td class="metric-val"><code>2.844e-13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_partial_rho 0.3582">
+                    <td><code>lachnoclostridium_m1_partial_rho</code></td>
+                    <td class="metric-val"><code>0.3582</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_rna_vs_wgs_p 0.1978">
+                    <td><code>lachnoclostridium_m1_rna_vs_wgs_p</code></td>
+                    <td class="metric-val"><code>0.1978</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lachnoclostridium_m1_rna_vs_wgs_rho 0.1103">
+                    <td><code>lachnoclostridium_m1_rna_vs_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.1103</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="low_risk_median_shannon 3.5183">
+                    <td><code>low_risk_median_shannon</code></td>
+                    <td class="metric-val"><code>3.5183</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_os_events 182">
+                    <td><code>luad_os_events</code></td>
+                    <td class="metric-val"><code>182</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="luad_rnaseq_os_n 502">
+                    <td><code>luad_rnaseq_os_n</code></td>
+                    <td class="metric-val"><code>502</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="matched_luad_rna_cibersort_os_n 491">
+                    <td><code>matched_luad_rna_cibersort_os_n</code></td>
+                    <td class="metric-val"><code>491</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_immune_genes 297">
+                    <td><code>n_immune_genes</code></td>
+                    <td class="metric-val"><code>297</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="oof_5fold_cv_c_index 0.6578">
+                    <td><code>oof_5fold_cv_c_index</code></td>
+                    <td class="metric-val"><code>0.6578</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="oof_5fold_cv_logrank_p 1.85e-07">
+                    <td><code>oof_5fold_cv_logrank_p</code></td>
+                    <td class="metric-val"><code>1.85e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_full_rna_fdr 0.001336">
+                    <td><code>paenibacillus_m1_full_rna_fdr</code></td>
+                    <td class="metric-val"><code>0.001336</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_full_rna_rho 0.2072">
+                    <td><code>paenibacillus_m1_full_rna_rho</code></td>
+                    <td class="metric-val"><code>0.2072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_paired_rna_p 0.1295">
+                    <td><code>paenibacillus_m1_paired_rna_p</code></td>
+                    <td class="metric-val"><code>0.1295</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_paired_rna_rho 0.1297">
+                    <td><code>paenibacillus_m1_paired_rna_rho</code></td>
+                    <td class="metric-val"><code>0.1297</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_paired_wgs_p 0.2917">
+                    <td><code>paenibacillus_m1_paired_wgs_p</code></td>
+                    <td class="metric-val"><code>0.2917</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_paired_wgs_rho 0.0904">
+                    <td><code>paenibacillus_m1_paired_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.0904</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_partial_fdr 0.0001029">
+                    <td><code>paenibacillus_m1_partial_fdr</code></td>
+                    <td class="metric-val"><code>0.0001029</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_partial_rho 0.2269">
+                    <td><code>paenibacillus_m1_partial_rho</code></td>
+                    <td class="metric-val"><code>0.2269</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_rna_vs_wgs_p 0.1928">
+                    <td><code>paenibacillus_m1_rna_vs_wgs_p</code></td>
+                    <td class="metric-val"><code>0.1928</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paenibacillus_m1_rna_vs_wgs_rho -0.1115">
+                    <td><code>paenibacillus_m1_rna_vs_wgs_rho</code></td>
+                    <td class="metric-val"><code>-0.1115</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_luad_rna_wgs_cibersort_n 138">
+                    <td><code>paired_luad_rna_wgs_cibersort_n</code></td>
+                    <td class="metric-val"><code>138</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="partial_tss_reads_fdr_lt_005_edges 23">
+                    <td><code>partial_tss_reads_fdr_lt_005_edges</code></td>
+                    <td class="metric-val"><code>23</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="partial_tss_reads_p_lt_005_edges 169">
+                    <td><code>partial_tss_reads_p_lt_005_edges</code></td>
+                    <td class="metric-val"><code>169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="permanova_os_p 0.25">
+                    <td><code>permanova_os_p</code></td>
+                    <td class="metric-val"><code>0.25</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="permanova_os_r2 0.0025">
+                    <td><code>permanova_os_r2</code></td>
+                    <td class="metric-val"><code>0.0025</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="permanova_tss_p 0.002">
+                    <td><code>permanova_tss_p</code></td>
+                    <td class="metric-val"><code>0.002</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="permanova_tss_r2 0.1259">
+                    <td><code>permanova_tss_r2</code></td>
+                    <td class="metric-val"><code>0.1259</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_fdr_lt_005_edges 57">
+                    <td><code>raw_fdr_lt_005_edges</code></td>
+                    <td class="metric-val"><code>57</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_p_lt_005_edges 206">
+                    <td><code>raw_p_lt_005_edges</code></td>
+                    <td class="metric-val"><code>206</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_high_n 242">
+                    <td><code>shannon_high_n</code></td>
+                    <td class="metric-val"><code>242</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_low_n 248">
+                    <td><code>shannon_low_n</code></td>
+                    <td class="metric-val"><code>248</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_missing_oof_n 1">
+                    <td><code>shannon_missing_oof_n</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_mwu_p 0.843433">
+                    <td><code>shannon_mwu_p</code></td>
+                    <td class="metric-val"><code>0.843433</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_mwu_u 30318">
+                    <td><code>shannon_mwu_u</code></td>
+                    <td class="metric-val"><code>30318</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shannon_scored_n 490">
+                    <td><code>shannon_scored_n</code></td>
+                    <td class="metric-val"><code>490</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_all_putative_headline_retained 4">
+                    <td><code>tier_all_putative_headline_retained</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_all_putative_top50_retained 32">
+                    <td><code>tier_all_putative_top50_retained</code></td>
+                    <td class="metric-val"><code>32</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_all_putative_total_genera 1206">
+                    <td><code>tier_all_putative_total_genera</code></td>
+                    <td class="metric-val"><code>1206</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_likely_headline_retained 8">
+                    <td><code>tier_likely_headline_retained</code></td>
+                    <td class="metric-val"><code>8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_likely_top50_retained 42">
+                    <td><code>tier_likely_top50_retained</code></td>
+                    <td class="metric-val"><code>42</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_likely_total_genera 1296">
+                    <td><code>tier_likely_total_genera</code></td>
+                    <td class="metric-val"><code>1296</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_most_stringent_headline_retained 0">
+                    <td><code>tier_most_stringent_headline_retained</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_most_stringent_top50_retained 7">
+                    <td><code>tier_most_stringent_top50_retained</code></td>
+                    <td class="metric-val"><code>7</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_most_stringent_total_genera 96">
+                    <td><code>tier_most_stringent_total_genera</code></td>
+                    <td class="metric-val"><code>96</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_plate_center_headline_retained 4">
+                    <td><code>tier_plate_center_headline_retained</code></td>
+                    <td class="metric-val"><code>4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_plate_center_top50_retained 35">
+                    <td><code>tier_plate_center_top50_retained</code></td>
+                    <td class="metric-val"><code>35</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_plate_center_total_genera 1093">
+                    <td><code>tier_plate_center_total_genera</code></td>
+                    <td class="metric-val"><code>1093</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_raw_headline_retained 9">
+                    <td><code>tier_raw_headline_retained</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_raw_top50_retained 50">
+                    <td><code>tier_raw_top50_retained</code></td>
+                    <td class="metric-val"><code>50</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_raw_total_genera 1524">
+                    <td><code>tier_raw_total_genera</code></td>
+                    <td class="metric-val"><code>1524</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_voom_full_headline_retained 9">
+                    <td><code>tier_voom_full_headline_retained</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_voom_full_top50_retained 50">
+                    <td><code>tier_voom_full_top50_retained</code></td>
+                    <td class="metric-val"><code>50</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tier_voom_full_total_genera 1517">
+                    <td><code>tier_voom_full_total_genera</code></td>
+                    <td class="metric-val"><code>1517</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_full_rna_fdr 0.005011">
+                    <td><code>vibrio_tregs_full_rna_fdr</code></td>
+                    <td class="metric-val"><code>0.005011</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_full_rna_rho -0.1899">
+                    <td><code>vibrio_tregs_full_rna_rho</code></td>
+                    <td class="metric-val"><code>-0.1899</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_paired_rna_p 0.4389">
+                    <td><code>vibrio_tregs_paired_rna_p</code></td>
+                    <td class="metric-val"><code>0.4389</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_paired_rna_rho -0.0664">
+                    <td><code>vibrio_tregs_paired_rna_rho</code></td>
+                    <td class="metric-val"><code>-0.0664</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_paired_wgs_p 0.04922">
+                    <td><code>vibrio_tregs_paired_wgs_p</code></td>
+                    <td class="metric-val"><code>0.04922</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_paired_wgs_rho -0.1678">
+                    <td><code>vibrio_tregs_paired_wgs_rho</code></td>
+                    <td class="metric-val"><code>-0.1678</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_partial_fdr 0.05479">
+                    <td><code>vibrio_tregs_partial_fdr</code></td>
+                    <td class="metric-val"><code>0.05479</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_partial_rho -0.1446">
+                    <td><code>vibrio_tregs_partial_rho</code></td>
+                    <td class="metric-val"><code>-0.1446</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_rna_vs_wgs_p 0.131">
+                    <td><code>vibrio_tregs_rna_vs_wgs_p</code></td>
+                    <td class="metric-val"><code>0.131</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="vibrio_tregs_rna_vs_wgs_rho 0.1292">
+                    <td><code>vibrio_tregs_rna_vs_wgs_rho</code></td>
+                    <td class="metric-val"><code>0.1292</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_03
+uv run --frozen python case_03/reproduce_audit.py
+git diff -- case_03/audit_metrics.json">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_03
+uv run --frozen python case_03/reproduce_audit.py
+git diff -- case_03/audit_metrics.json</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_03/README.md" target="_blank" rel="noopener"><code>case_03/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_03/reproduce_audit.py" target="_blank" rel="noopener"><code>case_03/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_03/make_figures.py" target="_blank" rel="noopener"><code>case_03/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_03/audit_metrics.json" target="_blank" rel="noopener"><code>case_03/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_03/explore.ipynb" target="_blank" rel="noopener"><code>case_03/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_03/case_03_audit_brief.pdf" target="_blank" rel="noopener"><code>case_03/case_03_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Metadata-TCGA-Kraken-17625-Samples.csv</code></td>
+                      <td class="nowrap">10.9 MB</td>
+                      <td><code title="25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701">25661502631b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Metadata-TCGA-Kraken-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code></td>
+                      <td class="nowrap">76.8 MB</td>
+                      <td><code title="4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67">4aa0b7a9b9b5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Raw-Data-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Full-Data.csv</code></td>
+                      <td class="nowrap">535.3 MB</td>
+                      <td><code title="5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122">5598335f7bf4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Full-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">468.6 MB</td>
+                      <td><code title="8c0e3f584cf8600b8fe9a74d83ade6824722c7b0106065b2312905d5941371d1">8c0e3f584cf8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">407.5 MB</td>
+                      <td><code title="81d3b93d7640d51032c9a5f1425cb582968c5790ac674938398215b9e03d0c96">81d3b93d7640&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv</code></td>
+                      <td class="nowrap">373.8 MB</td>
+                      <td><code title="16a66b1f3eb6d75b5fdb97576b271fd3deff85c4bb6675704aa2ceea61b4220d">16a66b1f3eb6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv</code></td>
+                      <td class="nowrap">50.1 MB</td>
+                      <td><code title="d9c04c616d40244867505abcbe1bb0a1701a4268a1840539b8ca8b61883bbac7">d9c04c616d40&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/LUAD_HiSeqV2.gz</code></td>
+                      <td class="nowrap">29.5 MB</td>
+                      <td><code title="5432e5a67fc4c4fd6ca22f76f18494756f0e8409a8969df3157935f39947aa00">5432e5a67fc4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.LUAD.sampleMap/HiSeqV2.gz" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/LUAD_clinicalMatrix.tsv</code></td>
+                      <td class="nowrap">693.5 KB</td>
+                      <td><code title="0e7a7fa7773a44326d2270160201b059c50c8a0c75359359a8639772497db59a">0e7a7fa7773a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/TCGA.LUAD.sampleMap/LUAD_clinicalMatrix" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/LUAD_survival.txt</code></td>
+                      <td class="nowrap">33.2 KB</td>
+                      <td><code title="224589c8088c56804e871d91062259afabfab6ceebab952c3837e6209d78e115">224589c8088c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://tcga.xenahubs.net/download/survival/LUAD_survival.txt" target="_blank" rel="noopener">tcga.xenahubs.net &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/gdc_case_uuid_to_barcode.tsv</code></td>
+                      <td class="nowrap">149.0 KB</td>
+                      <td><code title="7dd2a6a6235d8d63bdb97abfc1970a1424eaa370f57015cdefd8c1753c78608b">7dd2a6a6235d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/cases" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>xena/TCGA_CIBERSORT_Thorsson2018.tsv</code></td>
+                      <td class="nowrap">3.6 MB</td>
+                      <td><code title="8bf3d2cb511d272eeb674d59fbe44c4cdaa1d6031b9dbe06559b6b0fe2a2b305">8bf3d2cb511d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/data/b3df502e-3594-46ef-9f94-d041a20a0b9a" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/poore_2020/case_02/index.html">
+            <span class="pager-dir">&larr; Previous in Poore et al. (2020)</span>
+            <span class="pager-title">case_02 &middot; Yue et al., Microbiology Spectrum (2023)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=poore_2020#registry">All Poore et al. (2020)</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/poore_2020/case_04/index.html">
+            <span class="pager-dir">Next in Poore et al. (2020) &rarr;</span>
+            <span class="pager-title">case_04 &middot; Bard et al., Frontiers in Oncology (2022)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Poore et al. (2020) &middot; case_03</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

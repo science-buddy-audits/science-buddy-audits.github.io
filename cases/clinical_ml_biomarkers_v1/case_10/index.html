@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Li et al., Cell Reports Medicine (2023) (case_10) — Science Buddy Audits</title>
+  <meta name="description" content="An independent Breslow re-run of the melanoma gene-pair pipeline matches the exact significant sets (2,773/2,773 gene pairs, 54/54 directed links), but housekeeping and low-association control genes receive unfavorable relative scores, the published 28-cell immune network ranks t">
+  <meta property="og:title" content="Li et al., Cell Reports Medicine (2023) (case_10) — Science Buddy Audits">
+  <meta property="og:description" content="An independent Breslow re-run of the melanoma gene-pair pipeline matches the exact significant sets (2,773/2,773 gene pairs, 54/54 directed links), but housekeeping and low-association control genes receive unfavorable relative scores, the published 28-cell immune network ranks t">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_10/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">Clinical ML Biomarkers</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_10</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">TimiGP: Inferring cell-cell interactions and prognostic associations in the tumor immune microenvironment through gene pairs</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Li et al., Cell Reports Medicine (2023)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1016/j.xcrm.2023.101121" target="_blank" rel="noopener">doi:10.1016/j.xcrm.2023.101121 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10394258/" target="_blank" rel="noopener">PMC10394258 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/commit/3d24d8fd76b7ea9e84ea86345cfd42abbcafbbd8" target="_blank" rel="noopener" class="muted">commit <code>3d24d8f</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/tree/main/case_10" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_10 Audit Dossier in Clinical ML Biomarkers (commit 3d24d8f). https://science-buddy-audits.github.io/cases/clinical_ml_biomarkers_v1/case_10/index.html. Auditing DOI: 10.1016/j.xcrm.2023.101121.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/issues/new?title=%5Bcase_10%5D%20Feedback%20/%20Right%20of%20Reply%20%28Li%20et%20al.%2C%20Cell%20Reports%20Medicine%20%282023%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">An independent re-run matches all 54 published melanoma cell links, but biological-role and rescaling-free claims depend on relative rankings and comparing each gene with its typical level across patients.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Published links matched</div>
+                <div class="kpi-value">54 of 54 links</div>
+                
+                  <div class="kpi-sub">An independent survival re-run matched all 2,773 significant gene pairs and 54 directed cell links in 357 melanoma patients (144 deaths).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Control gene sets</div>
+                <div class="kpi-value">Ranked unfavorable</div>
+                
+                  <div class="kpi-sub">Adding housekeeping or low-association genes gave both control sets unfavorable relative scores (−3.57% each jointly), showing relative-rank limits.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Without rescaling</div>
+                <div class="kpi-value">17 of 54 (31.5%)</div>
+                
+                  <div class="kpi-sub">Skipping the step that compares each gene with its typical level across patients halved eligible gene pairs and kept only 17 of 54 reference links among 23 selected.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>An independent survival re-run of the primary melanoma gene-pair pipeline matched the exact published sets of significant results (2,773 of 2,773 gene pairs and 54 of 54 directed cell links across 357 patients followed for survival with 144 deaths), and all 50 tested top gene pairs stayed significant after grouping by hospital collection site. However, our audit shows that TimiGP&#x27;s directed arrows compare how gene activity tracks patient survival <strong>relative</strong> to other genes rather than directly measuring immune cells harming or helping one another: adding everyday housekeeping genes or low-association control genes assigns both sets unfavorable scores (−3.57% each jointly), the published 28-cell immune network ranks immune-suppressing cells (myeloid-derived suppressor cells #3 and regulatory T cells #5) above cancer-killing natural killer cells (#28), and skipping the step that compares each gene with its typical level across all patients keeps only 17 of 54 reference links among 23 selected.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (45)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the control-gene perturbations, published immune-network checks, and normalization tests.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Tumors contain a mix of cancer cells and many types of immune cells—some that help attack cancer and some that dampen the immune response. Researchers built a software method called <strong>TimiGP</strong> that compares pairs of genes inside each tumor sample (checking whether Gene A has higher activity than Gene B) and draws arrows between cell types based on how those gene-pair comparisons track patient survival. The goal is to rank which cell types look &quot;favorable&quot; versus &quot;unfavorable&quot; for survival.</p>
+<p>The authors also suggested that comparing pairs of genes within each patient could help avoid complex cross-sample rescaling.</p>
+<h4>What was measured and how</h4>
+<p>We independently audited the staged metastatic melanoma discovery dataset and marker gene lists bundled in the authors&#x27; public <code>TimiGP</code> package:</p>
+<ul><li><strong>357 metastatic melanoma patients with survival follow-up</strong> (<strong>144 observed deaths</strong>), evaluating <strong>110,215</strong> eligible gene pairs across <strong>21 immune-cell categories plus a Tumor category</strong> (<strong>22 categories total</strong>) from the Bindea2013 marker library.</li><li><strong>Published 28-cell immune network</strong> (<strong>141</strong> published directed links across <strong>28</strong> immune cell types from the Charoentong2017 marker library, compared with <strong>142</strong> links in our independent refit).</li><li><strong>Two control gene sets</strong> added to test how the relative ranking behaves on non-immune genes: <strong>30 common housekeeping genes</strong> (everyday cell-maintenance genes) and <strong>30 non-immune genes</strong> chosen from 500 candidates in this cohort for having the weakest individual links to survival.</li></ul>
+<p><em>Scope note:</em> Raw expression files for the 5 external GEO cohorts, 2 immunotherapy cohorts, and 22 other cancer types were not bundled in the staged package, so our audit covers the primary melanoma discovery cohort and the authors&#x27; published 28-cell immune network.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday definitions explain why the significant-set counts matched yet the biological interpretation is fragile:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Survival follow-up</strong></td>
+                          
+                            <td>Tracking how long patients live after diagnosis and whether a death is recorded during the study (here, 357 patients with 144 observed deaths). Longer survival means better outcomes.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Inferring cell activity from gene signals</strong></td>
+                          
+                            <td>Estimating immune-cell presence from bulk tumor RNA measurements of marker genes. Because bulk tissue mixes all cells together, gene signals are an indirect proxy rather than direct observation of living cells interacting.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Directed arrow (gene-pair link)</strong></td>
+                          
+                            <td>An arrow from cell group A to cell group B means that when A&#x27;s marker genes are higher than B&#x27;s marker genes in a tumor, patients tend to live longer. It compares how gene activity tracks survival—it does not prove A physically inhibits B.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Relative favorability score</strong></td>
+                          
+                            <td>Counting how often a cell group sits on the &quot;better survival&quot; side of an arrow (outgoing) minus how often it sits on the &quot;worse survival&quot; side (incoming). Because it is purely relative, a neutral or weak-signal gene group looks &quot;unfavorable&quot; whenever compared against strongly protective immune genes.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Housekeeping and low-association controls</strong></td>
+                          
+                            <td>Everyday cell-maintenance genes (like <code>ACTB</code> and <code>GAPDH</code>) and 30 non-immune genes selected from 500 candidates in this cohort for minimal individual survival association. Neither set is proven biologically inactive, but testing how the method ranks them shows whether an incoming arrow reflects relative comparison rather than active harm.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cohort median centering</strong></td>
+                          
+                            <td>Shifting every gene across all 357 patients so its typical (median) level is zero before comparing Gene A against Gene B. This requires a whole cohort of patients, not just a single patient.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Marker-list size effect</strong></td>
+                          
+                            <td>Cell groups defined by longer lists of marker genes enter more gene pairs, which can give them more incoming arrows simply because they have more markers.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Our independent audit confirmed exact overlap of the significant gene-pair and cell-link sets while revealing three interpretive sensitivities:</p>
+<ol><li><strong>An independent survival re-run matched the published significant sets.</strong> Across 110,215 eligible gene pairs in 357 melanoma patients (144 deaths), our independent Breslow survival implementation matched all <strong>2,773 of 2,773</strong> significant gene pairs and all <strong>54 of 54</strong> significant directed cell links (this checks exact set overlap rather than testing whether every individual model coefficient and p-value matched). All <strong>50 of the top 50</strong> saved gene pairs stayed strongly significant after stratifying by hospital collection site, and across all 22 marker categories (21 immune categories plus Tumor) the favorability scores tracked individual survival strength even after adjusting for overall immune gene activity.</li><li><strong>Housekeeping and low-association control genes received unfavorable scores.</strong> When we added 30 housekeeping genes and 30 same-cohort low-association genes into the Bindea2013 analysis, both control sets received <strong>0 outgoing arrows and 2 incoming arrows (−3.57% each)</strong> in a joint fit (and <strong>−5.36%</strong> / <strong>−3.64%</strong> when added alone). Because the method ranks gene groups <em>relative</em> to one another, less-protective gene sets automatically look &quot;unfavorable&quot; next to protective immune genes. Consistently, after excluding the <strong>8</strong> links that point to Tumor, only <strong>5 of the remaining 46 (10.9%)</strong> immune-to-immune links showed a nominally significant positive hazard coefficient for the target cell in a two-score survival model—a conditional association after selection rather than proof of active harm.</li><li><strong>The authors&#x27; published 28-cell immune network shows counterintuitive rankings.</strong> Parsing the published 28-cell immune network (<strong>141</strong> published links; <strong>142</strong> in our independent refit) ranks classically immune-suppressing cell groups—<strong>myeloid-derived suppressor cells (#3 of 28, +12.1%)</strong> and <strong>regulatory T cells (#5 of 28, +6.4%)</strong>—near the top as &quot;favorable,&quot; while ranking cancer-killing <strong>natural killer cells (CD56dim) dead last (#28 of 28, −11.3%)</strong>. Across the 22 Bindea2013 categories, the number of incoming arrows also correlated with how many marker genes a category had (<strong>correlation +0.59</strong>).</li><li><strong>Turning off cohort median centering changed more than two-thirds of the network.</strong> Although gene-pair comparisons are often framed as avoiding cross-sample rescaling for individual patients, turning off cohort-wide median centering cut eligible pairs from <strong>110,215 to 51,420</strong> and kept only <strong>17 of 54 (31.5%)</strong> reference links among <strong>23</strong> selected links.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>An independent re-run of TimiGP matched all 2,773 published significant gene pairs and 54 directed links in melanoma and tracked overall immune survival gradients.</p>
+<p>However, interpreting its arrows as proof of harmful cell-cell interactions or as rescaling-free single-patient analysis is fragile: housekeeping and low-association control genes receive unfavorable scores, immune-suppressing cell groups rank near the top of the published 28-cell network, and turning off cohort median centering keeps only 17 of 54 reference links.</p>
+<p>Our verdict is <strong>Fragile</strong> (scoped specifically to biological-role and rescaling-free interpretation).</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Li et al.</em> (<em>Cell Reports Medicine</em>, 2023; PMC10394258), which introduces TimiGP, a gene-pair comparison framework for inferring directed tumor immune microenvironment (TIME) cell-cell links and relative cell favorability from bulk tumor RNA-seq. <em>Scope disclosure:</em> this audit executes on the staged TCGA metastatic melanoma discovery cohort (N = 357 patients with valid survival follow-up, 144 deaths), all 6 bundled marker libraries, and the authors&#x27; published 28-cell Charoentong2017 immune network; raw expression matrices for 5 external GEO cohorts, 2 Zenodo immunotherapy cohorts, and 22 pan-cancer TCGA cohorts are unstaged.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Relative Rankings for Control Gene Sets and Immune Cells</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Relative Rankings for Control Gene Sets and Immune Cells" data-zoom-caption="In the staged TCGA melanoma cohort (N = 357, 144 deaths), housekeeping and same-cohort low-association (30 of 500 sampled) control gene sets receive unfavorable relative scores in a joint 2-control fit (−3.57% each, 0 outgoing, 2 incoming links; solo fits: −5.36% and −3.64%). Both our refitted 28-cell immune network (142 links, plotted) and the published network (141 links) rank immunosuppressive MDSC (#3) and Treg (#5) above cytotoxic CD56dim NK cells (#28)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Relative Rankings for Control Gene Sets and Immune Cells">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Relative Rankings for Control Gene Sets and Immune Cells" loading="lazy">
+                    </button>
+                    
+                      <figcaption>In the staged TCGA melanoma cohort (N = 357, 144 deaths), housekeeping and same-cohort low-association (30 of 500 sampled) control gene sets receive unfavorable relative scores in a joint 2-control fit (−3.57% each, 0 outgoing, 2 incoming links; solo fits: −5.36% and −3.64%). Both our refitted 28-cell immune network (142 links, plotted) and the published network (141 links) rank immunosuppressive MDSC (#3) and Treg (#5) above cytotoxic CD56dim NK cells (#28).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Translationally, this study asks whether comparing within-sample gene-pair ordering in bulk tumor RNA-seq can <strong>(a)</strong> infer directed biological cell-cell interaction hierarchies (X → Y) and favorable vs. unfavorable immune roles, and <strong>(b)</strong> operate without complex cohort-level rescaling.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Exact significant-set overlap in the primary melanoma pipeline (see Figure 2):</strong> Across <strong>110,215</strong> eligible Bindea2013 gene pairs in the staged TCGA melanoma cohort (N = 357, 144 deaths), an independent Breslow Cox Wald implementation matches <strong>2,773 / 2,773</strong> significant marker pairs and <strong>54 / 54</strong> significant directed cell links against saved package outputs (exact set overlap; individual coefficients and p-values were not equality-tested across every pair). Under collection-site stratification (pooling small sites), all <strong>50 / 50</strong> tested top saved pairs remain p &lt; 0.001. Across all <strong>22</strong> marker categories (<strong>21 immune categories plus Tumor</strong>), favorability scores track univariate gene survival z-scores (<strong>Spearman r = −0.8353</strong>, p = 1.3 × 10⁻⁶) and total-immune-adjusted survival z-scores (<strong>r = −0.7723</strong>, p = 2.5 × 10⁻⁵).</li></ul>
+<h4>3. What weakens the biological-role and rescaling-free interpretation</h4>
+<ul><li><strong>Relative-ranking behavior on control gene sets (see Figure 1):</strong> Injecting 30 housekeeping genes and 30 same-cohort low-association genes (selected for minimal univariate survival association from 500 sampled non-Bindea genes) into Bindea2013 assigns both control sets unfavorable relative scores (<strong>Out = 0, In = 2, Diff = −3.5714%</strong> each in a joint 2-control fit of 56 links; solo fits yield <strong>−5.3571%</strong> for housekeeping and <strong>−3.6364%</strong> for the low-association control). Neither control set is proven biologically inert, but because TimiGP scores categories purely in <em>relative</em> terms, non-protective gene sets accumulate incoming arrows whenever paired with protective immune markers—limiting interpretation of arrow direction as evidence of adverse biological activity.</li><li><strong>Two-score Cox models &amp; marker-size correlation:</strong> Eight of the 54 links target Tumor, leaving <strong>46</strong> immune–immune links; in pairwise two-score Cox models (X + Y), only <strong>5 / 46 (10.9%)</strong> show a nominally significant positive target coefficient (HR_Y &gt; 1, p &lt; 0.05), a conditional association after selection rather than proof of independent harm. Across the 22 marker categories, in-degree correlates positively with marker-set size (<strong>r = +0.5852</strong>, p = <strong>0.0042</strong>).</li><li><strong>Biologically counterintuitive 28-cell immune rankings:</strong> Both the authors&#x27; published Charoentong2017 network (<strong>141 links</strong>) and our independent Breslow refit (<strong>142 links</strong>) rank canonically immunosuppressive myeloid-derived suppressor cells (<strong>MDSC, #3/28</strong>, +12.06% published / +12.68% refit) and regulatory T cells (<strong>Treg, #5/28</strong>, +6.38% / +6.34%) favorably while ranking cytotoxic <strong>CD56dim NK</strong> cells last (<strong>#28/28</strong>, −11.35% / −11.27%).</li><li><strong>Cohort-centering dependence (see Figure 2):</strong> Although gene-pair ratios are motivated as avoiding complex single-sample normalization, disabling cohort-level gene-wise median centering shrinks eligible pairs from <strong>110,215 to 51,420</strong> and retains only <strong>17 / 54 (31.5%)</strong> of reference links among <strong>23</strong> selected links (Spearman rank correlation <strong>r = 0.5527</strong>).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians and biologists, TimiGP is a reproducible relative-ranking summary of cohort-level immune survival gradients, but its directed arrows should <strong>not</strong> be read as causal cell-cell inhibition or independent evidence that target cells (Y) are biologically harmful—nor does the standard workflow operate without cohort-wide median centering. For editors, clarifying that the default setting requires cohort-level median centering and that favorability is strictly relative prevents biological over-interpretation.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Strengthening mechanistic claims requires orthogonal single-cell or spatial-transcriptomic validation of inferred X → Y interactions, marker-size-matched permutation controls, and explicit single-sample calibration benchmarks without cohort median centering.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> (scoped specifically to biological-role and rescaling-free interpretation): an independent Breslow re-run matches all 2,773/2,773 significant pairs and 54/54 directed links in the staged TCGA melanoma cohort and tracks total-immune-adjusted survival (r = −0.7723). However, housekeeping and low-association control sets receive unfavorable relative scores (Out = 0, In = 2, −3.5714% jointly), only 5/46 immune–immune links have a nominally significant positive target coefficient in two-score models, marker-set size correlates with in-degree (r = +0.5852), the published 141-link 28-cell network ranks MDSC and Treg above CD56dim NK, and disabling cohort median centering keeps only 17/54 reference links among 23 selected.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>This walkthrough details the independent Breslow Cox set-overlap check, control-gene perturbations, Table S5 parser, and median-centering sensitivity checks executed offline by <code>case_10/reproduce_audit.py</code> (<code>audit_metrics.json</code>) on <code>CSkylarL/TimiGP</code> (<code>TCGA_SKCM06</code>, N = 357; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Audit Check</th>
+                        
+                          <th scope="col">Scope / Perturbation</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Control / Interpretation</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Bindea2013 Set-Overlap Re-Run</strong></td>
+                          
+                            <td><code>TCGA_SKCM06</code> (N = 357, 144 d)</td>
+                          
+                            <td><strong>2,773 / 2,773</strong> pairs; <strong>54 / 54</strong> links</td>
+                          
+                            <td>Top-50 TSS-stratified 100%; 22-cat total-imm r = <strong>−0.7723</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Housekeeping &amp; Low-|z| Controls</strong></td>
+                          
+                            <td>+30 HK &amp; +30 same-cohort low-|z| (of 500)</td>
+                          
+                            <td>Joint: <strong>Out = 0, In = 2 (−3.5714%)</strong> each</td>
+                          
+                            <td>Solo: HK <strong>−5.3571%</strong> (56 links), low-|z| <strong>−3.6364%</strong> (55 links)</td>
+                          
+                            <td>Relative</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Charoentong Cell Rankings</strong></td>
+                          
+                            <td>Table S5 (141) vs Breslow refit (142)</td>
+                          
+                            <td>S5: <code>MDSC</code> <strong>#3 (+12.06%)</strong>, <code>Treg</code> <strong>#5 (+6.38%)</strong>, <code>NK</code> <strong>#28 (−11.35%)</strong></td>
+                          
+                            <td>Refit (142): +12.68 / +6.34 / −11.27; 22-cat marker r = <strong>+0.5852</strong></td>
+                          
+                            <td>Counterintuitive</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Median Centering &amp; Two-Score Cox</strong></td>
+                          
+                            <td><code>GMNorm = FALSE</code> (51,420 pairs) &amp; <code>X + Y</code></td>
+                          
+                            <td><strong>17 / 54 (31.5%)</strong> ref links survive among <strong>23</strong></td>
+                          
+                            <td>Two-score <code>X+Y</code> nominal pos <code>Y</code> (HR &gt; 1, p &lt; 0.05): <strong>5 / 46 (10.9%)</strong></td>
+                          
+                            <td>Sensitive</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Breslow Set-Overlap Check vs. Median-Centering Sensitivity & Marker-Size Confounding</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/figures/fig2_layer2_robustness_and_norm.png" data-zoom-title="Figure 2 · Breslow Set-Overlap Check vs. Median-Centering Sensitivity & Marker-Size Confounding" data-zoom-caption="Left: Independent Breslow set overlap matches 54/54 Bindea2013 links and 50/50 top-50 TSS-stratified pairs, while GMNorm=FALSE (51,420 eligible pairs) retains 17/54 (31.5%) reference links among 23 selected, and two-score X+Y Cox models show nominally significant positive target coefficients in 5/46 (10.9%) immune–immune links. Right: Across all 22 categories (21 immune + Tumor), total-immune-adjusted survival correlation (|r| = 0.772) vs. marker-set size correlation (r = +0.585)." aria-label="Enlarge figure: Figure 2 · Breslow Set-Overlap Check vs. Median-Centering Sensitivity & Marker-Size Confounding">
+                      <img src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/figures/fig2_layer2_robustness_and_norm.png" alt="Figure 2 · Breslow Set-Overlap Check vs. Median-Centering Sensitivity & Marker-Size Confounding" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Independent Breslow set overlap matches 54/54 Bindea2013 links and 50/50 top-50 TSS-stratified pairs, while GMNorm=FALSE (51,420 eligible pairs) retains 17/54 (31.5%) reference links among 23 selected, and two-score X+Y Cox models show nominally significant positive target coefficients in 5/46 (10.9%) immune–immune links. Right: Across all 22 categories (21 immune + Tumor), total-immune-adjusted survival correlation (|r| = 0.772) vs. marker-set size correlation (r = +0.585).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Independent <code>TCGA_SKCM06</code> Breslow Set-Overlap Check, Top-50 TSS Stratification &amp; 22-Category Correlations</h4>
+<ul><li><strong>Question answered:</strong> Does an independent Breslow Cox + hypergeometric enrichment implementation recover the exact significant pair and directed-link sets saved in the package, and do the top 50 saved pairs survive hospital Tissue Source Site (<code>TSS</code>) stratification?</li><li><strong>What happened:</strong> Filtering <code>SKCM06info</code> to positive survival times (N = 357, 144 deaths) and running vectorized Breslow Cox Wald testing across all <strong>110,215</strong> eligible Bindea2013 pairs (10% prevalence filter, <code>GMNorm = TRUE</code>, BH-FDR &lt; 0.05) matches <strong>2,773/2,773</strong> significant marker pairs and <strong>54/54</strong> significant directed links with 100% set overlap against saved package outputs (note: this compares significant sets rather than equality-testing every individual coefficient, p-value, or upstream step). Stratifying the <strong>top 50 saved pairs</strong> by TCGA <code>TSS</code> (pooling small sites with &lt;15 samples) retains <strong>50/50 (100%)</strong> at p &lt; 0.001. Across all <strong>22</strong> Bindea2013 marker categories (<strong>21 immune categories plus Tumor</strong>), favorability <code>Diff</code> correlates strongly with univariate gene Cox z-scores (<strong>r = −0.8353</strong>, p = 1.32 × 10⁻⁶) and total-immune-adjusted cell Cox z-scores (<strong>r = −0.7723</strong>, p = 2.54 × 10⁻⁵; the total-immune proxy averages standardized expression scores excluding Tumor).</li></ul>
+<h4>2. Control Gene-Set Perturbations &amp; Two-Score Conditional Models</h4>
+<ul><li><strong>Question answered:</strong> What happens when 30 housekeeping genes and 30 same-cohort minimal-<code>|z|</code> genes (selected from 500 sampled non-Bindea expressed genes in <code>TCGA_SKCM06</code>, <code>seed = 42</code>) are added to Bindea2013?</li><li><strong>Functional explanation:</strong> Neither housekeeping genes nor outcome-selected low-<code>|z|</code> genes are proven biologically inert, but whenever a strongly protective immune category <code>X</code> (HR &lt; 1) is paired against a weaker-association control <code>Y</code> (HR ≈ 1), the ordering <code>X &gt; Y</code> still tracks better survival, creating a directed link <code>X → Y</code> that lowers <code>Y</code>&#x27;s relative favorability score (<code>Out − In</code>).</li><li><strong>What happened:</strong> In a joint 2-control fit (56 links), both <code>Housekeeping_Real</code> and <code>Null_RealGenes_30</code> receive <strong>Out = 0, In = 2 (Diff = −3.5714%)</strong>. In separate single-control fits, <code>Housekeeping_Real</code> receives <strong>Out = 0, In = 3 (Diff = −5.3571%, 56 links)</strong> and <code>Null_RealGenes_30</code> receives <strong>Out = 0, In = 2 (Diff = −3.6364%, 55 links)</strong>. Of the 54 reference links, <strong>8 target Tumor</strong>, leaving <strong>46</strong> immune–immune links; in two-score <code>X + Y</code> Cox models across those 46 immune links, only <strong>5/46 (10.87%)</strong> show a nominally significant positive target coefficient (HR_Y &gt; 1, p &lt; 0.05), representing conditional association after selection rather than proof of independent biological harm.</li></ul>
+<h4>3. Charoentong2017 Published Table S5 (141 Links) vs. Breslow Refit (142 Links) &amp; Marker-Size Effect</h4>
+<ul><li><strong>Question answered:</strong> Do the Charoentong2017 rankings yield biologically expected ordering of immunosuppressive vs. cytotoxic cells, and does marker-set size influence in-degree?</li><li><strong>What happened:</strong> Parsing the published Table S5 (<code>6_mmc6</code>, <strong>141 links</strong>) places <code>MDSC</code> at <strong>#3/28 (+12.06%)</strong>, <code>Treg</code> at <strong>#5/28 (+6.38%)</strong>, and <code>CD56dim NK</code> at <strong>#28/28 (−11.35%)</strong>; our independent Breslow refit (<strong>142 links</strong>) closely aligns (<code>MDSC</code> #3 +12.68%, <code>Treg</code> #5 +6.34%, <code>CD56dim NK</code> #28 −11.27%). Across all <strong>22</strong> Bindea2013 categories (21 immune + Tumor), marker-gene count correlates positively with incoming link count (<strong>Spearman r = +0.5852</strong>, p = <strong>0.0042</strong>).</li></ul>
+<h4>4. Alternative-Specification Median-Centering Sensitivity (<code>GMNorm = FALSE</code>)</h4>
+<ul><li><strong>Question answered:</strong> How strongly does TimiGP depend on cohort-level gene-wise median centering (<code>GMNorm = TRUE</code>)?</li><li><strong>What happened:</strong> Setting <code>GMNorm = FALSE</code> compares raw <code>log10(TPM + 1)</code> expression directly. Because genes expressed at very different baseline magnitudes rarely cross each other across patients, the 10% prevalence filter cuts eligible pairs from <strong>110,215 to 51,420</strong> (828 significant pairs, <strong>23</strong> selected links), retaining only <strong>17/54 (31.5%)</strong> of the reference links among the 23 selected (favorability Spearman <strong>r = 0.5527</strong>, p = <strong>0.0076</strong>).</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_10/reproduce_audit.py</code> against <code>data/case_10/</code> (<code>CSkylarL/TimiGP</code> + <code>6_mmc6</code> Table S5; SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (45 metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Cohort / Dataset</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Events / Subsets</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>TCGA_SKCM06</code> discovery</td>
+                            
+                              <td>357 patients (110,215 Bindea pairs; 21 immune + Tumor = 22 cats)</td>
+                            
+                              <td>144 deaths</td>
+                            
+                              <td>Independent Breslow set-overlap check, control perturbations, <code>GMNorm = FALSE</code> sensitivity</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Top-50 saved Bindea2013 pairs</td>
+                            
+                              <td>50 marker pairs</td>
+                            
+                              <td>TSS strata (small sites &lt;15 pooled)</td>
+                            
+                              <td>Hospital tissue-source-site stratification stability</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Bindea2013 immune–immune links</td>
+                            
+                              <td>46 links (<code>Y != Tumor</code>; 8 of 54 target <code>Tumor</code>)</td>
+                            
+                              <td>Two-score <code>X + Y</code> Cox</td>
+                            
+                              <td>Conditional nominal positive target <code>Y</code> check (HR_Y &gt; 1, p &lt; 0.05)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Charoentong2017 Table S5 vs. refit</td>
+                            
+                              <td>141 Table S5 / 142 Breslow refit links</td>
+                            
+                              <td>28 immune cell types</td>
+                            
+                              <td>Published Table S5 parser vs. independent Breslow refit</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Bindea2013 significant-set overlap</td>
+                            
+                              <td><code>bindea_sig_mp</code> (<code>bindea_ref_mp_overlap</code>) / <code>bindea_sig_edges</code> (<code>bindea_ref_edge_overlap</code>)</td>
+                            
+                              <td>2,773 (2,773) / 54 (54)</td>
+                            
+                              <td>100% set overlap across <code>bindea_pairs</code> = 110,215 (<code>n_samples</code> = 357, <code>n_events</code> = 144)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Top-50 TSS stratification &amp; 22-cat z correlations</td>
+                            
+                              <td><code>tss_prop_p_lt_001</code> / <code>r_univariate_gene_z_diff</code> / <code>r_total_imm_adj_z_diff</code></td>
+                            
+                              <td>1.0 / −0.8353 / −0.7723</td>
+                            
+                              <td>p = 1.32 × 10⁻⁶ (univariate) and 2.54 × 10⁻⁵ (total-immune-adjusted; 21 immune + Tumor)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Joint 2-control fit (56 links)</td>
+                            
+                              <td><code>hk_real_in</code> (<code>hk_real_diff</code>) / <code>null30_in</code> (<code>null30_diff</code>)</td>
+                            
+                              <td>2 (−3.5714%) / 2 (−3.5714%)</td>
+                            
+                              <td>Both control sets receive Out = 0, In = 2</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Solo single-control fits</td>
+                            
+                              <td><code>hk_solo_diff</code> (<code>hk_solo_edges</code>, <code>hk_solo_in</code>) / <code>null30_solo_diff</code> (<code>null30_solo_edges</code>, <code>null30_solo_in</code>)</td>
+                            
+                              <td>−5.3571% (56, 3) / −3.6364% (55, 2)</td>
+                            
+                              <td>Unfavorable relative ranks persist when injected individually</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Marker-count vs. in-degree (22 categories)</td>
+                            
+                              <td><code>r_marker_count_indegree</code> / <code>p_marker_count_indegree</code></td>
+                            
+                              <td>+0.5852 / 0.004226</td>
+                            
+                              <td>Larger marker sets accumulate more incoming links</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Published Table S5 (141 links)</td>
+                            
+                              <td><code>table_s5_mdsc_rank</code> (<code>table_s5_mdsc_diff</code>) / <code>table_s5_treg_diff</code> / <code>table_s5_cd56dim_nk_diff</code></td>
+                            
+                              <td>#3 (+12.06%) / #5 (+6.38%) / #28 (−11.35%)</td>
+                            
+                              <td>Exact parser on <code>6_mmc6</code> (<code>table_s5_edges</code> = 141)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Breslow Charoentong refit (142 links)</td>
+                            
+                              <td><code>charoentong_mdsc_rank</code> (<code>charoentong_mdsc_diff</code>) / <code>charoentong_treg_diff</code> / <code>charoentong_cd56dim_nk_diff</code></td>
+                            
+                              <td>#3 (+12.68%) / +6.34% / −11.27%</td>
+                            
+                              <td><code>charoentong_sig_edges</code> = 142; closely aligns with Table S5</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>GMNorm = FALSE</code> sensitivity</td>
+                            
+                              <td><code>gmnorm_false_pairs</code> / <code>gmnorm_false_edges</code> / <code>gmnorm_false_ref54_overlap</code></td>
+                            
+                              <td>51,420 / 23 / 17</td>
+                            
+                              <td>17/54 (31.5%) ref links survive among 23 (<code>gmnorm_false_sig_mp</code> = 828; <code>r</code> = 0.5527, <code>p</code> = 0.007635)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Two-score <code>X + Y</code> immune–immune Cox</td>
+                            
+                              <td><code>joint_cox_imm_sig</code> / <code>joint_cox_imm_total</code> / <code>joint_cox_imm_prop</code></td>
+                            
+                              <td>5 / 46 / 0.1087</td>
+                            
+                              <td>5/46 (10.9%) show nominally significant positive <code>Y</code> (HR_Y &gt; 1, p &lt; 0.05; 8 links target Tumor)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Li et al., <em>Cell Reports Medicine</em> (2023), DOI <code>10.1016/j.xcrm.2023.101121</code>, PMCID <code>PMC10394258</code>.</li><li><strong>Deposited repository:</strong> https://github.com/CSkylarL/TimiGP</li><li><strong>Staged files:</strong> <code>SKCM06info.rda</code>, <code>SKCM06rna.rda</code>, <code>CellType_Bindea2013_cancer.rda</code> (21 immune categories + <code>Tumor</code> = 22 categories), <code>Bindea2013c_COX_MP_SKCM06.rda</code>, <code>Bindea2013c_enrich.rda</code>, <code>CellType_Charoentong2017_Bindea2013_Xu2018_Immune.rda</code>, and <code>6_mmc6</code> (published Table S5 BioC JSON).</li></ul>
+<h4>2. Model Specifications &amp; Seeds</h4>
+<ul><li><strong>Independent Breslow Cox + enrichment (<code>run_exact_wald_timigp</code>):</strong> Vectorized Newton–Raphson Cox PH Wald test (Breslow ties, <code>max_iter=8</code>), 50% non-zero gene filter, <code>log10(x + 1)</code> transform, optional cohort median centering (<code>gmnorm=True/False</code>), 10% pair prevalence filter, BH-FDR &lt; 0.05, and hypergeometric cell-pair enrichment (BH-FDR &lt; 0.05). Set-overlap check compares resulting significant pair and link sets against saved <code>.rda</code> objects (not an equality test of every coefficient or p-value).</li><li><strong>Control gene sets (<code>evaluate_null_controls_and_charoentong</code>):</strong> 30 canonical housekeeping genes (<code>HOUSEKEEPING_CANDIDATES</code>) and 30 minimal-<code>|z|</code> non-Bindea genes selected from 500 sampled expressed genes within <code>TCGA_SKCM06</code> (<code>np.random.default_rng(42)</code>), evaluated both jointly (56 links) and in separate solo fits (56 and 55 links).</li><li><strong>Secondary Cox checks:</strong> <code>lifelines.CoxPHFitter</code> (penalizer fallback <code>[0.0, 0.01, 0.1]</code>) for TCGA <code>TSS</code> stratification on the top 50 saved pairs (pooling small sites with &lt;15 samples), total-immune-adjusted cell z-scores (total-immune proxy averages standardized scores across the 21 immune categories excluding <code>Tumor</code>; correlations computed over all 22 categories), and two-score <code>X + Y</code> Cox models across the 46 immune–immune links (excluding the 8 links targeting <code>Tumor</code>).</li></ul>
+<h4>3. Reproducible Commands &amp; Unstaged Scope</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_10
+uv run --frozen python case_10/reproduce_audit.py
+uv run --frozen python case_10/make_figures.py</code></pre>
+<ul><li><strong>Unstaged artifacts:</strong> Raw <code>.rda</code> expression matrices for 5 external GEO cohorts, 2 Zenodo ICI cohorts, and 22 pan-cancer TCGA cohorts.</li></ul></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Li et al., Cell Reports Medicine (2023)"
+              data-src="https://science-buddy-audits.github.io/clinical-ml-biomarker-audits/case_10/case_10_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">45 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "bindea_pairs": 110215,
+  "bindea_ref_edge_overlap": 54,
+  "bindea_ref_mp_overlap": 2773,
+  "bindea_sig_edges": 54,
+  "bindea_sig_mp": 2773,
+  "charoentong_cd56dim_nk_diff": -11.2676,
+  "charoentong_mdsc_diff": 12.6761,
+  "charoentong_mdsc_rank": 3,
+  "charoentong_sig_edges": 142,
+  "charoentong_treg_diff": 6.338,
+  "gmnorm_false_edges": 23,
+  "gmnorm_false_pairs": 51420,
+  "gmnorm_false_ref54_overlap": 17,
+  "gmnorm_false_sig_mp": 828,
+  "hk_real_diff": -3.5714,
+  "hk_real_in": 2,
+  "hk_solo_diff": -5.3571,
+  "hk_solo_edges": 56,
+  "hk_solo_in": 3,
+  "joint_cox_imm_prop": 0.1087,
+  "joint_cox_imm_sig": 5,
+  "joint_cox_imm_total": 46,
+  "n_events": 144,
+  "n_samples": 357,
+  "null30_diff": -3.5714,
+  "null30_in": 2,
+  "null30_solo_diff": -3.6364,
+  "null30_solo_edges": 55,
+  "null30_solo_in": 2,
+  "p_gmnorm_true_false_diff": 0.007635486068864265,
+  "p_marker_count_indegree": 0.0042259260135648815,
+  "p_total_imm_adj_z_diff": 2.539027158638803e-05,
+  "p_univariate_gene_z_diff": 1.3155962336928712e-06,
+  "r_gmnorm_true_false_diff": 0.5527,
+  "r_marker_count_indegree": 0.5852,
+  "r_total_imm_adj_z_diff": -0.7723,
+  "r_univariate_gene_z_diff": -0.8353,
+  "table_s5_cd56dim_nk_diff": -11.3475177,
+  "table_s5_cd56dim_nk_rank": 28,
+  "table_s5_edges": 141,
+  "table_s5_mdsc_diff": 12.0567376,
+  "table_s5_mdsc_rank": 3,
+  "table_s5_treg_diff": 6.3829787,
+  "table_s5_treg_rank": 5,
+  "tss_prop_p_lt_001": 1.0
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="bindea_pairs 110215">
+                    <td><code>bindea_pairs</code></td>
+                    <td class="metric-val"><code>110215</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bindea_ref_edge_overlap 54">
+                    <td><code>bindea_ref_edge_overlap</code></td>
+                    <td class="metric-val"><code>54</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bindea_ref_mp_overlap 2773">
+                    <td><code>bindea_ref_mp_overlap</code></td>
+                    <td class="metric-val"><code>2773</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bindea_sig_edges 54">
+                    <td><code>bindea_sig_edges</code></td>
+                    <td class="metric-val"><code>54</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bindea_sig_mp 2773">
+                    <td><code>bindea_sig_mp</code></td>
+                    <td class="metric-val"><code>2773</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="charoentong_cd56dim_nk_diff -11.2676">
+                    <td><code>charoentong_cd56dim_nk_diff</code></td>
+                    <td class="metric-val"><code>-11.2676</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="charoentong_mdsc_diff 12.6761">
+                    <td><code>charoentong_mdsc_diff</code></td>
+                    <td class="metric-val"><code>12.6761</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="charoentong_mdsc_rank 3">
+                    <td><code>charoentong_mdsc_rank</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="charoentong_sig_edges 142">
+                    <td><code>charoentong_sig_edges</code></td>
+                    <td class="metric-val"><code>142</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="charoentong_treg_diff 6.338">
+                    <td><code>charoentong_treg_diff</code></td>
+                    <td class="metric-val"><code>6.338</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gmnorm_false_edges 23">
+                    <td><code>gmnorm_false_edges</code></td>
+                    <td class="metric-val"><code>23</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gmnorm_false_pairs 51420">
+                    <td><code>gmnorm_false_pairs</code></td>
+                    <td class="metric-val"><code>51420</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gmnorm_false_ref54_overlap 17">
+                    <td><code>gmnorm_false_ref54_overlap</code></td>
+                    <td class="metric-val"><code>17</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gmnorm_false_sig_mp 828">
+                    <td><code>gmnorm_false_sig_mp</code></td>
+                    <td class="metric-val"><code>828</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hk_real_diff -3.5714">
+                    <td><code>hk_real_diff</code></td>
+                    <td class="metric-val"><code>-3.5714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hk_real_in 2">
+                    <td><code>hk_real_in</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hk_solo_diff -5.3571">
+                    <td><code>hk_solo_diff</code></td>
+                    <td class="metric-val"><code>-5.3571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hk_solo_edges 56">
+                    <td><code>hk_solo_edges</code></td>
+                    <td class="metric-val"><code>56</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="hk_solo_in 3">
+                    <td><code>hk_solo_in</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="joint_cox_imm_prop 0.1087">
+                    <td><code>joint_cox_imm_prop</code></td>
+                    <td class="metric-val"><code>0.1087</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="joint_cox_imm_sig 5">
+                    <td><code>joint_cox_imm_sig</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="joint_cox_imm_total 46">
+                    <td><code>joint_cox_imm_total</code></td>
+                    <td class="metric-val"><code>46</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_events 144">
+                    <td><code>n_events</code></td>
+                    <td class="metric-val"><code>144</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_samples 357">
+                    <td><code>n_samples</code></td>
+                    <td class="metric-val"><code>357</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="null30_diff -3.5714">
+                    <td><code>null30_diff</code></td>
+                    <td class="metric-val"><code>-3.5714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="null30_in 2">
+                    <td><code>null30_in</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="null30_solo_diff -3.6364">
+                    <td><code>null30_solo_diff</code></td>
+                    <td class="metric-val"><code>-3.6364</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="null30_solo_edges 55">
+                    <td><code>null30_solo_edges</code></td>
+                    <td class="metric-val"><code>55</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="null30_solo_in 2">
+                    <td><code>null30_solo_in</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_gmnorm_true_false_diff 0.00763549">
+                    <td><code>p_gmnorm_true_false_diff</code></td>
+                    <td class="metric-val"><code>0.00763549</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_marker_count_indegree 0.00422593">
+                    <td><code>p_marker_count_indegree</code></td>
+                    <td class="metric-val"><code>0.00422593</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_total_imm_adj_z_diff 2.53903e-05">
+                    <td><code>p_total_imm_adj_z_diff</code></td>
+                    <td class="metric-val"><code>2.53903e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_univariate_gene_z_diff 1.3156e-06">
+                    <td><code>p_univariate_gene_z_diff</code></td>
+                    <td class="metric-val"><code>1.3156e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r_gmnorm_true_false_diff 0.5527">
+                    <td><code>r_gmnorm_true_false_diff</code></td>
+                    <td class="metric-val"><code>0.5527</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r_marker_count_indegree 0.5852">
+                    <td><code>r_marker_count_indegree</code></td>
+                    <td class="metric-val"><code>0.5852</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r_total_imm_adj_z_diff -0.7723">
+                    <td><code>r_total_imm_adj_z_diff</code></td>
+                    <td class="metric-val"><code>-0.7723</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r_univariate_gene_z_diff -0.8353">
+                    <td><code>r_univariate_gene_z_diff</code></td>
+                    <td class="metric-val"><code>-0.8353</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s5_cd56dim_nk_diff -11.3475">
+                    <td><code>table_s5_cd56dim_nk_diff</code></td>
+                    <td class="metric-val"><code>-11.3475</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s5_cd56dim_nk_rank 28">
+                    <td><code>table_s5_cd56dim_nk_rank</code></td>
+                    <td class="metric-val"><code>28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s5_edges 141">
+                    <td><code>table_s5_edges</code></td>
+                    <td class="metric-val"><code>141</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s5_mdsc_diff 12.0567">
+                    <td><code>table_s5_mdsc_diff</code></td>
+                    <td class="metric-val"><code>12.0567</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s5_mdsc_rank 3">
+                    <td><code>table_s5_mdsc_rank</code></td>
+                    <td class="metric-val"><code>3</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s5_treg_diff 6.38298">
+                    <td><code>table_s5_treg_diff</code></td>
+                    <td class="metric-val"><code>6.38298</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table_s5_treg_rank 5">
+                    <td><code>table_s5_treg_rank</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tss_prop_p_lt_001 1">
+                    <td><code>tss_prop_p_lt_001</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_10 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/clinical-ml-biomarker-audits.git
+cd clinical-ml-biomarker-audits
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_10 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_10/README.md" target="_blank" rel="noopener"><code>case_10/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_10/reproduce_audit.py" target="_blank" rel="noopener"><code>case_10/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_10/make_figures.py" target="_blank" rel="noopener"><code>case_10/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_10/audit_metrics.json" target="_blank" rel="noopener"><code>case_10/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_10/explore.ipynb" target="_blank" rel="noopener"><code>case_10/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/case_10/case_10_audit_brief.pdf" target="_blank" rel="noopener"><code>case_10/case_10_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>MSofTimiGP/Fig1/infiltration_estimation_for_tcga.csv</code></td>
+                      <td class="nowrap">18.6 MB</td>
+                      <td><code title="83cb439f50f3a44c4ee52f0e86df899edfbc2f70d1535f33b6757e6f9bc90686">83cb439f50f3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/CSkylarL/MSofTimiGP/fff687dbf6cafa438941335b36ee649aeecc7e97/Fig1/infiltration_estimation_for_tcga.csv" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MSofTimiGP/README.md</code></td>
+                      <td class="nowrap">1.2 KB</td>
+                      <td><code title="f5ca2de94a05291029db54ca21f2e9f4a5f2f02a792267df61ebf4cffd1a18af">f5ca2de94a05&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://raw.githubusercontent.com/CSkylarL/MSofTimiGP/fff687dbf6cafa438941335b36ee649aeecc7e97/README.md" target="_blank" rel="noopener">raw.githubusercontent.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/.Rbuildignore</code></td>
+                      <td class="nowrap">46 B</td>
+                      <td><code title="bbbbccc484d8fd3ff36cf9d9c90e56daf462143bfe87112c8dbd806296105037">bbbbccc484d8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/.gitattributes</code></td>
+                      <td class="nowrap">66 B</td>
+                      <td><code title="1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b">1a1dbe176bc2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/.gitignore</code></td>
+                      <td class="nowrap">38 B</td>
+                      <td><code title="956df8b2aaf7333fc26e749533c11640d5d5e4dd8602ed3a32e7595aa7a9381d">956df8b2aaf7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/DESCRIPTION</code></td>
+                      <td class="nowrap">345 B</td>
+                      <td><code title="1fcfebd643b83d47ead0df07f377a646f331f525cba57a2bd65765cbd96bd9b2">1fcfebd643b8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/LICENSE</code></td>
+                      <td class="nowrap">34.3 KB</td>
+                      <td><code title="3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986">3972dc9744f6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/NAMESPACE</code></td>
+                      <td class="nowrap">515 B</td>
+                      <td><code title="4870592098302a933bb564fd3b0bb28efbf02c40a7a5dcdbaba0f61a0ba76b61">487059209830&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/ChordDiagram.R</code></td>
+                      <td class="nowrap">21.2 KB</td>
+                      <td><code title="af1bbade864268f368f9acf33338ef125d2f8818552746a58798b6d5168cdd2a">af1bbade8642&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/Cox.R</code></td>
+                      <td class="nowrap">6.3 KB</td>
+                      <td><code title="2758056083a606974280ef090994e09b216434098e1b9f0a92b9e129e75b7311">2758056083a6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/Dotplot.R</code></td>
+                      <td class="nowrap">4.6 KB</td>
+                      <td><code title="84ba801c4b6cccd23e2fc24dcb159ea8cca6852986642af2493f909d7a38a87a">84ba801c4b6c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/Enrich.R</code></td>
+                      <td class="nowrap">5.8 KB</td>
+                      <td><code title="ec88be639c80b9355854e20575741dc98c6a99cfc16b05bbafa0e59312933dca">ec88be639c80&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/Favorability.R</code></td>
+                      <td class="nowrap">6.9 KB</td>
+                      <td><code title="0860fcbbdf178c73783a6cbbaa19934494bc4ed3da84be206a9dfeafba4bdadb">0860fcbbdf17&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/Fisher.R</code></td>
+                      <td class="nowrap">6.6 KB</td>
+                      <td><code title="71bf6705bc2a039d4116d921a631c3ce961233d4cce26abf7ff7a8a99329ff32">71bf6705bc2a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/Network.R</code></td>
+                      <td class="nowrap">22.3 KB</td>
+                      <td><code title="20d8bfefb484dbf0e6b3eaffc631455a78b3834ffac7e8c3a794ec905f3ea530">20d8bfefb484&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/Pairwise.R</code></td>
+                      <td class="nowrap">7.0 KB</td>
+                      <td><code title="ef85362868946ef8329f18e563c92a9a94440d942ec40e18ddae325dd47e0499">ef8536286894&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/Permutation.R</code></td>
+                      <td class="nowrap">3.6 KB</td>
+                      <td><code title="a78f5f24580dc0416f6a409e92f5fb08eebd3bc4f884f69961eedbb2743375af">a78f5f24580d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/Preprocess.R</code></td>
+                      <td class="nowrap">4.2 KB</td>
+                      <td><code title="c1071e980f888aeb96ba2c9628bbad3a79fb03f9afe83ee3ab54e0aea76e36c2">c1071e980f88&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/data.R</code></td>
+                      <td class="nowrap">11.3 KB</td>
+                      <td><code title="38add565c191373207087a86e3927d3b4557776938e150b01db3925bbcd33d78">38add565c191&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/R/sysdata.rda</code></td>
+                      <td class="nowrap">199.3 KB</td>
+                      <td><code title="b6041339bd5512090cde593b6956dad59b2a0657bb78c991f3b2d42c585df958">b6041339bd55&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/README.md</code></td>
+                      <td class="nowrap">20.1 KB</td>
+                      <td><code title="b23a4fbc20f7dbbef9993d3f54a123600211215abd8387f7f0daf2e81408ff81">b23a4fbc20f7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/TimiGP.Rproj</code></td>
+                      <td class="nowrap">303 B</td>
+                      <td><code title="a1a7660973835d4a7de7bc083877bf44efd453ddccbb1bb70d2f0bff07dac076">a1a766097383&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/assets/images/Fig1A.png</code></td>
+                      <td class="nowrap">442.5 KB</td>
+                      <td><code title="29854d77c7e4c74bc8c558099e8de0d2a9669f914acee0ec5a610157383e4a54">29854d77c7e4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/assets/images/Fig3A.png</code></td>
+                      <td class="nowrap">159.8 KB</td>
+                      <td><code title="d543af7a6cadc97f73e711a348ba7d805e3ea2f74c61adc6a1c559ec29e68180">d543af7a6cad&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>TimiGP/assets/images/Fig3B.png</code></td>
+                      <td class="nowrap">388.2 KB</td>
+                      <td><code title="1aeb5713834738ddefa6e0917ef9d1295a0e0a9b366f6070454ecb1ac503d484">1aeb57138347&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/CSkylarL/TimiGP.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 100 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/clinical_ml_biomarkers_v1/case_09/index.html">
+            <span class="pager-dir">&larr; Previous in Clinical ML Biomarkers</span>
+            <span class="pager-title">case_09 &middot; Freeman et al., Cell Reports Medicine (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=clinical_ml_biomarkers_v1#registry">All Clinical ML Biomarkers</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Clinical ML Biomarkers &middot; case_10</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/clinical-ml-biomarker-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

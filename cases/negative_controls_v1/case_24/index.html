@@ -1,0 +1,2086 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Al-Zaiti et al., Nature Medicine (2023) (case_24) — Science Buddy Audits</title>
+  <meta name="description" content="Genuine multi-lead ECG signal for detecting coronary occlusion holds up strongly on external validation, but clinical superiority claims compare a three-tier score against single-threshold benchmarks and 90.8% of external rows show an unexpected negative sign shift in one T-wave ">
+  <meta property="og:title" content="Al-Zaiti et al., Nature Medicine (2023) (case_24) — Science Buddy Audits">
+  <meta property="og:description" content="Genuine multi-lead ECG signal for detecting coronary occlusion holds up strongly on external validation, but clinical superiority claims compare a three-tier score against single-threshold benchmarks and 90.8% of external rows show an unexpected negative sign shift in one T-wave ">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_24/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_24/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_24</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Machine learning for ECG diagnosis and risk stratification of occlusion myocardial infarction</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Al-Zaiti et al., Nature Medicine (2023)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41591-023-02396-3" target="_blank" rel="noopener">doi:10.1038/s41591-023-02396-3 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10353937/" target="_blank" rel="noopener">PMC10353937 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_24/case_24_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_24" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_24 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_24/index.html. Auditing DOI: 10.1038/s41591-023-02396-3.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_24%5D%20Feedback%20/%20Right%20of%20Reply%20%28Al-Zaiti%20et%20al.%2C%20Nature%20Medicine%20%282023%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Genuine multi-lead heart-tracing signal holds up strongly. Clinical superiority claims rely on an uneven three-tier vs. one-threshold comparison, and one external feature has a major sign shift.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Multi-lead ranking</div>
+                <div class="kpi-value">0.87 ranking score</div>
+                
+                  <div class="kpi-sub">When comparing a patient with a blocked artery with one without, the published model ranked the blocked-artery patient higher about 87% of the time (vs. 66% for a simple rule).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">External feature shift</div>
+                <div class="kpi-value">90.8% negative</div>
+                
+                  <div class="kpi-sub">One heart-tracing measurement was negative in 2,985 of 3,287 new patients, compared with none of the original 4,026 patients.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Matched comparison</div>
+                <div class="kpi-value">59% vs. 58% ref.</div>
+                
+                  <div class="kpi-sub">At the same 7% false-alarm rate, interpolated model detection was similar to the fixed clinician reference (59% vs. 58%) and lower than commercial software at 20% (76% vs. 79%).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The published heart-tracing risk score reproduced its reported external ranking performance: when comparing a patient with a blocked artery with a patient without one, the model gave the higher risk score to the patient with the blockage about 87% of the time (far above 66% for a simple single-segment rule). However, two issues weaken the headline claim of major clinical superiority: the paper compared a two-cutoff, three-tier triage system (which leaves 23% of patients in a gray zone) against single-cutoff benchmarks for clinicians and commercial software, and one heart-tracing wave measurement in the public external dataset showed negative values in 90.8% of patients versus none in the original training group.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (196)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>When a chest-pain patient arrives in an emergency room, doctors record a 12-lead heart tracing (electrocardiogram) to detect a completely blocked coronary artery needing immediate treatment. Standard textbook rules miss many blockages. Researchers trained a machine-learning model on detailed 12-lead shape measurements to test whether it could spot blocked arteries better than clinicians and commercial heart-tracing software.</p>
+<h4>What was measured and how</h4>
+<p>The study analyzed two multi-center cohorts: a <strong>training group of 4,026 patients</strong> (<strong>210</strong>, 5.2%, with a blocked artery) and an <strong>external validation group of 3,287 patients</strong> (<strong>209</strong>, 6.4%, with a blocked artery). The published model used 74 features to output a 0–100 score sorted into <strong>three tiers</strong>: Low (&lt;5), Intermediate gray zone (5–20), and High (&gt;20).</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Pairwise ranking score (0.00–1.00)</strong></td>
+                          
+                            <td>How often the score ranks a blocked-artery patient above a non-blocked patient (0.50 = coin flip; 1.00 = perfect; &lt;0.50 = inverted). Measures pairwise ranking, not overall percentage accuracy.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Three-tier vs. single cutoff</strong></td>
+                          
+                            <td>Sorting into Low, Gray Zone, and High sets aside the hardest cases, whereas a single yes/no cutoff must classify every patient.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Matched false-alarm comparison</strong></td>
+                          
+                            <td>Comparing interpolated model detection against fixed published clinician or software references at the same false-alarm rate; descriptive, not formal equivalence or superiority.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Distribution / sign shift</strong></td>
+                          
+                            <td>When a measurement behaves differently in the external file than in training—such as switching from positive to negative.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Subgroup performance</strong></td>
+                          
+                            <td>Checking whether the model still ranks blocked arteries well in harder tracings (wide complexes or subtle non-classic patterns).</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We re-ran the published notebook and tested exploratory alternative models, matched cutoffs, and subgroups on the 3,287 external patients:</p>
+<ol><li><strong>Genuine multi-lead heart-tracing signal held up.</strong> Reconstructing the published 74-feature model reproduced its internal (<strong>0.91</strong>) and external (<strong>0.87</strong>) ranking scores: when comparing a patient with a blocked artery with a patient without one, the model gave the higher risk score to the patient with the blockage about 87% of the time. Exploratory models trained after dropping four shifted features reached <strong>0.89–0.91</strong> externally (far above a simple ST-segment baseline at <strong>0.66</strong>), though because feature removal was informed by inspecting external distributions, these 70-feature scores are exploratory proof-of-concept rather than a blind external test.</li><li><strong>Headline gains compared a three-tier score against single cutoffs.</strong> Externally, the three-tier score reached 82% Low-cutoff detection and 45% High-cutoff precision while deferring <strong>758 of 3,287 patients (23.1%)</strong> and <strong>71 of 209 true cases (34.0%)</strong> to the gray zone. At matched single false-alarm rates, the reconstructed model&#x27;s interpolated detection was <strong>similar to the fixed clinician reference (59% vs. 58%)</strong> and <strong>lower than commercial software (76% vs. 79%)</strong>; an exploratory 70-feature model reached 67% and 83%.</li><li><strong>One wave measurement showed a major external sign shift.</strong> In the external file, <strong>2,985 of 3,287 rows (90.8%)</strong> had negative values on a T-wave amplitude measure versus <strong>0 of 4,026</strong> in training, inverting its univariate direction. Without upstream extraction logs, we report this strictly as an unexplained distribution/sign discrepancy rather than proven corruption—though it severely breaks linear models on all 74 features.</li><li><strong>Ranking dropped in harder subgroups.</strong> Reconstructed ranking fell from 0.88 to <strong>0.78</strong> in wide-complex tracings (472 patients; High-tier precision 27%) and to <strong>0.73</strong> in subtle non-contiguous-ST tracings (2,221 patients; Low-cutoff detection <strong>41%</strong>).</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Multi-lead heart-tracing machine learning genuinely detects blocked arteries far better than simple ST-segment rules. However, headline clinical gains conflate three-tier triage with single-cutoff benchmarks, one external wave feature is negative in 90.8% of new patients, and ranking drops in harder subgroups. Our verdict is <strong>Fragile</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Al-Zaiti et al.</em> (<em>Nature Medicine</em>, 2023; <code>PMC10353937</code>), a multi-center 12-lead ECG machine-learning study for acute coronary occlusion myocardial infarction (OMI) across derivation (n = 4,026, 210 cases, 5.22% OMI) and external validation (n = 3,287, 209 cases, 6.36% OMI) cohorts. <em>Scope disclosure:</em> the complete derivation and external validation CSVs and published training pipeline are publicly archived, whereas upstream raw ECG waveform extraction logs are not publicly deposited.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Multi-Lead ECG Ranking Performance & TrelAmp Shift Sensitivity</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_24/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Multi-Lead ECG Ranking Performance & TrelAmp Shift Sensitivity" data-zoom-caption="External pairwise ranking performance (AUROC, 0–1 scale) across reconstructed and exploratory models. Exploratory models trained on the 70 unshifted ECG features (HistGB 0.905, 300-tree RF 0.894, L2 LogReg 0.856) and the reconstructed published RF (0.868) strongly outperform the ST80-only baseline (0.659), confirming genuine multi-lead diagnostic signal. Under frozen z-score scaling on all 74 features, the external TrelAmp sign/distribution discrepancy (2,985/3,287 negative values) drops linear LogReg to AUROC 0.360." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Multi-Lead ECG Ranking Performance & TrelAmp Shift Sensitivity">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_24/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Multi-Lead ECG Ranking Performance & TrelAmp Shift Sensitivity" loading="lazy">
+                    </button>
+                    
+                      <figcaption>External pairwise ranking performance (AUROC, 0–1 scale) across reconstructed and exploratory models. Exploratory models trained on the 70 unshifted ECG features (HistGB 0.905, 300-tree RF 0.894, L2 LogReg 0.856) and the reconstructed published RF (0.868) strongly outperform the ST80-only baseline (0.659), confirming genuine multi-lead diagnostic signal. Under frozen z-score scaling on all 74 features, the external TrelAmp sign/distribution discrepancy (2,985/3,287 negative values) drops linear LogReg to AUROC 0.360.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Emergency physicians need accurate early ECG triage for OMI beyond standard STEMI criteria. This study trained a 20-tree calibrated Random Forest on 74 features (73 morphological 12-lead ECG features plus demographics) and claimed large gains in sensitivity and precision over clinicians and commercial Philips DXL software.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Headline AUROC and genuine multi-lead ECG signal hold:</strong> Re-executing the published training pipeline reproduces the original 74-feature model&#x27;s internal test AUROC = <strong>0.9109</strong> (reported 0.91) and external validation AUROC = <strong>0.8678</strong> (95% CI 0.8418–0.8954; reported 0.87)—meaning that when comparing an OMI patient with a non-OMI patient, the model ranked the OMI patient higher about 87% of the time. Exploratory alternative models trained on the 70 unshifted ECG features achieve higher external discrimination—gradient-boosted trees <strong>0.9051</strong> and 300-tree RF <strong>0.8944</strong>—far outperforming an ST80-only baseline (<strong>0.6591</strong>; see Figure 1). Because removing the four shifted features was informed by inspecting external distributions, these 70-feature models serve as exploratory proof-of-concept rather than a strictly blind external validation.</li><li><strong>50-split external stability holds:</strong> Across 50 random derivation splits, external AUROC averages 0.8680 ± 0.0060 (published split 99 sits at the 46th percentile externally and 84th percentile internally).</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>2-threshold (3-tier) triage vs. single-threshold clinical comparators:</strong> Headline gains (+28 pp sensitivity, +32 pp precision) compare a 3-tier system—Low &lt;5 rule-out (Sens = 0.818, NPV = 0.984) and High &gt;20 rule-in (Spec = 0.960, PPV = 0.450), leaving <strong>758/3,287 (23.1%)</strong> of patients and <strong>71/209 (34.0%)</strong> of OMIs in the Intermediate 5–20 tier—against single binary thresholds for clinicians (fixed published reference: Sens 0.58, Spec 0.93) and Philips DXL (Sens 0.79, Spec 0.80). When interpolated on the external ROC curve at matched specificities, the reconstructed published 20-tree RF shows a <strong>similar observed sensitivity estimate to the fixed clinician reference</strong> (<strong>Sens = 0.5885</strong>, 95% CI 0.5190–0.6596 vs. 0.58 at Spec 0.93) and <strong>lower observed sensitivity than the fixed DXL reference</strong> (<strong>Sens = 0.7608</strong>, 95% CI 0.7030–0.8238 vs. 0.79 at Spec 0.80); because this compares interpolated model curves against fixed published point estimates, it is descriptive and establishes neither equivalence nor superiority. Exploratory 70-feature gradient-boosted trees reach 0.6651 and 0.8325.</li><li><strong>External distribution/sign discrepancy in a T-wave amplitude feature:</strong> In the released external table, <strong>2,985/3,287 (90.8%)</strong> rows have negative values for a relative T-wave amplitude measurement (vs. 0/4,026 in derivation), inverting its univariate OMI AUROC from 0.6574 to 0.3570 and shifting a companion T-wave ratio median from 2.4088 to 0.8657. Under frozen z-score scaling, linear L2 logistic regression drops to external AUROC <strong>0.3604</strong> on all 74 features but recovers to <strong>0.8559</strong> on the 70 unshifted features. Without upstream waveform extraction logs, this is framed strictly as a distribution/sign discrepancy rather than proven data corruption.</li><li><strong>Subgroup degradation and library sensitivity:</strong> Reconstructed external RF performance drops in wide-QRS ECGs (≥120 ms, n = 472, AUROC <strong>0.7764</strong>, PPV <strong>0.269</strong>) and non-contiguous-ST80 ECGs (n = 2,221, AUROC <strong>0.7252</strong>, rule-out Sens <strong>0.412</strong>), and exact 20-tree RF operating metrics drift slightly across machine-learning library versions (0.8687 in Rev. 1 vs. 0.8678 in version 1.7.0).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For emergency clinicians and hospital committees, multi-lead ECG machine learning is genuinely promising, but the released 20-tree model should not be deployed on the assumption of a +28 pp single-threshold advantage over clinicians—especially in wide-QRS or non-contiguous-ST80 presentations. For editors, the external T-wave amplitude sign discrepancy warrants clarification from the waveform-extraction pipeline.</p>
+<h4>5. What evidence would resolve the uncertainty</h4>
+<p>Publishing the ECG feature-extraction code to resolve the external T-wave amplitude sign shift, reporting matched single-threshold ROC comparisons alongside 3-tier triage utility, and prospectively validating a pre-specified, higher-capacity model across wide-QRS and subtle-OMI subgroups on an unseen cohort would resolve the Fragile verdict.</p></div>
+              
+
+              
+                <div class="callout callout-warn">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile' — Not 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> because genuine multi-lead ECG signal clearly exists well beyond ST80 amplitudes (reconstructed RF AUROC 0.8678 and exploratory 70-feature gradient-boosted trees 0.9051 vs. ST80-only 0.6591), whereas the published 20-tree RF&#x27;s headline clinical gains conflate 3-tier triage with single-threshold comparators, 90.8% of external values for one relative T-wave amplitude feature exhibit an unexplained distribution/sign discrepancy, and discrimination drops markedly in wide-QRS and non-contiguous-ST80 subgroups.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All values below are reproduced deterministically offline by <code>case_24/reproduce_audit.py</code> (<code>audit_metrics.json</code>, <code>scikit-learn</code> 1.7.0) on the unmodified derivation (n = 4,026, 210 OMI) and external validation (n = 3,287, 209 OMI) CSVs (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Check</th>
+                        
+                          <th scope="col">Cohort / Design</th>
+                        
+                          <th scope="col">Audit Result (sklearn 1.7.0)</th>
+                        
+                          <th scope="col">Sensitivity / Control</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Reconstructed Headline AUROC</strong></td>
+                          
+                            <td>Internal (806) &amp; External (3,287)</td>
+                          
+                            <td>Int <strong>0.9109</strong>; Ext <strong>0.8678</strong> [0.842–0.895]</td>
+                          
+                            <td>50-split Int mean 0.8809 (split 99 84th pctile)</td>
+                          
+                            <td>Holds (Rev. 1: 0.8687)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Exploratory Multi-Lead vs. ST80</strong></td>
+                          
+                            <td>70 unshifted feat. vs. 10 ST80</td>
+                          
+                            <td>HistGB <strong>0.9051</strong>; RF300 <strong>0.8944</strong></td>
+                          
+                            <td>ST80-only LogReg <strong>0.6591</strong> (+0.246 gain)</td>
+                          
+                            <td>Exploratory Signal</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>3-Tier vs. Single-Threshold</strong></td>
+                          
+                            <td>External (n = 3,287, 209 OMI)</td>
+                          
+                            <td>3-tier Low &lt;5 Sens <strong>0.818</strong>, High &gt;20 PPV <strong>0.450</strong> (23.1% Int.)</td>
+                          
+                            <td>Interp. Spec 0.93 <strong>0.589</strong> (vs. 0.58 ref.); Spec 0.80 <strong>0.761</strong> (vs. 0.79 ref.)</td>
+                          
+                            <td>Comparator Gap</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>External TrelAmp Discrepancy</strong></td>
+                          
+                            <td>Derivation vs. External (74 feat.)</td>
+                          
+                            <td><strong>2,985/3,287</strong> (90.8%) neg; univ. AUROC 0.657 → <strong>0.357</strong></td>
+                          
+                            <td>LogReg74 <strong>0.3604</strong> → LogReg70 <strong>0.8559</strong>; RF drop TrelAmp 0.8772</td>
+                          
+                            <td>Distribution Shift</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>QRS &amp; ST80 Subgroups</strong></td>
+                          
+                            <td>External Reconstructed RF</td>
+                          
+                            <td>Wide QRS (n = 472) <strong>0.7764</strong> (PPV 0.269)</td>
+                          
+                            <td>Narrow QRS <strong>0.8815</strong>; Non-contig ST80 <strong>0.7252</strong> (RO Sens 0.412)</td>
+                          
+                            <td>Heterogeneous</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Matched Single-Threshold vs. 3-Tier Operating Points & Subgroup Heterogeneity</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_24/figures/fig2_layer2_thresholds_and_subgroups.png" data-zoom-title="Figure 2 · Matched Single-Threshold vs. 3-Tier Operating Points & Subgroup Heterogeneity" data-zoom-caption="Left: Separating matched single-threshold comparisons from the 2-threshold (3-tier) Low<5 rule-out shows that interpolated Reconstructed RF sensitivity is similar to the fixed clinician reference at Spec=0.93 (0.589 vs. 0.58) and lower than the fixed Philips DXL reference at Spec=0.80 (0.761 vs. 0.79), whereas exploratory 70-feature HistGB shows higher observed sensitivity (0.665 and 0.833). Right (0–1 scale): External Reconstructed RF ranking performance declines in wide-QRS (≥120 ms, AUROC 0.776) and non-contiguous-ST80 ECGs (AUROC 0.725)." aria-label="Enlarge figure: Figure 2 · Matched Single-Threshold vs. 3-Tier Operating Points & Subgroup Heterogeneity">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_24/figures/fig2_layer2_thresholds_and_subgroups.png" alt="Figure 2 · Matched Single-Threshold vs. 3-Tier Operating Points & Subgroup Heterogeneity" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Separating matched single-threshold comparisons from the 2-threshold (3-tier) Low<5 rule-out shows that interpolated Reconstructed RF sensitivity is similar to the fixed clinician reference at Spec=0.93 (0.589 vs. 0.58) and lower than the fixed Philips DXL reference at Spec=0.80 (0.761 vs. 0.79), whereas exploratory 70-feature HistGB shows higher observed sensitivity (0.665 and 0.833). Right (0–1 scale): External Reconstructed RF ranking performance declines in wide-QRS (≥120 ms, AUROC 0.776) and non-contiguous-ST80 ECGs (AUROC 0.725).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Reconstructing the Published Pipeline &amp; Testing Exploratory Multi-Lead Models</h4>
+<ul><li><strong>Question answered:</strong> Does <code>main.ipynb</code> reproduce the published AUROCs, and does multi-lead ECG machine learning genuinely outperform a simple ST80-only baseline?</li><li><strong>Original reconstructed model vs. exploratory 70-feature alternatives:</strong> Re-running the published 20-tree calibrated RF on split 99 reproduces internal test AUROC = 0.9109 (AUPRC = 0.5615, Brier = 0.0324) and external AUROC = 0.8678 (0.867775, 95% CI [0.8418, 0.8954], AUPRC = 0.4653, Brier = 0.0447; minor drift vs. Rev. 1 audit 0.8687 reflects <code>scikit-learn</code> version sensitivity). Across 50 splits, internal AUROC averages 0.8809 ± 0.0251 (split 99 at 84th percentile) while external AUROC averages 0.8680 ± 0.0060 (46th percentile). Separately, we fit <strong>exploratory alternative models</strong> on the 70 unshifted features: <code>HistGradientBoosting</code> (isotonic calibration) reaches external AUROC = 0.9051 (0.905102, 95% CI [0.8861, 0.9237]) and 300-tree RF (sigmoid calibration) reaches 0.8944, far exceeding an ST80-only logistic baseline (0.659104). Because dropping the 4 shifted features was informed by inspecting external feature distributions, these 70-feature estimates are diagnostic proof-of-concept rather than strictly blind external validation.</li></ul>
+<h4>2. Separating 2-Threshold (3-Tier) Triage from Matched Single-Threshold Comparisons</h4>
+<ul><li><strong>Functional explanation before notation:</strong> Evaluating a 3-tier system (&lt;5 rule-out, 5–20 intermediate, &gt;20 rule-in) against single binary cutoffs is asymmetric because the 3-tier system defers 23.06% of external patients (758/3,287, containing 71/209 = 33.97% of all OMIs) to the intermediate tier. Comparing sensitivity at matched single specificities (0.93 for clinicians, 0.80 for Philips DXL) places operating points on a single-threshold scale, though comparing an interpolated model ROC curve against fixed published reference values remains descriptive and does not establish formal equivalence or superiority.</li><li><strong>Matched operating points:</strong> At Spec = 0.93, the reconstructed notebook RF yields interpolated Sens = 0.5885 (0.588517, 95% CI [0.5190, 0.6596], descriptive bootstrap fraction &gt;0.58 = 0.595), a similar observed estimate to the fixed clinician reference (0.58); at Spec = 0.80, it yields Sens = 0.7608 (0.760766, 95% CI [0.7030, 0.8238], descriptive fraction &gt;0.79 = 0.209), below the fixed Philips DXL reference (0.79). By contrast, exploratory 70-feature <code>HistGB</code> reaches 0.6651 at Spec = 0.93 (0.994 bootstrap fraction &gt;0.58) and 0.8325 at Spec = 0.80 (0.944 &gt;0.79).</li></ul>
+<h4>3. External Distribution/Sign Discrepancy &amp; Clinical Subgroups</h4>
+<ul><li><strong>Distribution shift diagnostics:</strong> A 5-fold adversarial classifier separates derivation from external rows with AUROC = 0.9921. Specifically, <code>TrelAmp</code> is negative in 2,985/3,287 (90.81%) external rows vs. 0/4,026 derivation rows, inverting its univariate OMI AUROC (0.6574 → 0.3570) and shifting median <code>Tamp/TampInfl1</code> (2.4088 → 0.8657). Frozen-scaler L2 logistic regression drops to 0.3604 on all 74 features but rebounds to 0.8559 on 70 unshifted features; simply dropping <code>TrelAmp</code> raises reconstructed RF external AUROC from 0.8678 to 0.8772. Without upstream waveform extraction logs, we frame this strictly as an external distribution/sign discrepancy, not proven data corruption.</li><li><strong>Subgroup heterogeneity:</strong> External reconstructed RF AUROC drops from 0.8815 (PPV = 0.506) in narrow-QRS ECGs (&lt;120 ms, n = 2,815) to 0.7764 (PPV = 0.269, 47.5% intermediate) in wide-QRS ECGs (≥120 ms, n = 472), and from 0.8683 (rule-out Sens = 0.949) in contiguous-ST80-flagged ECGs (n = 1,066) to 0.7252 (rule-out Sens = 0.412, PPV = 0.154) in non-flagged ECGs (n = 2,221).</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All metrics below are reproduced offline by <code>case_24/reproduce_audit.py</code> (<code>audit_metrics.json</code>, <code>scikit-learn</code> 1.7.0) on <code>Derivation_dataset.csv</code> and <code>External_validation_dataset.csv</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Model / Cohort</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">External AUROC [95% CI]</th>
+                          
+                            <th scope="col">Sens @ Spec 0.93 / 0.80</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Derivation / External</td>
+                            
+                              <td><code>n_derivation</code> / <code>n_external</code></td>
+                            
+                              <td>4,026 (210, 5.22%) / 3,287 (209, 6.36%)</td>
+                            
+                              <td>Internal n=806 (42 OMI), 0.910901</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Reconstructed 20-tree RF (74)</td>
+                            
+                              <td><code>notebook_rf_external_val</code></td>
+                            
+                              <td>0.867775 [0.8418, 0.8954]</td>
+                            
+                              <td>0.588517 [0.519–0.660] / 0.760766 [0.703–0.824]</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Exploratory HistGB (70)</td>
+                            
+                              <td><code>multilead_signal_comparison.histgb_70_unshifted_ext</code></td>
+                            
+                              <td>0.905102 [0.8861, 0.9237]</td>
+                            
+                              <td>0.665072 [0.601–0.728] / 0.832536 [0.783–0.884]</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Exploratory 300-tree RF (70)</td>
+                            
+                              <td><code>multilead_signal_comparison.rf300_70_unshifted_ext</code></td>
+                            
+                              <td>0.894437 [0.8720, 0.9169]</td>
+                            
+                              <td>0.674641 [0.599–0.740] / 0.822967 [0.773–0.875]</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>ST80 &amp; L2 LogReg (74 vs. 70)</td>
+                            
+                              <td><code>multilead_signal_comparison.st80_only_logreg_ext_auroc</code>, <code>external_distribution_sign_discrepancy.logreg_74_frozen_scaler_ext_auroc</code>, <code>external_distribution_sign_discrepancy.logreg_70_unshifted_ext_auroc</code></td>
+                            
+                              <td>ST80 0.659104; LR74 0.360356 → LR70 0.855900</td>
+                            
+                              <td>RF drop <code>TrelAmp</code>: 0.877216</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Check / Subgroup</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">N (OMI)</th>
+                          
+                            <th scope="col">Computed Result</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>3-tier triage (&lt;5 / 5–20 / &gt;20)</td>
+                            
+                              <td><code>notebook_rf_external_val</code></td>
+                            
+                              <td>3,287 (209)</td>
+                            
+                              <td>Low 70.19% (Sens 0.818, NPV 0.984); Int 23.06% (758 pts; 71/209 OMI); High 6.75% (Spec 0.960, PPV 0.450)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>TrelAmp</code> sign/distribution shift</td>
+                            
+                              <td><code>external_distribution_sign_discrepancy</code></td>
+                            
+                              <td>3,287 vs. 4,026</td>
+                            
+                              <td>2,985/3,287 (90.81%) &lt;0 vs. 0/4,026; univ. AUROC 0.6574 → 0.3570; adv. AUROC 0.9921</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Narrow vs. Wide QRS (&lt;120 / ≥120 ms)</td>
+                            
+                              <td><code>subgroups_external_notebook_rf</code></td>
+                            
+                              <td>2,815 (178) / 472 (31)</td>
+                            
+                              <td>Narrow 0.8815 (PPV 0.506) vs. Wide 0.7764 (PPV 0.269, 47.5% Int)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Contig. ST80 flagged vs. non-flagged</td>
+                            
+                              <td><code>subgroups_external_notebook_rf</code></td>
+                            
+                              <td>1,066 (158) / 2,221 (51)</td>
+                            
+                              <td>Flagged 0.8683 (RO Sens 0.949) vs. Non-flagged 0.7252 (RO Sens 0.412, PPV 0.154)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Provenance, Models &amp; Bootstrap</h4>
+<ul><li><strong>Reconstructed RF (<code>_make_nb_rf</code>):</strong> Al-Zaiti et al., <em>Nature Medicine</em> (2023), <code>10.1038/s41591-023-02396-3</code> (<code>PMC10353937</code>); <code>main.ipynb</code> 20-tree <code>RandomForestClassifier(criterion=&#x27;entropy&#x27;, class_weight=&#x27;balanced_subsample&#x27;, max_features=&#x27;log2&#x27;, min_samples_split=0.01, min_samples_leaf=0.005, min_impurity_decrease=1e-2, ccp_alpha=1e-2, max_samples=0.75, random_state=42)</code> calibrated on split 99.</li><li><strong>Exploratory models &amp; bootstrap (<code>_boot_roc()</code>):</strong> 70-feature <code>HistGradientBoostingClassifier</code> (isotonic), 300-tree RF (sigmoid), L2 <code>LogisticRegression</code> (74 vs. 70), and 10-feature ST80 <code>LogisticRegression</code> (feature removal was informed by external shifts, so 70-feature metrics are exploratory). Percentile 95% CIs use 1,000 <strong>ordinary patient-level bootstrap</strong> resamples (<code>rng.integers(0, n, n)</code>, uniform with replacement, not stratified).</li></ul>
+<h4>2. Reproducible Commands</h4>
+<pre><code>uv sync --frozen &amp;&amp; uv run --frozen python download_data.py --case case_24
+uv run --frozen python case_24/reproduce_audit.py &amp;&amp; uv run --frozen python case_24/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_24/case_24_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_24/case_24_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_24/case_24_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Al-Zaiti et al., Nature Medicine (2023)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_24/case_24_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">196 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "case_id": "case_24",
+  "rev1_automated_verdict": "fragile",
+  "sklearn_version": "1.7.0",
+  "post_execution_review_note": "Materiality review: multi-lead ECG ML signal is genuine (HistGB 70-feature AUROC 0.9051 vs ST80-only 0.6591), but 2,985/3,287 negative external TrelAmp values reflect a major external distribution/sign discrepancy (not proven corruption), 2-threshold (3-tier) triage gains must be separated from single-threshold comparisons, and exact RF operating metrics show scikit-learn version sensitivity.",
+  "n_derivation": 4026,
+  "omi_derivation": 210,
+  "prevalence_derivation_pct": 5.22,
+  "n_external": 3287,
+  "omi_external": 209,
+  "prevalence_external_pct": 6.36,
+  "notebook_rf_internal_test": {
+    "auroc": 0.910901,
+    "auprc": 0.561524,
+    "brier": 0.032428,
+    "n": 806,
+    "omi": 42,
+    "n_low": 602,
+    "pct_low": 74.69,
+    "n_int": 168,
+    "pct_int": 20.84,
+    "omi_int": 19,
+    "pct_omi_in_int": 45.24,
+    "n_high": 36,
+    "pct_high": 4.47,
+    "ro_sens": 0.904762,
+    "ro_npv": 0.993355,
+    "ri_spec": 0.977749,
+    "ri_ppv": 0.527778,
+    "sens_at_spec93": 0.666667,
+    "sens_at_spec80": 0.880952
+  },
+  "notebook_rf_external_val": {
+    "auroc": 0.867775,
+    "auprc": 0.465279,
+    "brier": 0.044727,
+    "n": 3287,
+    "omi": 209,
+    "n_low": 2307,
+    "pct_low": 70.19,
+    "n_int": 758,
+    "pct_int": 23.06,
+    "omi_int": 71,
+    "pct_omi_in_int": 33.97,
+    "n_high": 222,
+    "pct_high": 6.75,
+    "ro_sens": 0.818182,
+    "ro_npv": 0.983528,
+    "ri_spec": 0.960364,
+    "ri_ppv": 0.45045,
+    "sens_at_spec93": 0.588517,
+    "sens_at_spec80": 0.760766
+  },
+  "notebook_rf_external_boot": {
+    "auc_ci95": [
+      0.841828,
+      0.89538
+    ],
+    "sens_at_spec93_ci95": [
+      0.519048,
+      0.659597
+    ],
+    "sens_at_spec80_ci95": [
+      0.702969,
+      0.823796
+    ],
+    "descriptive_boot_frac_gt_clin058": 0.595,
+    "descriptive_boot_frac_gt_dxl079": 0.209
+  },
+  "split50_multiverse": {
+    "internal_mean_auroc": 0.880884,
+    "internal_sd_auroc": 0.025142,
+    "split99_internal_pctile": 84.0,
+    "external_mean_auroc": 0.868036,
+    "external_sd_auroc": 0.005994,
+    "split99_external_pctile": 46.0
+  },
+  "external_distribution_sign_discrepancy": {
+    "framing": "distribution_sign_discrepancy_not_proven_corruption",
+    "adversarial_cohort_auroc": 0.992144,
+    "trelamp_negative_count_external": 2985,
+    "trelamp_negative_pct_external": 90.81,
+    "trelamp_negative_count_derivation": 0,
+    "trelamp_univariate_auroc_derivation": 0.65737,
+    "trelamp_univariate_auroc_external": 0.356986,
+    "tamp_to_tampinfl1_median_derivation": 2.4088,
+    "tamp_to_tampinfl1_median_external": 0.8657,
+    "logreg_74_frozen_scaler_ext_auroc": 0.360356,
+    "logreg_70_unshifted_ext_auroc": 0.8559,
+    "notebook_rf_drop_trelamp_ext_auroc": 0.877216
+  },
+  "multilead_signal_comparison": {
+    "st80_only_logreg_ext_auroc": 0.659104,
+    "rf300_70_unshifted_ext": {
+      "auroc": 0.894437,
+      "auprc": 0.509591,
+      "brier": 0.045433,
+      "n": 3287,
+      "omi": 209,
+      "n_low": 2664,
+      "pct_low": 81.05,
+      "n_int": 443,
+      "pct_int": 13.48,
+      "omi_int": 70,
+      "pct_omi_in_int": 33.49,
+      "n_high": 180,
+      "pct_high": 5.48,
+      "ro_sens": 0.803828,
+      "ro_npv": 0.98461,
+      "ri_spec": 0.973359,
+      "ri_ppv": 0.544444,
+      "sens_at_spec93": 0.674641,
+      "sens_at_spec80": 0.822967
+    },
+    "rf300_70_unshifted_boot": {
+      "auc_ci95": [
+        0.871996,
+        0.916947
+      ],
+      "sens_at_spec93_ci95": [
+        0.598958,
+        0.739913
+      ],
+      "sens_at_spec80_ci95": [
+        0.772931,
+        0.875016
+      ],
+      "descriptive_boot_frac_gt_clin058": 0.993,
+      "descriptive_boot_frac_gt_dxl079": 0.901
+    },
+    "histgb_70_unshifted_ext": {
+      "auroc": 0.905102,
+      "auprc": 0.486613,
+      "brier": 0.044206,
+      "n": 3287,
+      "omi": 209,
+      "n_low": 2415,
+      "pct_low": 73.47,
+      "n_int": 625,
+      "pct_int": 19.01,
+      "omi_int": 64,
+      "pct_omi_in_int": 30.62,
+      "n_high": 247,
+      "pct_high": 7.51,
+      "ro_sens": 0.856459,
+      "ro_npv": 0.987578,
+      "ri_spec": 0.957115,
+      "ri_ppv": 0.465587,
+      "sens_at_spec93": 0.665072,
+      "sens_at_spec80": 0.832536
+    },
+    "histgb_70_unshifted_boot": {
+      "auc_ci95": [
+        0.886063,
+        0.92373
+      ],
+      "sens_at_spec93_ci95": [
+        0.600981,
+        0.728157
+      ],
+      "sens_at_spec80_ci95": [
+        0.782564,
+        0.884128
+      ],
+      "descriptive_boot_frac_gt_clin058": 0.994,
+      "descriptive_boot_frac_gt_dxl079": 0.944
+    }
+  },
+  "subgroups_external_notebook_rf": {
+    "narrow_qrs_lt120": {
+      "auroc": 0.881498,
+      "auprc": 0.494976,
+      "brier": 0.043272,
+      "n": 2815,
+      "omi": 178,
+      "n_low": 2111,
+      "pct_low": 74.99,
+      "n_int": 534,
+      "pct_int": 18.97,
+      "omi_int": 58,
+      "pct_omi_in_int": 32.58,
+      "n_high": 170,
+      "pct_high": 6.04,
+      "ro_sens": 0.808989,
+      "ro_npv": 0.983894,
+      "ri_spec": 0.968146,
+      "ri_ppv": 0.505882,
+      "sens_at_spec93": 0.623596,
+      "sens_at_spec80": 0.808989
+    },
+    "wide_qrs_ge120": {
+      "auroc": 0.776351,
+      "auprc": 0.361725,
+      "brier": 0.053399,
+      "n": 472,
+      "omi": 31,
+      "n_low": 196,
+      "pct_low": 41.53,
+      "n_int": 224,
+      "pct_int": 47.46,
+      "omi_int": 13,
+      "pct_omi_in_int": 41.94,
+      "n_high": 52,
+      "pct_high": 11.02,
+      "ro_sens": 0.870968,
+      "ro_npv": 0.979592,
+      "ri_spec": 0.913832,
+      "ri_ppv": 0.269231,
+      "sens_at_spec93": 0.419355,
+      "sens_at_spec80": 0.580645
+    },
+    "contiguous_st80_flagged": {
+      "auroc": 0.868301,
+      "auprc": 0.578201,
+      "brier": 0.091199,
+      "n": 1066,
+      "omi": 158,
+      "n_low": 468,
+      "pct_low": 43.9,
+      "n_int": 402,
+      "pct_int": 37.71,
+      "omi_int": 54,
+      "pct_omi_in_int": 34.18,
+      "n_high": 196,
+      "pct_high": 18.39,
+      "ro_sens": 0.949367,
+      "ro_npv": 0.982906,
+      "ri_spec": 0.889868,
+      "ri_ppv": 0.489796,
+      "sens_at_spec93": 0.556962,
+      "sens_at_spec80": 0.759494
+    },
+    "contiguous_st80_nonflagged": {
+      "auroc": 0.725151,
+      "auprc": 0.079012,
+      "brier": 0.022421,
+      "n": 2221,
+      "omi": 51,
+      "n_low": 1839,
+      "pct_low": 82.8,
+      "n_int": 356,
+      "pct_int": 16.03,
+      "omi_int": 17,
+      "pct_omi_in_int": 33.33,
+      "n_high": 26,
+      "pct_high": 1.17,
+      "ro_sens": 0.411765,
+      "ro_npv": 0.983687,
+      "ri_spec": 0.989862,
+      "ri_ppv": 0.153846,
+      "sens_at_spec93": 0.215686,
+      "sens_at_spec80": 0.54902
+    }
+  }
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="case_id case_24">
+                    <td><code>case_id</code></td>
+                    <td class="metric-val"><code>case_24</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.adversarial_cohort_auroc 0.992144">
+                    <td><code>external_distribution_sign_discrepancy.adversarial_cohort_auroc</code></td>
+                    <td class="metric-val"><code>0.992144</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.framing distribution_sign_discrepancy_not_proven_corruption">
+                    <td><code>external_distribution_sign_discrepancy.framing</code></td>
+                    <td class="metric-val"><code>distribution_sign_discrepancy_not_proven_corruption</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.logreg_70_unshifted_ext_auroc 0.8559">
+                    <td><code>external_distribution_sign_discrepancy.logreg_70_unshifted_ext_auroc</code></td>
+                    <td class="metric-val"><code>0.8559</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.logreg_74_frozen_scaler_ext_auroc 0.360356">
+                    <td><code>external_distribution_sign_discrepancy.logreg_74_frozen_scaler_ext_auroc</code></td>
+                    <td class="metric-val"><code>0.360356</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.notebook_rf_drop_trelamp_ext_auroc 0.877216">
+                    <td><code>external_distribution_sign_discrepancy.notebook_rf_drop_trelamp_ext_auroc</code></td>
+                    <td class="metric-val"><code>0.877216</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.tamp_to_tampinfl1_median_derivation 2.4088">
+                    <td><code>external_distribution_sign_discrepancy.tamp_to_tampinfl1_median_derivation</code></td>
+                    <td class="metric-val"><code>2.4088</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.tamp_to_tampinfl1_median_external 0.8657">
+                    <td><code>external_distribution_sign_discrepancy.tamp_to_tampinfl1_median_external</code></td>
+                    <td class="metric-val"><code>0.8657</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_negative_count_derivation 0">
+                    <td><code>external_distribution_sign_discrepancy.trelamp_negative_count_derivation</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_negative_count_external 2985">
+                    <td><code>external_distribution_sign_discrepancy.trelamp_negative_count_external</code></td>
+                    <td class="metric-val"><code>2985</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_negative_pct_external 90.81">
+                    <td><code>external_distribution_sign_discrepancy.trelamp_negative_pct_external</code></td>
+                    <td class="metric-val"><code>90.81</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_univariate_auroc_derivation 0.65737">
+                    <td><code>external_distribution_sign_discrepancy.trelamp_univariate_auroc_derivation</code></td>
+                    <td class="metric-val"><code>0.65737</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_univariate_auroc_external 0.356986">
+                    <td><code>external_distribution_sign_discrepancy.trelamp_univariate_auroc_external</code></td>
+                    <td class="metric-val"><code>0.356986</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.auc_ci95 [0.886063, 0.92373]">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.auc_ci95</code></td>
+                    <td class="metric-val"><code>[0.886063, 0.92373]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.descriptive_boot_frac_gt_clin058 0.994">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.descriptive_boot_frac_gt_clin058</code></td>
+                    <td class="metric-val"><code>0.994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.descriptive_boot_frac_gt_dxl079 0.944">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.descriptive_boot_frac_gt_dxl079</code></td>
+                    <td class="metric-val"><code>0.944</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.sens_at_spec80_ci95 [0.782564, 0.884128]">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.sens_at_spec80_ci95</code></td>
+                    <td class="metric-val"><code>[0.782564, 0.884128]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.sens_at_spec93_ci95 [0.600981, 0.728157]">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.sens_at_spec93_ci95</code></td>
+                    <td class="metric-val"><code>[0.600981, 0.728157]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.auprc 0.486613">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.auprc</code></td>
+                    <td class="metric-val"><code>0.486613</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.auroc 0.905102">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.auroc</code></td>
+                    <td class="metric-val"><code>0.905102</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.brier 0.044206">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.brier</code></td>
+                    <td class="metric-val"><code>0.044206</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.n 3287">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.n</code></td>
+                    <td class="metric-val"><code>3287</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.n_high 247">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.n_high</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.n_int 625">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.n_int</code></td>
+                    <td class="metric-val"><code>625</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.n_low 2415">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.n_low</code></td>
+                    <td class="metric-val"><code>2415</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.omi 209">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.omi</code></td>
+                    <td class="metric-val"><code>209</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.omi_int 64">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.omi_int</code></td>
+                    <td class="metric-val"><code>64</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.pct_high 7.51">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.pct_high</code></td>
+                    <td class="metric-val"><code>7.51</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.pct_int 19.01">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.pct_int</code></td>
+                    <td class="metric-val"><code>19.01</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.pct_low 73.47">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.pct_low</code></td>
+                    <td class="metric-val"><code>73.47</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.pct_omi_in_int 30.62">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>30.62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.ri_ppv 0.465587">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.ri_ppv</code></td>
+                    <td class="metric-val"><code>0.465587</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.ri_spec 0.957115">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.ri_spec</code></td>
+                    <td class="metric-val"><code>0.957115</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.ro_npv 0.987578">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.ro_npv</code></td>
+                    <td class="metric-val"><code>0.987578</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.ro_sens 0.856459">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.ro_sens</code></td>
+                    <td class="metric-val"><code>0.856459</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.sens_at_spec80 0.832536">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.832536</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.sens_at_spec93 0.665072">
+                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.665072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.auc_ci95 [0.871996, 0.916947]">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.auc_ci95</code></td>
+                    <td class="metric-val"><code>[0.871996, 0.916947]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.descriptive_boot_frac_gt_clin058 0.993">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.descriptive_boot_frac_gt_clin058</code></td>
+                    <td class="metric-val"><code>0.993</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.descriptive_boot_frac_gt_dxl079 0.901">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.descriptive_boot_frac_gt_dxl079</code></td>
+                    <td class="metric-val"><code>0.901</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.sens_at_spec80_ci95 [0.772931, 0.875016]">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.sens_at_spec80_ci95</code></td>
+                    <td class="metric-val"><code>[0.772931, 0.875016]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.sens_at_spec93_ci95 [0.598958, 0.739913]">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.sens_at_spec93_ci95</code></td>
+                    <td class="metric-val"><code>[0.598958, 0.739913]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.auprc 0.509591">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.auprc</code></td>
+                    <td class="metric-val"><code>0.509591</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.auroc 0.894437">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.auroc</code></td>
+                    <td class="metric-val"><code>0.894437</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.brier 0.045433">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.brier</code></td>
+                    <td class="metric-val"><code>0.045433</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.n 3287">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.n</code></td>
+                    <td class="metric-val"><code>3287</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.n_high 180">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.n_high</code></td>
+                    <td class="metric-val"><code>180</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.n_int 443">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.n_int</code></td>
+                    <td class="metric-val"><code>443</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.n_low 2664">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.n_low</code></td>
+                    <td class="metric-val"><code>2664</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.omi 209">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.omi</code></td>
+                    <td class="metric-val"><code>209</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.omi_int 70">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.omi_int</code></td>
+                    <td class="metric-val"><code>70</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.pct_high 5.48">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.pct_high</code></td>
+                    <td class="metric-val"><code>5.48</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.pct_int 13.48">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.pct_int</code></td>
+                    <td class="metric-val"><code>13.48</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.pct_low 81.05">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.pct_low</code></td>
+                    <td class="metric-val"><code>81.05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.pct_omi_in_int 33.49">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>33.49</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.ri_ppv 0.544444">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.ri_ppv</code></td>
+                    <td class="metric-val"><code>0.544444</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.ri_spec 0.973359">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.ri_spec</code></td>
+                    <td class="metric-val"><code>0.973359</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.ro_npv 0.98461">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.ro_npv</code></td>
+                    <td class="metric-val"><code>0.98461</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.ro_sens 0.803828">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.ro_sens</code></td>
+                    <td class="metric-val"><code>0.803828</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.sens_at_spec80 0.822967">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.822967</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.sens_at_spec93 0.674641">
+                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.674641</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="multilead_signal_comparison.st80_only_logreg_ext_auroc 0.659104">
+                    <td><code>multilead_signal_comparison.st80_only_logreg_ext_auroc</code></td>
+                    <td class="metric-val"><code>0.659104</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_derivation 4026">
+                    <td><code>n_derivation</code></td>
+                    <td class="metric-val"><code>4026</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_external 3287">
+                    <td><code>n_external</code></td>
+                    <td class="metric-val"><code>3287</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_boot.auc_ci95 [0.841828, 0.89538]">
+                    <td><code>notebook_rf_external_boot.auc_ci95</code></td>
+                    <td class="metric-val"><code>[0.841828, 0.89538]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_boot.descriptive_boot_frac_gt_clin058 0.595">
+                    <td><code>notebook_rf_external_boot.descriptive_boot_frac_gt_clin058</code></td>
+                    <td class="metric-val"><code>0.595</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_boot.descriptive_boot_frac_gt_dxl079 0.209">
+                    <td><code>notebook_rf_external_boot.descriptive_boot_frac_gt_dxl079</code></td>
+                    <td class="metric-val"><code>0.209</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_boot.sens_at_spec80_ci95 [0.702969, 0.823796]">
+                    <td><code>notebook_rf_external_boot.sens_at_spec80_ci95</code></td>
+                    <td class="metric-val"><code>[0.702969, 0.823796]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_boot.sens_at_spec93_ci95 [0.519048, 0.659597]">
+                    <td><code>notebook_rf_external_boot.sens_at_spec93_ci95</code></td>
+                    <td class="metric-val"><code>[0.519048, 0.659597]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.auprc 0.465279">
+                    <td><code>notebook_rf_external_val.auprc</code></td>
+                    <td class="metric-val"><code>0.465279</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.auroc 0.867775">
+                    <td><code>notebook_rf_external_val.auroc</code></td>
+                    <td class="metric-val"><code>0.867775</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.brier 0.044727">
+                    <td><code>notebook_rf_external_val.brier</code></td>
+                    <td class="metric-val"><code>0.044727</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.n 3287">
+                    <td><code>notebook_rf_external_val.n</code></td>
+                    <td class="metric-val"><code>3287</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.n_high 222">
+                    <td><code>notebook_rf_external_val.n_high</code></td>
+                    <td class="metric-val"><code>222</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.n_int 758">
+                    <td><code>notebook_rf_external_val.n_int</code></td>
+                    <td class="metric-val"><code>758</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.n_low 2307">
+                    <td><code>notebook_rf_external_val.n_low</code></td>
+                    <td class="metric-val"><code>2307</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.omi 209">
+                    <td><code>notebook_rf_external_val.omi</code></td>
+                    <td class="metric-val"><code>209</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.omi_int 71">
+                    <td><code>notebook_rf_external_val.omi_int</code></td>
+                    <td class="metric-val"><code>71</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.pct_high 6.75">
+                    <td><code>notebook_rf_external_val.pct_high</code></td>
+                    <td class="metric-val"><code>6.75</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.pct_int 23.06">
+                    <td><code>notebook_rf_external_val.pct_int</code></td>
+                    <td class="metric-val"><code>23.06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.pct_low 70.19">
+                    <td><code>notebook_rf_external_val.pct_low</code></td>
+                    <td class="metric-val"><code>70.19</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.pct_omi_in_int 33.97">
+                    <td><code>notebook_rf_external_val.pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>33.97</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.ri_ppv 0.45045">
+                    <td><code>notebook_rf_external_val.ri_ppv</code></td>
+                    <td class="metric-val"><code>0.45045</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.ri_spec 0.960364">
+                    <td><code>notebook_rf_external_val.ri_spec</code></td>
+                    <td class="metric-val"><code>0.960364</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.ro_npv 0.983528">
+                    <td><code>notebook_rf_external_val.ro_npv</code></td>
+                    <td class="metric-val"><code>0.983528</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.ro_sens 0.818182">
+                    <td><code>notebook_rf_external_val.ro_sens</code></td>
+                    <td class="metric-val"><code>0.818182</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.sens_at_spec80 0.760766">
+                    <td><code>notebook_rf_external_val.sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.760766</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_external_val.sens_at_spec93 0.588517">
+                    <td><code>notebook_rf_external_val.sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.588517</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.auprc 0.561524">
+                    <td><code>notebook_rf_internal_test.auprc</code></td>
+                    <td class="metric-val"><code>0.561524</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.auroc 0.910901">
+                    <td><code>notebook_rf_internal_test.auroc</code></td>
+                    <td class="metric-val"><code>0.910901</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.brier 0.032428">
+                    <td><code>notebook_rf_internal_test.brier</code></td>
+                    <td class="metric-val"><code>0.032428</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.n 806">
+                    <td><code>notebook_rf_internal_test.n</code></td>
+                    <td class="metric-val"><code>806</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.n_high 36">
+                    <td><code>notebook_rf_internal_test.n_high</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.n_int 168">
+                    <td><code>notebook_rf_internal_test.n_int</code></td>
+                    <td class="metric-val"><code>168</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.n_low 602">
+                    <td><code>notebook_rf_internal_test.n_low</code></td>
+                    <td class="metric-val"><code>602</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.omi 42">
+                    <td><code>notebook_rf_internal_test.omi</code></td>
+                    <td class="metric-val"><code>42</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.omi_int 19">
+                    <td><code>notebook_rf_internal_test.omi_int</code></td>
+                    <td class="metric-val"><code>19</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.pct_high 4.47">
+                    <td><code>notebook_rf_internal_test.pct_high</code></td>
+                    <td class="metric-val"><code>4.47</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.pct_int 20.84">
+                    <td><code>notebook_rf_internal_test.pct_int</code></td>
+                    <td class="metric-val"><code>20.84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.pct_low 74.69">
+                    <td><code>notebook_rf_internal_test.pct_low</code></td>
+                    <td class="metric-val"><code>74.69</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.pct_omi_in_int 45.24">
+                    <td><code>notebook_rf_internal_test.pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>45.24</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.ri_ppv 0.527778">
+                    <td><code>notebook_rf_internal_test.ri_ppv</code></td>
+                    <td class="metric-val"><code>0.527778</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.ri_spec 0.977749">
+                    <td><code>notebook_rf_internal_test.ri_spec</code></td>
+                    <td class="metric-val"><code>0.977749</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.ro_npv 0.993355">
+                    <td><code>notebook_rf_internal_test.ro_npv</code></td>
+                    <td class="metric-val"><code>0.993355</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.ro_sens 0.904762">
+                    <td><code>notebook_rf_internal_test.ro_sens</code></td>
+                    <td class="metric-val"><code>0.904762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.sens_at_spec80 0.880952">
+                    <td><code>notebook_rf_internal_test.sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.880952</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="notebook_rf_internal_test.sens_at_spec93 0.666667">
+                    <td><code>notebook_rf_internal_test.sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.666667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="omi_derivation 210">
+                    <td><code>omi_derivation</code></td>
+                    <td class="metric-val"><code>210</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="omi_external 209">
+                    <td><code>omi_external</code></td>
+                    <td class="metric-val"><code>209</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="post_execution_review_note materiality review: multi-lead ecg ml signal is genuine (histgb 70-feature auroc 0.9051 vs st80-only 0.6591), but 2,985/3,287 negative external trelamp values reflect a major external distribution/sign discrepancy (not proven corruption), 2-threshold (3-tier) triage gains must be separated from single-threshold comparisons, and exact rf operating metrics show scikit-learn version sensitivity.">
+                    <td><code>post_execution_review_note</code></td>
+                    <td class="metric-val"><code>Materiality review: multi-lead ECG ML signal is genuine (HistGB 70-feature AUROC 0.9051 vs ST80-only 0.6591), but 2,985/3,287 negative external TrelAmp values reflect a major external distribution/sign discrepancy (not proven corruption), 2-threshold (3-tier) triage gains must be separated from single-threshold comparisons, and exact RF operating metrics show scikit-learn version sensitivity.</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prevalence_derivation_pct 5.22">
+                    <td><code>prevalence_derivation_pct</code></td>
+                    <td class="metric-val"><code>5.22</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="prevalence_external_pct 6.36">
+                    <td><code>prevalence_external_pct</code></td>
+                    <td class="metric-val"><code>6.36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_automated_verdict fragile">
+                    <td><code>rev1_automated_verdict</code></td>
+                    <td class="metric-val"><code>fragile</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sklearn_version 1.7.0">
+                    <td><code>sklearn_version</code></td>
+                    <td class="metric-val"><code>1.7.0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_multiverse.external_mean_auroc 0.868036">
+                    <td><code>split50_multiverse.external_mean_auroc</code></td>
+                    <td class="metric-val"><code>0.868036</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_multiverse.external_sd_auroc 0.005994">
+                    <td><code>split50_multiverse.external_sd_auroc</code></td>
+                    <td class="metric-val"><code>0.005994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_multiverse.internal_mean_auroc 0.880884">
+                    <td><code>split50_multiverse.internal_mean_auroc</code></td>
+                    <td class="metric-val"><code>0.880884</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_multiverse.internal_sd_auroc 0.025142">
+                    <td><code>split50_multiverse.internal_sd_auroc</code></td>
+                    <td class="metric-val"><code>0.025142</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_multiverse.split99_external_pctile 46">
+                    <td><code>split50_multiverse.split99_external_pctile</code></td>
+                    <td class="metric-val"><code>46</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_multiverse.split99_internal_pctile 84">
+                    <td><code>split50_multiverse.split99_internal_pctile</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.auprc 0.578201">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.auprc</code></td>
+                    <td class="metric-val"><code>0.578201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.auroc 0.868301">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.auroc</code></td>
+                    <td class="metric-val"><code>0.868301</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.brier 0.091199">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.brier</code></td>
+                    <td class="metric-val"><code>0.091199</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.n 1066">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.n</code></td>
+                    <td class="metric-val"><code>1066</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.n_high 196">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.n_high</code></td>
+                    <td class="metric-val"><code>196</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.n_int 402">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.n_int</code></td>
+                    <td class="metric-val"><code>402</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.n_low 468">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.n_low</code></td>
+                    <td class="metric-val"><code>468</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.omi 158">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.omi</code></td>
+                    <td class="metric-val"><code>158</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.omi_int 54">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.omi_int</code></td>
+                    <td class="metric-val"><code>54</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.pct_high 18.39">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.pct_high</code></td>
+                    <td class="metric-val"><code>18.39</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.pct_int 37.71">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.pct_int</code></td>
+                    <td class="metric-val"><code>37.71</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.pct_low 43.9">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.pct_low</code></td>
+                    <td class="metric-val"><code>43.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.pct_omi_in_int 34.18">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>34.18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.ri_ppv 0.489796">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.ri_ppv</code></td>
+                    <td class="metric-val"><code>0.489796</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.ri_spec 0.889868">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.ri_spec</code></td>
+                    <td class="metric-val"><code>0.889868</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.ro_npv 0.982906">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.ro_npv</code></td>
+                    <td class="metric-val"><code>0.982906</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.ro_sens 0.949367">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.ro_sens</code></td>
+                    <td class="metric-val"><code>0.949367</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.sens_at_spec80 0.759494">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.759494</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.sens_at_spec93 0.556962">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.556962</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.auprc 0.079012">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.auprc</code></td>
+                    <td class="metric-val"><code>0.079012</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.auroc 0.725151">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.auroc</code></td>
+                    <td class="metric-val"><code>0.725151</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.brier 0.022421">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.brier</code></td>
+                    <td class="metric-val"><code>0.022421</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.n 2221">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.n</code></td>
+                    <td class="metric-val"><code>2221</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_high 26">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_high</code></td>
+                    <td class="metric-val"><code>26</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_int 356">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_int</code></td>
+                    <td class="metric-val"><code>356</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_low 1839">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_low</code></td>
+                    <td class="metric-val"><code>1839</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.omi 51">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.omi</code></td>
+                    <td class="metric-val"><code>51</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.omi_int 17">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.omi_int</code></td>
+                    <td class="metric-val"><code>17</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_high 1.17">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_high</code></td>
+                    <td class="metric-val"><code>1.17</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_int 16.03">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_int</code></td>
+                    <td class="metric-val"><code>16.03</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_low 82.8">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_low</code></td>
+                    <td class="metric-val"><code>82.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_omi_in_int 33.33">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>33.33</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.ri_ppv 0.153846">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.ri_ppv</code></td>
+                    <td class="metric-val"><code>0.153846</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.ri_spec 0.989862">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.ri_spec</code></td>
+                    <td class="metric-val"><code>0.989862</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.ro_npv 0.983687">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.ro_npv</code></td>
+                    <td class="metric-val"><code>0.983687</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.ro_sens 0.411765">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.ro_sens</code></td>
+                    <td class="metric-val"><code>0.411765</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.sens_at_spec80 0.54902">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.54902</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.sens_at_spec93 0.215686">
+                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.215686</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.auprc 0.494976">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.auprc</code></td>
+                    <td class="metric-val"><code>0.494976</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.auroc 0.881498">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.auroc</code></td>
+                    <td class="metric-val"><code>0.881498</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.brier 0.043272">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.brier</code></td>
+                    <td class="metric-val"><code>0.043272</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.n 2815">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.n</code></td>
+                    <td class="metric-val"><code>2815</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.n_high 170">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.n_high</code></td>
+                    <td class="metric-val"><code>170</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.n_int 534">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.n_int</code></td>
+                    <td class="metric-val"><code>534</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.n_low 2111">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.n_low</code></td>
+                    <td class="metric-val"><code>2111</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.omi 178">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.omi</code></td>
+                    <td class="metric-val"><code>178</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.omi_int 58">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.omi_int</code></td>
+                    <td class="metric-val"><code>58</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.pct_high 6.04">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.pct_high</code></td>
+                    <td class="metric-val"><code>6.04</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.pct_int 18.97">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.pct_int</code></td>
+                    <td class="metric-val"><code>18.97</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.pct_low 74.99">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.pct_low</code></td>
+                    <td class="metric-val"><code>74.99</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.pct_omi_in_int 32.58">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>32.58</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.ri_ppv 0.505882">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.ri_ppv</code></td>
+                    <td class="metric-val"><code>0.505882</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.ri_spec 0.968146">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.ri_spec</code></td>
+                    <td class="metric-val"><code>0.968146</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.ro_npv 0.983894">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.ro_npv</code></td>
+                    <td class="metric-val"><code>0.983894</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.ro_sens 0.808989">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.ro_sens</code></td>
+                    <td class="metric-val"><code>0.808989</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.sens_at_spec80 0.808989">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.808989</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.sens_at_spec93 0.623596">
+                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.623596</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.auprc 0.361725">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.auprc</code></td>
+                    <td class="metric-val"><code>0.361725</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.auroc 0.776351">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.auroc</code></td>
+                    <td class="metric-val"><code>0.776351</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.brier 0.053399">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.brier</code></td>
+                    <td class="metric-val"><code>0.053399</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.n 472">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.n</code></td>
+                    <td class="metric-val"><code>472</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.n_high 52">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.n_high</code></td>
+                    <td class="metric-val"><code>52</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.n_int 224">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.n_int</code></td>
+                    <td class="metric-val"><code>224</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.n_low 196">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.n_low</code></td>
+                    <td class="metric-val"><code>196</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.omi 31">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.omi</code></td>
+                    <td class="metric-val"><code>31</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.omi_int 13">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.omi_int</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.pct_high 11.02">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.pct_high</code></td>
+                    <td class="metric-val"><code>11.02</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.pct_int 47.46">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.pct_int</code></td>
+                    <td class="metric-val"><code>47.46</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.pct_low 41.53">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.pct_low</code></td>
+                    <td class="metric-val"><code>41.53</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.pct_omi_in_int 41.94">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>41.94</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.ri_ppv 0.269231">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.ri_ppv</code></td>
+                    <td class="metric-val"><code>0.269231</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.ri_spec 0.913832">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.ri_spec</code></td>
+                    <td class="metric-val"><code>0.913832</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.ro_npv 0.979592">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.ro_npv</code></td>
+                    <td class="metric-val"><code>0.979592</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.ro_sens 0.870968">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.ro_sens</code></td>
+                    <td class="metric-val"><code>0.870968</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.sens_at_spec80 0.580645">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.580645</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.sens_at_spec93 0.419355">
+                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.419355</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_24 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_24 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_24/README.md" target="_blank" rel="noopener"><code>case_24/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_24/reproduce_audit.py" target="_blank" rel="noopener"><code>case_24/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_24/make_figures.py" target="_blank" rel="noopener"><code>case_24/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_24/audit_metrics.json" target="_blank" rel="noopener"><code>case_24/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_24/explore.ipynb" target="_blank" rel="noopener"><code>case_24/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_24/case_24_audit_brief.pdf" target="_blank" rel="noopener"><code>case_24/case_24_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>sharing-github-nature-medicine/README.md</code></td>
+                      <td class="nowrap">1.5 KB</td>
+                      <td><code title="d36be65041d0dd7fff9998c04e1ea4d3a4852a5070923e698735d1e782427dca">d36be65041d0&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zeineb-bouzid/sharing-github-nature-medicine.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>sharing-github-nature-medicine/data/Derivation_dataset.csv</code></td>
+                      <td class="nowrap">1.5 MB</td>
+                      <td><code title="f0f0ee9906af1c5c70ef2195d1ff5f68f26ff7e302aad28a3251ef66efba0e91">f0f0ee9906af&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zeineb-bouzid/sharing-github-nature-medicine.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>sharing-github-nature-medicine/data/External_validation_dataset.csv</code></td>
+                      <td class="nowrap">1.2 MB</td>
+                      <td><code title="dc35bc719624b16487e9a0863eaf13e162f3e2eceeae1640c2999b46b516071d">dc35bc719624&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zeineb-bouzid/sharing-github-nature-medicine.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>sharing-github-nature-medicine/main.ipynb</code></td>
+                      <td class="nowrap">718.1 KB</td>
+                      <td><code title="2cc6f72b9e930c0b6bff4ccb76c571405aefa27c3f0535bd1b15d7ab51984963">2cc6f72b9e93&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/zeineb-bouzid/sharing-github-nature-medicine.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_21/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_21 &middot; Santos, Goren, Chabris, & Meyer, JAMA Network Open (2021)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_25/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_25 &middot; Torta et al., Nature Communications (2024)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_24</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

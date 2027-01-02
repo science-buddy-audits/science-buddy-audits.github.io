@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lin & Peddada, Nature Communications (2020) (case_05) — Science Buddy Audits</title>
+  <meta name="description" content="Independent audit of archived benchmarks (60 normalization samples, 600 Poisson-Gamma runs, 600 Global Patterns soil runs, and archived 1,000-taxa CPU timings) plus 40 fresh Python reimplementation runs confirms that bias-corrected microbiome composition analysis (ANCOM-BC) sharp">
+  <meta property="og:title" content="Lin & Peddada, Nature Communications (2020) (case_05) — Science Buddy Audits">
+  <meta property="og:description" content="Independent audit of archived benchmarks (60 normalization samples, 600 Poisson-Gamma runs, 600 Global Patterns soil runs, and archived 1,000-taxa CPU timings) plus 40 fresh Python reimplementation runs confirms that bias-corrected microbiome composition analysis (ANCOM-BC) sharp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_05/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_05/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_05</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-holds">Holds</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Analysis of compositions of microbiomes with bias correction</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Lin & Peddada, Nature Communications (2020)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41467-020-17041-7" target="_blank" rel="noopener">doi:10.1038/s41467-020-17041-7 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7360769/" target="_blank" rel="noopener">PMC7360769 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_05" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_05 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_05/index.html. Auditing DOI: 10.1038/s41467-020-17041-7.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_05%5D%20Feedback%20/%20Right%20of%20Reply%20%28Lin%20%26%20Peddada%2C%20Nature%20Communications%20%282020%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Core bias-reduction, false-discovery control, and archived runtime speed claims for the bias-corrected microbiome composition method (ANCOM-BC) replicated across archived benchmarks and a fresh Python reimplementation, with an expected 62.4% FDR boundary failure at 60% unidirectional shifts.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Bias reduction</div>
+                <div class="kpi-value">Over 1,000x lower</div>
+                
+                  <div class="kpi-sub">Overall residual variance across 60 samples dropped from 0.178 under standard scaling to 0.00013.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">False discoveries</div>
+                <div class="kpi-value">0.5% to 5.0%</div>
+                
+                  <div class="kpi-sub">Stayed at or below 5% across 600 Poisson-Gamma and 600 soil runs while rivals hit 23% to 46%.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Archived speed</div>
+                <div class="kpi-value">414x faster</div>
+                
+                  <div class="kpi-sub">Authors' archived 1,000-microbe timings report 0.51 min vs. 210.7 min for ANCOM (not re-timed locally).</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The primary methodological claims for Lin &amp; Peddada&#x27;s bias-corrected microbiome composition method (ANCOM-BC) held up under archived-benchmark verification and 40 fresh from-scratch Python stress-test runs. The method sharply reduced sampling-fraction residual variance, kept false discoveries at or below 5% with high detection power across 600 Poisson-Gamma and 600 soil runs while competing tools inflated, and showed a 414-fold speedup in the authors&#x27; archived runtime table, while breaking down as expected (62.4% false-discovery rate) when 60% of microbes shifted in the same direction.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (41)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>When scientists sequence gut bacteria from stool, the machine reads only a tiny, unknown fraction of total bacteria. If that sampling fraction differs across groups, simple percentage comparisons can make unchanged bacteria look shrunken and trigger false alarms. Lin and Peddada developed a bias-corrected microbiome composition method (<strong>ANCOM-BC</strong>, <em>Analysis of Compositions of Microbiomes with Bias Correction</em>) to estimate and subtract that hidden distortion before testing group differences.</p>
+<h4>What was measured and how</h4>
+<p>We checked both the authors&#x27; archived benchmark tables and our independent from-scratch Python reimplementation:</p>
+<ul><li><strong>Bias-reduction &amp; archived simulations:</strong> <strong>60</strong> normalization samples, <strong>600</strong> Poisson-Gamma simulation runs, and <strong>600</strong> real soil-template runs comparing ANCOM-BC against rival tools.</li><li><strong>Fresh stress tests, archived speed &amp; gut data:</strong> <strong>40</strong> fresh synthetic runs (4 scenarios × 10 runs, 300 microbes, 60 samples); the authors&#x27; <strong>archived</strong> 1,000-microbe timing table (not re-timed locally); and Global Gut data covering <strong>213 mixed-age Malawi/Venezuela records</strong> (including <strong>74 aged two or younger</strong> overlapping the <strong>124-infant</strong> US/Malawi/Venezuela analysis).</li></ul>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Sampling fraction</strong></td>
+                          
+                            <td>The tiny, unknown share of a person&#x27;s actual gut microbes that gets captured in a sequencing run. Differences in this fraction across groups distort simple percentages.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>False discovery rate (FDR)</strong></td>
+                          
+                            <td>Among all microbes a tool flags as different between groups, the percentage that are actually false alarms. Researchers generally aim for 5% or lower.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Detection power</strong></td>
+                          
+                            <td>Among all microbes that truly differ between groups, the percentage the tool successfully catches.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Independent reimplementation</strong></td>
+                          
+                            <td>Rewriting the mathematical recipe from scratch in a separate computer program and testing it on fresh data to confirm the method works as claimed, not just in the authors&#x27; saved files.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Majority-unchanged assumption</strong></td>
+                          
+                            <td>To tell real bacterial changes apart from a global sampling shift, the method assumes that more than half of the microbes are not all moving in the exact same direction at once.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<ol><li><strong>Sampling-fraction distortion was sharply reduced.</strong> Across <strong>60</strong> normalization samples, ANCOM-BC cut overall residual variance to <strong>0.00013</strong> (group-mean gap <strong>0.0035</strong>) vs. <strong>0.178</strong> (gap <strong>0.837</strong>) under percentage scaling—over a thousand-fold variance reduction.</li><li><strong>False discoveries stayed ≤ 5% while rivals inflated.</strong> Across <strong>600</strong> Poisson-Gamma runs, ANCOM-BC held false discoveries to <strong>0.5%</strong> (strict cutoff, <strong>81%</strong> power) and <strong>5.0%</strong> (standard cutoff, <strong>85%</strong> power), vs. <strong>23%–46%</strong> for rivals. Across <strong>600</strong> soil runs, it held <strong>0.5%</strong> (<strong>85%</strong> power) vs. <strong>28%</strong> for a rival.</li><li><strong>Our 40 fresh Python runs held up until the 60% boundary.</strong> False discoveries stayed below <strong>0.5%</strong> at baseline and with correlated microbes, and <strong>2.6%</strong> when <strong>40%</strong> of microbes rose together—jumping to <strong>62.4%</strong> only at an extreme <strong>60%</strong> upward shift.</li><li><strong>Archived speed and gut checks replicated with caveats.</strong> Archived timings confirmed a <strong>414-fold speedup</strong> at 1,000 microbes (0.51 min vs. 210.7 min; not re-timed locally). In Global Gut (<strong>213 mixed-age Malawi/Venezuela records</strong>, including <strong>74 aged two or younger</strong> also in the <strong>124-infant</strong> analysis), five shuffled-label runs with simplified normalization dropped separation from <strong>11.5% to 0.4%</strong> (limited reassurance, not ruling out leakage). Headline infant phylum shifts replicated; one secondary <em>Bacteroidetes</em>/<em>Firmicutes</em> ratio weakened after adjusting for age, sex, sequencing depth, and a sequencing-run indicator (84 twin flags were counted only, not adjusted).</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>ANCOM-BC sharply reduces sampling-fraction distortion, keeps false discoveries ≤ 5% across 600 Poisson-Gamma and 600 soil runs, and shows a 414-fold speedup in archived timings whenever fewer than half of microbes shift in one direction; at 60% all-up shifts, false discoveries rise to <strong>62.4%</strong>. Verdict: <strong>Holds</strong>.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Lin &amp; Peddada</em> (<em>Nature Communications</em>, 2020, PMC7360769), which introduced a bias-corrected microbiome composition method—<strong>ANCOM-BC</strong> (<em>Analysis of Compositions of Microbiomes with Bias Correction</em>)—for differential abundance testing of count data. We verified the authors&#x27; archived benchmark outputs offline and built an independent from-scratch Python reimplementation of the expectation–maximization (EM) bias estimator. <em>Scope disclosure:</em> archived normalization (N = 60), simulation (600 Poisson-Gamma + 600 soil runs), runtime, and Global Gut files were audited offline; the 414× speedup comes strictly from archived timings rather than a fresh local timing benchmark.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: ANCOM-BC Controls FDR Across 600 Poisson-Gamma and 600 Soil Runs</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_05/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: ANCOM-BC Controls FDR Across 600 Poisson-Gamma and 600 Soil Runs" data-zoom-caption="Across 600 archived Poisson-Gamma runs and 600 archived Global Patterns soil runs (600 each; plotted on the full 0–1 probability scale), ANCOM-BC keeps mean FDR at 0.005–0.050 (80.5%–85.3% power), whereas edgeR (0.226), DESeq2 (0.275), and ZIG (0.460) inflate false discoveries well above the 0.05 target." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: ANCOM-BC Controls FDR Across 600 Poisson-Gamma and 600 Soil Runs">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_05/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: ANCOM-BC Controls FDR Across 600 Poisson-Gamma and 600 Soil Runs" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Across 600 archived Poisson-Gamma runs and 600 archived Global Patterns soil runs (600 each; plotted on the full 0–1 probability scale), ANCOM-BC keeps mean FDR at 0.005–0.050 (80.5%–85.3% power), whereas edgeR (0.226), DESeq2 (0.275), and ZIG (0.460) inflate false discoveries well above the 0.05 target.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Sequencing-based microbiome studies observe only an unknown sample-specific fraction of absolute microbial load. When average sampling fractions differ across clinical groups, standard relative-abundance normalizations (such as total-sum scaling, TSS) induce systematic compositional bias and severe false-discovery inflation. Lin &amp; Peddada proposed an explicit bias-estimation step via an EM mixture model to recover unbiased log-fold changes with nominal false-discovery rate (FDR) control and scalable runtime.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Sampling-fraction bias reduction (Fig. 3, N = 60 samples):</strong> Across the 60-sample large-variability normalization benchmark, ANCOM-BC reduces overall residual variance to <strong>0.000128</strong> (group-mean separation <strong>0.0035</strong>) versus <strong>0.178208</strong> (group-mean separation <strong>0.8372</strong>) for standard TSS.</li><li><strong>FDR control and high power across archived simulations (600 Poisson-Gamma + 600 soil runs):</strong> Across <strong>600</strong> Poisson-Gamma large-variability runs, ANCOM-BC achieves mean FDR <strong>0.0053</strong> (power <strong>80.5%</strong>) under Bonferroni and <strong>0.0496</strong> (power <strong>85.3%</strong>) under matched Benjamini–Hochberg, whereas edgeR reaches <strong>0.2263</strong> and ZIG reaches <strong>0.4602</strong> (see Figure 1). Across <strong>600</strong> real-template Global Patterns soil runs, ANCOM-BC maintains FDR <strong>0.0051</strong> (power <strong>85.1%</strong>) versus <strong>0.2750</strong> for DESeq2.</li><li><strong>Independent Python reimplementation (40 fresh runs):</strong> A standalone Python reimplementation (m = 300 taxa, n = 30/group, 4 scenarios × 10 replicates = 40 runs) confirms tight FDR control at baseline 15% DA (<strong>0.0043</strong>), under inter-taxon equicorrelation ρ = 0.5 (<strong>0.0022</strong>), and under 40% unidirectional all-up shifts (<strong>0.0265</strong>).</li><li><strong>Archived 414× CPU speedup and Global Gut checks:</strong> The authors&#x27; archived 1,000-taxa CPU timing table reports <strong>0.509 min</strong> for ANCOM-BC versus <strong>210.745 min</strong> for original ANCOM (<strong>414.1×</strong> faster; archived timings only). In Global Gut (<strong>213 mixed-age Malawi/Venezuela records</strong>, including <strong>74 aged two or younger</strong> overlapping the 124-infant analysis), five shuffled-label runs with simplified normalization drop log-shifted NMDS separation from <strong>0.1149</strong> to <strong>0.0039</strong>, providing limited reassurance rather than ruling out supervised leakage. Infant Malawi–US phylum log-fold changes (n = 97) correlate with archived results at <strong>r = 0.982</strong>, and a separate library-normalized log-abundance regression for <em>Verrucomicrobia</em> adjusting for country, log-age, and sex (HC3 SEs, no family clustering) confirms depletion (<strong>β = −3.615</strong>, p = 9.15 × 10⁻⁸).</li></ul>
+<h4>3. Bounded caveats and expected operating boundaries</h4>
+<ul><li><strong>Majority-null identifiability boundary (62.4% FDR):</strong> Pushing unidirectional all-up differential abundance to <strong>60%</strong> of taxa causes empirical FDR to spike to <strong>0.6240</strong> (62.4%) in our fresh stress test—an expected mathematical boundary whenever &gt;50% of taxa shift in the same direction.</li><li><strong>Secondary infant <em>Bacteroidetes</em>/<em>Firmicutes</em> ratio (n = 124 infants, 84 twin flags counted only):</strong> Within the three-country infant stratum (n = 124, overlapping 74 records from the 213-record Malawi/Venezuela set, with strong cross-country age imbalance, Kruskal–Wallis p = 4.48 × 10⁻⁵), HC3 OLS ratio regressions adjusting for <strong>log-age, sex, log library size, and a modal-run indicator</strong> (without family/twin clustering; 84 twin flags are counted only, not adjusted) attenuate the secondary B/F ratio contrasts (Venezuela–US +1.583 → −0.329, p = 0.574; Malawi–US +1.168 → +0.694, p = 0.243). Family/twin dependence remains unresolved.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For microbiome researchers and editors, ANCOM-BC is a well-calibrated, computationally efficient default for differential abundance analysis whenever fewer than half of tested taxa shift unidirectionally. Users should still adjust observational models for host covariates and family/cluster dependence.</p>
+<h4>5. What additional evidence would extend the evaluation</h4>
+<p>Fresh local runtime benchmarking across modern R/Bioconductor versions and evaluation of longitudinal mixed-effects extensions (ANCOM-BC2) lie outside the scope of this 2020 paper.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Holds'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Holds</strong> because the primary methodological claims—substantial sampling-fraction variance reduction (N = 60), ≤5% FDR control with &gt;80% power across 600 Poisson-Gamma and 600 soil runs, and a 414× archived CPU speedup—replicate alongside 40 fresh Python stress-test runs, with the expected breakdown (<strong>62.4% FDR</strong>) confined to the 60% unidirectional-shift boundary.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All computed benchmarks below are reproduced offline by <code>case_05/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using <code>FrederickHuangLin/ANCOM-BC-Code-Archive</code> plus our standalone Python <code>ancom_bc_py</code> reimplementation (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Benchmark / Stress Test</th>
+                        
+                          <th scope="col">Design &amp; Denominator</th>
+                        
+                          <th scope="col">ANCOM-BC Result</th>
+                        
+                          <th scope="col">Comparator / Control</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Sampling-Fraction Bias (Fig. 3)</strong></td>
+                          
+                            <td>60 normalization samples (archived)</td>
+                          
+                            <td>Overall resid. var <strong>0.000128</strong> (group-mean gap <strong>0.0035</strong>)</td>
+                          
+                            <td>TSS overall var <strong>0.178208</strong> (group-mean gap <strong>0.8372</strong>)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Poisson-Gamma Sim (Fig. 4)</strong></td>
+                          
+                            <td>600 archived runs (large variability)</td>
+                          
+                            <td>Bonf FDR <strong>0.0053</strong> (pwr <strong>0.805</strong>); BH <strong>0.0496</strong> (<strong>0.853</strong>)</td>
+                          
+                            <td><code>edgeR</code> FDR <strong>0.2263</strong>; <code>ZIG</code> <strong>0.4602</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Global Patterns Soil Sim</strong></td>
+                          
+                            <td>600 archived real-template runs</td>
+                          
+                            <td>FDR <strong>0.0051</strong> (power <strong>0.8507</strong>)</td>
+                          
+                            <td><code>DESeq2</code> FDR <strong>0.2750</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>1,000-Taxa CPU Runtime</strong></td>
+                          
+                            <td>Archived timing table only</td>
+                          
+                            <td><strong>0.509 min</strong> (archived)</td>
+                          
+                            <td>ANCOM <strong>210.745 min</strong> (<strong>414.1×</strong> faster, archived)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Fresh Python Stress Tests</strong></td>
+                          
+                            <td>40 runs (4 scenarios × 10 reps; m = 300, N = 60)</td>
+                          
+                            <td>Base <strong>0.0043</strong>; ρ = 0.5 <strong>0.0022</strong>; Asym 40% <strong>0.0265</strong></td>
+                          
+                            <td>Asym 60% boundary: FDR <strong>0.6240</strong> (62.4%, expected)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Global Gut NMDS &amp; Infants</strong></td>
+                          
+                            <td>213 mixed-age MA/VEN (74 age ≤ 2); 124 infants (84 twin flags)</td>
+                          
+                            <td>LFC r = 0.9820; <em>Verrucomicrobia</em> β = −3.615, p = 9.15 × 10⁻⁸</td>
+                          
+                            <td>5 shuffled-label runs: <strong>0.1149</strong> vs. <strong>0.0039</strong> (limited reassurance)</td>
+                          
+                            <td>Holds (bounded)</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · 40 Fresh Python Stress-Test Runs & Fig. 3 Overall Residual Variance (N = 60)</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_05/figures/fig2_layer2_stress_and_bias.png" data-zoom-title="Figure 2 · 40 Fresh Python Stress-Test Runs & Fig. 3 Overall Residual Variance (N = 60)" data-zoom-caption="Left: 40 fresh Python reimplementation runs (4 scenarios × 10 runs, plotted on the 0–1 scale) confirm low FDR under nominal, correlated (ρ=0.5), and 40% all-up shifts, with an expected 62.4% (0.6240) FDR breakdown at 60% all-up shift. Right: Overall sample residual variance across all 60 observations in Fig. 3 drops from 0.178208 (TSS) to 0.000128 (ANCOM-BC), distinct from the group-mean separation gap (0.837224 vs. 0.003483)." aria-label="Enlarge figure: Figure 2 · 40 Fresh Python Stress-Test Runs & Fig. 3 Overall Residual Variance (N = 60)">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_05/figures/fig2_layer2_stress_and_bias.png" alt="Figure 2 · 40 Fresh Python Stress-Test Runs & Fig. 3 Overall Residual Variance (N = 60)" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: 40 fresh Python reimplementation runs (4 scenarios × 10 runs, plotted on the 0–1 scale) confirm low FDR under nominal, correlated (ρ=0.5), and 40% all-up shifts, with an expected 62.4% (0.6240) FDR breakdown at 60% all-up shift. Right: Overall sample residual variance across all 60 observations in Fig. 3 drops from 0.178208 (TSS) to 0.000128 (ANCOM-BC), distinct from the group-mean separation gap (0.837224 vs. 0.003483).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Sampling-Fraction Bias and Archived Simulation Benchmarks</h4>
+<ul><li><strong>Question answered:</strong> Does ANCOM-BC sharply reduce group-level sampling-fraction distortion and maintain ≤ 5% FDR across the authors&#x27; archived normalization, Poisson-Gamma, and soil-template benchmarks?</li><li><strong>Method and result:</strong> Recomputing directly from <code>norm_large.csv</code> (<strong>60 normalization samples</strong>) confirms that ANCOM-BC reduces overall sample residual variance across all 60 observations by &gt;1,300-fold relative to TSS (<strong>0.000128</strong> vs. <strong>0.178208</strong>) and shrinks the absolute group-mean separation (<strong>0.0035</strong> vs. <strong>0.8372</strong>). Across <strong>600</strong> archived large-variability Poisson-Gamma runs, ANCOM-BC holds mean empirical FDR to <strong>0.0053</strong> under Bonferroni (power 0.8052) and <strong>0.0496</strong> under matched BH (power 0.8532), whereas <code>edgeR</code> inflates to <strong>0.2263</strong> and <code>ZIG</code> to <strong>0.4602</strong>. On <strong>600</strong> archived Global Patterns soil-template runs, ANCOM-BC yields FDR <strong>0.0051</strong> (power 0.8507) versus <strong>0.2750</strong> for <code>DESeq2</code>. The authors&#x27; archived runtime table (<code>run_time_sum.csv</code>, not freshly benchmarked locally) reports <strong>0.5089 min</strong> at 1,000 taxa versus <strong>210.745 min</strong> for ANCOM (<strong>414.1×</strong> speedup).</li></ul>
+<h4>2. Independent From-Scratch Python Stress Tests (40 Fresh Runs)</h4>
+<ul><li><strong>Question answered:</strong> Does the ANCOM-BC EM bias-correction algorithm maintain FDR control outside the authors&#x27; R codebase under correlated taxa and unidirectional asymmetric shifts?</li><li><strong>Method and result:</strong> We implemented the full ANCOM-BC iterative log-linear + 3-component Gaussian mixture EM bias estimator in standalone Python (<code>ancom_bc_py</code>) and ran <strong>40 fresh synthetic runs</strong> across 4 regimes (m = 300 taxa, n₁ = n₂ = 30, true log sampling-fraction shift 1.5, 10 replicates each, Bonferroni α = 0.05): (1) <strong>Baseline 15% balanced DA</strong> (<code>seed=101</code>): FDR <strong>0.0043</strong>; (2) <strong>Equicorrelated taxa ρ = 0.5</strong> (<code>seed=102</code>): FDR <strong>0.0022</strong>; (3) <strong>40% unidirectional all-up DA</strong> (<code>seed=103</code>): FDR <strong>0.0265</strong>; and (4) <strong>60% unidirectional all-up DA</strong> (<code>seed=104</code>): FDR <strong>0.6240</strong> (62.4%). The first three regimes confirm tight calibration under correlation and strong asymmetry, while the 60% regime empirically maps the expected identifiability breakdown when the majority of taxa shift in one direction.</li></ul>
+<h4>3. Global Gut NMDS Shuffled-Label Check and Distinct Infant Regression Models</h4>
+<ul><li><strong>Question answered:</strong> How does simplified normalization behave under shuffled country labels, and how do the two separate infant regression specifications behave under covariate adjustment?</li><li><strong>NMDS shuffled-label check (213 mixed-age Malawi/Venezuela records):</strong> Archived scaled NMDS between-to-total sum of squares (BSS/TSS) is <strong>0.2972</strong> for ANCOM-BC vs. <strong>0.2019</strong> for TSS. Notably, these <strong>213 mixed-age Malawi/Venezuela records include 74 aged two or younger</strong> overlapping the 124-infant analysis. Using simplified log-shift normalization (<code>_fast_abc_norm</code>) and 5 shuffled-label permutations on Bray–Curtis NMDS, real labels yield BSS/TSS = <strong>0.1149</strong> versus <strong>0.0039</strong> under shuffled labels. Because this check uses only 5 permutations and simplified normalization, it provides <strong>limited reassurance</strong> against supervised label leakage rather than ruling leakage out.</li><li><strong>Infant phylum DA &amp; separate <em>Verrucomicrobia</em> model (n = 97 MA vs. US, age ≤ 2):</strong> Re-running <code>ancom_bc_py</code> on Malawi vs. US infants matches archived phylum log-fold changes at <strong>r = 0.9820</strong>. In a <strong>separate HC3 OLS regression</strong> of library-normalized log abundance (<code>log(count + 1) - log(library size)</code>) on <strong>country, log-age, and sex</strong> (without a modal-run indicator and without family/twin clustering), <em>Verrucomicrobia</em> remains strongly depleted in Malawi (<strong>β = −3.615</strong>, p = 9.15 × 10⁻⁸).</li><li><strong>Secondary infant B/F ratio regressions (n = 124 across US/MA/VEN; 84 twin flags counted only):</strong> The 124-infant stratum exhibits strong cross-country age imbalance (Kruskal–Wallis p = 4.48 × 10⁻⁵) and US age-to-B/F correlation (Spearman ρ = 0.656). The <strong>84 twin flags are counted only and are not adjusted in the regression</strong>; family/twin dependence remains unresolved. Separate pairwise HC3 OLS regressions of <code>log(B/F)</code> adjusting for <strong>log-age (<code>log(age + 0.05)</code>), sex, log library size, and a modal-run indicator</strong> attenuate both contrasts (VEN–US: +1.583 → −0.329, p = 0.574, n = 77; MA–US: +1.168 → +0.694, p = 0.243, n = 97).</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed audit metrics below are deterministically produced offline by <code>uv run --frozen python case_05/reproduce_audit.py</code> against <code>data/case_05/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (41 flat metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Benchmark / Dataset</th>
+                          
+                            <th scope="col">Source</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Normalization benchmark (Fig. 3)</td>
+                            
+                              <td><code>sim_norm/norm_large.csv</code></td>
+                            
+                              <td>60 samples (archived)</td>
+                            
+                              <td>Overall residual variance &amp; group-mean gap</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Poisson-Gamma &amp; Soil sims</td>
+                            
+                              <td><code>sim_poi_gam/large/</code>, <code>sim_soil/</code></td>
+                            
+                              <td>600 Poisson-Gamma + 600 soil runs</td>
+                            
+                              <td>Archived FDR &amp; power verification</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>1,000-taxa CPU runtime</td>
+                            
+                              <td><code>sim_additional/run_time_sum.csv</code></td>
+                            
+                              <td>Archived timing summary (not re-timed)</td>
+                            
+                              <td>Archived ANCOM-BC vs. ANCOM speedup</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fresh Python stress tests</td>
+                            
+                              <td>Synthetic (<code>seeds 101–104</code>)</td>
+                            
+                              <td>40 runs (4 × 10 reps; m = 300, N = 60)</td>
+                            
+                              <td>Independent reimplementation &amp; 60% boundary</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Global Gut NMDS &amp; Infants</td>
+                            
+                              <td><code>data/global_gut/*</code></td>
+                            
+                              <td>213 mixed-age MA/VEN (74 age ≤ 2); 124 infants (84 twin flags counted only)</td>
+                            
+                              <td>5-perm shuffled-label check &amp; separate HC3 OLS models</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Fig. 3 overall residual variance (ANCOM-BC vs. TSS)</td>
+                            
+                              <td><code>norm_large_var_ancombc</code> / <code>norm_large_var_tss</code></td>
+                            
+                              <td>0.000128 / 0.178208</td>
+                            
+                              <td>Distinct from group-mean gap 0.003483 vs. 0.837224 (N = 60)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Poisson-Gamma FDR (Bonf / BH)</td>
+                            
+                              <td><code>sim_large_bonf_fdr</code> / <code>sim_large_bh_fdr</code></td>
+                            
+                              <td>0.005324 / 0.049595</td>
+                            
+                              <td>600 runs; power 0.8052 / 0.8532 vs. <code>edgeR</code> 0.2263, <code>ZIG</code> 0.4602</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Global Patterns soil FDR (ANCOM-BC vs. DESeq2)</td>
+                            
+                              <td><code>sim_soil_ancombc_fdr</code> / <code>sim_soil_deseq2_fdr</code></td>
+                            
+                              <td>0.005089 / 0.275037</td>
+                            
+                              <td>600 runs; ANCOM-BC power <code>sim_soil_ancombc_pwr</code> = 0.850741</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Archived 1,000-taxa CPU runtime &amp; speedup</td>
+                            
+                              <td><code>runtime_1000_ancombc_min</code> / <code>runtime_1000_speedup_ratio</code></td>
+                            
+                              <td>0.5089 min / 414.12×</td>
+                            
+                              <td>Archived only; ANCOM <code>runtime_1000_ancom_min</code> = 210.7450 min</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>40 fresh Python runs (Base / ρ=0.5 / 40% / 60%)</td>
+                            
+                              <td><code>stress_base_fdr</code> / <code>stress_rho05_fdr</code> / <code>stress_asym40_fdr</code> / <code>stress_asym60_fdr</code></td>
+                            
+                              <td>0.0043 / 0.0022 / 0.0265 / 0.6240</td>
+                            
+                              <td>Holds through 40% all-up DA; expected 62.4% breakdown at 60%</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Global Gut NMDS real vs. 5-perm shuffled</td>
+                            
+                              <td><code>nmds_logshift_real_ancombc</code> / <code>nmds_logshift_null_perm_ancombc</code></td>
+                            
+                              <td>0.114886 / 0.003943</td>
+                            
+                              <td>213 mixed-age MA/VEN (74 age ≤ 2); archived BSS/TSS 0.2972 vs. 0.2019; limited reassurance</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Infant phylum LFC corr &amp; <em>Verrucomicrobia</em></td>
+                            
+                              <td><code>gg_infants_phylum_lfc_corr</code> / <code>gg_infants_verruco_adj_b</code></td>
+                            
+                              <td>0.981954 / −3.614873</td>
+                            
+                              <td>Lib-norm + age/sex HC3 OLS p = 9.15e-08; separate B/F HC3 OLS (+log_lib, modal_run, no twin adj) p = 0.574 / 0.243</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Lin &amp; Peddada, <em>Nature Communications</em> (2020), DOI <code>10.1038/s41467-020-17041-7</code>, PMCID <code>PMC7360769</code>.</li><li><strong>Deposited archive:</strong> <code>FrederickHuangLin/ANCOM-BC-Code-Archive</code> (<code>data/sim_norm/norm_large.csv</code> [60 samples], <code>data/sim_poi_gam/large/*.csv</code> [600 runs], <code>data/sim_soil/*.csv</code> [600 runs], <code>data/sim_additional/run_time_sum.csv</code> [archived timings only], and <code>data/global_gut/*</code>).</li></ul>
+<h4>2. Model Specifications &amp; Seeds</h4>
+<ul><li><strong>Standalone EM estimator (<code>ancom_bc_py</code>):</strong> Filters taxa (<code>zero_cut=0.90</code> or 0.95) and samples (<code>lib_cut=1000</code> or 10), detects structural zeros, alternates sample-offset <code>d</code> and group-mean <code>mu</code> estimation (<code>tol=1e-5</code>, <code>max_iter=100</code>), estimates inter-group sampling-fraction bias via 3-component Gaussian mixture EM (<code>pi0=0.75, pi1=0.125, pi2=0.125</code>), and computes Wald tests with Bonferroni or BH adjustment.</li><li><strong>Fresh synthetic stress tests (<code>seeds 101–104</code>, 40 total runs):</strong> 4 scenarios × 10 replicates each (<code>m = 300</code>, <code>n1 = 30</code>, <code>n2 = 30</code>, <code>sf_shift = 1.5</code>, <code>prop_da = 0.15/0.40/0.60</code>, <code>asym_up = 0.5/1.0</code>, <code>rho = 0.0/0.5</code>).</li><li><strong>NMDS shuffled-label check (n = 213 mixed-age MA/VEN, including 74 aged ≤ 2):</strong> Simplified log-shift normalization (<code>_fast_abc_norm</code>) + non-metric MDS (<code>MDS(metric=False, random_state=42)</code> real; <code>default_rng(7)</code> 5 permutations); provides limited reassurance only.</li><li><strong>Separate <em>Verrucomicrobia</em> OLS (n = 97 MA/US infants):</strong> <code>log(Verrucomicrobia + 1) - log(lib_size) ~ is_ma + log(age + 0.05) + is_fem</code>, HC3 heteroskedasticity-robust SEs, no modal-run indicator, no family/twin clustering.</li><li><strong>Pairwise B/F ratio OLS (n = 77 VEN/US; n = 97 MA/US within n = 124 infants):</strong> <code>log(B/F) ~ is_g1 + log(age + 0.05) + is_fem + log(lib_size) + modal_run</code>, HC3 SEs; 84 twin flags are counted only, not adjusted, leaving family/twin dependence unresolved.</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_05
+uv run --frozen python case_05/reproduce_audit.py
+uv run --frozen python case_05/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Lin & Peddada, Nature Communications (2020)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_05/case_05_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">41 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "gg_infants_bf_ma_us_adj": 0.6941314609043661,
+  "gg_infants_bf_ma_us_adj_p": 0.24262978219648346,
+  "gg_infants_bf_ma_us_unadj": 1.1676211148577935,
+  "gg_infants_bf_ma_us_unadj_p": 0.05053651558381664,
+  "gg_infants_bf_ven_us_adj": -0.329114956722027,
+  "gg_infants_bf_ven_us_adj_p": 0.5738849006261559,
+  "gg_infants_bf_ven_us_unadj": 1.582533306057114,
+  "gg_infants_bf_ven_us_unadj_p": 0.009337403104214582,
+  "gg_infants_eury_arch_lfc": -0.1172551591314723,
+  "gg_infants_eury_arch_q": 1.0,
+  "gg_infants_kw_age_p": 4.484526364979244e-05,
+  "gg_infants_n": 124,
+  "gg_infants_phylum_lfc_corr": 0.9819541247914753,
+  "gg_infants_twins": 84,
+  "gg_infants_us_spearman_age_bf": 0.6560943626058714,
+  "gg_infants_verruco_adj_b": -3.6148733312179373,
+  "gg_infants_verruco_adj_p": 9.150674624035928e-08,
+  "nmds_arch_scaled_bss_ancombc": 0.2971733098446779,
+  "nmds_arch_scaled_bss_tss": 0.20193745485748607,
+  "nmds_logshift_null_perm_ancombc": 0.0039429568430802125,
+  "nmds_logshift_real_ancombc": 0.11488610696292398,
+  "norm_large_sep_ancombc": 0.0034827834163838603,
+  "norm_large_sep_tss": 0.8372241920532336,
+  "norm_large_var_ancombc": 0.00012832012178772136,
+  "norm_large_var_tss": 0.17820808141130698,
+  "runtime_1000_ancom_min": 210.744977966944,
+  "runtime_1000_ancombc_min": 0.508898035685221,
+  "runtime_1000_speedup_ratio": 414.1202425416717,
+  "sim_large_bh_fdr": 0.049595223365847124,
+  "sim_large_bh_pwr": 0.853160506092036,
+  "sim_large_bonf_fdr": 0.005324083844357031,
+  "sim_large_bonf_pwr": 0.8052130219067591,
+  "sim_large_edger_fdr": 0.22628721659789036,
+  "sim_large_zig_fdr": 0.4601910665272849,
+  "sim_soil_ancombc_fdr": 0.005088995539317276,
+  "sim_soil_ancombc_pwr": 0.8507405469565756,
+  "sim_soil_deseq2_fdr": 0.2750367222218507,
+  "stress_asym40_fdr": 0.026496471174838658,
+  "stress_asym60_fdr": 0.6240209239300942,
+  "stress_base_fdr": 0.004347826086956522,
+  "stress_rho05_fdr": 0.002173913043478261
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="gg_infants_bf_ma_us_adj 0.694131">
+                    <td><code>gg_infants_bf_ma_us_adj</code></td>
+                    <td class="metric-val"><code>0.694131</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_bf_ma_us_adj_p 0.24263">
+                    <td><code>gg_infants_bf_ma_us_adj_p</code></td>
+                    <td class="metric-val"><code>0.24263</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_bf_ma_us_unadj 1.16762">
+                    <td><code>gg_infants_bf_ma_us_unadj</code></td>
+                    <td class="metric-val"><code>1.16762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_bf_ma_us_unadj_p 0.0505365">
+                    <td><code>gg_infants_bf_ma_us_unadj_p</code></td>
+                    <td class="metric-val"><code>0.0505365</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_bf_ven_us_adj -0.329115">
+                    <td><code>gg_infants_bf_ven_us_adj</code></td>
+                    <td class="metric-val"><code>-0.329115</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_bf_ven_us_adj_p 0.573885">
+                    <td><code>gg_infants_bf_ven_us_adj_p</code></td>
+                    <td class="metric-val"><code>0.573885</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_bf_ven_us_unadj 1.58253">
+                    <td><code>gg_infants_bf_ven_us_unadj</code></td>
+                    <td class="metric-val"><code>1.58253</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_bf_ven_us_unadj_p 0.0093374">
+                    <td><code>gg_infants_bf_ven_us_unadj_p</code></td>
+                    <td class="metric-val"><code>0.0093374</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_eury_arch_lfc -0.117255">
+                    <td><code>gg_infants_eury_arch_lfc</code></td>
+                    <td class="metric-val"><code>-0.117255</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_eury_arch_q 1">
+                    <td><code>gg_infants_eury_arch_q</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_kw_age_p 4.48453e-05">
+                    <td><code>gg_infants_kw_age_p</code></td>
+                    <td class="metric-val"><code>4.48453e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_n 124">
+                    <td><code>gg_infants_n</code></td>
+                    <td class="metric-val"><code>124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_phylum_lfc_corr 0.981954">
+                    <td><code>gg_infants_phylum_lfc_corr</code></td>
+                    <td class="metric-val"><code>0.981954</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_twins 84">
+                    <td><code>gg_infants_twins</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_us_spearman_age_bf 0.656094">
+                    <td><code>gg_infants_us_spearman_age_bf</code></td>
+                    <td class="metric-val"><code>0.656094</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_verruco_adj_b -3.61487">
+                    <td><code>gg_infants_verruco_adj_b</code></td>
+                    <td class="metric-val"><code>-3.61487</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gg_infants_verruco_adj_p 9.15067e-08">
+                    <td><code>gg_infants_verruco_adj_p</code></td>
+                    <td class="metric-val"><code>9.15067e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nmds_arch_scaled_bss_ancombc 0.297173">
+                    <td><code>nmds_arch_scaled_bss_ancombc</code></td>
+                    <td class="metric-val"><code>0.297173</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nmds_arch_scaled_bss_tss 0.201937">
+                    <td><code>nmds_arch_scaled_bss_tss</code></td>
+                    <td class="metric-val"><code>0.201937</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nmds_logshift_null_perm_ancombc 0.00394296">
+                    <td><code>nmds_logshift_null_perm_ancombc</code></td>
+                    <td class="metric-val"><code>0.00394296</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nmds_logshift_real_ancombc 0.114886">
+                    <td><code>nmds_logshift_real_ancombc</code></td>
+                    <td class="metric-val"><code>0.114886</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="norm_large_sep_ancombc 0.00348278">
+                    <td><code>norm_large_sep_ancombc</code></td>
+                    <td class="metric-val"><code>0.00348278</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="norm_large_sep_tss 0.837224">
+                    <td><code>norm_large_sep_tss</code></td>
+                    <td class="metric-val"><code>0.837224</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="norm_large_var_ancombc 0.00012832">
+                    <td><code>norm_large_var_ancombc</code></td>
+                    <td class="metric-val"><code>0.00012832</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="norm_large_var_tss 0.178208">
+                    <td><code>norm_large_var_tss</code></td>
+                    <td class="metric-val"><code>0.178208</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_1000_ancom_min 210.745">
+                    <td><code>runtime_1000_ancom_min</code></td>
+                    <td class="metric-val"><code>210.745</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_1000_ancombc_min 0.508898">
+                    <td><code>runtime_1000_ancombc_min</code></td>
+                    <td class="metric-val"><code>0.508898</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_1000_speedup_ratio 414.12">
+                    <td><code>runtime_1000_speedup_ratio</code></td>
+                    <td class="metric-val"><code>414.12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_large_bh_fdr 0.0495952">
+                    <td><code>sim_large_bh_fdr</code></td>
+                    <td class="metric-val"><code>0.0495952</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_large_bh_pwr 0.853161">
+                    <td><code>sim_large_bh_pwr</code></td>
+                    <td class="metric-val"><code>0.853161</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_large_bonf_fdr 0.00532408">
+                    <td><code>sim_large_bonf_fdr</code></td>
+                    <td class="metric-val"><code>0.00532408</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_large_bonf_pwr 0.805213">
+                    <td><code>sim_large_bonf_pwr</code></td>
+                    <td class="metric-val"><code>0.805213</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_large_edger_fdr 0.226287">
+                    <td><code>sim_large_edger_fdr</code></td>
+                    <td class="metric-val"><code>0.226287</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_large_zig_fdr 0.460191">
+                    <td><code>sim_large_zig_fdr</code></td>
+                    <td class="metric-val"><code>0.460191</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_soil_ancombc_fdr 0.005089">
+                    <td><code>sim_soil_ancombc_fdr</code></td>
+                    <td class="metric-val"><code>0.005089</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_soil_ancombc_pwr 0.850741">
+                    <td><code>sim_soil_ancombc_pwr</code></td>
+                    <td class="metric-val"><code>0.850741</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sim_soil_deseq2_fdr 0.275037">
+                    <td><code>sim_soil_deseq2_fdr</code></td>
+                    <td class="metric-val"><code>0.275037</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="stress_asym40_fdr 0.0264965">
+                    <td><code>stress_asym40_fdr</code></td>
+                    <td class="metric-val"><code>0.0264965</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="stress_asym60_fdr 0.624021">
+                    <td><code>stress_asym60_fdr</code></td>
+                    <td class="metric-val"><code>0.624021</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="stress_base_fdr 0.00434783">
+                    <td><code>stress_base_fdr</code></td>
+                    <td class="metric-val"><code>0.00434783</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="stress_rho05_fdr 0.00217391">
+                    <td><code>stress_rho05_fdr</code></td>
+                    <td class="metric-val"><code>0.00217391</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_05 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_05 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_05/README.md" target="_blank" rel="noopener"><code>case_05/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_05/reproduce_audit.py" target="_blank" rel="noopener"><code>case_05/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_05/make_figures.py" target="_blank" rel="noopener"><code>case_05/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_05/audit_metrics.json" target="_blank" rel="noopener"><code>case_05/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_05/explore.ipynb" target="_blank" rel="noopener"><code>case_05/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_05/case_05_audit_brief.pdf" target="_blank" rel="noopener"><code>case_05/case_05_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>supplements/1_41467_2020_17041_MOESM1_ESM.pdf.bioc.json</code></td>
+                      <td class="nowrap">50.7 KB</td>
+                      <td><code title="3bb2994f9e3e47b5b3231af4ee28b17c328505a31f4a74be6aac6b5174e3d1b2">3bb2994f9e3e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7360769/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/2_41467_2020_17041_MOESM2_ESM.pdf.bioc.json</code></td>
+                      <td class="nowrap">52.5 KB</td>
+                      <td><code title="5a982f04cb2fe1c250abc1166fd2c1cdcc94198c412033dc71252d9e033dc42d">5a982f04cb2f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7360769/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/3_41467_2020_17041_MOESM3_ESM.pdf.bioc.json</code></td>
+                      <td class="nowrap">3.9 KB</td>
+                      <td><code title="1542fcb8292b55f7abfb0cfe1932c1cc4e71dbd0a6b4d6dbf13bb13cd16b5aa3">1542fcb8292b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7360769/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.Rhistory</code></td>
+                      <td class="nowrap">22.8 KB</td>
+                      <td><code title="513fbeaf72052d0cb6df7d68e876c54fbfb9d350ac692f05392c69157b1a4f0d">513fbeaf7205&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/console06/INDEX001</code></td>
+                      <td class="nowrap">2 B</td>
+                      <td><code title="4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945">4f53cda18c2b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/pcs/files-pane.pper</code></td>
+                      <td class="nowrap">202 B</td>
+                      <td><code title="ba5d1bd1c95aeda07aa6ec28863b6d09ddfb6322c50759d6db776a6318523c2c">ba5d1bd1c95a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/pcs/source-pane.pper</code></td>
+                      <td class="nowrap">23 B</td>
+                      <td><code title="d3a99880b45660498bf535569917d35e828a53122b48d4bb9d197a21c2cad4c9">d3a99880b456&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/pcs/windowlayoutstate.pper</code></td>
+                      <td class="nowrap">283 B</td>
+                      <td><code title="3239c7dfc0efcad2bc152ea04e2e8599ae368778c80c3c44e8b28d86bb2a4345">3239c7dfc0ef&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/pcs/workbench-pane.pper</code></td>
+                      <td class="nowrap">57 B</td>
+                      <td><code title="e893ce2faff376d2931a3156d40cc72e0cfaece19e9bbfd0db2d54959f97b047">e893ce2faff3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/rmd-outputs</code></td>
+                      <td class="nowrap">552 B</td>
+                      <td><code title="e58b2fb53f644f824eca45b8845046f0f78911019cbfc6529a3f0a77f909d32c">e58b2fb53f64&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/saved_source_markers</code></td>
+                      <td class="nowrap">27 B</td>
+                      <td><code title="943cf5311c54c71f50cdf4d28d072c70ec8785a4b2b73bcc2000e6f1cf1dfc31">943cf5311c54&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.Rproj.user/shared/notebooks/patch-chunk-names</code></td>
+                      <td class="nowrap">0 B</td>
+                      <td><code title="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">e3b0c44298fc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/.gitignore</code></td>
+                      <td class="nowrap">40 B</td>
+                      <td><code title="2aff592f85e5b8f9162eda24f12962c2fd27dce939cbc75625c82b8c79335d20">2aff592f85e5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/LICENSE.txt</code></td>
+                      <td class="nowrap">1.0 KB</td>
+                      <td><code title="0db1d226733c902e7975a61aa40c023d45a082222d00b2bba44f36a99a8b88e5">0db1d226733c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/README.md</code></td>
+                      <td class="nowrap">6.9 KB</td>
+                      <td><code title="a4b412baa2fd36934b06266d0ac84f9698fd0a6113a7bde00e0aef5a16e1c11d">a4b412baa2fd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/Tables and Figures.Rproj</code></td>
+                      <td class="nowrap">205 B</td>
+                      <td><code title="3a81ccc25a62f1a31c7d3404389935ced50831abea5e848408745ad1a1bf6126">3a81ccc25a62&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/data/global_gut/NIHMS365354-supplement-3.xls</code></td>
+                      <td class="nowrap">189.5 KB</td>
+                      <td><code title="e51742e64e132ff654ca83822b353e7b05528c9233c213e6fd9c6e54709dc4db">e51742e64e13&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/data/global_gut/bss.csv</code></td>
+                      <td class="nowrap">250 B</td>
+                      <td><code title="e608ea0b4fc6c132edb9b6f1641f9a399530959df3613f4edfe42c2b237c7c41">e608ea0b4fc6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt</code></td>
+                      <td class="nowrap">975.9 KB</td>
+                      <td><code title="84e0f8232747c256c3fccd152247f4122b35f2fd234764d606ee66a794475b00">84e0f8232747&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/data/global_gut/global_gut_otu.txt</code></td>
+                      <td class="nowrap">25.8 MB</td>
+                      <td><code title="4b3aceb479d763f1a9640a4e4c04e844347c03126bf3171ec4adf22c79a9ae2a">4b3aceb479d7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/data/global_gut/global_gut_taxonomy.txt</code></td>
+                      <td class="nowrap">1.2 MB</td>
+                      <td><code title="bdaf17e8c5656acb00ed5ea4e3aeb8ee34b244132bf46d19738ef5def4350f6d">bdaf17e8c565&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/data/global_gut/ma_us_dr_genus.tsv</code></td>
+                      <td class="nowrap">21.2 KB</td>
+                      <td><code title="85545aa6c7d56799f051ace565da2c444b5f22b52f82928b3bff7bab2b33cbe5">85545aa6c7d5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/data/global_gut/ma_us_phylum_age18_40.csv</code></td>
+                      <td class="nowrap">1.8 KB</td>
+                      <td><code title="5f88c5777f08e140971db78183aa3168c96476bab0ef998b9b644af8b8b8a68b">5f88c5777f08&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/data/global_gut/ma_us_phylum_age2.csv</code></td>
+                      <td class="nowrap">1.7 KB</td>
+                      <td><code title="2673dda6fb0f5d1fe173704f48284f8a47ad4aab54c8aa44085fe6e89cff0c83">2673dda6fb0f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>ANCOM-BC-Code-Archive/data/global_gut/ma_ven_dr_genus.tsv</code></td>
+                      <td class="nowrap">27.6 KB</td>
+                      <td><code title="2e6f0c3229fbc20a7124f7c80dde6a8e83e387ff928664cacdbcb31d76928be9">2e6f0c3229fb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 250 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_04/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_04 &middot; Franzosa et al., Nature Microbiology (2019)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_06/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_06 &middot; Vujkovic-Cvijin et al., Nature (2020)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_05</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

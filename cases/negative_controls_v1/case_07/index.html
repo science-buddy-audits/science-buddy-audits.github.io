@@ -1,0 +1,1670 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nearing et al., Nature Communications (2022) (case_07) — Science Buddy Audits</title>
+  <meta name="description" content="Downstream audit of 38 datasets (9,405 samples) confirms 49-fold inter-tool divergence, confounder sensitivity, doubled consensus after filtering, and ALDEx2 consistency, while noting that Figure 4 reports mean percent features significant rather than formal complete-null empiric">
+  <meta property="og:title" content="Nearing et al., Nature Communications (2022) (case_07) — Science Buddy Audits">
+  <meta property="og:description" content="Downstream audit of 38 datasets (9,405 samples) confirms 49-fold inter-tool divergence, confounder sensitivity, doubled consensus after filtering, and ALDEx2 consistency, while noting that Figure 4 reports mean percent features significant rather than formal complete-null empiric">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_07/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_07/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_07</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-holds">Holds</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Microbiome differential abundance methods produce different results across 38 datasets</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Nearing et al., Nature Communications (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41467-022-28034-z" target="_blank" rel="noopener">doi:10.1038/s41467-022-28034-z &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8763921/" target="_blank" rel="noopener">PMC8763921 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_07" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_07 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_07/index.html. Auditing DOI: 10.1038/s41467-022-28034-z.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_07%5D%20Feedback%20/%20Right%20of%20Reply%20%28Nearing%20et%20al.%2C%20Nature%20Communications%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">The core finding that 14 microbiome tools yield starkly different results holds across 38 datasets, with one statistical nuance in how Figure 4 counts false alarms when samples are randomly split into fake groups.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Tool spread (38 sets)</div>
+                <div class="kpi-value">40.5% vs. 0.8%</div>
+                
+                  <div class="kpi-sub">Different software tools flagged anywhere from less than 1% to over 40% of microbes on the exact same data.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Agreement after filter</div>
+                <div class="kpi-value">17% up to 39%</div>
+                
+                  <div class="kpi-sub">Removing rare microbes more than doubled the share of findings agreed upon by nearly all tools.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">False-alarm nuance</div>
+                <div class="kpi-value">25% vs. 0.8%</div>
+                
+                  <div class="kpi-sub">In random fake-group splits (null data), one conservative tool still triggered a false hit in 25% of runs, versus 0.8% for the strictest.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The paper&#x27;s central message held up cleanly across 38 microbiome datasets totaling 9,405 samples: choosing a different statistical tool can drastically change which microbes get flagged, and filtering out rare microbes more than doubles cross-tool agreement. We also identified one important statistical nuance in Figure 4: when samples are split into random groups with no designed difference, the paper measured the average share of microbes flagged per run rather than the strict share of runs triggering any false alarm (empirical false-discovery rate).</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (86)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>When microbiome researchers compare two groups of stool or environmental samples, they choose among more than a dozen statistical tools with different assumptions. Nearing and colleagues ran <strong>14 widely used tools</strong> on the exact same <strong>38 public microbiome datasets</strong> to test whether tools agree on which bacteria differ, or whether conclusions depend heavily on tool choice.</p>
+<h4>What was measured and how</h4>
+<p>We audited the authors&#x27; published summary spreadsheets, plotting tables, and computer scripts (downstream benchmark outputs; we did not re-run all 14 packages from raw DNA sequences):</p>
+<ul><li><strong>38 main microbiome datasets</strong> totaling <strong>9,405 samples</strong> (41 datasets / 10,425 samples with three extra datasets), tested across <strong>14 tools</strong> before and after <strong>10% prevalence filtering</strong>.</li><li><strong>800 filtered random-split null runs per tool</strong> (8 datasets split 100 times into random groups with no designed difference; unfiltered run counts are smaller for some tools, e.g., <strong>350</strong> for ANCOM-II and <strong>440</strong> for ALDEx2), plus <strong>5 diarrhea studies</strong> (<strong>218 shared bacterial groups</strong>) for cross-study consistency and separate 38-dataset ranking checks.</li></ul>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Differential abundance tool</strong></td>
+                          
+                            <td>A statistical program that tests which bacteria are significantly more or less abundant in one group of samples compared with another.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Prevalence filtering</strong></td>
+                          
+                            <td>Dropping ultra-rare bacteria that show up in fewer than 10% of samples before running tests, which reduces noise and makes different tools agree more often.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Consensus overlap</strong></td>
+                          
+                            <td>The percentage of flagged bacteria that almost all tools (more than 12 out of 14) agree on.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Null split (fake-group) test</strong></td>
+                          
+                            <td>Taking samples from a single group and randomly dividing them in half so there is no real difference. Any bacterium flagged as different is a false alarm.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Average % flagged vs. % of runs with a false alarm</strong></td>
+                          
+                            <td>When there are no real differences, flagging even 1 out of 1,000 bacteria makes the average share tiny (0.1%)—yet from a strict false-discovery perspective, 100% of that run&#x27;s discoveries were false alarms.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<ol><li><strong>Different tools gave dramatically different answers on the same data.</strong> Across 38 unfiltered datasets, the most permissive tool flagged <strong>40.5%</strong> of bacteria on average versus <strong>0.8%</strong> for the most conservative (<strong>49-fold</strong> gap; <strong>32.5%</strong> vs. <strong>3.8%</strong> after filtering).</li><li><strong>Dataset traits strongly influenced tool behavior.</strong> Even after stricter multiple-testing corrections not shown in the paper, <strong>68 of 68</strong> filtered links (and 50 of 68 unfiltered) between dataset traits and hit rates survived.</li><li><strong>Filtering rare bacteria more than doubled agreement, and conservative tools were more consistent.</strong> Consensus across &gt;12 tools jumped from <strong>17.3%</strong> to <strong>38.6%</strong> after filtering. Across five diarrhea studies, <strong>ALDEx2</strong> led cross-study consistency (<strong>1.35-fold</strong> above chance vs. <strong>1.11-fold</strong> for a permissive tool).</li><li><strong>Important nuance on shuffled null false alarms.</strong> The authors&#x27; average-%-flagged numbers reproduced accurately, but under a true null, strict false-discovery rate is the share of runs with <em>at least one</em> false hit. Across 800 filtered null runs, <strong>edgeR</strong> (<strong>98.6%</strong>) and <strong>LEfSe</strong> (<strong>99.9%</strong>) failed almost every run, <strong>ALDEx2</strong> stayed controlled (<strong>0.75%</strong>, 6/800), and <strong>ANCOM-II</strong>—near-zero by average-% (0.03%)—triggered a false alarm in <strong>25.1%</strong> of runs (201/800).</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>This study&#x27;s main warning is well supported and reproducible: microbiome conclusions depend heavily on which statistical tool is chosen, filtering rare microbes improves agreement, and conservative methods like ALDEx2 keep false alarms low.</p>
+<p>Our overall verdict is <strong>Holds</strong>, with a transparent qualification that one conservative tool (ANCOM-II) still triggered at least one false hit in a quarter of null runs when measured by strict false-discovery rules.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Nearing et al.</em> (<em>Nature Communications</em>, 2022, PMC8763921), a landmark benchmark comparing 14 differential abundance (DA) methods across 38 16S rRNA datasets (N = 9,405 samples; 10,425 across all 41 datasets). The study was audited directly from the authors&#x27; staged benchmark outputs (plotting data, source Excel workbook, display tables, and analysis pipeline). <em>Scope disclosure:</em> this verdict certifies downstream summary/statistical reproduction and pipeline code verification from the authors&#x27; staged benchmark outputs, not re-execution of all 14 R/Bioconductor DA packages from raw sequencing reads.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: 14 DA Tools Diverge by Up to 49× Across 38 Datasets</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_07/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: 14 DA Tools Diverge by Up to 49× Across 38 Datasets" data-zoom-caption="Across 38 16S datasets (9,405 samples), limma voom (TMMwsp) flags 40.5% of ASVs on average unfiltered (edgeR 32.5% filtered), whereas conservative ANCOM-II flags just 0.83% unfiltered and 3.83% filtered." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: 14 DA Tools Diverge by Up to 49× Across 38 Datasets">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_07/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: 14 DA Tools Diverge by Up to 49× Across 38 Datasets" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Across 38 16S datasets (9,405 samples), limma voom (TMMwsp) flags 40.5% of ASVs on average unfiltered (edgeR 32.5% filtered), whereas conservative ANCOM-II flags just 0.83% unfiltered and 3.83% filtered.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Microbiome case–control studies routinely claim disease-associated taxa using a single differential abundance package. Nearing et al. tested whether 14 widely used DA tools agree across 38 real datasets, how dataset properties confound tool hit rates, whether 10% prevalence filtering improves consensus, and which tools control false positives under single-group null splits and replicate consistently across five independent diarrhea cohorts.</p>
+<h4>2. What held up (4 of 5 primary claim families)</h4>
+<ul><li><strong>49-fold inter-tool divergence (C1 — Holds):</strong> Across all 38 datasets (38/38 ASV denominators matched), unfiltered mean % significant ASVs spans <strong>40.47%</strong> for limma voom (TMMwsp) down to <strong>0.83%</strong> for ANCOM-II (nearly 49×). After 10% prevalence filtering, edgeR averages <strong>32.53%</strong> versus <strong>3.83%</strong> for ANCOM-II, while ALDEx2 uniquely increases total hits (7,429 → 10,323; see Figure 1).</li><li><strong>Dataset-attribute confounding survives BH-FDR (C2 — Holds):</strong> Although Figure 2 reports uncorrected p &lt; 0.05 Spearman correlations, applying Benjamini–Hochberg FDR correction separately to <strong>126</strong> unfiltered tests and <strong>112</strong> filtered tests preserves <strong>50/68 (73.5%)</strong> unfiltered and <strong>68/68 (100%)</strong> filtered nominal associations (including 13 tools correlated with Aitchison effect size).</li><li><strong>Prevalence filtering doubles consensus and PCoA is deduplication-invariant (C3 — Holds):</strong> Mean &gt;12-tool consensus overlap more than doubles from <strong>17.33%</strong> unfiltered to <strong>38.63%</strong> filtered. Deduplicating the 14 workflows down to 11 unique method families leaves PC1 tool ordering virtually unchanged (|r_PC1| = 0.9993 unfiltered; 0.9924–0.9981 filtered).</li><li><strong>Cross-study diarrhea consistency and separate Supp. Fig. 3 AUROCs (C5 — Holds):</strong> Two distinct analyses are summarized here. First, in <strong>Table 2</strong> across <strong>5 diarrhea cohorts (218 shared genera)</strong>, ALDEx2 leads cross-study consistency at <strong>1.353-fold</strong> (p &lt; 0.001) versus <strong>1.105-fold</strong> for edgeR. Second, in <strong>Supplementary Figure 3A/B</strong> (two separate <strong>14 × 38</strong> tool-by-dataset tables scored on a 0–1 ranking scale where 0.50 is chance and values below 0.50 are worse than chance), ANCOM-II has <strong>31/38</strong> nonmissing datasets in each table (7 missing) and achieves the highest available-case mean AUROC (<strong>0.7929</strong> relative abundance; <strong>0.8077</strong> CLR); because tool-specific availability differs across the 38 datasets (20–38/38), selecting the highest available-case mean is descriptive rather than a paired superiority test.</li></ul>
+<h4>3. Qualified nuance on Figure 4 null splits (C4 — Fragile)</h4>
+<ul><li><strong>Estimand conflation (percent significant vs. formal complete-null empirical FDR):</strong> The authors&#x27; plotted descriptive metric—mean % significant ASVs per null split—reproduces accurately from the source workbook (filtered edgeR <strong>10.35%</strong>, LEfSe <strong>4.33%</strong>, ANCOM-II <strong>0.0292%</strong>, ALDEx2 <strong>0.0040%</strong>). However, under a complete null (zero true positives), any run with ≥1 discovery has false discovery proportion equal to 1, so formal complete-null empirical FDR equals the proportion of runs with ≥1 false hit. Across 800 unique filtered runs per tool (8 datasets × 100 dependent sub-samplings; 0 duplicate keys), complete-null empirical FDR is <strong>98.625%</strong> (789/800) for edgeR, <strong>99.875%</strong> (799/800) for LEfSe, <strong>38.875%</strong> (311/800) for limma voom (TMM), <strong>25.125%</strong> (201/800) for ANCOM-II (and <strong>40.857%</strong>, 143/350 unfiltered), and <strong>0.750%</strong> (6/800) for ALDEx2 (<strong>0.000%</strong>, 0/440 unfiltered; see Figure 2).</li><li><strong>Consequence:</strong> ALDEx2 genuinely controls formal complete-null empirical FDR below 5%, whereas ANCOM-II does <strong>not</strong> achieve &lt;5% formal FDR despite flagging a tiny fraction of ASVs per run. Separately, in the GitHub repository, the filtered Figure 4B CSV accidentally duplicates the unfiltered Figure 4A CSV (19,880 rows), whereas the source Excel workbook preserves the distinct 11,200 valid filtered rows.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For researchers and editors, the study&#x27;s practical guidance holds strongly: single-method microbiome DA claims (especially from edgeR or LEfSe) are highly fragile, 10% prevalence filtering substantially improves cross-tool consensus, and ALDEx2 provides both the tightest formal null FDR control and strongest cross-study consistency.</p>
+<h4>5. What additional evidence would extend the evaluation</h4>
+<p>Re-executing all 14 R/Bioconductor DA packages end-to-end from raw 16S count tables and fixing the duplicated Figure 4B data file in the public archive would complete full upstream provenance.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Study-Level Verdict Is 'Holds' (With C4 Qualified as Fragile)</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Holds</strong> at the study level because the manuscript&#x27;s central thesis—49-fold inter-tool divergence across 38 datasets, confounder sensitivity surviving BH-FDR, doubled consensus after filtering, and superior ALDEx2 consistency and null control—replicates cleanly across 4 of 5 primary claim families (C1, C2, C3, C5). C4 is transparently qualified as <strong>Fragile</strong> because ANCOM-II has 25.1% formal complete-null empirical FDR (201/800 filtered runs) despite a 0.029% mean % significant ASVs.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All computed benchmarks below are reproduced offline by <code>case_07/reproduce_audit.py</code> (<code>audit_metrics.json</code>) directly from the authors&#x27; staged <code>Plotting_data</code>, <code>source_data_all.xlsx</code>, <code>Display_items</code>, and <code>Pipeline_scripts/</code> R scripts (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim Family</th>
+                        
+                          <th scope="col">Scope &amp; Denominator</th>
+                        
+                          <th scope="col">Reconstructed Audit Result</th>
+                        
+                          <th scope="col">Sensitivity / Control</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>C1 · Fig. 1A/1B Tool Spread</strong></td>
+                          
+                            <td>38 datasets (N = 9,405 samples; 38/38 matched)</td>
+                          
+                            <td>Unfilt: <code>limma</code> <strong>40.47%</strong> vs. <code>ANCOM-II</code> <strong>0.83%</strong>; Filt: <code>edgeR</code> <strong>32.53%</strong> vs. <strong>3.83%</strong></td>
+                          
+                            <td><code>ALDEx2</code> uniquely increases hits after filtering (7,429 → 10,323)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C2 · Fig. 2A/2B Confounders</strong></td>
+                          
+                            <td>126 unfilt / 112 filt Spearman pairs (68 nominal)</td>
+                          
+                            <td>BH-FDR &lt; 0.05: <strong>50/68 (73.5%)</strong> unfilt; <strong>68/68 (100%)</strong> filt</td>
+                          
+                            <td>13 tools pass BH-FDR on Aitchison effect size</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C3 · Fig. 3 Overlap &amp; PCoA</strong></td>
+                          
+                            <td>14 tools across 38 datasets</td>
+                          
+                            <td>&gt;12-tool overlap: <strong>17.33% → 38.63%</strong> after filtering</td>
+                          
+                            <td>11-family dedup PCoA |r_PC1| = <strong>0.9993</strong> (unfilt) / <strong>0.9924</strong> (filt)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C4 · Fig. 4A/4B Null Splits</strong></td>
+                          
+                            <td>8 datasets × 100 reps = <strong>800</strong> filtered runs per tool</td>
+                          
+                            <td>Mean % sig reproduces (<code>ANCOM-II</code> <strong>0.0292%</strong>, <code>ALDEx2</code> <strong>0.0040%</strong>); formal FDR: <code>edgeR</code> <strong>98.6%</strong>, <code>ANCOM-II</code> <strong>25.1%</strong>, <code>ALDEx2</code> <strong>0.75%</strong></td>
+                          
+                            <td>Unfilt formal FDR: <code>ANCOM-II</code> <strong>40.9%</strong> (143/350), <code>ALDEx2</code> <strong>0.0%</strong> (0/440)</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C5 · Table 2 &amp; Supp. Fig. 3</strong></td>
+                          
+                            <td>Table 2: 5 diarrhea studies (218 genera); Supp. Fig. 3A/B: two 14 × 38 tables (<code>ANCOM-II</code> 31/38 valid each)</td>
+                          
+                            <td>Table 2: <code>ALDEx2</code> <strong>1.353</strong> vs. <code>edgeR</code> <strong>1.105</strong>; Supp. Fig. 3A/B highest avail.-case mean AUROC: <code>ANCOM-II</code> <strong>0.7929 / 0.8077</strong> (0–1 scale)</td>
+                          
+                            <td>Tool availability varies (20–38/38; not a paired superiority test); <code>Run_ANCOM.R</code> <code>group_var = NULL</code>, <code>zero_cut = 0.90</code></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Consensus Overlap, BH-FDR Survival & Fig. 4B Mean % Sig. vs Complete-Null Empirical FDR</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_07/figures/fig2_layer2_overlap_and_null_fdr.png" data-zoom-title="Figure 2 · Consensus Overlap, BH-FDR Survival & Fig. 4B Mean % Sig. vs Complete-Null Empirical FDR" data-zoom-caption="Left: Prevalence filtering more than doubles >12-tool overlap (17.3% → 38.6%), and 100% of filtered Fig 2B nominal correlations survive BH-FDR. Right: On 800 filtered null runs per tool (8 datasets × 100 replicates), ANCOM-II averages 0.029% ASVs significant but has 25.1% complete-null empirical FDR (201/800 runs with ≥1 hit), whereas ALDEx2 stays controlled at 0.75% (6/800) and edgeR/LEfSe reach 98.6%/99.9%." aria-label="Enlarge figure: Figure 2 · Consensus Overlap, BH-FDR Survival & Fig. 4B Mean % Sig. vs Complete-Null Empirical FDR">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_07/figures/fig2_layer2_overlap_and_null_fdr.png" alt="Figure 2 · Consensus Overlap, BH-FDR Survival & Fig. 4B Mean % Sig. vs Complete-Null Empirical FDR" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Prevalence filtering more than doubles >12-tool overlap (17.3% → 38.6%), and 100% of filtered Fig 2B nominal correlations survive BH-FDR. Right: On 800 filtered null runs per tool (8 datasets × 100 replicates), ANCOM-II averages 0.029% ASVs significant but has 25.1% complete-null empirical FDR (201/800 runs with ≥1 hit), whereas ALDEx2 stays controlled at 0.75% (6/800) and edgeR/LEfSe reach 98.6%/99.9%.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Detection Rate Spread, Dataset Confounders, and Consensus Overlap (C1–C3)</h4>
+<ul><li><strong>Question answered:</strong> Do the headline 49-fold inter-tool spread, dataset-characteristic correlations, and prevalence-filtering consensus gains survive exact denominator matching, BH-FDR multiplicity control, and deduplication of correlated tool variants?</li><li><strong>C1 (Tool spread):</strong> Matching all 38/38 dataset ASV denominators from <code>ASV_nonfilt_nums.txt</code> and <code>ASV_filt_nums.txt</code> reproduces <code>limma voom (TMMwsp)</code> mean <strong>40.469%</strong> vs. <code>ANCOM-II</code> <strong>0.825%</strong> unfiltered, and <code>edgeR</code> <strong>32.528%</strong> vs. <code>ANCOM-II</code> <strong>3.829%</strong> filtered, while <code>ALDEx2</code> uniquely gains hits after filtering (7,429 → 10,323).</li><li><strong>C2 (Confounders under BH-FDR):</strong> The paper reported nominal p &lt; 0.05 Spearman correlations in Figure 2. Applying BH-FDR across all 126 unfiltered and 112 filtered pairs retains <strong>50 of 68 (73.5%)</strong> unfiltered and <strong>68 of 68 (100%)</strong> filtered associations, confirming that dataset properties (especially Aitchison effect size, significant across 13 tools) genuinely drive tool outputs.</li><li><strong>C3 (Consensus &amp; PCoA deduplication):</strong> 10% prevalence filtering raises mean &gt;12-tool overlap from <strong>17.328%</strong> to <strong>38.633%</strong>. Because 14 workflows include three closely related variants (<code>limma voom TMM/TMMwsp</code>, <code>MaAsLin2/rare</code>, <code>Wilcoxon CLR/rare</code>), we deduplicated to 11 unique method families under two alternative drop sets (<code>dedupA</code> and <code>dedupB</code>); classical PCoA PC1 coordinates remained nearly identical (|r_PC1| = 0.9993 unfiltered; 0.9924 and 0.9981 filtered).</li></ul>
+<h4>2. Separating Descriptive % Significant ASVs from Formal Complete-Null Empirical FDR (C4)</h4>
+<ul><li><strong>Functional explanation before notation:</strong> Under a complete null (no true differential taxa), every rejected feature is a false positive. Consequently, the false discovery proportion (FDP) of a single run is either 0 (if zero features are called significant) or 1 (if <em>even one</em> feature is called significant). Averaging FDP across runs yields the <strong>formal complete-null empirical FDR</strong>—which equals the fraction of runs with at least one false hit (<code>V_runs / total_runs</code>). By contrast, the manuscript plots the average <em>percentage of tested ASVs called significant per run</em> (<code>Percent_sig</code>) and informally calls it FDR.</li><li><strong>Audit findings on <code>source_data_all.xlsx</code>:</strong> First, we discovered that the repository&#x27;s <code>Figure4B_boxplots.csv.gz</code> accidentally duplicates <code>Figure4A_boxplots.csv.gz</code> (19,880 identical rows), whereas <code>source_data_all.xlsx</code> contains the distinct 11,200 valid filtered rows (800 unique <code>(Dataset, Replicate, Tool)</code> runs per tool, 0 duplicate keys) and 9,940 valid unfiltered rows. Second, contrasting both estimands on the filtered 800-run benchmark separates tools cleanly:</li><li><code>edgeR</code>: mean % sig <strong>10.35%</strong> (dataset means 0.69%–27.86%) vs. formal empirical FDR <strong>98.625%</strong> (789/800).</li><li><code>LEfSe</code>: mean % sig <strong>4.33%</strong> vs. formal empirical FDR <strong>99.875%</strong> (799/800).</li><li><code>limma voom (TMM)</code>: mean % sig <strong>1.52%</strong> vs. formal empirical FDR <strong>38.875%</strong> (311/800).</li><li><code>ANCOM-II</code>: mean % sig <strong>0.0292%</strong> vs. formal empirical FDR <strong>25.125%</strong> (201/800; unfiltered <strong>40.857%</strong>, 143/350).</li><li><code>ALDEx2</code>: mean % sig <strong>0.0040%</strong> vs. formal empirical FDR <strong>0.750%</strong> (6/800; unfiltered <strong>0.000%</strong>, 0/440).</li><li><strong>Qualification:</strong> Because the 100 splits per dataset repeatedly subsample the same single-group pool, runs within a dataset are dependent; nevertheless, the estimand gap clearly shows that <code>ALDEx2</code> controls formal complete-null FDR below 5% whereas <code>ANCOM-II</code> does not.</li></ul>
+<h4>3. Diarrhea Consistency (Table 2), Separate Supp. Fig. 3A/B AUROCs, and R Script Audit (C5)</h4>
+<ul><li><strong>Table 2 diarrhea consistency (5 studies, 218 shared genera):</strong> <code>Table2_diarrhea_consistency.tsv</code> reproduces <code>ALDEx2</code> leading cross-study consistency at <strong>1.353-fold</strong> versus <strong>1.105-fold</strong> for <code>edgeR</code>.</li><li><strong>Supplementary Figure 3A/B AUROCs (two separate 14 × 38 tables):</strong> <code>Supp_Fig3A.csv.gz</code> (relative abundance) and <code>Supp_Fig3B.csv.gz</code> (CLR) each store 14 tools across 38 datasets on a 0–1 ranking scale (0.50 = chance; values below 0.50 are worse than chance; 1.00 = perfect separation). Tool-specific dataset availability differs (20–38 nonmissing datasets per tool); <code>ANCOM-II</code> has <strong>31/38</strong> nonmissing entries in each table (7 missing) and achieves the highest available-case mean AUROC (<strong>0.7929</strong> relative abundance, <strong>0.8077</strong> CLR). Selecting the highest available-case mean across differing nonmissing subsets is descriptive and does not represent a paired superiority test.</li><li><strong>R script check:</strong> Direct inspection of <code>Run_ANCOM.R</code> confirms <code>group_var = NULL</code> and <code>zero_cut = 0.90</code>.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed audit metrics below are deterministically produced offline by <code>uv run --frozen python case_07/reproduce_audit.py</code> against <code>data/case_07/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>) and written to <code>audit_metrics.json</code> (86 flat metrics) and <code>intermediate_results.json</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Benchmark / Dataset</th>
+                          
+                            <th scope="col">Source File</th>
+                          
+                            <th scope="col">Unit &amp; Count</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Main 38 16S datasets</td>
+                            
+                              <td><code>Supplemental Data 1.xlsx</code>, <code>Figure1A/B</code></td>
+                            
+                              <td>38 datasets, 9,405 samples (41 sets = 10,425)</td>
+                            
+                              <td>C1 tool detection spread (38/38 matched)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 2 Spearman matrices</td>
+                            
+                              <td><code>Figure2A/B_rho.csv.gz</code>, <code>pval.csv.gz</code></td>
+                            
+                              <td>126 unfilt / 112 filt pairs (68 nominal each)</td>
+                            
+                              <td>C2 BH-FDR multiplicity audit</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 3 overlap &amp; PCoA</td>
+                            
+                              <td><code>Figure3A–D</code></td>
+                            
+                              <td>14 tools → 11 unique method families</td>
+                            
+                              <td>C3 filtering consensus &amp; deduplicated PCoA</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4 null-split runs</td>
+                            
+                              <td><code>source_data_all.xlsx</code></td>
+                            
+                              <td>800 unique filtered runs per tool (11,200 valid rows)</td>
+                            
+                              <td>C4 descriptive <code>% sig</code> vs. formal complete-null FDR</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Diarrhea consistency</td>
+                            
+                              <td><code>Table2_diarrhea_consistency.tsv</code></td>
+                            
+                              <td>5 studies, 218 shared genera</td>
+                            
+                              <td>C5 cross-study consistency (<code>ALDEx2</code> vs. <code>edgeR</code>)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Supp. Fig. 3A/B AUROCs</td>
+                            
+                              <td><code>Supp_Fig3A.csv.gz</code>, <code>Supp_Fig3B.csv.gz</code></td>
+                            
+                              <td>Two 14 × 38 tables; <code>ANCOM-II</code> 31/38 nonmissing each (tools 20–38/38)</td>
+                            
+                              <td>C5 separate available-case mean AUROC (0–1 scale; descriptive)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Specification &amp; Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Fig. 1A unfiltered spread (<code>limma</code> vs. <code>ANCOM-II</code>)</td>
+                            
+                              <td><code>fig1a_limma_tmmwsp_mean_pct</code> / <code>fig1a_ancom_mean_pct</code></td>
+                            
+                              <td>40.469% / 0.825%</td>
+                            
+                              <td>38/38 datasets matched; filtered <code>edgeR</code> 32.528% vs. <code>ANCOM-II</code> 3.829%</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 2 BH-FDR survival (unfilt / filt)</td>
+                            
+                              <td><code>fig2a_bh_sig</code> / <code>fig2b_bh_sig</code></td>
+                            
+                              <td>50 of 68 / 68 of 68</td>
+                            
+                              <td><code>fig2a_bh_survival_prop</code> = 0.7353; <code>fig2b_bh_survival_prop</code> = 1.0000</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 3 &gt;12-tool overlap &amp; dedup PCoA</td>
+                            
+                              <td><code>fig3a_gt12_mean_pct</code> → <code>fig3b_gt12_mean_pct</code></td>
+                            
+                              <td>17.328% → 38.633%</td>
+                            
+                              <td>11-family |r_PC1|: <code>fig3c_dedupA_r_pc1</code> = 0.9993, <code>fig3d_dedupA_r_pc1</code> = 0.9924</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4B filtered <code>ANCOM-II</code> (% sig vs. formal FDR)</td>
+                            
+                              <td><code>fig4b_filt_ancom2_mean_pct_sig</code> / <code>fig4b_filt_ancom2_empirical_fdr_pct</code></td>
+                            
+                              <td>0.0292% / 25.125%</td>
+                            
+                              <td>201/800 runs with ≥1 hit (unfilt 40.857%, 143/350)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4B filtered <code>ALDEx2</code> (% sig vs. formal FDR)</td>
+                            
+                              <td><code>fig4b_filt_aldex2_mean_pct_sig</code> / <code>fig4b_filt_aldex2_empirical_fdr_pct</code></td>
+                            
+                              <td>0.0040% / 0.750%</td>
+                            
+                              <td>6/800 runs with ≥1 hit (unfilt 0.000%, 0/440)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4B filtered <code>edgeR</code> / <code>LEfSe</code> formal FDR</td>
+                            
+                              <td><code>fig4b_filt_edger_empirical_fdr_pct</code> / <code>fig4b_filt_lefse_empirical_fdr_pct</code></td>
+                            
+                              <td>98.625% / 99.875%</td>
+                            
+                              <td>789/800 (<code>edgeR</code>, mean % sig 10.35%) &amp; 799/800 (<code>LEfSe</code>, mean 4.33%)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table 2 diarrhea consistency (5 studies, 218 genera)</td>
+                            
+                              <td><code>table2_aldex2_fold</code> / <code>table2_edger_fold</code></td>
+                            
+                              <td>1.353 / 1.105</td>
+                            
+                              <td>Observed/expected cross-study genus consistency ratio</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Supp. Fig. 3A/B AUROCs (two 14 × 38 tables)</td>
+                            
+                              <td><code>supp_fig3a_top_auroc</code> (<code>supp_fig3a_ancom2_valid_n</code> / <code>supp_fig3a_n_datasets</code>) &amp; <code>supp_fig3b_top_auroc</code> (<code>supp_fig3b_ancom2_valid_n</code> / <code>supp_fig3b_n_datasets</code>)</td>
+                            
+                              <td>0.7929 (31/38) &amp; 0.8077 (31/38)</td>
+                            
+                              <td>Separate from Table 2; <code>supp_fig3a_n_tools</code> = 14, <code>supp_fig3b_n_tools</code> = 14; highest avail.-case mean (<code>ANCOM-II</code>, 0–1 scale; not a paired test)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Nearing et al., <em>Nature Communications</em> (2022), DOI <code>10.1038/s41467-022-28034-z</code>, PMCID <code>PMC8763921</code>.</li><li><strong>Deposited repository:</strong> <code>nearinj/Comparison_of_DA_microbiome_methods</code> (<code>Plotting_data/Main_Figures/*</code>, <code>Plotting_data/Supp_figures/*</code>, <code>Plotting_data/source_data_all.xlsx</code>, <code>Display_items/Tables/*</code>, <code>Misc_datafiles/ASV_*_nums.txt</code>, and <code>Pipeline_scripts/Tool_scripts/Run_ANCOM.R</code>).</li><li><strong>Scope boundary:</strong> Downstream summary/statistical reproduction and R pipeline code verification; raw 16S ASV tables were not re-run through all 14 R/Bioconductor packages.</li></ul>
+<h4>2. Packaging &amp; Estimand Notes</h4>
+<ul><li><strong>Repository CSV bug (<code>fig4b_csv_duplicates_fig4a = true</code>):</strong> <code>Figure4B_boxplots.csv.gz</code> duplicates <code>Figure4A_boxplots.csv.gz</code> (19,880 rows). All Fig. 4 audit metrics read directly from <code>source_data_all.xlsx</code> (where the unfiltered Fig. 4A tab is mislabeled <code>Figure4A_boxplots (filt)</code> but verified by ASV counts to be unfiltered).</li><li><strong>Key uniqueness:</strong> Validated 0 duplicate <code>(Dataset, Replicate number, Tool)</code> keys across 9,940 valid unfiltered rows and 11,200 valid filtered rows.</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_07
+uv run --frozen python case_07/reproduce_audit.py
+uv run --frozen python case_07/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Nearing et al., Nature Communications (2022)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_07/case_07_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">86 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "fig1a_ancom_mean_pct": 0.825,
+  "fig1a_denom_matched": 38,
+  "fig1a_limma_tmmwsp_mean_pct": 40.469,
+  "fig1b_ancom_mean_pct": 3.829,
+  "fig1b_denom_matched": 38,
+  "fig1b_edger_mean_pct": 32.528,
+  "fig2a_bh_sig": 50,
+  "fig2a_bh_survival_prop": 0.735294,
+  "fig2a_n_tests": 126,
+  "fig2a_nom_sig": 68,
+  "fig2b_aitchison_bh_tools": 13,
+  "fig2b_bh_sig": 68,
+  "fig2b_bh_survival_prop": 1.0,
+  "fig2b_n_tests": 112,
+  "fig2b_nom_sig": 68,
+  "fig3a_gt12_mean_pct": 17.328,
+  "fig3b_gt12_mean_pct": 38.633,
+  "fig3c_dedupA_r_pc1": 0.9993,
+  "fig3d_dedupA_r_pc1": 0.9924,
+  "fig3d_dedupB_r_pc1": 0.9981,
+  "fig4a_unfilt_aldex2_empirical_fdr_pct": 0.0,
+  "fig4a_unfilt_aldex2_mean_pct_sig": 0.0,
+  "fig4a_unfilt_aldex2_total_runs": 440,
+  "fig4a_unfilt_aldex2_v_runs": 0,
+  "fig4a_unfilt_ancom2_ds_grand_mean_pct_sig": 0.0061,
+  "fig4a_unfilt_ancom2_empirical_fdr_pct": 40.8571,
+  "fig4a_unfilt_ancom2_mean_pct_sig": 0.0054,
+  "fig4a_unfilt_ancom2_total_runs": 350,
+  "fig4a_unfilt_ancom2_v_runs": 143,
+  "fig4a_unfilt_duplicate_keys": 0,
+  "fig4a_unfilt_edger_empirical_fdr_pct": 99.5,
+  "fig4a_unfilt_edger_mean_pct_sig": 2.1954,
+  "fig4a_unfilt_edger_total_runs": 800,
+  "fig4a_unfilt_edger_v_runs": 796,
+  "fig4a_unfilt_limma_tmm_empirical_fdr_pct": 46.625,
+  "fig4a_unfilt_limma_tmm_mean_pct_sig": 8.1849,
+  "fig4a_unfilt_limma_tmm_total_runs": 800,
+  "fig4a_unfilt_limma_tmm_v_runs": 373,
+  "fig4a_unfilt_valid_rows": 9940,
+  "fig4b_csv_dup_rows": 19880,
+  "fig4b_csv_duplicates_fig4a": true,
+  "fig4b_filt_aldex2_empirical_fdr_pct": 0.75,
+  "fig4b_filt_aldex2_mean_pct_sig": 0.004,
+  "fig4b_filt_aldex2_total_runs": 800,
+  "fig4b_filt_aldex2_v_runs": 6,
+  "fig4b_filt_ancom2_empirical_fdr_pct": 25.125,
+  "fig4b_filt_ancom2_mean_pct_sig": 0.0292,
+  "fig4b_filt_ancom2_total_runs": 800,
+  "fig4b_filt_ancom2_v_runs": 201,
+  "fig4b_filt_duplicate_keys": 0,
+  "fig4b_filt_edger_empirical_fdr_pct": 98.625,
+  "fig4b_filt_edger_max_ds_mean_pct_sig": 27.8649,
+  "fig4b_filt_edger_mean_pct_sig": 10.3495,
+  "fig4b_filt_edger_min_ds_mean_pct_sig": 0.6926,
+  "fig4b_filt_edger_total_runs": 800,
+  "fig4b_filt_edger_v_runs": 789,
+  "fig4b_filt_lefse_empirical_fdr_pct": 99.875,
+  "fig4b_filt_lefse_max_ds_mean_pct_sig": 5.0919,
+  "fig4b_filt_lefse_mean_pct_sig": 4.3269,
+  "fig4b_filt_lefse_min_ds_mean_pct_sig": 3.4077,
+  "fig4b_filt_lefse_total_runs": 800,
+  "fig4b_filt_lefse_v_runs": 799,
+  "fig4b_filt_limma_tmm_empirical_fdr_pct": 38.875,
+  "fig4b_filt_limma_tmm_mean_pct_sig": 1.5186,
+  "fig4b_filt_limma_tmm_total_runs": 800,
+  "fig4b_filt_limma_tmm_v_runs": 311,
+  "fig4b_filt_valid_rows": 11200,
+  "n_samples_all41": 10425,
+  "n_samples_main38": 9405,
+  "run_ancom_group_var_null": true,
+  "run_ancom_zero_cut": 0.9,
+  "supp_fig1c_aldex2_hits": 7429,
+  "supp_fig1d_aldex2_hits": 10323,
+  "supp_fig3a_ancom2_valid_n": 31,
+  "supp_fig3a_n_datasets": 38,
+  "supp_fig3a_n_tools": 14,
+  "supp_fig3a_top_auroc": 0.7929,
+  "supp_fig3b_ancom2_valid_n": 31,
+  "supp_fig3b_n_datasets": 38,
+  "supp_fig3b_n_tools": 14,
+  "supp_fig3b_top_auroc": 0.8077,
+  "supp_table1_maaslin2_rare_fold": 1.227,
+  "supp_table1_metagenomeseq_fold": 0.991,
+  "supp_table1_metagenomeseq_p": 0.028,
+  "table2_aldex2_fold": 1.353,
+  "table2_edger_fold": 1.105
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="fig1a_ancom_mean_pct 0.825">
+                    <td><code>fig1a_ancom_mean_pct</code></td>
+                    <td class="metric-val"><code>0.825</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig1a_denom_matched 38">
+                    <td><code>fig1a_denom_matched</code></td>
+                    <td class="metric-val"><code>38</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig1a_limma_tmmwsp_mean_pct 40.469">
+                    <td><code>fig1a_limma_tmmwsp_mean_pct</code></td>
+                    <td class="metric-val"><code>40.469</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig1b_ancom_mean_pct 3.829">
+                    <td><code>fig1b_ancom_mean_pct</code></td>
+                    <td class="metric-val"><code>3.829</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig1b_denom_matched 38">
+                    <td><code>fig1b_denom_matched</code></td>
+                    <td class="metric-val"><code>38</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig1b_edger_mean_pct 32.528">
+                    <td><code>fig1b_edger_mean_pct</code></td>
+                    <td class="metric-val"><code>32.528</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig2a_bh_sig 50">
+                    <td><code>fig2a_bh_sig</code></td>
+                    <td class="metric-val"><code>50</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig2a_bh_survival_prop 0.735294">
+                    <td><code>fig2a_bh_survival_prop</code></td>
+                    <td class="metric-val"><code>0.735294</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig2a_n_tests 126">
+                    <td><code>fig2a_n_tests</code></td>
+                    <td class="metric-val"><code>126</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig2a_nom_sig 68">
+                    <td><code>fig2a_nom_sig</code></td>
+                    <td class="metric-val"><code>68</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig2b_aitchison_bh_tools 13">
+                    <td><code>fig2b_aitchison_bh_tools</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig2b_bh_sig 68">
+                    <td><code>fig2b_bh_sig</code></td>
+                    <td class="metric-val"><code>68</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig2b_bh_survival_prop 1">
+                    <td><code>fig2b_bh_survival_prop</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig2b_n_tests 112">
+                    <td><code>fig2b_n_tests</code></td>
+                    <td class="metric-val"><code>112</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig2b_nom_sig 68">
+                    <td><code>fig2b_nom_sig</code></td>
+                    <td class="metric-val"><code>68</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig3a_gt12_mean_pct 17.328">
+                    <td><code>fig3a_gt12_mean_pct</code></td>
+                    <td class="metric-val"><code>17.328</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig3b_gt12_mean_pct 38.633">
+                    <td><code>fig3b_gt12_mean_pct</code></td>
+                    <td class="metric-val"><code>38.633</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig3c_dedupa_r_pc1 0.9993">
+                    <td><code>fig3c_dedupA_r_pc1</code></td>
+                    <td class="metric-val"><code>0.9993</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig3d_dedupa_r_pc1 0.9924">
+                    <td><code>fig3d_dedupA_r_pc1</code></td>
+                    <td class="metric-val"><code>0.9924</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig3d_dedupb_r_pc1 0.9981">
+                    <td><code>fig3d_dedupB_r_pc1</code></td>
+                    <td class="metric-val"><code>0.9981</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_aldex2_empirical_fdr_pct 0">
+                    <td><code>fig4a_unfilt_aldex2_empirical_fdr_pct</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_aldex2_mean_pct_sig 0">
+                    <td><code>fig4a_unfilt_aldex2_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_aldex2_total_runs 440">
+                    <td><code>fig4a_unfilt_aldex2_total_runs</code></td>
+                    <td class="metric-val"><code>440</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_aldex2_v_runs 0">
+                    <td><code>fig4a_unfilt_aldex2_v_runs</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_ancom2_ds_grand_mean_pct_sig 0.0061">
+                    <td><code>fig4a_unfilt_ancom2_ds_grand_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>0.0061</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_ancom2_empirical_fdr_pct 40.8571">
+                    <td><code>fig4a_unfilt_ancom2_empirical_fdr_pct</code></td>
+                    <td class="metric-val"><code>40.8571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_ancom2_mean_pct_sig 0.0054">
+                    <td><code>fig4a_unfilt_ancom2_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>0.0054</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_ancom2_total_runs 350">
+                    <td><code>fig4a_unfilt_ancom2_total_runs</code></td>
+                    <td class="metric-val"><code>350</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_ancom2_v_runs 143">
+                    <td><code>fig4a_unfilt_ancom2_v_runs</code></td>
+                    <td class="metric-val"><code>143</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_duplicate_keys 0">
+                    <td><code>fig4a_unfilt_duplicate_keys</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_edger_empirical_fdr_pct 99.5">
+                    <td><code>fig4a_unfilt_edger_empirical_fdr_pct</code></td>
+                    <td class="metric-val"><code>99.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_edger_mean_pct_sig 2.1954">
+                    <td><code>fig4a_unfilt_edger_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>2.1954</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_edger_total_runs 800">
+                    <td><code>fig4a_unfilt_edger_total_runs</code></td>
+                    <td class="metric-val"><code>800</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_edger_v_runs 796">
+                    <td><code>fig4a_unfilt_edger_v_runs</code></td>
+                    <td class="metric-val"><code>796</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_limma_tmm_empirical_fdr_pct 46.625">
+                    <td><code>fig4a_unfilt_limma_tmm_empirical_fdr_pct</code></td>
+                    <td class="metric-val"><code>46.625</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_limma_tmm_mean_pct_sig 8.1849">
+                    <td><code>fig4a_unfilt_limma_tmm_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>8.1849</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_limma_tmm_total_runs 800">
+                    <td><code>fig4a_unfilt_limma_tmm_total_runs</code></td>
+                    <td class="metric-val"><code>800</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_limma_tmm_v_runs 373">
+                    <td><code>fig4a_unfilt_limma_tmm_v_runs</code></td>
+                    <td class="metric-val"><code>373</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4a_unfilt_valid_rows 9940">
+                    <td><code>fig4a_unfilt_valid_rows</code></td>
+                    <td class="metric-val"><code>9940</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_csv_dup_rows 19880">
+                    <td><code>fig4b_csv_dup_rows</code></td>
+                    <td class="metric-val"><code>19880</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_csv_duplicates_fig4a true">
+                    <td><code>fig4b_csv_duplicates_fig4a</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_aldex2_empirical_fdr_pct 0.75">
+                    <td><code>fig4b_filt_aldex2_empirical_fdr_pct</code></td>
+                    <td class="metric-val"><code>0.75</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_aldex2_mean_pct_sig 0.004">
+                    <td><code>fig4b_filt_aldex2_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>0.004</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_aldex2_total_runs 800">
+                    <td><code>fig4b_filt_aldex2_total_runs</code></td>
+                    <td class="metric-val"><code>800</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_aldex2_v_runs 6">
+                    <td><code>fig4b_filt_aldex2_v_runs</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_ancom2_empirical_fdr_pct 25.125">
+                    <td><code>fig4b_filt_ancom2_empirical_fdr_pct</code></td>
+                    <td class="metric-val"><code>25.125</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_ancom2_mean_pct_sig 0.0292">
+                    <td><code>fig4b_filt_ancom2_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>0.0292</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_ancom2_total_runs 800">
+                    <td><code>fig4b_filt_ancom2_total_runs</code></td>
+                    <td class="metric-val"><code>800</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_ancom2_v_runs 201">
+                    <td><code>fig4b_filt_ancom2_v_runs</code></td>
+                    <td class="metric-val"><code>201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_duplicate_keys 0">
+                    <td><code>fig4b_filt_duplicate_keys</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_edger_empirical_fdr_pct 98.625">
+                    <td><code>fig4b_filt_edger_empirical_fdr_pct</code></td>
+                    <td class="metric-val"><code>98.625</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_edger_max_ds_mean_pct_sig 27.8649">
+                    <td><code>fig4b_filt_edger_max_ds_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>27.8649</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_edger_mean_pct_sig 10.3495">
+                    <td><code>fig4b_filt_edger_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>10.3495</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_edger_min_ds_mean_pct_sig 0.6926">
+                    <td><code>fig4b_filt_edger_min_ds_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>0.6926</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_edger_total_runs 800">
+                    <td><code>fig4b_filt_edger_total_runs</code></td>
+                    <td class="metric-val"><code>800</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_edger_v_runs 789">
+                    <td><code>fig4b_filt_edger_v_runs</code></td>
+                    <td class="metric-val"><code>789</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_lefse_empirical_fdr_pct 99.875">
+                    <td><code>fig4b_filt_lefse_empirical_fdr_pct</code></td>
+                    <td class="metric-val"><code>99.875</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_lefse_max_ds_mean_pct_sig 5.0919">
+                    <td><code>fig4b_filt_lefse_max_ds_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>5.0919</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_lefse_mean_pct_sig 4.3269">
+                    <td><code>fig4b_filt_lefse_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>4.3269</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_lefse_min_ds_mean_pct_sig 3.4077">
+                    <td><code>fig4b_filt_lefse_min_ds_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>3.4077</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_lefse_total_runs 800">
+                    <td><code>fig4b_filt_lefse_total_runs</code></td>
+                    <td class="metric-val"><code>800</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_lefse_v_runs 799">
+                    <td><code>fig4b_filt_lefse_v_runs</code></td>
+                    <td class="metric-val"><code>799</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_limma_tmm_empirical_fdr_pct 38.875">
+                    <td><code>fig4b_filt_limma_tmm_empirical_fdr_pct</code></td>
+                    <td class="metric-val"><code>38.875</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_limma_tmm_mean_pct_sig 1.5186">
+                    <td><code>fig4b_filt_limma_tmm_mean_pct_sig</code></td>
+                    <td class="metric-val"><code>1.5186</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_limma_tmm_total_runs 800">
+                    <td><code>fig4b_filt_limma_tmm_total_runs</code></td>
+                    <td class="metric-val"><code>800</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_limma_tmm_v_runs 311">
+                    <td><code>fig4b_filt_limma_tmm_v_runs</code></td>
+                    <td class="metric-val"><code>311</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="fig4b_filt_valid_rows 11200">
+                    <td><code>fig4b_filt_valid_rows</code></td>
+                    <td class="metric-val"><code>11200</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_samples_all41 10425">
+                    <td><code>n_samples_all41</code></td>
+                    <td class="metric-val"><code>10425</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_samples_main38 9405">
+                    <td><code>n_samples_main38</code></td>
+                    <td class="metric-val"><code>9405</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="run_ancom_group_var_null true">
+                    <td><code>run_ancom_group_var_null</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="run_ancom_zero_cut 0.9">
+                    <td><code>run_ancom_zero_cut</code></td>
+                    <td class="metric-val"><code>0.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig1c_aldex2_hits 7429">
+                    <td><code>supp_fig1c_aldex2_hits</code></td>
+                    <td class="metric-val"><code>7429</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig1d_aldex2_hits 10323">
+                    <td><code>supp_fig1d_aldex2_hits</code></td>
+                    <td class="metric-val"><code>10323</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig3a_ancom2_valid_n 31">
+                    <td><code>supp_fig3a_ancom2_valid_n</code></td>
+                    <td class="metric-val"><code>31</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig3a_n_datasets 38">
+                    <td><code>supp_fig3a_n_datasets</code></td>
+                    <td class="metric-val"><code>38</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig3a_n_tools 14">
+                    <td><code>supp_fig3a_n_tools</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig3a_top_auroc 0.7929">
+                    <td><code>supp_fig3a_top_auroc</code></td>
+                    <td class="metric-val"><code>0.7929</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig3b_ancom2_valid_n 31">
+                    <td><code>supp_fig3b_ancom2_valid_n</code></td>
+                    <td class="metric-val"><code>31</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig3b_n_datasets 38">
+                    <td><code>supp_fig3b_n_datasets</code></td>
+                    <td class="metric-val"><code>38</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig3b_n_tools 14">
+                    <td><code>supp_fig3b_n_tools</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_fig3b_top_auroc 0.8077">
+                    <td><code>supp_fig3b_top_auroc</code></td>
+                    <td class="metric-val"><code>0.8077</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_table1_maaslin2_rare_fold 1.227">
+                    <td><code>supp_table1_maaslin2_rare_fold</code></td>
+                    <td class="metric-val"><code>1.227</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_table1_metagenomeseq_fold 0.991">
+                    <td><code>supp_table1_metagenomeseq_fold</code></td>
+                    <td class="metric-val"><code>0.991</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="supp_table1_metagenomeseq_p 0.028">
+                    <td><code>supp_table1_metagenomeseq_p</code></td>
+                    <td class="metric-val"><code>0.028</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_aldex2_fold 1.353">
+                    <td><code>table2_aldex2_fold</code></td>
+                    <td class="metric-val"><code>1.353</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="table2_edger_fold 1.105">
+                    <td><code>table2_edger_fold</code></td>
+                    <td class="metric-val"><code>1.105</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_07 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_07 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/README.md" target="_blank" rel="noopener"><code>case_07/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/reproduce_audit.py" target="_blank" rel="noopener"><code>case_07/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/make_figures.py" target="_blank" rel="noopener"><code>case_07/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/audit_metrics.json" target="_blank" rel="noopener"><code>case_07/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/explore.ipynb" target="_blank" rel="noopener"><code>case_07/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_07/case_07_audit_brief.pdf" target="_blank" rel="noopener"><code>case_07/case_07_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>supplements/2_41467_2022_28034_MOESM2_ESM.pdf.bioc.json</code></td>
+                      <td class="nowrap">65.0 KB</td>
+                      <td><code title="202d0f0dc40c860dc529418999497422ae8014dba458b59d9e5c5beb3b7db13b">202d0f0dc40c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8763921/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/3_41467_2022_28034_MOESM3_ESM.pdf.bioc.json</code></td>
+                      <td class="nowrap">593 B</td>
+                      <td><code title="5c5352469d5fa6121e350f071aec7fbfd63dde883d2869bf988f9a326da24e49">5c5352469d5f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8763921/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/4_41467_2022_28034_MOESM4_ESM.xlsx.bioc.json</code></td>
+                      <td class="nowrap">10.4 KB</td>
+                      <td><code title="efac48d4c04f55fc0e75e05b463bd8be24bb97ab62e76df579581abda6fb701d">efac48d4c04f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8763921/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/5_41467_2022_28034_MOESM5_ESM.pdf.bioc.json</code></td>
+                      <td class="nowrap">359 B</td>
+                      <td><code title="26bb9570c78b3b40b0e510e1c1d1622bd42c2336969f46e9bcd3942261983418">26bb9570c78b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8763921/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/.gitignore</code></td>
+                      <td class="nowrap">179 B</td>
+                      <td><code title="faa0f3cf0635e44e0ccc2a2be824b7b17c6c000d3d0b4a27df7f750f018506c5">faa0f3cf0635&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/Figure1_and_Figure2.Rmd</code></td>
+                      <td class="nowrap">41.1 KB</td>
+                      <td><code title="44ffebb365c7fa44ffbedde67da653a4656d3409b9e7115383db77fdd67bf7cc">44ffebb365c7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/Figure3_and_feature_char.Rmd</code></td>
+                      <td class="nowrap">32.8 KB</td>
+                      <td><code title="16b6fd52269587b853180189ef678146910c454142ed9750a5066dd238da6072">16b6fd522695&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/Figure4_and_supp_boxplots.Rmd</code></td>
+                      <td class="nowrap">26.7 KB</td>
+                      <td><code title="aab17f48d2322bab01d14a5d745996e86ef5417fc10cca86af3b4b9e45577e9f">aab17f48d232&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/Figure5_and_genera_consistency.Rmd</code></td>
+                      <td class="nowrap">28.6 KB</td>
+                      <td><code title="7d227579610f3de0b6fd20466077619d29e0277e0997eebfac7dae0a7e60c16c">7d227579610f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/Supplemental_Discriminatory_Analysis.Rmd</code></td>
+                      <td class="nowrap">27.3 KB</td>
+                      <td><code title="e2c69717e6c37be6453e9e2fa4fdee1579acfa6a390d3ce610d1459ed0a4b77b">e2c69717e6c3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/Supplemental_FP_Analysis.Rmd</code></td>
+                      <td class="nowrap">16.6 KB</td>
+                      <td><code title="1538ad2b057c5e99ef99f28adabafd2e0fb4b08c256eb66f4265ea79fb5ebb5a">1538ad2b057c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/Supplemental_chimera_plot.R</code></td>
+                      <td class="nowrap">10.0 KB</td>
+                      <td><code title="d446e7681877705b205eee2fdbf544fcb7d8e82e7f84a35746287ce457f837fc">d446e7681877&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/Supplemental_top_feature_consistency.Rmd</code></td>
+                      <td class="nowrap">19.2 KB</td>
+                      <td><code title="b36ee192486e7d5a67341bba3060269d58aee98b11ff6e41f5f45307d2657c37">b36ee192486e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/calc_aitchison_permanova.R</code></td>
+                      <td class="nowrap">5.6 KB</td>
+                      <td><code title="86042dfae0ffeb06e41d86c75ea337e06944c8bca81bfcfc48b00eb4b10627e2">86042dfae0ff&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/calc_bray_curt_permanova.R</code></td>
+                      <td class="nowrap">5.1 KB</td>
+                      <td><code title="586e33a10d495f1b700e7bd88e3854af5e64a87133fdee2cbdabf3c0de278f1c">586e33a10d49&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/consistency_analysis/consistency_functions.R</code></td>
+                      <td class="nowrap">6.3 KB</td>
+                      <td><code title="faea753ec4d49107b5201aaa3b15e45a039cb44c73bd4134757dc4881f79f442">faea753ec4d4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/consistency_analysis/prep_diarrhea_consistency.R</code></td>
+                      <td class="nowrap">9.3 KB</td>
+                      <td><code title="8ea1aecc9db568d5219ae1edc56b6355820e3f8cfb07eaaf879402cd1ea80693">8ea1aecc9db5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/consistency_analysis/prep_obesity_consistency.R</code></td>
+                      <td class="nowrap">5.9 KB</td>
+                      <td><code title="78ec03e3a560e8b562949b5929e3f1d2a26e53946217263c2a1a39239608cbce">78ec03e3a560&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/outlier_Wilcoxon_CLR_investigating.R</code></td>
+                      <td class="nowrap">6.0 KB</td>
+                      <td><code title="191e716b0ab2e2b62c9020158371ed94a89936c2cbaa4b0813a1406a4d2b05a3">191e716b0ab2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/parse_percent_chimeras.R</code></td>
+                      <td class="nowrap">2.0 KB</td>
+                      <td><code title="e65dfdd35107d8d1f10fa94cf8421fa89f79fd005a065ca6a9a1164fa85aa2ce">e65dfdd35107&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Analysis_scripts/process_FDR_sim_data.Rmd</code></td>
+                      <td class="nowrap">19.0 KB</td>
+                      <td><code title="67c2a94e396fbf839ecb196e1f82d369d787dc718d056604a7bb0d2f6aa042ab">67c2a94e396f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Config.sh</code></td>
+                      <td class="nowrap">238 B</td>
+                      <td><code title="da783491d61cb164c8485419e6d13c86530a8026026d678530d9e2659acd702e">da783491d61c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure1.pdf</code></td>
+                      <td class="nowrap">26.9 KB</td>
+                      <td><code title="8d046ea1f5602294ba6933cbe750fe0d662f93be522bb1a98c0ce65d438ffbf5">8d046ea1f560&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure1.png</code></td>
+                      <td class="nowrap">733.9 KB</td>
+                      <td><code title="b1bc4c5923118db4da8dccfb27f4892644c63a3fea0c0a19055f3a702706b043">b1bc4c592311&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure2.pdf</code></td>
+                      <td class="nowrap">36.1 KB</td>
+                      <td><code title="4096ebe2a967cb852b7e83860bfe1c5219ddd0b1bef1fe80e140006eae47eef0">4096ebe2a967&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 250 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_06/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_06 &middot; Vujkovic-Cvijin et al., Nature (2020)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_08/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_08 &middot; Squair et al., Nature Communications (2021)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_07</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

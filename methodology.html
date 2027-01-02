@@ -79,14 +79,15 @@
       Future prospective clusters will use a publicly timestamped archival deposit prior to execution. Publication years in the registry follow the displayed journal issue-year citation (which may differ from an earlier online-first date).
     </p>
 
-    <h2 id="standard">4. The 3-Layer Dossier Standard</h2>
+    <h2 id="standard">4. The 4-Layer Dossier Standard</h2>
     <p>
-      Each completed audit dossier (29 of 32 listed studies; the 3 abstentions are documented in the cluster abstention log) ships in its cluster repository with a uniform, self-contained layout:
+      Each completed audit dossier ships in its cluster repository—and is readable directly on this site—with a uniform, audience-tiered layout:
     </p>
     <ul>
-      <li><strong>Layer 1 &mdash; Plain-English Summary:</strong> Written for clinicians, editors, and journalists (~200&ndash;250 words) with key figures and bottom-line takeaways.</li>
-      <li><strong>Layer 2 &mdash; Methodological Findings:</strong> Structured summary of primary claims, sensitivity challenges, and retained counterevidence.</li>
-      <li><strong>Layer 3 &mdash; Technical Evidence &amp; Code:</strong> Exact numeric comparisons, deterministic <code>reproduce_audit.py</code>, expected <code>audit_metrics.json</code>, interactive notebooks, and 300-DPI figures.</li>
+      <li><strong>Layer 0 &mdash; Plain-English Guide:</strong> Self-contained explainer assuming zero scientific or statistical background, with a dossier-specific glossary and takeaway callout.</li>
+      <li><strong>Layer 1 &mdash; Executive Summary:</strong> Written for clinicians, editors, and decision-makers, highlighting what held up, what weakened, and clinical or editorial implications.</li>
+      <li><strong>Layer 2 &mdash; Methodological Walkthrough:</strong> Accessible to scientists in any field, walking through each check, sensitivity analysis, and figure.</li>
+      <li><strong>Layer 3 &mdash; Technical &amp; Reproducibility Reference:</strong> Exact numeric comparisons, deterministic <code>reproduce_audit.py</code>, expected <code>audit_metrics.json</code>, interactive notebooks, and 300-DPI figures.</li>
       <li><strong>Verified data provenance:</strong> Raw third-party datasets are never redistributed in Git. Each cluster ships a <code>download_data.py</code> script and <code>data_manifest.json</code> with upstream URLs and SHA-256 checksums, plus a locked Python environment (<code>pyproject.toml</code> + <code>uv.lock</code>).</li>
     </ul>
 

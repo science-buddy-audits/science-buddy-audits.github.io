@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chen et al., Frontiers in Molecular Biosciences (2020) (case_01) — Science Buddy Audits</title>
+  <meta name="description" content="Independent patient-grouped refits without oversampling drop nearest-neighbor MCC scores by 37%–55%, replacing nonzero counts with training-fold medians while retaining SHOGUN-Voom values at raw-zero positions still classifies 32 cancers above binary presence, and both pipelines ">
+  <meta property="og:title" content="Chen et al., Frontiers in Molecular Biosciences (2020) (case_01) — Science Buddy Audits">
+  <meta property="og:description" content="Independent patient-grouped refits without oversampling drop nearest-neighbor MCC scores by 37%–55%, replacing nonzero counts with training-fold medians while retaining SHOGUN-Voom values at raw-zero positions still classifies 32 cancers above binary presence, and both pipelines ">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/poore_2020/case_01/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=poore_2020#registry">Poore et al. (2020)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_01</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-invalidated">Invalidated</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Identifying Robust Microbiota Signatures and Interpretable Rules to Distinguish Cancer Subtypes</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Chen et al., Frontiers in Molecular Biosciences (2020)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.3389/fmolb.2020.604794" target="_blank" rel="noopener">doi:10.3389/fmolb.2020.604794 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7672214/" target="_blank" rel="noopener">PMC7672214 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/commit/85fd547986ecb57e625c625199f12da6bce6aa6f" target="_blank" rel="noopener" class="muted">commit <code>85fd547</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/tree/main/case_01" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_01 Audit Dossier in Poore et al. (2020) (commit 85fd547). https://science-buddy-audits.github.io/cases/poore_2020/case_01/index.html. Auditing DOI: 10.3389/fmolb.2020.604794.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/issues/new?title=%5Bcase_01%5D%20Feedback%20/%20Right%20of%20Reply%20%28Chen%20et%20al.%2C%20Frontiers%20in%20Molecular%20Biosciences%20%282020%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Headline scores fall sharply under independent patient-grouped refits, nonzero-masked Voom values at raw zeros beat binary presence, and both pipelines collapse on unseen sequencing centers and assays.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Independent refit drop</div>
+                <div class="kpi-value">Score −37% to −55%</div>
+                
+                  <div class="kpi-sub">Relative drop in chance-corrected classification score (0 chance, <0 possible, 1 perfect; not raw accuracy) without oversampling.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">Nonzero-masked Voom</div>
+                <div class="kpi-value">0.773 vs. 0.558</div>
+                
+                  <div class="kpi-sub">Replacing nonzeros with fold medians while keeping Voom values at raw zeros (85.9%) hit 78.6% right (+0.214 vs. binary).</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-danger">
+                <div class="kpi-label">New centers & DNA</div>
+                <div class="kpi-value">6% to 8% right</div>
+                
+                  <div class="kpi-sub">Patient-disjoint DNA models fell to near-chance across 24 cancer types at unseen sequencing centers and on same-patient DNA.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>This unretracted study reuses two microbial tables from the retracted 2020 cancer-microbiome paper and argues their agreement demonstrates robust cancer fingerprints. Re-testing the authors&#x27; exact feature lists shows that nearest-neighbor chance-corrected classification scores fall sharply under an independent patient-grouped refit without oversampling, retaining adjusted Voom values at raw-zero positions while replacing nonzero counts with training-fold medians still beats binary detection, and both pipelines collapse across sequencing centers (the labs running the DNA/RNA machines, distinct from care hospitals) and across assays.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (70)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Following the 2020 cancer-microbiome study (retracted in 2024), researchers trained computer models to tell <strong>32 cancer types</strong> apart using microbial measurements from tumor and blood samples across two counting tables, arguing that agreement across both tables showed the fingerprints were reliable.</p>
+<h4>What was measured and how</h4>
+<p>The authors downloaded two pre-computed microbial tables from the 2020 study (no new patients or lab samples):</p>
+<ul><li>A raw counting table (<strong>17,625 samples</strong>, <strong>1,993 microbial groups</strong>) and a smaller adjusted table (<strong>13,517 samples</strong>, <strong>1,594 groups</strong>), where <strong>97.33%</strong> of all raw entries (and <strong>85.88%</strong> in the 277 selected features) were exact zeros.</li></ul>
+<p>To balance rare cancers, they used synthetic oversampling and 10-fold cross-validation in Weka. Note that TCGA <strong>sequencing centers</strong> are the specialized genome labs that processed the DNA and RNA—not the hospitals or clinics where patients received care.</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Chance-corrected score (MCC)</strong></td>
+                          
+                            <td>Matthews Correlation Coefficient: <strong>0</strong> = chance guessing, <strong>&lt; 0</strong> possible (worse than chance), <strong>1</strong> = perfect. The <strong>55%</strong> and <strong>37%</strong> drops below are relative declines in this MCC score, not raw accuracy.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Synthetic oversampling &amp; grouping</strong></td>
+                          
+                            <td>Adding synthetic copies of rare samples. Our independent alternative fit removes oversampling, groups each patient&#x27;s samples into one fold, uses 3 folds instead of 10, and runs in scikit-learn rather than Weka.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Nearest-neighbor model (kNN)</strong></td>
+                          
+                            <td>Predicts a sample&#x27;s cancer type from the most similar training samples; sensitive to oversampling, patient grouping, and fold splitting.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Nonzero-masked Voom check</strong></td>
+                          
+                            <td>Supervised batch adjustment assigns cancer-linked values to raw-zero positions. Replacing nonzero positions with training-fold medians retains Voom values at raw-zero positions and preserves <em>where</em> detections occurred, so we compare against a binary detected/not-detected baseline.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Unseen-center &amp; same-patient checks</strong></td>
+                          
+                            <td>Testing on unseen genome sequencing labs (excluding those patients from training), or on DNA from the same patients whose RNA trained the model.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>Using the exact tables and ranked microbe lists from the paper&#x27;s supplements, we ran four direct checks:</p>
+<ol><li><strong>Nearest-neighbor MCC scores fell sharply under an independent patient-grouped refit.</strong> Under a 3-fold patient-grouped scikit-learn 5-neighbor fit without oversampling, MCC dropped <strong>55% relative</strong> on table 1 (<strong>0.804 → 0.363</strong>) and <strong>37% relative</strong> on table 2 (<strong>0.889 → 0.562</strong>)—trailing Random Forest (<strong>0.784</strong>). Because oversampling, grouping, fold count, and software change together, this does not isolate oversampling alone, but refutes the published nearest-neighbor ranking.</li><li><strong>Nonzero-masked Voom values beat binary detection patterns.</strong> Across the 277 selected features (<strong>85.88%</strong> raw zeros; <strong>97.33%</strong> full table), replacing nonzero positions with training-fold medians inside each split while retaining Voom values at raw-zero positions still achieved <strong>78.6% accuracy (MCC 0.773)</strong> across 32 cancers—beating a raw binary detected/not-detected comparator (<strong>MCC 0.558</strong>) by <strong>+0.214</strong>, without attributing all predictive signal solely to leakage.</li><li><strong>Both tables collapsed on unseen sequencing centers.</strong> Training DNA models on some sequencing labs and testing on held-out labs (strictly excluding held-out patients) dropped accuracy to <strong>6.2%</strong> (MCC <strong>0.010</strong>) on table 1 and <strong>7.7%</strong> (MCC <strong>0.016</strong>) on table 2 across the <strong>24 cancer types</strong> in WGS (479 Kraken / 255 SHOGUN test rows had labels absent from their training fold).</li><li><strong>Both tables failed across lab methods on the same patients.</strong> Training on RNA and testing on DNA from the <strong>same patients</strong> (<strong>4,473</strong> DNA samples from <strong>1,979</strong> people on table 1; <strong>2,976</strong> samples from <strong>1,381</strong> people on table 2) dropped accuracy to <strong>6.9%</strong> (MCC <strong>0.016</strong>) and <strong>9.2%</strong> (MCC <strong>0.033</strong>). Agreement across tables reflected shared lab-batch structure, not portable biology.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Agreement between two tables from the retracted 2020 dataset did not establish portable cancer signatures. Nearest-neighbor MCC scores fell 37%–55% relative under an independent patient-grouped refit, nonzero-masked Voom (nonzeros replaced by fold medians; Voom values kept at raw zeros) beat binary detection patterns, and both pipelines collapsed across unseen sequencing centers and RNA-to-DNA testing.</p>
+<p>Our verdict is <strong>Invalidated</strong>. Neither pipeline transfers across sequencing centers or sequencing methods.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Chen et al.</em> (<em>Frontiers in Molecular Biosciences</em>, 2020; PMC7672214; unretracted), which applies machine-learning classifiers and decision rules to two Poore et al. (2020) TCGA microbial tables—Kraken (17,625 samples, 1,993 features) and SHOGUN (13,517 samples, 1,594 features)—and argues that concordant performance across pipelines demonstrates robust 32-cancer microbial signatures.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Independent Refit, Nonzero-Masked Voom & Collapse</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Independent Refit, Nonzero-Masked Voom & Collapse" data-zoom-caption="Chance-corrected classification scores (MCC: 0 = chance, <0 possible, 1 = perfect). Chen et al.'s #1 SHOGUN model drops from 0.89 to 0.56 (−37% relative MCC) under our independent patient-grouped 5-NN fit without oversampling; replacing nonzero positions with training-fold medians while retaining SHOGUN-Voom values at the 85.9% raw-zero positions in top-277 scores 0.77 (vs. 0.56 raw binary presence, which preserves the detection pattern), while patient-disjoint held-out WGS centers (0.02) and same-patient RNA → DNA (0.03) fall near the UNC read-count floor (0.01)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Independent Refit, Nonzero-Masked Voom & Collapse">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Independent Refit, Nonzero-Masked Voom & Collapse" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Chance-corrected classification scores (MCC: 0 = chance, <0 possible, 1 = perfect). Chen et al.'s #1 SHOGUN model drops from 0.89 to 0.56 (−37% relative MCC) under our independent patient-grouped 5-NN fit without oversampling; replacing nonzero positions with training-fold medians while retaining SHOGUN-Voom values at the 85.9% raw-zero positions in top-277 scores 0.77 (vs. 0.56 raw binary presence, which preserves the detection pattern), while patient-disjoint held-out WGS centers (0.02) and same-patient RNA → DNA (0.03) fall near the UNC read-count floor (0.01).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Do the published microbial feature lists and machine-learning classifiers from <em>Chen et al.</em> (2020) identify genuine, reproducible cancer-type microbiota signatures that hold up under independent patient-grouped validation and generalize across sequencing centers (genomic processing labs, distinct from clinical care sites) and sequencing assays?</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Pooled patient-grouped Random Forest retains high within-dataset MCC:</strong> In our independent 3-fold patient-grouped CV without oversampling, pooled Random Forest achieves MCC <strong>0.823</strong> on Kraken-Raw (17,625 rows) and <strong>0.784</strong> on SHOGUN-Voom (13,517 rows). Separately, a within-UNC single-center total read-count baseline (10,835 rows) scores MCC <strong>0.014</strong>; because these evaluate different cohorts (pooled multi-center vs. UNC-only), they are not a matched within-center comparison, and pooled performance remains heavily confounded by sequencing center and assay.</li></ul>
+<h4>3. What invalidates the headline claim</h4>
+<ul><li><strong>Independent patient-grouped 5-NN drops sharply and reverses SHOGUN&#x27;s winning model:</strong> Whereas the paper reports Weka 10-fold CV with SMOTE, our independent alternative fit (fixed published feature rankings, scikit-learn 5-NN, 3 patient-grouped folds, no oversampling) drops kNN MCC from <strong>0.804 to 0.363</strong> (−0.441, −55% relative) on Kraken-Raw and from <strong>0.889 to 0.562</strong> (−0.327, −37% relative) on SHOGUN-Voom (see Figure 1), trailing Random Forest (<strong>0.784</strong>). Because oversampling, patient grouping, fold count, and implementation change simultaneously, this comparison does not isolate SMOTE alone or establish the exact split order, but it refutes the stability of the published kNN ranking.</li><li><strong>Nonzero-masked SHOGUN-Voom (retaining raw-zero values) exceeds raw binary presence:</strong> Unpruned CART leaf counts on the top-1,481 features (<strong>2,026</strong> on SHOGUN-Voom vs. <strong>2,748</strong> on SHOGUN-Raw, compared with <strong>2,030</strong> published rules) support matrix identification of <code>SHOGUN-Voom-SNM-Quantile</code> with uncertainty. Exact raw zeros comprise <strong>97.33%</strong> of the full 1,594-feature SHOGUN table and <strong>85.88%</strong> of the 277 selected features. Replacing <strong>nonzero</strong> positions with <strong>training-fold</strong> Voom column medians in both training and test partitions while retaining Voom values at raw-zero positions (which preserves the binary detection pattern) yields RF MCC <strong>0.773</strong> (78.6% accuracy)—exceeding raw binary presence/absence (MCC <strong>0.558</strong>) by <strong>+0.214</strong> (see Figure 1), without attributing all predictive performance solely to leaked labels.</li><li><strong>Complete collapse on unseen WGS sequencing centers (patient-disjoint):</strong> Under assay-matched, patient-disjoint WGS leave-one-center-out (LOCO) testing across the <strong>24 WGS cancer types</strong> (excluding all held-out <code>case_uuid</code>s from training), Random Forest collapses to MCC <strong>0.010</strong> (6.2% accuracy) on Kraken-Raw (N = 4,638; 479 test rows with labels absent from their training fold) and <strong>0.016</strong> (7.7% accuracy) on SHOGUN-Voom (N = 3,426; 255 unsupported-label rows; kNN: −0.018 and −0.001).</li><li><strong>Complete collapse across RNA vs. DNA of the same patients:</strong> Training on RNA-Seq and testing on WGS from the same patients (<strong>4,473</strong> WGS samples from <strong>1,979</strong> people on Kraken; <strong>2,976</strong> WGS samples from <strong>1,381</strong> people on SHOGUN) collapses Random Forest to MCC <strong>0.016</strong> (6.9% accuracy) on Kraken-Raw and <strong>0.033</strong> (9.2% accuracy) on SHOGUN-Voom (see Figure 1).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinicians and researchers, the published microbial rules and classifiers cannot be used for cancer-type identification. For journal editors, this unretracted paper directly inherits the retracted Poore et al. (2020) Voom-SNM zero-cell shifts and TCGA batch confounding, while its Table 2 kNN scores fail to hold under independent patient-grouped validation.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Establishing robust pan-cancer microbial signatures would require raw host-depleted sequencing data (never pre-normalized Voom-SNM tables), strict patient- and center-disjoint cross-validation with any class balancing confined strictly inside training folds, and demonstrated cross-center and cross-assay portability.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Invalidated'</div>
+                  
+                  <div class="brief-prose"><p>Every pillar of <em>Chen et al.</em>&#x27;s robustness claim fails direct empirical testing on the paper&#x27;s exact feature lists: independent patient-grouped 5-NN without oversampling drops kNN MCC by 0.33–0.44 and reverses the winning SHOGUN model; nonzero-masked SHOGUN-Voom (nonzeros replaced by fold medians; Voom values retained at the 85.88% raw-zero positions in top-277) scores MCC 0.773 vs. 0.558 binary presence; and both Kraken and SHOGUN collapse to near-chance across patient-disjoint held-out WGS centers (MCC ≤ 0.016) and across same-patient RNA→WGS (MCC ≤ 0.033).</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All Kraken-Raw and SHOGUN-Voom evaluations below use the authors&#x27; exact published mRMR feature rankings (Supplementary Tables S1 and S2) on the Poore et al. (2020) matrices as an independent alternative fit, with SHOGUN-Raw reported alongside as a sensitivity control (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Test / Dimension</th>
+                        
+                          <th scope="col">Evidence Type</th>
+                        
+                          <th scope="col">Paper Benchmark (Table 2)</th>
+                        
+                          <th scope="col">Audit Result (Exact Tables S1/S2)</th>
+                        
+                          <th scope="col">Interpretation</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Kraken-Raw Exact Top-682 kNN</strong></td>
+                          
+                            <td>Independent alternative fit</td>
+                          
+                            <td>kNN MCC <strong>0.804</strong> (Weka 10-fold + SMOTE)</td>
+                          
+                            <td>3-fold GroupCase 5-NN (no oversampling): <strong>0.3630</strong> (Δ = −0.441)</td>
+                          
+                            <td>Drops −55% relative under combined protocol changes</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>SHOGUN-Voom Exact Top-277 kNN</strong></td>
+                          
+                            <td>Independent alternative fit</td>
+                          
+                            <td>kNN MCC <strong>0.889</strong> (Weka 10-fold + SMOTE)</td>
+                          
+                            <td>3-fold GroupCase 5-NN (no oversampling): <strong>0.5621</strong> (Δ = −0.327; Raw <strong>0.3950</strong>)</td>
+                          
+                            <td>Drops −37% relative &amp; trails RF (0.7837)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Kraken-Raw &amp; SHOGUN-Voom RF</strong></td>
+                          
+                            <td>Independent alternative fit</td>
+                          
+                            <td>Kraken <strong>0.918</strong> / SHOGUN <strong>0.878</strong></td>
+                          
+                            <td>3-fold GroupCase CV: Kraken-Raw <strong>0.8226</strong> / SHOGUN-Voom <strong>0.7837</strong> (Raw <strong>0.7425</strong>)</td>
+                          
+                            <td>High pooled within-dataset MCC, confounded by batch</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>SHOGUN-Voom Nonzero-Masked Check</strong></td>
+                          
+                            <td>Same-data diagnostic</td>
+                          
+                            <td>85.88% raw zeros in top-277 (97.33% full)</td>
+                          
+                            <td>Nonzeros → fold medians (Voom kept at raw zeros) RF: <strong>0.7727</strong> (78.55% ACC) vs. raw binary <strong>0.5584</strong> (+0.2143)</td>
+                          
+                            <td>Voom values at raw-zero positions add +0.2143 MCC above retained detection pattern</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Patient-Disjoint WGS-Only LOCO</strong></td>
+                          
+                            <td>Cross-center stress test</td>
+                          
+                            <td>Not claimed by paper (24 WGS types)</td>
+                          
+                            <td>Kraken-Raw (N = 4,638): RF <strong>0.0095</strong>, kNN <strong>−0.0182</strong>; SHOGUN-Voom (N = 3,426): RF <strong>0.0155</strong>, kNN <strong>−0.0011</strong></td>
+                          
+                            <td>Neither Kraken nor SHOGUN transfers across sequencing centers</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Cross-Assay (RNA ↔ WGS)</strong></td>
+                          
+                            <td>Cross-assay stress test</td>
+                          
+                            <td>Not claimed by paper</td>
+                          
+                            <td>Same-patient RNA→WGS: Kraken-Raw <strong>0.0160</strong> (4,473 rows / 1,979 people) / SHOGUN-Voom <strong>0.0327</strong> (2,976 / 1,381); Disjoint WGS→RNA: <strong>0.0131</strong> / <strong>0.0030</strong></td>
+                          
+                            <td>Both pipelines are assay-specific</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Within-UNC Library-Size Baseline</strong></td>
+                          
+                            <td>Separate-cohort control</td>
+                          
+                            <td>UNC-only baseline (N = 10,835)</td>
+                          
+                            <td>Within-UNC GroupCase lib-size RF: ACC <strong>0.0714</strong>, MCC <strong>0.0137</strong></td>
+                          
+                            <td>Read depth alone is near chance inside UNC (distinct cohort from pooled RF)</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Independent Alternative Fit & Nonzero-Masked Voom vs. Binary Presence</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/figures/fig2_layer2_smote_and_zero_leakage.png" data-zoom-title="Figure 2 · Independent Alternative Fit & Nonzero-Masked Voom vs. Binary Presence" data-zoom-caption="Left: Independent unshuffled 3-fold patient-grouped CV without oversampling lowers Table 2 kNN MCC by −0.441 (Kraken-Raw) and −0.327 (SHOGUN-Voom, trailing RF). Right: Replacing nonzero positions with training-fold medians in both partitions while retaining SHOGUN-Voom values at raw-zero positions (85.9% of top-277; 97.3% full table; detection pattern preserved) scores MCC 0.773 (78.6% ACC) vs. 0.558 for raw binary presence (+0.214)." aria-label="Enlarge figure: Figure 2 · Independent Alternative Fit & Nonzero-Masked Voom vs. Binary Presence">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/figures/fig2_layer2_smote_and_zero_leakage.png" alt="Figure 2 · Independent Alternative Fit & Nonzero-Masked Voom vs. Binary Presence" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Independent unshuffled 3-fold patient-grouped CV without oversampling lowers Table 2 kNN MCC by −0.441 (Kraken-Raw) and −0.327 (SHOGUN-Voom, trailing RF). Right: Replacing nonzero positions with training-fold medians in both partitions while retaining SHOGUN-Voom values at raw-zero positions (85.9% of top-277; 97.3% full table; detection pattern preserved) scores MCC 0.773 (78.6% ACC) vs. 0.558 for raw binary presence (+0.214).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Matrix Identification Evidence</h4>
+<ul><li><strong>Question answered:</strong> Which Poore et al. (2020) Kraken and SHOGUN files match <em>Chen et al.</em>&#x27;s supplementary tables?</li><li><strong>Verification:</strong> Supplementary Table S1 lists <strong>1,993</strong> mRMR-ranked Kraken features, matching <code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code> (582/582 top-582 features matched), whereas <code>Kraken-TCGA-Voom-SNM-Full-Data.csv</code> contains only 1,795 features. For SHOGUN (13,517 × 1,594), both <code>SHOGUN-TCGA-Voom-SNM-Quantile</code> and <code>SHOGUN-TCGA-Raw</code> share the 1,594 columns (146/146 RF and 277/277 kNN features matched). Fitting an unpruned <code>sklearn</code> CART decision tree on the top 1,481 Table S2 features yields <strong>2,026 leaves</strong> on <code>SHOGUN-Voom</code> vs. <strong>2,748 leaves</strong> on <code>SHOGUN-Raw</code>, compared with <strong>2,030 rules</strong> reported in Paper Table 3. While this provides matrix-identification evidence pointing to <code>SHOGUN-Voom-SNM-Quantile</code>, it does not prove identity with Weka&#x27;s CART implementation, so we also report <code>SHOGUN-Raw</code> across every stress test.</li></ul>
+<h4>2. Independent Alternative Fit vs. Published Table 2 Protocol</h4>
+<ul><li><strong>Methodological contrast:</strong> The published study used Weka, SMOTE oversampling, and 10-fold cross-validation. Our independent alternative fit uses the fixed published Table S1/S2 feature rankings, scikit-learn 5-nearest-neighbor (<code>KNeighborsClassifier</code>) and Random Forest models, 3 patient-grouped folds (<code>StratifiedGroupKFold</code> on <code>case_uuid</code>), and no oversampling.</li><li><strong>What happened and scope of attribution:</strong> Under this independent alternative fit, Kraken-Raw kNN (top-682) falls from <strong>0.804 to 0.3630</strong> (−0.441, −55% relative) and SHOGUN-Voom kNN (top-277) falls from <strong>0.889 to 0.5621</strong> (−0.327, −37% relative; SHOGUN-Raw 0.3950), while Random Forest scores <strong>0.8226</strong> (Kraken-Raw) and <strong>0.7837</strong> (SHOGUN-Voom; see Figure 2). Because oversampling, patient grouping, fold count, and software implementation change simultaneously, this comparison cannot isolate SMOTE alone, establish the authors&#x27; exact split order, or prove which synthetic neighbors crossed folds; it establishes that the published kNN dominance does not survive patient-grouped evaluation without oversampling.</li></ul>
+<h4>3. Nonzero-Masked Voom Diagnostic &amp; Patient-Disjoint Cross-Center / Cross-Assay Collapse</h4>
+<ul><li><strong>Nonzero-masked Voom diagnostic:</strong> Exact raw zeros comprise <strong>97.33%</strong> of the full 1,594-feature SHOGUN matrix and <strong>85.88%</strong> of the 277 selected features. Replacing every <strong>nonzero</strong> raw-count position with the <strong>training-fold</strong> Voom column median in both training and test partitions inside each split retains Voom values at raw-zero positions while still preserving <em>where</em> detections occurred (the retained detection pattern), so we benchmark directly against raw binary presence/absence (<code>raw &gt; 0</code>, MCC <strong>0.5584</strong>). Nonzero-masked Voom achieves RF MCC <strong>0.7727</strong> (78.55% ACC)—exceeding raw binary presence by <strong>+0.2143</strong> without attributing all predictive performance solely to leaked labels.</li><li><strong>Portability stress tests:</strong> Under patient-disjoint WGS-only leave-one-center-out validation across centers with ≥50 WGS samples (<strong>24 WGS cancer types</strong>, strictly excluding all held-out <code>case_uuid</code>s from training and asserting zero patient overlap in every fold), Random Forest collapses to MCC <strong>0.0095</strong> (6.17% ACC; kNN <strong>−0.0182</strong>, 3.02% ACC) on Kraken-Raw (N = 4,638) and <strong>0.0155</strong> (7.71% ACC; kNN <strong>−0.0011</strong>, 5.72% ACC) on SHOGUN-Voom (N = 3,426; SHOGUN-Raw RF <strong>0.0554</strong> / 10.30% ACC, kNN <strong>0.0573</strong> / 11.21% ACC). Notably, <strong>479</strong> Kraken and <strong>255</strong> SHOGUN test rows belong to cancer types absent from their training fold, which is a structural limitation of TCGA&#x27;s center-confounded design. Training on RNA-Seq and testing on WGS from the same patients (<strong>4,473</strong> test samples from <strong>1,979</strong> unique people on Kraken; <strong>2,976</strong> test samples from <strong>1,381</strong> unique people on SHOGUN) collapses to MCC <strong>0.0160</strong> and <strong>0.0327</strong>, with disjoint <code>WGS → RNA</code> similarly near zero (0.0131 and 0.0030; see Figure 3).</li><li><strong>Scope qualifications:</strong> Pooled RF MCC (0.8226 / 0.7837) and the UNC-only library-size control (MCC 0.0137 on 10,835 rows) evaluate different cohorts and are not a matched within-center experiment; Supplementary Tables S5–S6 (raw CART rule text) returned HTTP 500 from NCBI BioC, so CART complexity was assessed via unpruned <code>sklearn</code> decision-tree leaf counts.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All 70 computed metrics below are deterministically reproduced offline by <code>uv run --frozen python case_01/reproduce_audit.py</code> (<code>audit_metrics.json</code>) using unmodified Poore et al. (2020) Kraken/SHOGUN matrices and NCBI BioC Supplementary Tables S1–S2 in <code>data/case_01/</code> (SHA-256 checksums pinned in <code>data_manifest.json</code>; see Figure 3).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Matrix / Subset</th>
+                          
+                            <th scope="col">Dimensions / N</th>
+                          
+                            <th scope="col">Matched Features</th>
+                          
+                            <th scope="col">Role in Audit</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>Kraken-Raw</code> (Table S1)</td>
+                            
+                              <td>17,625 × 1,993</td>
+                            
+                              <td>582 / 582 (RF), 682 / 682 (kNN)</td>
+                            
+                              <td>Primary Kraken replication &amp; transfer tests</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>SHOGUN-Voom-SNM-Quantile</code> (Table S2)</td>
+                            
+                              <td>13,517 × 1,594</td>
+                            
+                              <td>146 / 146 (RF), 277 / 277 (kNN)</td>
+                            
+                              <td>Primary SHOGUN replication (2,026 CART leaves vs. 2,030 Table 3)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>SHOGUN-Raw</code> (Table S2)</td>
+                            
+                              <td>13,517 × 1,594</td>
+                            
+                              <td>146 / 146 (RF), 277 / 277 (kNN)</td>
+                            
+                              <td>Sensitivity control (2,748 CART leaves; 85.88% raw zeros in top-277, 97.33% full)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Patient-disjoint WGS LOCO cohorts</td>
+                            
+                              <td>Kraken N = 4,638; SHOGUN N = 3,426 (24 WGS types)</td>
+                            
+                              <td>Exact Table S1 / S2 subsets</td>
+                            
+                              <td>Assay-matched cross-center generalization (479 / 255 unsupported-label test rows)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Cross-assay cohorts (RNA→WGS / WGS→RNA)</td>
+                            
+                              <td>Kraken 4,473 (1,979 people) / 10,154; SHOGUN 2,976 (1,381 people) / 8,199</td>
+                            
+                              <td>Exact Table S1 / S2 RF subsets</td>
+                            
+                              <td>Same-patient &amp; patient-disjoint cross-assay checks</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Within-UNC library-size baseline</td>
+                            
+                              <td>N = 10,835</td>
+                            
+                              <td>Total read count only</td>
+                            
+                              <td>Separate-cohort within-center read-depth control</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Paper Benchmark / Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Kraken-Raw kNN (top-682, no SMOTE)</td>
+                            
+                              <td><code>kraken_raw_knn_mcc</code> / <code>kraken_raw_knn_acc</code></td>
+                            
+                              <td>0.3630 / 0.3939</td>
+                            
+                              <td>Paper <code>paper_kraken_knn_top682_mcc</code> = 0.804 (Δ = −0.441)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>SHOGUN-Voom kNN (top-277, no SMOTE)</td>
+                            
+                              <td><code>shogun_voom_knn_mcc</code> / <code>shogun_voom_knn_acc</code></td>
+                            
+                              <td>0.5621 / 0.5874</td>
+                            
+                              <td>Paper <code>paper_shogun_knn_top277_mcc</code> = 0.889 (Δ = −0.327); Raw = 0.3950</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Kraken-Raw &amp; SHOGUN-Voom RF (no SMOTE)</td>
+                            
+                              <td><code>kraken_raw_rf_mcc</code> / <code>shogun_voom_rf_mcc</code></td>
+                            
+                              <td>0.8226 / 0.7837</td>
+                            
+                              <td>Paper 0.918 / 0.878; SHOGUN-Raw RF = 0.7425</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>SHOGUN-Voom nonzero-masked (Voom kept at raw zeros) vs. binary</td>
+                            
+                              <td><code>shogun_voom_raw_zeros_rf_mcc</code> / <code>shogun_raw_binary_presence_rf_mcc</code></td>
+                            
+                              <td>0.7727 / 0.5584</td>
+                            
+                              <td>ACC 0.7855; nonzeros → fold medians, Voom kept at 85.88% raw zeros (Δ = +0.2143)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Patient-disjoint WGS LOCO RF (Kraken / SHOGUN)</td>
+                            
+                              <td><code>kraken_raw_wgs_loco_rf_mcc</code> / <code>shogun_voom_wgs_loco_rf_mcc</code></td>
+                            
+                              <td>0.0095 / 0.0155</td>
+                            
+                              <td>ACC 0.0617 / 0.0771; kNN −0.0182 / −0.0011; SHOGUN-Raw RF 0.0554 / kNN 0.0573</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Same-patient RNA→WGS RF (Kraken / SHOGUN)</td>
+                            
+                              <td><code>kraken_raw_r2w_rf_mcc</code> / <code>shogun_voom_r2w_rf_mcc</code></td>
+                            
+                              <td>0.0160 / 0.0327</td>
+                            
+                              <td>ACC 0.0693 (1,979 people) / 0.0921 (1,381 people); SHOGUN-Raw −0.0124</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Disjoint WGS→RNA RF (Kraken / SHOGUN)</td>
+                            
+                              <td><code>kraken_raw_w2r_rf_mcc</code> / <code>shogun_voom_w2r_rf_mcc</code></td>
+                            
+                              <td>0.0131 / 0.0030</td>
+                            
+                              <td>ACC 0.0459 / 0.0574; SHOGUN-Raw −0.0261</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Within-UNC library-size baseline</td>
+                            
+                              <td><code>unc_libsize_rf_mcc</code> / <code>unc_libsize_rf_acc</code></td>
+                            
+                              <td>0.0137 / 0.0714</td>
+                            
+                              <td>N = 10,835 within-center negative control</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 3 · Patient-Disjoint Cross-Center (WGS LOCO) & Cross-Assay Transfer</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/figures/fig3_layer3_transfer_collapse.png" data-zoom-title="Figure 3 · Patient-Disjoint Cross-Center (WGS LOCO) & Cross-Assay Transfer" data-zoom-caption="Both Kraken-Raw (Table S1) and SHOGUN-Voom / SHOGUN-Raw (Table S2) collapse from pooled GroupCase CV (MCC 0.74–0.82) to near-chance across patient-disjoint held-out WGS centers (24 WGS cancer types; RF MCC 0.010, 0.016, 0.055) and across RNA-Seq vs. WGS of the same patients (4,473 rows / 1,979 people Kraken; 2,976 rows / 1,381 people SHOGUN)." aria-label="Enlarge figure: Figure 3 · Patient-Disjoint Cross-Center (WGS LOCO) & Cross-Assay Transfer">
+                      <img src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/figures/fig3_layer3_transfer_collapse.png" alt="Figure 3 · Patient-Disjoint Cross-Center (WGS LOCO) & Cross-Assay Transfer" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Both Kraken-Raw (Table S1) and SHOGUN-Voom / SHOGUN-Raw (Table S2) collapse from pooled GroupCase CV (MCC 0.74–0.82) to near-chance across patient-disjoint held-out WGS centers (24 WGS cancer types; RF MCC 0.010, 0.016, 0.055) and across RNA-Seq vs. WGS of the same patients (4,473 rows / 1,979 people Kraken; 2,976 rows / 1,381 people SHOGUN).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Provenance</h4>
+<ul><li><strong>Manuscript:</strong> Chen et al., <em>Frontiers in Molecular Biosciences</em> 7:604794 (2020), DOI <code>10.3389/fmolb.2020.604794</code>, PMCID <code>PMC7672214</code> (unretracted).</li><li><strong>Source data:</strong> <code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code> (17,625 × 1,993), <code>SHOGUN-TCGA-Voom-SNM-Quantile</code> &amp; <code>SHOGUN-TCGA-Raw</code> (13,517 × 1,594), <code>Metadata-TCGA-Kraken-17625-Samples.csv</code>, and Supplementary Tables S1 (1,993 Kraken mRMR features) and S2 (1,594 SHOGUN mRMR features).</li></ul>
+<h4>2. Model Specifications &amp; Departures from Published Protocol</h4>
+<ul><li><strong>Estimators:</strong> <code>RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)</code>, <code>KNeighborsClassifier(n_neighbors=5, n_jobs=-1)</code>, and <code>DecisionTreeClassifier(random_state=42)</code>.</li><li><strong>Patient-grouped CV without oversampling (<code>_eval_groupcase_cv</code>):</strong> Independent unshuffled 3-fold <code>StratifiedGroupKFold(n_splits=3)</code> grouped by <code>case_uuid</code>, without oversampling, using exact Table S1 (top-582 RF, top-682 kNN) and Table S2 (top-146 RF, top-277 kNN) feature subsets (<code>random_state=42</code> applies to the random forest and decision tree, not the unshuffled splitter or deterministic 5-NN).</li><li><strong>Nonzero-masked Voom diagnostic (<code>audit_groupcase_cv_and_leakage</code>):</strong> On SHOGUN top-277 features (85.88% raw zeros vs. 97.33% in the full 1,594-feature matrix), computes column-wise Voom medians strictly on training rows inside each split, replaces all <strong>nonzero</strong> positions (<code>raw_count &gt; 0</code>) in both training and test partitions with those training-fold medians while retaining Voom values at raw-zero positions (preserving the binary detection pattern), and compares against raw binary presence/absence (<code>raw &gt; 0</code>).</li><li><strong>Patient-disjoint transfer stress tests (<code>_run_wgs_loco_and_cross_assay</code>):</strong> WGS-only leave-one-center-out across centers with ≥50 WGS samples (24 WGS cancer types), excluding all held-out <code>case_uuid</code>s from training and asserting <code>len(train_uuids &amp; test_uuids) == 0</code> in every fold (479 Kraken / 255 SHOGUN test rows have labels absent from the training fold), plus same-patient <code>RNA → WGS</code> (4,473 rows / 1,979 people on Kraken; 2,976 rows / 1,381 people on SHOGUN) and patient-disjoint <code>WGS → RNA</code>.</li></ul>
+<h4>3. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_01
+uv run --frozen python case_01/reproduce_audit.py
+uv run --frozen python case_01/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Chen et al., Frontiers in Molecular Biosciences (2020)"
+              data-src="https://science-buddy-audits.github.io/poore-2020-tcga-microbiome-audits/case_01/case_01_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">70 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "kraken_raw_knn_acc": 0.3939,
+  "kraken_raw_knn_mcc": 0.363,
+  "kraken_raw_n_features": 1993,
+  "kraken_raw_n_samples": 17625,
+  "kraken_raw_r2w_rf_acc": 0.0693,
+  "kraken_raw_r2w_rf_mcc": 0.016,
+  "kraken_raw_r2w_same_patient_n": 4473,
+  "kraken_raw_rf_acc": 0.831,
+  "kraken_raw_rf_mcc": 0.8226,
+  "kraken_raw_w2r_disjoint_n": 10154,
+  "kraken_raw_w2r_rf_acc": 0.0459,
+  "kraken_raw_w2r_rf_mcc": 0.0131,
+  "kraken_raw_wgs_loco_knn_acc": 0.0302,
+  "kraken_raw_wgs_loco_knn_mcc": -0.0182,
+  "kraken_raw_wgs_loco_n": 4638,
+  "kraken_raw_wgs_loco_rf_acc": 0.0617,
+  "kraken_raw_wgs_loco_rf_mcc": 0.0095,
+  "kraken_table_s1_features": 1993,
+  "kraken_top582_matched": 582,
+  "paper_kraken_knn_top682_mcc": 0.804,
+  "paper_kraken_rf_top582_mcc": 0.918,
+  "paper_shogun_knn_top277_mcc": 0.889,
+  "paper_shogun_rf_top146_mcc": 0.878,
+  "paper_table3_shogun_rules": 2030,
+  "shogun_cart_leaves_raw": 2748,
+  "shogun_cart_leaves_voom": 2026,
+  "shogun_raw_binary_presence_rf_mcc": 0.5584,
+  "shogun_raw_knn_acc": 0.4308,
+  "shogun_raw_knn_mcc": 0.395,
+  "shogun_raw_n_features": 1594,
+  "shogun_raw_n_samples": 13517,
+  "shogun_raw_r2w_rf_acc": 0.086,
+  "shogun_raw_r2w_rf_mcc": -0.0124,
+  "shogun_raw_r2w_same_patient_n": 2976,
+  "shogun_raw_rf_acc": 0.757,
+  "shogun_raw_rf_mcc": 0.7425,
+  "shogun_raw_w2r_disjoint_n": 8199,
+  "shogun_raw_w2r_rf_acc": 0.0306,
+  "shogun_raw_w2r_rf_mcc": -0.0261,
+  "shogun_raw_wgs_loco_knn_acc": 0.1121,
+  "shogun_raw_wgs_loco_knn_mcc": 0.0573,
+  "shogun_raw_wgs_loco_n": 3426,
+  "shogun_raw_wgs_loco_rf_acc": 0.103,
+  "shogun_raw_wgs_loco_rf_mcc": 0.0554,
+  "shogun_raw_zero_fraction": 0.8588,
+  "shogun_table_s2_features": 1594,
+  "shogun_top146_matched": 146,
+  "shogun_top277_matched": 277,
+  "shogun_voom_knn_acc": 0.5874,
+  "shogun_voom_knn_mcc": 0.5621,
+  "shogun_voom_n_features": 1594,
+  "shogun_voom_n_samples": 13517,
+  "shogun_voom_r2w_rf_acc": 0.0921,
+  "shogun_voom_r2w_rf_mcc": 0.0327,
+  "shogun_voom_r2w_same_patient_n": 2976,
+  "shogun_voom_raw_zeros_rf_acc": 0.7855,
+  "shogun_voom_raw_zeros_rf_mcc": 0.7727,
+  "shogun_voom_rf_acc": 0.7958,
+  "shogun_voom_rf_mcc": 0.7837,
+  "shogun_voom_w2r_disjoint_n": 8199,
+  "shogun_voom_w2r_rf_acc": 0.0574,
+  "shogun_voom_w2r_rf_mcc": 0.003,
+  "shogun_voom_wgs_loco_knn_acc": 0.0572,
+  "shogun_voom_wgs_loco_knn_mcc": -0.0011,
+  "shogun_voom_wgs_loco_n": 3426,
+  "shogun_voom_wgs_loco_rf_acc": 0.0771,
+  "shogun_voom_wgs_loco_rf_mcc": 0.0155,
+  "unc_libsize_n_samples": 10835,
+  "unc_libsize_rf_acc": 0.0714,
+  "unc_libsize_rf_mcc": 0.0137
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="kraken_raw_knn_acc 0.3939">
+                    <td><code>kraken_raw_knn_acc</code></td>
+                    <td class="metric-val"><code>0.3939</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_knn_mcc 0.363">
+                    <td><code>kraken_raw_knn_mcc</code></td>
+                    <td class="metric-val"><code>0.363</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_n_features 1993">
+                    <td><code>kraken_raw_n_features</code></td>
+                    <td class="metric-val"><code>1993</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_n_samples 17625">
+                    <td><code>kraken_raw_n_samples</code></td>
+                    <td class="metric-val"><code>17625</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_r2w_rf_acc 0.0693">
+                    <td><code>kraken_raw_r2w_rf_acc</code></td>
+                    <td class="metric-val"><code>0.0693</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_r2w_rf_mcc 0.016">
+                    <td><code>kraken_raw_r2w_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.016</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_r2w_same_patient_n 4473">
+                    <td><code>kraken_raw_r2w_same_patient_n</code></td>
+                    <td class="metric-val"><code>4473</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_rf_acc 0.831">
+                    <td><code>kraken_raw_rf_acc</code></td>
+                    <td class="metric-val"><code>0.831</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_rf_mcc 0.8226">
+                    <td><code>kraken_raw_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.8226</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_w2r_disjoint_n 10154">
+                    <td><code>kraken_raw_w2r_disjoint_n</code></td>
+                    <td class="metric-val"><code>10154</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_w2r_rf_acc 0.0459">
+                    <td><code>kraken_raw_w2r_rf_acc</code></td>
+                    <td class="metric-val"><code>0.0459</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_w2r_rf_mcc 0.0131">
+                    <td><code>kraken_raw_w2r_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.0131</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_wgs_loco_knn_acc 0.0302">
+                    <td><code>kraken_raw_wgs_loco_knn_acc</code></td>
+                    <td class="metric-val"><code>0.0302</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_wgs_loco_knn_mcc -0.0182">
+                    <td><code>kraken_raw_wgs_loco_knn_mcc</code></td>
+                    <td class="metric-val"><code>-0.0182</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_wgs_loco_n 4638">
+                    <td><code>kraken_raw_wgs_loco_n</code></td>
+                    <td class="metric-val"><code>4638</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_wgs_loco_rf_acc 0.0617">
+                    <td><code>kraken_raw_wgs_loco_rf_acc</code></td>
+                    <td class="metric-val"><code>0.0617</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_raw_wgs_loco_rf_mcc 0.0095">
+                    <td><code>kraken_raw_wgs_loco_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.0095</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_table_s1_features 1993">
+                    <td><code>kraken_table_s1_features</code></td>
+                    <td class="metric-val"><code>1993</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="kraken_top582_matched 582">
+                    <td><code>kraken_top582_matched</code></td>
+                    <td class="metric-val"><code>582</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paper_kraken_knn_top682_mcc 0.804">
+                    <td><code>paper_kraken_knn_top682_mcc</code></td>
+                    <td class="metric-val"><code>0.804</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paper_kraken_rf_top582_mcc 0.918">
+                    <td><code>paper_kraken_rf_top582_mcc</code></td>
+                    <td class="metric-val"><code>0.918</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paper_shogun_knn_top277_mcc 0.889">
+                    <td><code>paper_shogun_knn_top277_mcc</code></td>
+                    <td class="metric-val"><code>0.889</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paper_shogun_rf_top146_mcc 0.878">
+                    <td><code>paper_shogun_rf_top146_mcc</code></td>
+                    <td class="metric-val"><code>0.878</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paper_table3_shogun_rules 2030">
+                    <td><code>paper_table3_shogun_rules</code></td>
+                    <td class="metric-val"><code>2030</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_cart_leaves_raw 2748">
+                    <td><code>shogun_cart_leaves_raw</code></td>
+                    <td class="metric-val"><code>2748</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_cart_leaves_voom 2026">
+                    <td><code>shogun_cart_leaves_voom</code></td>
+                    <td class="metric-val"><code>2026</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_binary_presence_rf_mcc 0.5584">
+                    <td><code>shogun_raw_binary_presence_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.5584</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_knn_acc 0.4308">
+                    <td><code>shogun_raw_knn_acc</code></td>
+                    <td class="metric-val"><code>0.4308</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_knn_mcc 0.395">
+                    <td><code>shogun_raw_knn_mcc</code></td>
+                    <td class="metric-val"><code>0.395</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_n_features 1594">
+                    <td><code>shogun_raw_n_features</code></td>
+                    <td class="metric-val"><code>1594</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_n_samples 13517">
+                    <td><code>shogun_raw_n_samples</code></td>
+                    <td class="metric-val"><code>13517</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_r2w_rf_acc 0.086">
+                    <td><code>shogun_raw_r2w_rf_acc</code></td>
+                    <td class="metric-val"><code>0.086</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_r2w_rf_mcc -0.0124">
+                    <td><code>shogun_raw_r2w_rf_mcc</code></td>
+                    <td class="metric-val"><code>-0.0124</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_r2w_same_patient_n 2976">
+                    <td><code>shogun_raw_r2w_same_patient_n</code></td>
+                    <td class="metric-val"><code>2976</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_rf_acc 0.757">
+                    <td><code>shogun_raw_rf_acc</code></td>
+                    <td class="metric-val"><code>0.757</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_rf_mcc 0.7425">
+                    <td><code>shogun_raw_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.7425</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_w2r_disjoint_n 8199">
+                    <td><code>shogun_raw_w2r_disjoint_n</code></td>
+                    <td class="metric-val"><code>8199</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_w2r_rf_acc 0.0306">
+                    <td><code>shogun_raw_w2r_rf_acc</code></td>
+                    <td class="metric-val"><code>0.0306</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_w2r_rf_mcc -0.0261">
+                    <td><code>shogun_raw_w2r_rf_mcc</code></td>
+                    <td class="metric-val"><code>-0.0261</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_wgs_loco_knn_acc 0.1121">
+                    <td><code>shogun_raw_wgs_loco_knn_acc</code></td>
+                    <td class="metric-val"><code>0.1121</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_wgs_loco_knn_mcc 0.0573">
+                    <td><code>shogun_raw_wgs_loco_knn_mcc</code></td>
+                    <td class="metric-val"><code>0.0573</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_wgs_loco_n 3426">
+                    <td><code>shogun_raw_wgs_loco_n</code></td>
+                    <td class="metric-val"><code>3426</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_wgs_loco_rf_acc 0.103">
+                    <td><code>shogun_raw_wgs_loco_rf_acc</code></td>
+                    <td class="metric-val"><code>0.103</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_wgs_loco_rf_mcc 0.0554">
+                    <td><code>shogun_raw_wgs_loco_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.0554</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_raw_zero_fraction 0.8588">
+                    <td><code>shogun_raw_zero_fraction</code></td>
+                    <td class="metric-val"><code>0.8588</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_table_s2_features 1594">
+                    <td><code>shogun_table_s2_features</code></td>
+                    <td class="metric-val"><code>1594</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_top146_matched 146">
+                    <td><code>shogun_top146_matched</code></td>
+                    <td class="metric-val"><code>146</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_top277_matched 277">
+                    <td><code>shogun_top277_matched</code></td>
+                    <td class="metric-val"><code>277</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_knn_acc 0.5874">
+                    <td><code>shogun_voom_knn_acc</code></td>
+                    <td class="metric-val"><code>0.5874</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_knn_mcc 0.5621">
+                    <td><code>shogun_voom_knn_mcc</code></td>
+                    <td class="metric-val"><code>0.5621</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_n_features 1594">
+                    <td><code>shogun_voom_n_features</code></td>
+                    <td class="metric-val"><code>1594</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_n_samples 13517">
+                    <td><code>shogun_voom_n_samples</code></td>
+                    <td class="metric-val"><code>13517</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_r2w_rf_acc 0.0921">
+                    <td><code>shogun_voom_r2w_rf_acc</code></td>
+                    <td class="metric-val"><code>0.0921</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_r2w_rf_mcc 0.0327">
+                    <td><code>shogun_voom_r2w_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.0327</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_r2w_same_patient_n 2976">
+                    <td><code>shogun_voom_r2w_same_patient_n</code></td>
+                    <td class="metric-val"><code>2976</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_raw_zeros_rf_acc 0.7855">
+                    <td><code>shogun_voom_raw_zeros_rf_acc</code></td>
+                    <td class="metric-val"><code>0.7855</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_raw_zeros_rf_mcc 0.7727">
+                    <td><code>shogun_voom_raw_zeros_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.7727</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_rf_acc 0.7958">
+                    <td><code>shogun_voom_rf_acc</code></td>
+                    <td class="metric-val"><code>0.7958</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_rf_mcc 0.7837">
+                    <td><code>shogun_voom_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.7837</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_w2r_disjoint_n 8199">
+                    <td><code>shogun_voom_w2r_disjoint_n</code></td>
+                    <td class="metric-val"><code>8199</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_w2r_rf_acc 0.0574">
+                    <td><code>shogun_voom_w2r_rf_acc</code></td>
+                    <td class="metric-val"><code>0.0574</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_w2r_rf_mcc 0.003">
+                    <td><code>shogun_voom_w2r_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.003</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_wgs_loco_knn_acc 0.0572">
+                    <td><code>shogun_voom_wgs_loco_knn_acc</code></td>
+                    <td class="metric-val"><code>0.0572</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_wgs_loco_knn_mcc -0.0011">
+                    <td><code>shogun_voom_wgs_loco_knn_mcc</code></td>
+                    <td class="metric-val"><code>-0.0011</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_wgs_loco_n 3426">
+                    <td><code>shogun_voom_wgs_loco_n</code></td>
+                    <td class="metric-val"><code>3426</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_wgs_loco_rf_acc 0.0771">
+                    <td><code>shogun_voom_wgs_loco_rf_acc</code></td>
+                    <td class="metric-val"><code>0.0771</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="shogun_voom_wgs_loco_rf_mcc 0.0155">
+                    <td><code>shogun_voom_wgs_loco_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.0155</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unc_libsize_n_samples 10835">
+                    <td><code>unc_libsize_n_samples</code></td>
+                    <td class="metric-val"><code>10835</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unc_libsize_rf_acc 0.0714">
+                    <td><code>unc_libsize_rf_acc</code></td>
+                    <td class="metric-val"><code>0.0714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="unc_libsize_rf_mcc 0.0137">
+                    <td><code>unc_libsize_rf_mcc</code></td>
+                    <td class="metric-val"><code>0.0137</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_01
+uv run --frozen python case_01/reproduce_audit.py
+git diff -- case_01/audit_metrics.json">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits.git
+cd poore-2020-tcga-microbiome-audits
+uv sync --frozen
+uv run --frozen python download_data.py --case case_01
+uv run --frozen python case_01/reproduce_audit.py
+git diff -- case_01/audit_metrics.json</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_01/README.md" target="_blank" rel="noopener"><code>case_01/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_01/reproduce_audit.py" target="_blank" rel="noopener"><code>case_01/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_01/make_figures.py" target="_blank" rel="noopener"><code>case_01/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_01/audit_metrics.json" target="_blank" rel="noopener"><code>case_01/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_01/explore.ipynb" target="_blank" rel="noopener"><code>case_01/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits/blob/main/case_01/case_01_audit_brief.pdf" target="_blank" rel="noopener"><code>case_01/case_01_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>Metadata-TCGA-Kraken-17625-Samples.csv</code></td>
+                      <td class="nowrap">10.9 MB</td>
+                      <td><code title="25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701">25661502631b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Metadata-TCGA-Kraken-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Raw-Data-17625-Samples.csv</code></td>
+                      <td class="nowrap">76.8 MB</td>
+                      <td><code title="4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67">4aa0b7a9b9b5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Raw-Data-17625-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Full-Data.csv</code></td>
+                      <td class="nowrap">535.3 MB</td>
+                      <td><code title="5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122">5598335f7bf4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Full-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">468.6 MB</td>
+                      <td><code title="8c0e3f584cf8600b8fe9a74d83ade6824722c7b0106065b2312905d5941371d1">8c0e3f584cf8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Likely-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv</code></td>
+                      <td class="nowrap">407.5 MB</td>
+                      <td><code title="81d3b93d7640d51032c9a5f1425cb582968c5790ac674938398215b9e03d0c96">81d3b93d7640&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-All-Putative-Contaminants-Removed-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv</code></td>
+                      <td class="nowrap">373.8 MB</td>
+                      <td><code title="16a66b1f3eb6d75b5fdb97576b271fd3deff85c4bb6675704aa2ceea61b4220d">16a66b1f3eb6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Plate-Center-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv</code></td>
+                      <td class="nowrap">50.1 MB</td>
+                      <td><code title="d9c04c616d40244867505abcbe1bb0a1701a4268a1840539b8ca8b61883bbac7">d9c04c616d40&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>shogun/Metadata-TCGA-SHOGUN-13517-Samples.csv</code></td>
+                      <td class="nowrap">8.3 MB</td>
+                      <td><code title="6e1dd14f0485e4b6b6a3eebce5de3e8e82573362d0422edd9a4c07a9a0609a1c">6e1dd14f0485&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/SHOGUN/Metadata-TCGA-SHOGUN-13517-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>shogun/SHOGUN-TCGA-Raw-Data-13517-Samples.csv</code></td>
+                      <td class="nowrap">42.6 MB</td>
+                      <td><code title="38756c43bd62473c4b683f3724cecf367205b686748ecdb376fd9d5b11838704">38756c43bd62&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/SHOGUN/SHOGUN-TCGA-Raw-Data-13517-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>shogun/SHOGUN-TCGA-Voom-SNM-Quantile-Data-13517-Samples.csv</code></td>
+                      <td class="nowrap">362.2 MB</td>
+                      <td><code title="6507276e72794523666036269704eb5f215c60f04f079d3de17f2d24ef47e6ca">6507276e7279&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/SHOGUN/SHOGUN-TCGA-Voom-SNM-Quantile-Data-13517-Samples.csv" target="_blank" rel="noopener">ftp.microbio.me &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/1_Table_1.XLSX.bioc.json</code></td>
+                      <td class="nowrap">227.6 KB</td>
+                      <td><code title="a4fa0e35047ed94cc96b4328b45a2c15369456931d1c9bf75daa9eb677dd6a7d">a4fa0e35047e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7672214/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/2_Table_2.XLSX.bioc.json</code></td>
+                      <td class="nowrap">188.3 KB</td>
+                      <td><code title="e3c442d4a8ec656a641ebac929953c292471912d80f130f3f37ddd0c6d0c821c">e3c442d4a8ec&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7672214/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/3_Table_3.XLSX.bioc.json</code></td>
+                      <td class="nowrap">3.9 MB</td>
+                      <td><code title="a3613761bae96947a13833e74f1718c190848b02131810d792e9639e7283397c">a3613761bae9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7672214/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>supplements/4_Table_4.XLSX.bioc.json</code></td>
+                      <td class="nowrap">3.1 MB</td>
+                      <td><code title="3519479acccd61988f12a8cfaf8a4a77dd9ceaf58bba5417a67777e8891dd688">3519479acccd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7672214/list" target="_blank" rel="noopener">www.ncbi.nlm.nih.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/poore_2020/case_00/index.html">
+            <span class="pager-dir">&larr; Previous in Poore et al. (2020)</span>
+            <span class="pager-title">case_00 &middot; Poore et al., Nature (2020)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=poore_2020#registry">All Poore et al. (2020)</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/poore_2020/case_02/index.html">
+            <span class="pager-dir">Next in Poore et al. (2020) &rarr;</span>
+            <span class="pager-title">case_02 &middot; Yue et al., Microbiology Spectrum (2023)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Poore et al. (2020) &middot; case_01</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

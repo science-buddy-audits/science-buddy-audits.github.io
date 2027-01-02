@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beale et al., GigaScience (2021) (case_18) — Science Buddy Audits</title>
+  <meta name="description" content="Across 2,179 public RNA-sequencing datasets from 48 cancer cohorts, the paper's core finding that roughly half of total reads are mapped exonic nonduplicate (MEND) reads (median 50.2%) holds cleanly across weighting schemes, deduplication, and outlier-cohort exclusions.">
+  <meta property="og:title" content="Beale et al., GigaScience (2021) (case_18) — Science Buddy Audits">
+  <meta property="og:description" content="Across 2,179 public RNA-sequencing datasets from 48 cancer cohorts, the paper's core finding that roughly half of total reads are mapped exonic nonduplicate (MEND) reads (median 50.2%) holds cleanly across weighting schemes, deduplication, and outlier-cohort exclusions.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_18/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_18/figures/fig1_layer1_plain_english.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_18</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-holds">Holds</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">The case for using mapped exonic non-duplicate reads when reporting RNA-sequencing depth: examples from pediatric cancer datasets</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Beale et al., GigaScience (2021)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1093/gigascience/giab011" target="_blank" rel="noopener">doi:10.1093/gigascience/giab011 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7955155/" target="_blank" rel="noopener">PMC7955155 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/science-buddy-audits/calibration-negative-controls/commit/6a6d67a9ebd1c0d2a6d1da3200ff9df87f2c6124" target="_blank" rel="noopener" class="muted">commit <code>6a6d67a</code></a>
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_18/case_18_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_18" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_18 Audit Dossier in Negative Controls (commit 6a6d67a). https://science-buddy-audits.github.io/cases/negative_controls_v1/case_18/index.html. Auditing DOI: 10.1093/gigascience/giab011.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_18%5D%20Feedback%20/%20Right%20of%20Reply%20%28Beale%20et%20al.%2C%20GigaScience%20%282021%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">The primary findings reproduce cleanly across 2,179 cancer RNA-sequencing datasets: typically 50.2% of reads are short RNA fragments, excluding repeat copies, that map to recorded gene regions retained in processed RNA (MEND reads).</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">MEND read share</div>
+                <div class="kpi-value">50.2% median</div>
+                
+                  <div class="kpi-sub">Across 2,179 tumor datasets in 48 cohorts, typically 50.2% of reads are short RNA fragments, excluding repeat copies, that map to recorded gene regions retained in processed RNA.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Standard depth check</div>
+                <div class="kpi-value">16.3% low-MEND</div>
+                
+                  <div class="kpi-sub">Among 2,078 datasets meeting >30M mapped reads, 339 (16.3%) had <25% MEND; 339 of 355 low-MEND datasets passed.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Sensitivity checks</div>
+                <div class="kpi-value">50.2% to 58.9%</div>
+                
+                  <div class="kpi-sub">The median MEND share held after removing duplicate count rows, excluding Cohort 4, or weighting all 48 cohorts equally.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The primary empirical findings in this 48-cohort sequencing quality survey reproduced cleanly across 2,179 public cancer datasets. In a typical dataset, roughly half of all sequencing reads do not map to the genome, are repeat copies, or fall outside recorded gene regions retained in processed RNA—leaving 50.2% as short RNA fragments, excluding repeat copies, that map to recorded gene regions retained in processed RNA (MEND reads). Standard mapped-read guidelines (&gt;30M mapped reads) still pass 339 of 2,078 qualifying datasets with under 25% MEND reads. Secondary caveats about timing populations, wording, and gene-detection proxies do not change this core conclusion.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (99)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the scientific checks, stress tests, and comparisons.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact calculations, tables, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>When cancer researchers study gene activity in a tumor, they sequence millions of short RNA fragments—called <strong>reads</strong>—from each sample. Guidelines usually judge depth by counting <em>total</em> or <em>mapped</em> reads (e.g., at least 30 million mapped reads). The authors argued those counts can mislead because many reads fall outside annotated exons, and proposed reporting <strong>mapped exonic nonduplicate (MEND) reads</strong>—unique mapped reads landing inside annotated exons (which include both protein-coding and non-coding exons; exonic status does not by itself establish protein coding or unique information content).</p>
+<h4>What was measured and how</h4>
+<p>The researchers surveyed <strong>2,179 public cancer sequencing datasets</strong> across <strong>48 tumor cohorts</strong> (mostly pediatric/young-adult), splitting total reads into four disjoint buckets: <strong>Unmapped</strong> (did not align), <strong>Duplicate</strong> (redundant mapped copies), <strong>Non-exonic</strong> (mapped nonduplicate reads outside exons), and <strong>MEND</strong> (unique mapped exonic reads). They also compared MEND vs. full gene-expression runtimes (<strong>382</strong> expression times, <strong>297</strong> paired; in the 51–71M read band, <strong>218</strong> expression and <strong>191</strong> paired).</p>
+<h4>Key concepts and numbers, explained</h4></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Sequencing read</strong></td>
+                          
+                            <td>One short snippet of genetic sequence measured from a tumor sample. A typical dataset in this survey had about 61 million total reads.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Mapped exonic nonduplicate (MEND) read</strong></td>
+                          
+                            <td>A read that aligns to the human genome, falls inside an annotated exon region, and is not a duplicate copy. Exonic status measures genomic location, not whether a transcript is protein-coding.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Sequential vs. total percentages</strong></td>
+                          
+                            <td>The four non-overlapping read counts add up to 100% of total reads. However, the study&#x27;s step-by-step loss percentages use smaller bases at each stage, so those four percentages do not add to 100%.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Dataset-weighted vs. cohort-weighted</strong></td>
+                          
+                            <td>Counting every sample equally gives larger cohorts more say; weighting each of the 48 cohorts equally checks whether a few very large studies skewed the average.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Standard 30-million guideline</strong></td>
+                          
+                            <td>A widely used public sequencing benchmark recommending at least 30 million mapped reads per sample.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<ol><li><strong>Typically, half of all sequencing reads are mapped exonic nonduplicate (MEND) reads.</strong> The four disjoint read counts summed exactly to total reads in every dataset. Using step-by-step denominators, medians were <strong>3.4%</strong> unmapped (of total), <strong>26.9%</strong> duplicates (of mapped), and <strong>24.8%</strong> non-exonic (of mapped nonduplicate), leaving a median MEND share of <strong>50.2%</strong> of total reads (middle half <strong>30.4%–61.3%</strong>).</li><li><strong>The main finding survived every sensitivity test.</strong> Removing 9 exact count-vector ties left the median at <strong>50.2%</strong>, dropping outlier Cohort 4 shifted it to <strong>52.1%</strong>, and equal cohort weighting gave <strong>58.9%</strong>. Across 36 cohorts with ≥10 libraries, the median within-cohort IQR was still <strong>13.9 percentage points</strong>.</li><li><strong>Standard depth guidelines pass most low-MEND libraries.</strong> Among <strong>2,078 qualifying datasets</strong> (&gt;30M mapped), <strong>339 (16.3%)</strong> had &lt;25% MEND (<strong>237/1,951 = 12.1%</strong> excluding Cohort 4); conversely, <strong>339/355 (95.5%)</strong> of all &lt;25%-MEND libraries passed that cutoff. In the 51–71M read band, marginal medians were <strong>143 min</strong> for MEND (191 libraries) vs. <strong>289 min</strong> for expression (218 libraries); on the <strong>191 paired libraries</strong>, medians were <strong>143 vs. 282 min</strong> (ratio <strong>0.52</strong>; <strong>0.50</strong> across all <strong>297</strong> pairs).</li><li><strong>Two minor caveats did not alter the conclusion.</strong> One sentence mislabeled a 261/2,083 absolute-count filter (12.5%, reported as 13%) as &lt;50% MEND (under &gt;30M mapped, 1,042/2,078 = 50.1% had &lt;50% MEND). Also, across 2,081 normal-QC libraries, non-exonic read counts still correlated with detected-gene count (≥1 count), so non-exonic reads should not be dismissed as zero-signal.</li></ol></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>This study&#x27;s central conclusion holds cleanly: across more than 2,100 public cancer sequencing datasets, roughly half of total reads are mapped exonic nonduplicate (MEND) reads, and standard mapped-read benchmarks pass 95.5% of low-MEND libraries.</p>
+<p>Our verdict is <strong>Holds</strong>—the primary numbers and sensitivity checks reproduced directly from the public data.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently re-evaluates <em>Beale et al.</em> (<em>GigaScience</em>, 2021; PMC7955155), a 48-cohort quality-control survey of 2,179 bulk RNA-sequencing datasets (primarily pediatric and young-adult tumors) advocating Mapped Exonic Non-Duplicate (MEND) read counts over total or mapped read depth. <em>Scope disclosure:</em> the complete 2,179-dataset survey table and runtime benchmarks are publicly deposited in the authors&#x27; GitHub repository, enabling exact offline verification.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Plain-English Summary: Median Mapped Exonic Nonduplicate (MEND) Read Share</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_18/figures/fig1_layer1_plain_english.png" data-zoom-title="Figure 1 · Plain-English Summary: Median Mapped Exonic Nonduplicate (MEND) Read Share" data-zoom-caption="Across 2,179 bulk RNA-seq datasets from 48 cohorts, the median mapped exonic nonduplicate (MEND) read fraction is 50.22% (IQR 30.44%–61.27%), remaining stable under count-vector deduplication (50.21%), Cohort 4 exclusion (52.06%), and cohort-equal weighting (58.91%)." aria-label="Enlarge figure: Figure 1 · Plain-English Summary: Median Mapped Exonic Nonduplicate (MEND) Read Share">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_18/figures/fig1_layer1_plain_english.png" alt="Figure 1 · Plain-English Summary: Median Mapped Exonic Nonduplicate (MEND) Read Share" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Across 2,179 bulk RNA-seq datasets from 48 cohorts, the median mapped exonic nonduplicate (MEND) read fraction is 50.22% (IQR 30.44%–61.27%), remaining stable under count-vector deduplication (50.21%), Cohort 4 exclusion (52.06%), and cohort-equal weighting (58.91%).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Clinical genomics pipelines and public consortia (such as ENCODE) routinely specify RNA-seq quality thresholds in total or mapped reads (e.g., &gt;30M mapped reads). Beale et al. asked what share of total sequencing depth consists of mapped exonic nonduplicate (MEND) reads across real-world tumor cohorts, and whether standard mapped-read cutoffs reliably flag low-MEND libraries. Note that MEND measures genomic annotation and deduplication status—exonic location does not by itself establish protein-coding status or biological information content.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Headline read composition reproduces to machine precision:</strong> Disjoint absolute read counts (unmapped + duplicate + non-exonic + MEND) sum exactly to total reads, while the study&#x27;s sequential loss fractions follow the multiplicative identity (max error 2.22 × 10⁻¹⁶). Because the sequential percentages use shrinking denominators—medians of <strong>3.41%</strong> unmapped of total reads, <strong>26.89%</strong> duplicate of mapped reads, and <strong>24.77%</strong> non-exonic of mapped nonduplicate (MND) reads—they do not add to 100%, leaving a dataset-weighted median MEND share of <strong>50.22%</strong> of total reads (IQR <strong>30.44%–61.27%</strong>; cohort-clustered bootstrap 95% CI 37.16%–57.98%; see Figure 1).</li><li><strong>Wide compositional heterogeneity survives all sensitivity checks:</strong> Removing 9 exact count-vector ties leaves the median MEND fraction at <strong>50.21%</strong>; excluding outlier-heavy Cohort 4 (which contains 72 libraries with &gt;98% duplicates) yields <strong>52.06%</strong>; weighting all 48 cohorts equally yields <strong>58.91%</strong> (IQR 40.95%–63.23%). Across the 36 cohorts with at least 10 libraries, the median within-cohort MEND IQR is <strong>13.89 percentage points</strong>.</li><li><strong>ENCODE &gt;30M mapped guideline audit and runtime overhead hold (with distinct timing denominators):</strong> Among <strong>2,078 qualifying libraries</strong> (&gt;30M mapped reads), <strong>339 (16.31%)</strong> have &lt;25% MEND (<strong>237/1,951 = 12.15%</strong> excluding Cohort 4); conversely, <strong>339/355 (95.49%)</strong> of all &lt;25%-MEND libraries pass the &gt;30M mapped cutoff. For runtime in the 51–71M total-read band, marginal medians are <strong>143.3 min</strong> for MEND (n = 191) versus <strong>289.4 min</strong> for full expression (n = 218); on the <strong>191 within-band matched libraries</strong>, medians are <strong>143.3 vs. 282.2 min</strong> (paired median ratio <strong>0.520</strong>), and across all <strong>297 paired libraries</strong> at any depth (out of 382 expression timings) the paired median ratio is <strong>0.502</strong>.</li><li><strong>Depth–duplicate association attenuates within cohorts:</strong> The pooled depth–duplicate Spearman correlation (<strong>rho = 0.516</strong>) weakens within cohorts (median <strong>0.220</strong>). In cohort-clustered OLS of duplicate fraction on log-scaled total sequencing depth, the read-length-adjusted slope is <strong>+0.413</strong> versus a cohort-adjusted slope of <strong>+0.163</strong> (p = 0.010), indicating that between-cohort differences explain a large share of the pooled trend without isolating a specific protocol cause.</li></ul>
+<h4>3. Minor qualifications (do not alter the Holds verdict)</h4>
+<ul><li><strong>Localized ENCODE prose mislabeling:</strong> One concluding sentence describes <strong>261/2,083 (12.53%, reported as 13% [261])</strong> datasets meeting &gt;31M total reads and ≤15.5M MEND reads as having under 50% MEND reads, whereas under &gt;30M mapped reads (n = 2,078), the fraction with under 50% MEND is <strong>1,042/2,078 (50.14%)</strong>. This minor numerator/denominator wording slip does not weaken—and in fact understates—the paper&#x27;s practical argument.</li><li><strong>Non-exonic gene-detection proxy qualification:</strong> In normal-QC libraries (n = 2,081, 35 eligible cohorts with n ≥ 10), the count of detected Gencode v23 genes (≥1 count) correlates more strongly within cohorts with non-exonic read count (median rho <strong>+0.785</strong>) than with MEND read count (<strong>+0.536</strong>, higher in <strong>28/35</strong> cohorts), and the partial correlation using non-exonic <strong>fraction</strong> (controlling for cohort fixed effects and log10 MEND) is <strong>+0.530</strong> (approximate unadjusted-df residual Pearson p = 3.74 × 10⁻¹⁵¹). This shows non-exonic reads track detected-gene counts in this observational survey without proving a specific intronic or pre-mRNA mechanism.</li><li><strong>Minor staged age-category metadata shift:</strong> Staged pediatric/young-adult labels count 2,088 ped/AYA, 67 adult, and 24 unknown vs. 2,018 / 66 / 95 in manuscript prose.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinical bioinformatics labs, sequencing cores, and consortium guidelines, reporting MEND read depth alongside total/mapped reads is empirically well-justified: mapped-read cutoffs alone pass 95.5% of low-MEND libraries and leave roughly one in six qualifying libraries below 25% MEND.</p>
+<h4>5. What evidence would further extend this work</h4>
+<p>Future benchmarks could pair MEND depth with downstream differential-expression and fusion-detection sensitivity curves across strand-specific ribo-depletion versus poly(A) protocols.</p></div>
+              
+
+              
+                <div class="callout callout-info">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Holds'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Holds</strong> because the primary empirical conclusions—the 50.22% median MEND fraction, wide within- and between-cohort compositional spread, 16.31% low-MEND rate among ENCODE-qualifying libraries (95.49% of low-MEND libraries passing), cohort-attenuated depth–duplicate relationship, and ~50%–52% paired runtime ratio—reproduce cleanly from the unmodified 2,179-dataset survey matrix.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All values below are reproduced deterministically offline by <code>case_18/reproduce_audit.py</code> (<code>audit_metrics.json</code>) on <code>survey_data.2020-12-24_13.49.16.txt</code> (N = 2,179 datasets across 48 cohorts; see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Check</th>
+                        
+                          <th scope="col">Cohort / Design</th>
+                        
+                          <th scope="col">Audit Result</th>
+                        
+                          <th scope="col">Stress Test / Qualification</th>
+                        
+                          <th scope="col">Status</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Headline MEND Composition</strong></td>
+                          
+                            <td>N = 2,179 datasets, 48 cohorts</td>
+                          
+                            <td>Median <strong>50.224698%</strong> (IQR <strong>30.435429%–61.269912%</strong>)</td>
+                          
+                            <td>Cluster 95% CI 37.16%–57.98%; sequential denominators (max err 2.22e-16)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Weighting &amp; Dedup Sensitivity</strong></td>
+                          
+                            <td>Dedup (2,170), No-C4 (2,052), k = 48</td>
+                          
+                            <td>Count-vector dedup <strong>50.21%</strong>; Excl. C4 <strong>52.06%</strong></td>
+                          
+                            <td>Cohort-weighted (k = 48) <strong>58.91%</strong>; median within-cohort IQR <strong>13.89 pp</strong> (36 cohorts)</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Depth vs. Duplicate Fraction</strong></td>
+                          
+                            <td>Pooled vs. within-cohort (k = 45)</td>
+                          
+                            <td>Pooled Spearman <strong>rho = 0.5161</strong> (p = 1.28e-148)</td>
+                          
+                            <td>Within-cohort med <strong>0.2199</strong>; read-length OLS <strong>+0.413</strong> vs cohort-FE <strong>+0.163</strong></td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>ENCODE &gt;30M Mapped Audit</strong></td>
+                          
+                            <td>Mapped &gt; 30M (n = 2,078); &lt;25% MEND (n = 355)</td>
+                          
+                            <td><strong>16.31%</strong> (339/2,078) of qualifiers &lt;25% MEND; <strong>95.49%</strong> (339/355) of low-MEND pass</td>
+                          
+                            <td>Excl. Cohort 4: <strong>12.15%</strong> (237/1,951); C4 has 72 &gt;98%-dup libraries</td>
+                          
+                            <td>Holds</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>ENCODE Prose Mislabeling</strong></td>
+                          
+                            <td>Total &gt; 31M (n = 2,083) vs. Mapped &gt; 30M (n = 2,078)</td>
+                          
+                            <td>Total &gt; 31M &amp; MEND &lt;= 15.5M: <strong>261/2,083 (12.53%)</strong> (ms: 13% [261])</td>
+                          
+                            <td>Mapped &gt; 30M &amp; MEND &lt; 50%: <strong>1,042/2,078 (50.14%)</strong></td>
+                          
+                            <td>Minor Caveat</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Runtime &amp; Gene-Detection Proxy</strong></td>
+                          
+                            <td>Runtime (51–71M: 218 expr / 191 MEND; 297 all-depth pairs); Normal QC (n = 2,081)</td>
+                          
+                            <td>51–71M marginal <strong>289.38</strong> vs <strong>143.28 min</strong>; matched 191: <strong>282.15</strong> vs <strong>143.28</strong> (ratio <strong>0.520</strong>); all-depth ratio <strong>0.502</strong></td>
+                          
+                            <td>Detected-gene count (≥1): NonEx count med rho <strong>+0.785</strong> &gt; MEND <strong>+0.536</strong> (28/35 cohorts); fraction partial r <strong>+0.530</strong></td>
+                          
+                            <td>Qualified</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Read-Type Composition & ENCODE Guideline Audit</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_18/figures/fig2_layer2_composition_and_encode.png" data-zoom-title="Figure 2 · Read-Type Composition & ENCODE Guideline Audit" data-zoom-caption="Left: Dataset-weighted (N=2,179) vs cohort-weighted (k=48) medians using sequential denominators—unmapped (% of total), duplicate (% of mapped), non-exonic (% of mapped nonduplicate, MND), and MEND (% of total); disjoint counts add to total reads, whereas sequential percentages do not sum to 100%. Right: Among 2,078 libraries meeting Mapped >30M, 339/2,078 (16.31%) have <25% MEND (237/1,951 = 12.15% excluding Cohort 4; conversely, 339/355 = 95.49% of <25% MEND libraries pass Mapped >30M) and 1,042/2,078 (50.14%) have <50% MEND—distinct in both numerator and denominator from the 261/2,083 (12.53%) subset under Total_reads >31M and MEND <=15.5M (manuscript reports 13% [261])." aria-label="Enlarge figure: Figure 2 · Read-Type Composition & ENCODE Guideline Audit">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_18/figures/fig2_layer2_composition_and_encode.png" alt="Figure 2 · Read-Type Composition & ENCODE Guideline Audit" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Left: Dataset-weighted (N=2,179) vs cohort-weighted (k=48) medians using sequential denominators—unmapped (% of total), duplicate (% of mapped), non-exonic (% of mapped nonduplicate, MND), and MEND (% of total); disjoint counts add to total reads, whereas sequential percentages do not sum to 100%. Right: Among 2,078 libraries meeting Mapped >30M, 339/2,078 (16.31%) have <25% MEND (237/1,951 = 12.15% excluding Cohort 4; conversely, 339/355 = 95.49% of <25% MEND libraries pass Mapped >30M) and 1,042/2,078 (50.14%) have <50% MEND—distinct in both numerator and denominator from the 261/2,083 (12.53%) subset under Total_reads >31M and MEND <=15.5M (manuscript reports 13% [261]).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Compositional Identity and Weighting/Outlier Sensitivity</h4>
+<ul><li><strong>Question answered:</strong> Does sequential read accounting hold exactly, and is the ~50% MEND median sensitive to cohort size imbalance, exact count-vector ties, or outlier Cohort 4?</li><li><strong>Results:</strong> Disjoint absolute counts (<code>Unmap_reads + Dup_reads + NonExonic_reads + MEND == Total_reads</code>) add exactly, while the sequential percentages—unmapped of total reads (median 3.41%, 77 libraries &gt;25%), duplicate of mapped reads (26.89%, 426 libraries &gt;50%), and non-exonic of mapped nonduplicate MND reads (24.77%, 330 libraries &gt;50%)—use shrinking denominators and therefore do not sum to 100%; instead, <code>(1 - pct_unmap) * (1 - pct_dup) * (1 - pct_nonex) == pct_mend</code> holds to floating-point precision (max error = 2.22 × 10⁻¹⁶). The dataset-weighted median MEND share is 50.22% of total reads (1,000-draw cohort-clustered bootstrap 95% CI 37.16%–57.98%). Under sensitivity checks, removing 9 exact count-vector ties (n = 2,170) yields 50.21%, excluding Cohort 4 (n = 2,052; Cohort 4 contains 72 libraries with &gt;98% duplicates and 78 with &lt;100 detected genes) yields 52.06%, and equal cohort weighting (k = 48) yields 58.91%. Cohort fixed effects explain R² = 0.632 of MEND variance, yet within-cohort dispersion remains substantial: across k = 36 cohorts with n ≥ 10, the <strong>median within-cohort MEND IQR is 13.89 percentage points</strong> (median within-cohort range = 50.33 pp).</li></ul>
+<h4>2. Depth–Duplicate Association and ENCODE Threshold Audit</h4>
+<ul><li><strong>Depth vs. duplicate fraction:</strong> Globally, <code>Total_reads</code> correlates with duplicate fraction (Spearman rho = 0.5161, p = 1.28 × 10⁻¹⁴⁸; 0.4373 excluding Cohort 4). Within cohorts (k = 45), the median Spearman correlation attenuates to 0.2199, and the cohort-demeaned rank correlation is r = 0.1173 (approximate unadjusted-df residual Pearson p = 4.02 × 10⁻⁸, using ordinary Pearson degrees of freedom despite 48 fitted cohort means). In cohort-clustered OLS of <code>pct_dup</code> on <code>log10(Total_reads)</code>, the <strong>read-length-adjusted slope is +0.4134</strong> (<code>seq_length</code> controls, p = 1.47 × 10⁻¹²) whereas the <strong>cohort-adjusted slope is +0.1633</strong> (cohort fixed effects, p = 0.0100)—showing that between-cohort variation explains much of the pooled slope without identifying a specific protocol cause.</li><li><strong>ENCODE &gt;30M Mapped audit (both conditional directions):</strong> Among 2,078 qualifying libraries with <code>Mapped</code> &gt; 30M, <strong>339/2,078 (16.31%)</strong> have &lt;25% MEND (<strong>237/1,951 = 12.15%</strong> excluding Cohort 4), and <strong>1,042/2,078 (50.14%)</strong> have &lt;50% MEND. Conditioning instead on low-MEND libraries (&lt;25% MEND, n = 355), <strong>339/355 (95.49%)</strong> pass the <code>Mapped</code> &gt; 30M threshold. Separately, the authors&#x27; Rmd filter (<code>Total_reads</code> &gt; 31M, n = 2,083, <code>MEND</code> ≤ 15.5M) yields 261/2,083 (12.53%, matching manuscript 13% [261], and 134 or 6.43% &lt;10% MEND)—clarifying the localized prose mislabeling without weakening the paper&#x27;s conclusion.</li></ul>
+<h4>3. Runtime Populations and Non-Exonic Gene-Detection Proxy</h4>
+<ul><li><strong>Runtime (marginal vs. paired populations):</strong> Across all sequencing depths, 382 libraries have non-missing expression runtimes and 297 have paired expression and MEND runtimes (all-depth paired median ratio = <strong>0.5022</strong>). Within the 51–71M total-read band, marginal medians use distinct denominators: <strong>289.38 min</strong> for expression (n = 218) versus <strong>143.28 min</strong> for MEND (n = 191). Restricting to the <strong>191 within-band matched libraries</strong> with both timings gives <strong>282.15 min</strong> (expression) vs. <strong>143.28 min</strong> (MEND), with within-band paired median ratio = <strong>0.5201</strong>.</li><li><strong>Detected-gene count proxy qualification (n = 2,081 normal-QC libraries, k = 35 eligible cohorts with n ≥ 10):</strong> Using <code>genes_with_at_least_1_count</code> (count of genes with ≥1 read count), within-cohort <strong>count-based</strong> Spearman correlations are higher for <code>NonExonic_reads</code> (median rho = <strong>+0.7846</strong>) than for <code>MEND</code> (<strong>+0.5360</strong>), exceeding MEND in <strong>28/35</strong> cohorts (exact binomial p = 5.08 × 10⁻⁴). In standardized cohort-FE OLS on <code>log10</code> read counts, <code>log_NonExonic_reads</code> carries beta = +2,552.96 genes/SD (HC3 p = 1.70 × 10⁻⁶⁷) versus +263.80 for <code>log_MEND</code> (p = 0.0737). Separately, the partial correlation of <strong>non-exonic fraction</strong> (<code>pct_nonex</code>) with detected-gene count after residualizing on cohort fixed effects and <code>log10(MEND)</code> is <strong>r = +0.5301</strong> (approximate unadjusted-df residual Pearson p = 3.74 × 10⁻¹⁵¹, using ordinary Pearson df despite fitted controls). These observational associations qualify that non-exonic reads track detected-gene counts without establishing a proven intronic mechanism.</li></ul></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are deterministically produced offline by <code>case_18/reproduce_audit.py</code> (<code>audit_metrics.json</code>, 99 flat keys) against <code>survey_data.2020-12-24_13.49.16.txt</code> in <code>MEND_qc_survey/inputs/</code>.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Survey size &amp; total depth</td>
+                            
+                              <td><code>n_datasets</code> / <code>n_cohorts</code> / <code>total_reads_median_m</code></td>
+                            
+                              <td>2,179 datasets / 48 cohorts / 61.169449M</td>
+                            
+                              <td>IQR 48.819693M–102.116162M; <code>max_accounting_error</code> = 2.22e-16</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Dataset-weighted MEND median &amp; IQR</td>
+                            
+                              <td><code>dataset_weighted_mend_median_pct</code>, <code>dataset_weighted_mend_iqr_low_pct</code>, <code>dataset_weighted_mend_iqr_high_pct</code></td>
+                            
+                              <td>50.224698% (30.435429%–61.269912%)</td>
+                            
+                              <td>Cluster bootstrap 95% CI 37.161283%–57.975073% (% of <code>Total_reads</code>)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Sequential loss medians (non-additive)</td>
+                            
+                              <td><code>dataset_weighted_unmap_median_pct</code>, <code>dataset_weighted_dup_median_pct</code>, <code>dataset_weighted_nonex_median_pct</code></td>
+                            
+                              <td>Unmap 3.413874% (% Total) / Dup 26.886522% (% Mapped) / NonEx 24.769147% (% MND)</td>
+                            
+                              <td>Tail counts: &gt;25% unmap = 77; &gt;50% dup = 426; &gt;50% nonex = 330</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Cohort-weighted &amp; sensitivity medians</td>
+                            
+                              <td><code>cohort_weighted_mend_median_pct</code>, <code>count_vector_dedup_mend_median_pct</code>, <code>excl_cohort4_mend_median_pct</code>, <code>within_cohort_median_mend_iqr_pp</code></td>
+                            
+                              <td>58.910576% / 50.210554% / 52.055755% / 13.891734 pp</td>
+                            
+                              <td>Dedup n = 2,170 (9 ties); excl. C4 n = 2,052; median within-cohort IQR across <code>within_cohort_k_ge10</code> = 36 cohorts</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Cohort fixed-effects R²</td>
+                            
+                              <td><code>cohort_fe_r2_mend</code>, <code>cohort_fe_r2_nonex</code>, <code>cohort_fe_r2_dup</code>, <code>cohort_fe_r2_unmap</code></td>
+                            
+                              <td>0.632058 / 0.711792 / 0.596965 / 0.604453</td>
+                            
+                              <td>Cohort 4 (n = 127) has 72 libraries with &gt;98% duplicates (max 39 genes)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Analysis</th>
+                          
+                            <th scope="col">Metric Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">Notes</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Depth vs. duplicate Spearman &amp; OLS</td>
+                            
+                              <td><code>spearman_depth_dup_pooled</code>, <code>within_cohort_median_spearman_depth_dup</code>, <code>ols_dup_logtot_seqlen_beta</code>, <code>ols_dup_logtot_cohortfe_beta</code></td>
+                            
+                              <td>Pooled 0.516086 / Within-cohort 0.219867 / Read-length OLS +0.413365 / Cohort-FE OLS +0.163345 (p = 0.010036)</td>
+                            
+                              <td>Excl. C4 Spearman 0.437275; OLS regresses <code>pct_dup</code> on <code>log10(Total_reads)</code>; FE rank partial r = 0.117273 (approx. unadjusted-df Pearson p = 4.02e-08)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>ENCODE Mapped &gt; 30M &amp; reverse conditional</td>
+                            
+                              <td><code>encode_mapped_gt30m_lt25_mend_n</code>, <code>encode_mapped_gt30m_lt25_mend_pct</code>, <code>low_mend_lt25_n</code>, <code>low_mend_lt25_mapped_gt30m_pct</code>, <code>encode_mapped_gt30m_excl_c4_n</code>, <code>encode_mapped_gt30m_excl_c4_lt25_mend_n</code>, <code>encode_mapped_gt30m_excl_c4_lt25_mend_pct</code></td>
+                            
+                              <td>339/2,078 (16.313763%) of qualifiers &lt;25% MEND; 339/355 (95.492958%) of low-MEND pass; excl. C4: 237/1,951 (12.147617%)</td>
+                            
+                              <td>&lt;50% MEND among Mapped &gt; 30M: 1,042/2,078 (50.144370%)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Rmd Total_reads &gt; 31M (n = 2,083)</td>
+                            
+                              <td><code>rmd_total_gt31m_le155m_mend_n</code>, <code>rmd_total_gt31m_le155m_mend_pct</code>, <code>rmd_total_gt31m_lt10_mend_n</code>, <code>rmd_total_gt31m_lt10_mend_pct</code></td>
+                            
+                              <td>261 (12.530005%) ≤15.5M / 134 (6.433029%) &lt;10%</td>
+                            
+                              <td>Matches manuscript 13% (261); resolves prose mislabeling</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Runtime: 51–71M marginal vs. matched &amp; all-depth</td>
+                            
+                              <td><code>runtime_51_71m_n_expr</code>, <code>runtime_51_71m_med_expr_min</code>, <code>runtime_51_71m_n_mend</code>, <code>runtime_51_71m_med_mend_min</code>, <code>runtime_51_71m_paired_n</code>, <code>runtime_51_71m_paired_med_expr_min</code>, <code>runtime_51_71m_paired_med_mend_min</code>, <code>runtime_51_71m_paired_ratio</code>, <code>runtime_paired_n</code>, <code>runtime_paired_ratio</code></td>
+                            
+                              <td>51–71M marginal: 289.3763 min (n = 218) vs. 143.2796 min (n = 191); matched n = 191: 282.1540 vs. 143.2796 min (ratio 0.520093); all-depth paired n = 297 ratio 0.502230</td>
+                            
+                              <td>All-depth totals: <code>runtime_n_expr</code> = 382, <code>runtime_n_mend</code> = 297; legacy <code>runtime_51_71m_n</code> = 218</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Normal-QC detected-gene count proxy (n = 2,081)</td>
+                            
+                              <td><code>proxy_norm_qc_med_rho_nonex</code>, <code>proxy_norm_qc_med_rho_mend</code>, <code>proxy_norm_qc_partial_r_nonex</code>, <code>proxy_norm_qc_partial_p_nonex</code></td>
+                            
+                              <td>Count-based med rho: NonEx +0.784615 vs. MEND +0.535961 (28/35 cohorts, p = 5.08e-04); fraction partial r = +0.530116 (approx. unadjusted-df p = 3.74e-151)</td>
+                            
+                              <td>Outcome: <code>genes_with_at_least_1_count</code> (≥1 count); <code>proxy_norm_qc_k_cohorts</code> = 35; staged age: 2,088/67/24</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>1. Input Artifacts &amp; Accounting Definitions</h4>
+<ul><li><strong>Manuscript:</strong> Beale et al., <em>GigaScience</em> (2021), DOI 10.1093/gigascience/giab011, PMCID PMC7955155 (<code>UCSC-Treehouse/MEND_qc_survey</code>).</li><li><strong>Source table:</strong> <code>inputs/survey_data.2020-12-24_13.49.16.txt</code> (2,179 rows, 48 <code>cohort_code</code> values).</li><li><strong>Disjoint counts vs. sequential fractions:</strong> Absolute disjoint counts (<code>Unmap_reads</code>, <code>Dup_reads</code>, <code>NonExonic_reads</code>, <code>MEND</code>) sum identically to <code>Total_reads</code>. Sequential fractions use shrinking denominators—<code>pct_unmap = (Total_reads - Mapped) / Total_reads</code>, <code>pct_dup = (Mapped - MND) / Mapped</code>, <code>pct_nonex = (MND - MEND) / MND</code>, <code>pct_mend = MEND / Total_reads</code>—and therefore satisfy <code>(1 - pct_unmap) * (1 - pct_dup) * (1 - pct_nonex) == pct_mend</code> rather than summing to 1. Cohort-clustered bootstrap uses 1,000 cohort resamples with <code>np.random.default_rng(42)</code>.</li></ul>
+<h4>2. Reproducible Commands</h4>
+<pre><code>uv sync --frozen
+uv run --frozen python download_data.py --case case_18
+uv run --frozen python case_18/reproduce_audit.py
+uv run --frozen python case_18/make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_18/case_18_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_18/case_18_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_18/case_18_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Beale et al., GigaScience (2021)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_18/case_18_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">99 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "age_staged_adult_n": 67,
+  "age_staged_pedaya_n": 2088,
+  "age_staged_unknown_n": 24,
+  "cohort4_dup_gt98_max_genes": 39,
+  "cohort4_dup_gt98_n": 72,
+  "cohort4_lt100_genes_n": 78,
+  "cohort_fe_r2_dup": 0.596965,
+  "cohort_fe_r2_mend": 0.632058,
+  "cohort_fe_r2_nonex": 0.711792,
+  "cohort_fe_r2_unmap": 0.604453,
+  "cohort_fe_rank_partial_p_depth_dup": 4.017865e-08,
+  "cohort_fe_rank_partial_r_depth_dup": 0.117273,
+  "cohort_weighted_dup_median_pct": 23.545754,
+  "cohort_weighted_mend_iqr_high_pct": 63.230938,
+  "cohort_weighted_mend_iqr_low_pct": 40.951403,
+  "cohort_weighted_mend_median_pct": 58.910576,
+  "cohort_weighted_nonex_median_pct": 18.826997,
+  "cohort_weighted_unmap_median_pct": 3.067278,
+  "count_vector_dedup_mend_median_pct": 50.210554,
+  "dataset_weighted_dup_median_pct": 26.886522,
+  "dataset_weighted_mend_cluster_ci_high_pct": 57.975073,
+  "dataset_weighted_mend_cluster_ci_low_pct": 37.161283,
+  "dataset_weighted_mend_iqr_high_pct": 61.269912,
+  "dataset_weighted_mend_iqr_low_pct": 30.435429,
+  "dataset_weighted_mend_median_pct": 50.224698,
+  "dataset_weighted_nonex_median_pct": 24.769147,
+  "dataset_weighted_unmap_median_pct": 3.413874,
+  "encode_mapped_gt30m_excl_c4_lt25_mend_n": 237,
+  "encode_mapped_gt30m_excl_c4_lt25_mend_pct": 12.147617,
+  "encode_mapped_gt30m_excl_c4_n": 1951,
+  "encode_mapped_gt30m_le155m_mend_pct": 12.367661,
+  "encode_mapped_gt30m_lt25_mend_n": 339,
+  "encode_mapped_gt30m_lt25_mend_pct": 16.313763,
+  "encode_mapped_gt30m_lt50_mend_n": 1042,
+  "encode_mapped_gt30m_lt50_mend_pct": 50.14437,
+  "encode_mapped_gt30m_n": 2078,
+  "excl_cohort4_mend_median_pct": 52.055755,
+  "low_mend_lt25_mapped_gt30m_pct": 95.492958,
+  "low_mend_lt25_n": 355,
+  "max_accounting_error": 2.220446049250313e-16,
+  "n_cohort4": 127,
+  "n_cohorts": 48,
+  "n_count_vector_dedup_sensitivity": 2170,
+  "n_count_vector_exact_ties_removed": 9,
+  "n_datasets": 2179,
+  "n_excl_cohort4": 2052,
+  "n_norm_qc": 2081,
+  "non_cohort4_lt1000_genes_n": 0,
+  "ols_dup_logtot_cohortfe_beta": 0.163345,
+  "ols_dup_logtot_cohortfe_p": 0.010036,
+  "ols_dup_logtot_seqlen_beta": 0.413365,
+  "ols_dup_logtot_seqlen_p": 1.468743e-12,
+  "proxy_norm_qc_inc_r2_mend": 0.138072,
+  "proxy_norm_qc_inc_r2_nonex": 0.262133,
+  "proxy_norm_qc_k_cohorts": 35,
+  "proxy_norm_qc_med_rho_mend": 0.535961,
+  "proxy_norm_qc_med_rho_mnd": 0.657929,
+  "proxy_norm_qc_med_rho_nonex": 0.784615,
+  "proxy_norm_qc_nonex_gt_mend_cohorts": 28,
+  "proxy_norm_qc_nonex_gt_mend_p": 0.0005082604,
+  "proxy_norm_qc_ols_beta_mend": 263.802,
+  "proxy_norm_qc_ols_beta_nonex": 2552.96,
+  "proxy_norm_qc_ols_p_mend": 0.073664,
+  "proxy_norm_qc_ols_p_nonex": 1.702735e-67,
+  "proxy_norm_qc_partial_p_nonex": 3.744565e-151,
+  "proxy_norm_qc_partial_r_nonex": 0.530116,
+  "rmd_total_gt31m_le155m_mend_n": 261,
+  "rmd_total_gt31m_le155m_mend_pct": 12.530005,
+  "rmd_total_gt31m_lt10_mend_n": 134,
+  "rmd_total_gt31m_lt10_mend_pct": 6.433029,
+  "rmd_total_gt31m_n": 2083,
+  "runtime_51_71m_med_expr_min": 289.3763,
+  "runtime_51_71m_med_mend_min": 143.2796,
+  "runtime_51_71m_n": 218,
+  "runtime_51_71m_n_expr": 218,
+  "runtime_51_71m_n_mend": 191,
+  "runtime_51_71m_paired_med_expr_min": 282.154,
+  "runtime_51_71m_paired_med_mend_min": 143.2796,
+  "runtime_51_71m_paired_n": 191,
+  "runtime_51_71m_paired_ratio": 0.520093,
+  "runtime_n_expr": 382,
+  "runtime_n_mend": 297,
+  "runtime_paired_n": 297,
+  "runtime_paired_ratio": 0.50223,
+  "spearman_depth_dup_excl_c4": 0.437275,
+  "spearman_depth_dup_pooled": 0.516086,
+  "spearman_depth_dup_pooled_p": 1.281914e-148,
+  "tail_dup_gt50_n": 426,
+  "tail_nonex_gt50_n": 330,
+  "tail_unmap_gt25_n": 77,
+  "total_reads_iqr_high_m": 102.116162,
+  "total_reads_iqr_low_m": 48.819693,
+  "total_reads_median_m": 61.169449,
+  "within_cohort_k_depth_dup": 45,
+  "within_cohort_k_ge10": 36,
+  "within_cohort_median_dup_iqr_pp": 14.950528,
+  "within_cohort_median_mend_iqr_pp": 13.891734,
+  "within_cohort_median_mend_range_pp": 50.328744,
+  "within_cohort_median_spearman_depth_dup": 0.219867
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="age_staged_adult_n 67">
+                    <td><code>age_staged_adult_n</code></td>
+                    <td class="metric-val"><code>67</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="age_staged_pedaya_n 2088">
+                    <td><code>age_staged_pedaya_n</code></td>
+                    <td class="metric-val"><code>2088</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="age_staged_unknown_n 24">
+                    <td><code>age_staged_unknown_n</code></td>
+                    <td class="metric-val"><code>24</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort4_dup_gt98_max_genes 39">
+                    <td><code>cohort4_dup_gt98_max_genes</code></td>
+                    <td class="metric-val"><code>39</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort4_dup_gt98_n 72">
+                    <td><code>cohort4_dup_gt98_n</code></td>
+                    <td class="metric-val"><code>72</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort4_lt100_genes_n 78">
+                    <td><code>cohort4_lt100_genes_n</code></td>
+                    <td class="metric-val"><code>78</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_fe_r2_dup 0.596965">
+                    <td><code>cohort_fe_r2_dup</code></td>
+                    <td class="metric-val"><code>0.596965</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_fe_r2_mend 0.632058">
+                    <td><code>cohort_fe_r2_mend</code></td>
+                    <td class="metric-val"><code>0.632058</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_fe_r2_nonex 0.711792">
+                    <td><code>cohort_fe_r2_nonex</code></td>
+                    <td class="metric-val"><code>0.711792</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_fe_r2_unmap 0.604453">
+                    <td><code>cohort_fe_r2_unmap</code></td>
+                    <td class="metric-val"><code>0.604453</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_fe_rank_partial_p_depth_dup 4.01786e-08">
+                    <td><code>cohort_fe_rank_partial_p_depth_dup</code></td>
+                    <td class="metric-val"><code>4.01786e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_fe_rank_partial_r_depth_dup 0.117273">
+                    <td><code>cohort_fe_rank_partial_r_depth_dup</code></td>
+                    <td class="metric-val"><code>0.117273</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_weighted_dup_median_pct 23.5458">
+                    <td><code>cohort_weighted_dup_median_pct</code></td>
+                    <td class="metric-val"><code>23.5458</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_weighted_mend_iqr_high_pct 63.2309">
+                    <td><code>cohort_weighted_mend_iqr_high_pct</code></td>
+                    <td class="metric-val"><code>63.2309</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_weighted_mend_iqr_low_pct 40.9514">
+                    <td><code>cohort_weighted_mend_iqr_low_pct</code></td>
+                    <td class="metric-val"><code>40.9514</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_weighted_mend_median_pct 58.9106">
+                    <td><code>cohort_weighted_mend_median_pct</code></td>
+                    <td class="metric-val"><code>58.9106</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_weighted_nonex_median_pct 18.827">
+                    <td><code>cohort_weighted_nonex_median_pct</code></td>
+                    <td class="metric-val"><code>18.827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cohort_weighted_unmap_median_pct 3.06728">
+                    <td><code>cohort_weighted_unmap_median_pct</code></td>
+                    <td class="metric-val"><code>3.06728</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="count_vector_dedup_mend_median_pct 50.2106">
+                    <td><code>count_vector_dedup_mend_median_pct</code></td>
+                    <td class="metric-val"><code>50.2106</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dataset_weighted_dup_median_pct 26.8865">
+                    <td><code>dataset_weighted_dup_median_pct</code></td>
+                    <td class="metric-val"><code>26.8865</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dataset_weighted_mend_cluster_ci_high_pct 57.9751">
+                    <td><code>dataset_weighted_mend_cluster_ci_high_pct</code></td>
+                    <td class="metric-val"><code>57.9751</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dataset_weighted_mend_cluster_ci_low_pct 37.1613">
+                    <td><code>dataset_weighted_mend_cluster_ci_low_pct</code></td>
+                    <td class="metric-val"><code>37.1613</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dataset_weighted_mend_iqr_high_pct 61.2699">
+                    <td><code>dataset_weighted_mend_iqr_high_pct</code></td>
+                    <td class="metric-val"><code>61.2699</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dataset_weighted_mend_iqr_low_pct 30.4354">
+                    <td><code>dataset_weighted_mend_iqr_low_pct</code></td>
+                    <td class="metric-val"><code>30.4354</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dataset_weighted_mend_median_pct 50.2247">
+                    <td><code>dataset_weighted_mend_median_pct</code></td>
+                    <td class="metric-val"><code>50.2247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dataset_weighted_nonex_median_pct 24.7691">
+                    <td><code>dataset_weighted_nonex_median_pct</code></td>
+                    <td class="metric-val"><code>24.7691</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dataset_weighted_unmap_median_pct 3.41387">
+                    <td><code>dataset_weighted_unmap_median_pct</code></td>
+                    <td class="metric-val"><code>3.41387</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="encode_mapped_gt30m_excl_c4_lt25_mend_n 237">
+                    <td><code>encode_mapped_gt30m_excl_c4_lt25_mend_n</code></td>
+                    <td class="metric-val"><code>237</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="encode_mapped_gt30m_excl_c4_lt25_mend_pct 12.1476">
+                    <td><code>encode_mapped_gt30m_excl_c4_lt25_mend_pct</code></td>
+                    <td class="metric-val"><code>12.1476</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="encode_mapped_gt30m_excl_c4_n 1951">
+                    <td><code>encode_mapped_gt30m_excl_c4_n</code></td>
+                    <td class="metric-val"><code>1951</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="encode_mapped_gt30m_le155m_mend_pct 12.3677">
+                    <td><code>encode_mapped_gt30m_le155m_mend_pct</code></td>
+                    <td class="metric-val"><code>12.3677</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="encode_mapped_gt30m_lt25_mend_n 339">
+                    <td><code>encode_mapped_gt30m_lt25_mend_n</code></td>
+                    <td class="metric-val"><code>339</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="encode_mapped_gt30m_lt25_mend_pct 16.3138">
+                    <td><code>encode_mapped_gt30m_lt25_mend_pct</code></td>
+                    <td class="metric-val"><code>16.3138</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="encode_mapped_gt30m_lt50_mend_n 1042">
+                    <td><code>encode_mapped_gt30m_lt50_mend_n</code></td>
+                    <td class="metric-val"><code>1042</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="encode_mapped_gt30m_lt50_mend_pct 50.1444">
+                    <td><code>encode_mapped_gt30m_lt50_mend_pct</code></td>
+                    <td class="metric-val"><code>50.1444</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="encode_mapped_gt30m_n 2078">
+                    <td><code>encode_mapped_gt30m_n</code></td>
+                    <td class="metric-val"><code>2078</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="excl_cohort4_mend_median_pct 52.0558">
+                    <td><code>excl_cohort4_mend_median_pct</code></td>
+                    <td class="metric-val"><code>52.0558</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="low_mend_lt25_mapped_gt30m_pct 95.493">
+                    <td><code>low_mend_lt25_mapped_gt30m_pct</code></td>
+                    <td class="metric-val"><code>95.493</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="low_mend_lt25_n 355">
+                    <td><code>low_mend_lt25_n</code></td>
+                    <td class="metric-val"><code>355</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="max_accounting_error 2.22045e-16">
+                    <td><code>max_accounting_error</code></td>
+                    <td class="metric-val"><code>2.22045e-16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_cohort4 127">
+                    <td><code>n_cohort4</code></td>
+                    <td class="metric-val"><code>127</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_cohorts 48">
+                    <td><code>n_cohorts</code></td>
+                    <td class="metric-val"><code>48</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_count_vector_dedup_sensitivity 2170">
+                    <td><code>n_count_vector_dedup_sensitivity</code></td>
+                    <td class="metric-val"><code>2170</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_count_vector_exact_ties_removed 9">
+                    <td><code>n_count_vector_exact_ties_removed</code></td>
+                    <td class="metric-val"><code>9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_datasets 2179">
+                    <td><code>n_datasets</code></td>
+                    <td class="metric-val"><code>2179</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_excl_cohort4 2052">
+                    <td><code>n_excl_cohort4</code></td>
+                    <td class="metric-val"><code>2052</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_norm_qc 2081">
+                    <td><code>n_norm_qc</code></td>
+                    <td class="metric-val"><code>2081</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="non_cohort4_lt1000_genes_n 0">
+                    <td><code>non_cohort4_lt1000_genes_n</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ols_dup_logtot_cohortfe_beta 0.163345">
+                    <td><code>ols_dup_logtot_cohortfe_beta</code></td>
+                    <td class="metric-val"><code>0.163345</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ols_dup_logtot_cohortfe_p 0.010036">
+                    <td><code>ols_dup_logtot_cohortfe_p</code></td>
+                    <td class="metric-val"><code>0.010036</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ols_dup_logtot_seqlen_beta 0.413365">
+                    <td><code>ols_dup_logtot_seqlen_beta</code></td>
+                    <td class="metric-val"><code>0.413365</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ols_dup_logtot_seqlen_p 1.46874e-12">
+                    <td><code>ols_dup_logtot_seqlen_p</code></td>
+                    <td class="metric-val"><code>1.46874e-12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_inc_r2_mend 0.138072">
+                    <td><code>proxy_norm_qc_inc_r2_mend</code></td>
+                    <td class="metric-val"><code>0.138072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_inc_r2_nonex 0.262133">
+                    <td><code>proxy_norm_qc_inc_r2_nonex</code></td>
+                    <td class="metric-val"><code>0.262133</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_k_cohorts 35">
+                    <td><code>proxy_norm_qc_k_cohorts</code></td>
+                    <td class="metric-val"><code>35</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_med_rho_mend 0.535961">
+                    <td><code>proxy_norm_qc_med_rho_mend</code></td>
+                    <td class="metric-val"><code>0.535961</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_med_rho_mnd 0.657929">
+                    <td><code>proxy_norm_qc_med_rho_mnd</code></td>
+                    <td class="metric-val"><code>0.657929</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_med_rho_nonex 0.784615">
+                    <td><code>proxy_norm_qc_med_rho_nonex</code></td>
+                    <td class="metric-val"><code>0.784615</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_nonex_gt_mend_cohorts 28">
+                    <td><code>proxy_norm_qc_nonex_gt_mend_cohorts</code></td>
+                    <td class="metric-val"><code>28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_nonex_gt_mend_p 0.00050826">
+                    <td><code>proxy_norm_qc_nonex_gt_mend_p</code></td>
+                    <td class="metric-val"><code>0.00050826</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_ols_beta_mend 263.802">
+                    <td><code>proxy_norm_qc_ols_beta_mend</code></td>
+                    <td class="metric-val"><code>263.802</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_ols_beta_nonex 2552.96">
+                    <td><code>proxy_norm_qc_ols_beta_nonex</code></td>
+                    <td class="metric-val"><code>2552.96</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_ols_p_mend 0.073664">
+                    <td><code>proxy_norm_qc_ols_p_mend</code></td>
+                    <td class="metric-val"><code>0.073664</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_ols_p_nonex 1.70274e-67">
+                    <td><code>proxy_norm_qc_ols_p_nonex</code></td>
+                    <td class="metric-val"><code>1.70274e-67</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_partial_p_nonex 3.74457e-151">
+                    <td><code>proxy_norm_qc_partial_p_nonex</code></td>
+                    <td class="metric-val"><code>3.74457e-151</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="proxy_norm_qc_partial_r_nonex 0.530116">
+                    <td><code>proxy_norm_qc_partial_r_nonex</code></td>
+                    <td class="metric-val"><code>0.530116</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rmd_total_gt31m_le155m_mend_n 261">
+                    <td><code>rmd_total_gt31m_le155m_mend_n</code></td>
+                    <td class="metric-val"><code>261</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rmd_total_gt31m_le155m_mend_pct 12.53">
+                    <td><code>rmd_total_gt31m_le155m_mend_pct</code></td>
+                    <td class="metric-val"><code>12.53</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rmd_total_gt31m_lt10_mend_n 134">
+                    <td><code>rmd_total_gt31m_lt10_mend_n</code></td>
+                    <td class="metric-val"><code>134</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rmd_total_gt31m_lt10_mend_pct 6.43303">
+                    <td><code>rmd_total_gt31m_lt10_mend_pct</code></td>
+                    <td class="metric-val"><code>6.43303</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rmd_total_gt31m_n 2083">
+                    <td><code>rmd_total_gt31m_n</code></td>
+                    <td class="metric-val"><code>2083</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_51_71m_med_expr_min 289.376">
+                    <td><code>runtime_51_71m_med_expr_min</code></td>
+                    <td class="metric-val"><code>289.376</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_51_71m_med_mend_min 143.28">
+                    <td><code>runtime_51_71m_med_mend_min</code></td>
+                    <td class="metric-val"><code>143.28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_51_71m_n 218">
+                    <td><code>runtime_51_71m_n</code></td>
+                    <td class="metric-val"><code>218</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_51_71m_n_expr 218">
+                    <td><code>runtime_51_71m_n_expr</code></td>
+                    <td class="metric-val"><code>218</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_51_71m_n_mend 191">
+                    <td><code>runtime_51_71m_n_mend</code></td>
+                    <td class="metric-val"><code>191</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_51_71m_paired_med_expr_min 282.154">
+                    <td><code>runtime_51_71m_paired_med_expr_min</code></td>
+                    <td class="metric-val"><code>282.154</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_51_71m_paired_med_mend_min 143.28">
+                    <td><code>runtime_51_71m_paired_med_mend_min</code></td>
+                    <td class="metric-val"><code>143.28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_51_71m_paired_n 191">
+                    <td><code>runtime_51_71m_paired_n</code></td>
+                    <td class="metric-val"><code>191</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_51_71m_paired_ratio 0.520093">
+                    <td><code>runtime_51_71m_paired_ratio</code></td>
+                    <td class="metric-val"><code>0.520093</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_n_expr 382">
+                    <td><code>runtime_n_expr</code></td>
+                    <td class="metric-val"><code>382</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_n_mend 297">
+                    <td><code>runtime_n_mend</code></td>
+                    <td class="metric-val"><code>297</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_paired_n 297">
+                    <td><code>runtime_paired_n</code></td>
+                    <td class="metric-val"><code>297</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="runtime_paired_ratio 0.50223">
+                    <td><code>runtime_paired_ratio</code></td>
+                    <td class="metric-val"><code>0.50223</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="spearman_depth_dup_excl_c4 0.437275">
+                    <td><code>spearman_depth_dup_excl_c4</code></td>
+                    <td class="metric-val"><code>0.437275</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="spearman_depth_dup_pooled 0.516086">
+                    <td><code>spearman_depth_dup_pooled</code></td>
+                    <td class="metric-val"><code>0.516086</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="spearman_depth_dup_pooled_p 1.28191e-148">
+                    <td><code>spearman_depth_dup_pooled_p</code></td>
+                    <td class="metric-val"><code>1.28191e-148</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tail_dup_gt50_n 426">
+                    <td><code>tail_dup_gt50_n</code></td>
+                    <td class="metric-val"><code>426</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tail_nonex_gt50_n 330">
+                    <td><code>tail_nonex_gt50_n</code></td>
+                    <td class="metric-val"><code>330</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tail_unmap_gt25_n 77">
+                    <td><code>tail_unmap_gt25_n</code></td>
+                    <td class="metric-val"><code>77</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="total_reads_iqr_high_m 102.116">
+                    <td><code>total_reads_iqr_high_m</code></td>
+                    <td class="metric-val"><code>102.116</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="total_reads_iqr_low_m 48.8197">
+                    <td><code>total_reads_iqr_low_m</code></td>
+                    <td class="metric-val"><code>48.8197</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="total_reads_median_m 61.1694">
+                    <td><code>total_reads_median_m</code></td>
+                    <td class="metric-val"><code>61.1694</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="within_cohort_k_depth_dup 45">
+                    <td><code>within_cohort_k_depth_dup</code></td>
+                    <td class="metric-val"><code>45</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="within_cohort_k_ge10 36">
+                    <td><code>within_cohort_k_ge10</code></td>
+                    <td class="metric-val"><code>36</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="within_cohort_median_dup_iqr_pp 14.9505">
+                    <td><code>within_cohort_median_dup_iqr_pp</code></td>
+                    <td class="metric-val"><code>14.9505</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="within_cohort_median_mend_iqr_pp 13.8917">
+                    <td><code>within_cohort_median_mend_iqr_pp</code></td>
+                    <td class="metric-val"><code>13.8917</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="within_cohort_median_mend_range_pp 50.3287">
+                    <td><code>within_cohort_median_mend_range_pp</code></td>
+                    <td class="metric-val"><code>50.3287</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="within_cohort_median_spearman_depth_dup 0.219867">
+                    <td><code>within_cohort_median_spearman_depth_dup</code></td>
+                    <td class="metric-val"><code>0.219867</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_18 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_18 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_18/README.md" target="_blank" rel="noopener"><code>case_18/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_18/reproduce_audit.py" target="_blank" rel="noopener"><code>case_18/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_18/make_figures.py" target="_blank" rel="noopener"><code>case_18/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_18/audit_metrics.json" target="_blank" rel="noopener"><code>case_18/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_18/explore.ipynb" target="_blank" rel="noopener"><code>case_18/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_18/case_18_audit_brief.pdf" target="_blank" rel="noopener"><code>case_18/case_18_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>MEND_qc_survey/.gitattributes</code></td>
+                      <td class="nowrap">66 B</td>
+                      <td><code title="1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b">1a1dbe176bc2&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/UCSC-Treehouse/MEND_qc_survey.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MEND_qc_survey/.gitignore</code></td>
+                      <td class="nowrap">616 B</td>
+                      <td><code title="3281a1c529fb9e9bc3362914d3dcf3b8b9fe83a0a429fc7f2238296515589efd">3281a1c529fb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/UCSC-Treehouse/MEND_qc_survey.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MEND_qc_survey/LICENSE</code></td>
+                      <td class="nowrap">1.1 KB</td>
+                      <td><code title="99d0101bb5de8cc2566fcf309622c9e66043a79193322810c5b290ad912aa7c6">99d0101bb5de&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/UCSC-Treehouse/MEND_qc_survey.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MEND_qc_survey/README.md</code></td>
+                      <td class="nowrap">1.9 KB</td>
+                      <td><code title="f74e33b4b34810c3d7976f047dac4309093d4f89c1c84688e9884f0e1d43b4fc">f74e33b4b348&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/UCSC-Treehouse/MEND_qc_survey.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MEND_qc_survey/inputs/repos.tsv</code></td>
+                      <td class="nowrap">481 B</td>
+                      <td><code title="1674a2bfefc41c02341daeb43582ffa5644f39cf91e84d38cfbf0a2091666d06">1674a2bfefc4&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/UCSC-Treehouse/MEND_qc_survey.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt</code></td>
+                      <td class="nowrap">469.2 KB</td>
+                      <td><code title="ad363125ed53a9845827cf2e69c399f805ec83f374ddf48c8d2e852123c9be73">ad363125ed53&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/UCSC-Treehouse/MEND_qc_survey.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MEND_qc_survey/rna-seq-survey-MS-v2020_12_24.Rmd</code></td>
+                      <td class="nowrap">42.8 KB</td>
+                      <td><code title="8abc9cc10a2b724bfc1bc4607e7cdee88cb915664fb7237a1a659dc441bec3d1">8abc9cc10a2b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/UCSC-Treehouse/MEND_qc_survey.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>MEND_qc_survey/rna-seq-survey-MS-v2021_02_22.Rmd</code></td>
+                      <td class="nowrap">43.0 KB</td>
+                      <td><code title="d0ad987ccb5a2ff1b42509cc066cf9031e1a41ca2f2a2747e6fd3515b3e881b7">d0ad987ccb5a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/UCSC-Treehouse/MEND_qc_survey.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_17/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_17 &middot; Sinha et al., Cancer Research (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_19/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_19 &middot; Geady et al., Scientific Reports (2025)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_18</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

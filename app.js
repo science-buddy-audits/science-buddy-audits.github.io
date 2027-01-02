@@ -392,6 +392,13 @@
       searchInput.addEventListener("input", applyFilters);
 
       applyFilters();
+
+      if (window.location.hash === "#registry") {
+        const regSection = document.getElementById("registry");
+        if (regSection) {
+          regSection.scrollIntoView();
+        }
+      }
     } catch (err) {
       setControlsDisabled(true);
       clustersList.innerHTML = "";

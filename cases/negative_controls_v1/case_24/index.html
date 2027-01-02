@@ -124,7 +124,7 @@
         
         
           <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
-            Verified Metrics (196)
+            Verified Metrics (200)
           </button>
         
         <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
@@ -648,264 +648,211 @@ uv run --frozen python case_24/reproduce_audit.py &amp;&amp; uv run --frozen pyt
               <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
             </label>
             <div class="metrics-actions">
-              <span class="muted" id="metrics-count">196 verified metrics</span>
+              <span class="muted" id="metrics-count">200 verified metrics</span>
               <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
             </div>
           </div>
           <script type="application/json" id="metrics-json-data">{
-  "case_id": "case_24",
-  "rev1_automated_verdict": "fragile",
-  "sklearn_version": "1.7.0",
-  "post_execution_review_note": "Materiality review: multi-lead ECG ML signal is genuine (HistGB 70-feature AUROC 0.9051 vs ST80-only 0.6591), but 2,985/3,287 negative external TrelAmp values reflect a major external distribution/sign discrepancy (not proven corruption), 2-threshold (3-tier) triage gains must be separated from single-threshold comparisons, and exact RF operating metrics show scikit-learn version sensitivity.",
+  "adversarial_cohort_auroc": 0.992144,
+  "histgb_70_ext_auc_ci95_high": 0.92373,
+  "histgb_70_ext_auc_ci95_low": 0.886063,
+  "histgb_70_ext_auprc": 0.486613,
+  "histgb_70_ext_auroc": 0.905102,
+  "histgb_70_ext_boot_frac_gt_clin058": 0.994,
+  "histgb_70_ext_boot_frac_gt_dxl079": 0.944,
+  "histgb_70_ext_brier": 0.044206,
+  "histgb_70_ext_n": 3287,
+  "histgb_70_ext_n_high": 247,
+  "histgb_70_ext_n_int": 625,
+  "histgb_70_ext_n_low": 2415,
+  "histgb_70_ext_omi": 209,
+  "histgb_70_ext_omi_int": 64,
+  "histgb_70_ext_pct_high": 7.51,
+  "histgb_70_ext_pct_int": 19.01,
+  "histgb_70_ext_pct_low": 73.47,
+  "histgb_70_ext_pct_omi_in_int": 30.62,
+  "histgb_70_ext_ri_ppv": 0.465587,
+  "histgb_70_ext_ri_spec": 0.957115,
+  "histgb_70_ext_ro_npv": 0.987578,
+  "histgb_70_ext_ro_sens": 0.856459,
+  "histgb_70_ext_s80_ci95_high": 0.884128,
+  "histgb_70_ext_s80_ci95_low": 0.782564,
+  "histgb_70_ext_s93_ci95_high": 0.728157,
+  "histgb_70_ext_s93_ci95_low": 0.600981,
+  "histgb_70_ext_sens_at_spec80": 0.832536,
+  "histgb_70_ext_sens_at_spec93": 0.665072,
+  "logreg_70_unshifted_ext_auroc": 0.8559,
+  "logreg_74_frozen_scaler_ext_auroc": 0.360356,
   "n_derivation": 4026,
-  "omi_derivation": 210,
-  "prevalence_derivation_pct": 5.22,
   "n_external": 3287,
+  "nb_ext_auc_ci95_high": 0.89538,
+  "nb_ext_auc_ci95_low": 0.841828,
+  "nb_ext_auprc": 0.465279,
+  "nb_ext_auroc": 0.867775,
+  "nb_ext_boot_frac_gt_clin058": 0.595,
+  "nb_ext_boot_frac_gt_dxl079": 0.209,
+  "nb_ext_brier": 0.044727,
+  "nb_ext_n": 3287,
+  "nb_ext_n_high": 222,
+  "nb_ext_n_int": 758,
+  "nb_ext_n_low": 2307,
+  "nb_ext_omi": 209,
+  "nb_ext_omi_int": 71,
+  "nb_ext_pct_high": 6.75,
+  "nb_ext_pct_int": 23.06,
+  "nb_ext_pct_low": 70.19,
+  "nb_ext_pct_omi_in_int": 33.97,
+  "nb_ext_ri_ppv": 0.45045,
+  "nb_ext_ri_spec": 0.960364,
+  "nb_ext_ro_npv": 0.983528,
+  "nb_ext_ro_sens": 0.818182,
+  "nb_ext_s80_ci95_high": 0.823796,
+  "nb_ext_s80_ci95_low": 0.702969,
+  "nb_ext_s93_ci95_high": 0.659597,
+  "nb_ext_s93_ci95_low": 0.519048,
+  "nb_ext_sens_at_spec80": 0.760766,
+  "nb_ext_sens_at_spec93": 0.588517,
+  "nb_int_auprc": 0.561524,
+  "nb_int_auroc": 0.910901,
+  "nb_int_brier": 0.032428,
+  "nb_int_n": 806,
+  "nb_int_n_high": 36,
+  "nb_int_n_int": 168,
+  "nb_int_n_low": 602,
+  "nb_int_omi": 42,
+  "nb_int_omi_int": 19,
+  "nb_int_pct_high": 4.47,
+  "nb_int_pct_int": 20.84,
+  "nb_int_pct_low": 74.69,
+  "nb_int_pct_omi_in_int": 45.24,
+  "nb_int_ri_ppv": 0.527778,
+  "nb_int_ri_spec": 0.977749,
+  "nb_int_ro_npv": 0.993355,
+  "nb_int_ro_sens": 0.904762,
+  "nb_int_sens_at_spec80": 0.880952,
+  "nb_int_sens_at_spec93": 0.666667,
+  "nb_rf_drop_trelamp_ext_auroc": 0.877216,
+  "omi_derivation": 210,
   "omi_external": 209,
+  "prevalence_derivation_pct": 5.22,
   "prevalence_external_pct": 6.36,
-  "notebook_rf_internal_test": {
-    "auroc": 0.910901,
-    "auprc": 0.561524,
-    "brier": 0.032428,
-    "n": 806,
-    "omi": 42,
-    "n_low": 602,
-    "pct_low": 74.69,
-    "n_int": 168,
-    "pct_int": 20.84,
-    "omi_int": 19,
-    "pct_omi_in_int": 45.24,
-    "n_high": 36,
-    "pct_high": 4.47,
-    "ro_sens": 0.904762,
-    "ro_npv": 0.993355,
-    "ri_spec": 0.977749,
-    "ri_ppv": 0.527778,
-    "sens_at_spec93": 0.666667,
-    "sens_at_spec80": 0.880952
-  },
-  "notebook_rf_external_val": {
-    "auroc": 0.867775,
-    "auprc": 0.465279,
-    "brier": 0.044727,
-    "n": 3287,
-    "omi": 209,
-    "n_low": 2307,
-    "pct_low": 70.19,
-    "n_int": 758,
-    "pct_int": 23.06,
-    "omi_int": 71,
-    "pct_omi_in_int": 33.97,
-    "n_high": 222,
-    "pct_high": 6.75,
-    "ro_sens": 0.818182,
-    "ro_npv": 0.983528,
-    "ri_spec": 0.960364,
-    "ri_ppv": 0.45045,
-    "sens_at_spec93": 0.588517,
-    "sens_at_spec80": 0.760766
-  },
-  "notebook_rf_external_boot": {
-    "auc_ci95": [
-      0.841828,
-      0.89538
-    ],
-    "sens_at_spec93_ci95": [
-      0.519048,
-      0.659597
-    ],
-    "sens_at_spec80_ci95": [
-      0.702969,
-      0.823796
-    ],
-    "descriptive_boot_frac_gt_clin058": 0.595,
-    "descriptive_boot_frac_gt_dxl079": 0.209
-  },
-  "split50_multiverse": {
-    "internal_mean_auroc": 0.880884,
-    "internal_sd_auroc": 0.025142,
-    "split99_internal_pctile": 84.0,
-    "external_mean_auroc": 0.868036,
-    "external_sd_auroc": 0.005994,
-    "split99_external_pctile": 46.0
-  },
-  "external_distribution_sign_discrepancy": {
-    "framing": "distribution_sign_discrepancy_not_proven_corruption",
-    "adversarial_cohort_auroc": 0.992144,
-    "trelamp_negative_count_external": 2985,
-    "trelamp_negative_pct_external": 90.81,
-    "trelamp_negative_count_derivation": 0,
-    "trelamp_univariate_auroc_derivation": 0.65737,
-    "trelamp_univariate_auroc_external": 0.356986,
-    "tamp_to_tampinfl1_median_derivation": 2.4088,
-    "tamp_to_tampinfl1_median_external": 0.8657,
-    "logreg_74_frozen_scaler_ext_auroc": 0.360356,
-    "logreg_70_unshifted_ext_auroc": 0.8559,
-    "notebook_rf_drop_trelamp_ext_auroc": 0.877216
-  },
-  "multilead_signal_comparison": {
-    "st80_only_logreg_ext_auroc": 0.659104,
-    "rf300_70_unshifted_ext": {
-      "auroc": 0.894437,
-      "auprc": 0.509591,
-      "brier": 0.045433,
-      "n": 3287,
-      "omi": 209,
-      "n_low": 2664,
-      "pct_low": 81.05,
-      "n_int": 443,
-      "pct_int": 13.48,
-      "omi_int": 70,
-      "pct_omi_in_int": 33.49,
-      "n_high": 180,
-      "pct_high": 5.48,
-      "ro_sens": 0.803828,
-      "ro_npv": 0.98461,
-      "ri_spec": 0.973359,
-      "ri_ppv": 0.544444,
-      "sens_at_spec93": 0.674641,
-      "sens_at_spec80": 0.822967
-    },
-    "rf300_70_unshifted_boot": {
-      "auc_ci95": [
-        0.871996,
-        0.916947
-      ],
-      "sens_at_spec93_ci95": [
-        0.598958,
-        0.739913
-      ],
-      "sens_at_spec80_ci95": [
-        0.772931,
-        0.875016
-      ],
-      "descriptive_boot_frac_gt_clin058": 0.993,
-      "descriptive_boot_frac_gt_dxl079": 0.901
-    },
-    "histgb_70_unshifted_ext": {
-      "auroc": 0.905102,
-      "auprc": 0.486613,
-      "brier": 0.044206,
-      "n": 3287,
-      "omi": 209,
-      "n_low": 2415,
-      "pct_low": 73.47,
-      "n_int": 625,
-      "pct_int": 19.01,
-      "omi_int": 64,
-      "pct_omi_in_int": 30.62,
-      "n_high": 247,
-      "pct_high": 7.51,
-      "ro_sens": 0.856459,
-      "ro_npv": 0.987578,
-      "ri_spec": 0.957115,
-      "ri_ppv": 0.465587,
-      "sens_at_spec93": 0.665072,
-      "sens_at_spec80": 0.832536
-    },
-    "histgb_70_unshifted_boot": {
-      "auc_ci95": [
-        0.886063,
-        0.92373
-      ],
-      "sens_at_spec93_ci95": [
-        0.600981,
-        0.728157
-      ],
-      "sens_at_spec80_ci95": [
-        0.782564,
-        0.884128
-      ],
-      "descriptive_boot_frac_gt_clin058": 0.994,
-      "descriptive_boot_frac_gt_dxl079": 0.944
-    }
-  },
-  "subgroups_external_notebook_rf": {
-    "narrow_qrs_lt120": {
-      "auroc": 0.881498,
-      "auprc": 0.494976,
-      "brier": 0.043272,
-      "n": 2815,
-      "omi": 178,
-      "n_low": 2111,
-      "pct_low": 74.99,
-      "n_int": 534,
-      "pct_int": 18.97,
-      "omi_int": 58,
-      "pct_omi_in_int": 32.58,
-      "n_high": 170,
-      "pct_high": 6.04,
-      "ro_sens": 0.808989,
-      "ro_npv": 0.983894,
-      "ri_spec": 0.968146,
-      "ri_ppv": 0.505882,
-      "sens_at_spec93": 0.623596,
-      "sens_at_spec80": 0.808989
-    },
-    "wide_qrs_ge120": {
-      "auroc": 0.776351,
-      "auprc": 0.361725,
-      "brier": 0.053399,
-      "n": 472,
-      "omi": 31,
-      "n_low": 196,
-      "pct_low": 41.53,
-      "n_int": 224,
-      "pct_int": 47.46,
-      "omi_int": 13,
-      "pct_omi_in_int": 41.94,
-      "n_high": 52,
-      "pct_high": 11.02,
-      "ro_sens": 0.870968,
-      "ro_npv": 0.979592,
-      "ri_spec": 0.913832,
-      "ri_ppv": 0.269231,
-      "sens_at_spec93": 0.419355,
-      "sens_at_spec80": 0.580645
-    },
-    "contiguous_st80_flagged": {
-      "auroc": 0.868301,
-      "auprc": 0.578201,
-      "brier": 0.091199,
-      "n": 1066,
-      "omi": 158,
-      "n_low": 468,
-      "pct_low": 43.9,
-      "n_int": 402,
-      "pct_int": 37.71,
-      "omi_int": 54,
-      "pct_omi_in_int": 34.18,
-      "n_high": 196,
-      "pct_high": 18.39,
-      "ro_sens": 0.949367,
-      "ro_npv": 0.982906,
-      "ri_spec": 0.889868,
-      "ri_ppv": 0.489796,
-      "sens_at_spec93": 0.556962,
-      "sens_at_spec80": 0.759494
-    },
-    "contiguous_st80_nonflagged": {
-      "auroc": 0.725151,
-      "auprc": 0.079012,
-      "brier": 0.022421,
-      "n": 2221,
-      "omi": 51,
-      "n_low": 1839,
-      "pct_low": 82.8,
-      "n_int": 356,
-      "pct_int": 16.03,
-      "omi_int": 17,
-      "pct_omi_in_int": 33.33,
-      "n_high": 26,
-      "pct_high": 1.17,
-      "ro_sens": 0.411765,
-      "ro_npv": 0.983687,
-      "ri_spec": 0.989862,
-      "ri_ppv": 0.153846,
-      "sens_at_spec93": 0.215686,
-      "sens_at_spec80": 0.54902
-    }
-  }
+  "rf300_70_ext_auc_ci95_high": 0.916947,
+  "rf300_70_ext_auc_ci95_low": 0.871996,
+  "rf300_70_ext_auprc": 0.509591,
+  "rf300_70_ext_auroc": 0.894437,
+  "rf300_70_ext_boot_frac_gt_clin058": 0.993,
+  "rf300_70_ext_boot_frac_gt_dxl079": 0.901,
+  "rf300_70_ext_brier": 0.045433,
+  "rf300_70_ext_n": 3287,
+  "rf300_70_ext_n_high": 180,
+  "rf300_70_ext_n_int": 443,
+  "rf300_70_ext_n_low": 2664,
+  "rf300_70_ext_omi": 209,
+  "rf300_70_ext_omi_int": 70,
+  "rf300_70_ext_pct_high": 5.48,
+  "rf300_70_ext_pct_int": 13.48,
+  "rf300_70_ext_pct_low": 81.05,
+  "rf300_70_ext_pct_omi_in_int": 33.49,
+  "rf300_70_ext_ri_ppv": 0.544444,
+  "rf300_70_ext_ri_spec": 0.973359,
+  "rf300_70_ext_ro_npv": 0.98461,
+  "rf300_70_ext_ro_sens": 0.803828,
+  "rf300_70_ext_s80_ci95_high": 0.875016,
+  "rf300_70_ext_s80_ci95_low": 0.772931,
+  "rf300_70_ext_s93_ci95_high": 0.739913,
+  "rf300_70_ext_s93_ci95_low": 0.598958,
+  "rf300_70_ext_sens_at_spec80": 0.822967,
+  "rf300_70_ext_sens_at_spec93": 0.674641,
+  "sg_narrow_qrs_auprc": 0.494976,
+  "sg_narrow_qrs_auroc": 0.881498,
+  "sg_narrow_qrs_brier": 0.043272,
+  "sg_narrow_qrs_n": 2815,
+  "sg_narrow_qrs_n_high": 170,
+  "sg_narrow_qrs_n_int": 534,
+  "sg_narrow_qrs_n_low": 2111,
+  "sg_narrow_qrs_omi": 178,
+  "sg_narrow_qrs_omi_int": 58,
+  "sg_narrow_qrs_pct_high": 6.04,
+  "sg_narrow_qrs_pct_int": 18.97,
+  "sg_narrow_qrs_pct_low": 74.99,
+  "sg_narrow_qrs_pct_omi_in_int": 32.58,
+  "sg_narrow_qrs_ri_ppv": 0.505882,
+  "sg_narrow_qrs_ri_spec": 0.968146,
+  "sg_narrow_qrs_ro_npv": 0.983894,
+  "sg_narrow_qrs_ro_sens": 0.808989,
+  "sg_narrow_qrs_sens_at_spec80": 0.808989,
+  "sg_narrow_qrs_sens_at_spec93": 0.623596,
+  "sg_st80_flagged_auprc": 0.578201,
+  "sg_st80_flagged_auroc": 0.868301,
+  "sg_st80_flagged_brier": 0.091199,
+  "sg_st80_flagged_n": 1066,
+  "sg_st80_flagged_n_high": 196,
+  "sg_st80_flagged_n_int": 402,
+  "sg_st80_flagged_n_low": 468,
+  "sg_st80_flagged_omi": 158,
+  "sg_st80_flagged_omi_int": 54,
+  "sg_st80_flagged_pct_high": 18.39,
+  "sg_st80_flagged_pct_int": 37.71,
+  "sg_st80_flagged_pct_low": 43.9,
+  "sg_st80_flagged_pct_omi_in_int": 34.18,
+  "sg_st80_flagged_ri_ppv": 0.489796,
+  "sg_st80_flagged_ri_spec": 0.889868,
+  "sg_st80_flagged_ro_npv": 0.982906,
+  "sg_st80_flagged_ro_sens": 0.949367,
+  "sg_st80_flagged_sens_at_spec80": 0.759494,
+  "sg_st80_flagged_sens_at_spec93": 0.556962,
+  "sg_st80_nonflagged_auprc": 0.079012,
+  "sg_st80_nonflagged_auroc": 0.725151,
+  "sg_st80_nonflagged_brier": 0.022421,
+  "sg_st80_nonflagged_n": 2221,
+  "sg_st80_nonflagged_n_high": 26,
+  "sg_st80_nonflagged_n_int": 356,
+  "sg_st80_nonflagged_n_low": 1839,
+  "sg_st80_nonflagged_omi": 51,
+  "sg_st80_nonflagged_omi_int": 17,
+  "sg_st80_nonflagged_pct_high": 1.17,
+  "sg_st80_nonflagged_pct_int": 16.03,
+  "sg_st80_nonflagged_pct_low": 82.8,
+  "sg_st80_nonflagged_pct_omi_in_int": 33.33,
+  "sg_st80_nonflagged_ri_ppv": 0.153846,
+  "sg_st80_nonflagged_ri_spec": 0.989862,
+  "sg_st80_nonflagged_ro_npv": 0.983687,
+  "sg_st80_nonflagged_ro_sens": 0.411765,
+  "sg_st80_nonflagged_sens_at_spec80": 0.54902,
+  "sg_st80_nonflagged_sens_at_spec93": 0.215686,
+  "sg_wide_qrs_auprc": 0.361725,
+  "sg_wide_qrs_auroc": 0.776351,
+  "sg_wide_qrs_brier": 0.053399,
+  "sg_wide_qrs_n": 472,
+  "sg_wide_qrs_n_high": 52,
+  "sg_wide_qrs_n_int": 224,
+  "sg_wide_qrs_n_low": 196,
+  "sg_wide_qrs_omi": 31,
+  "sg_wide_qrs_omi_int": 13,
+  "sg_wide_qrs_pct_high": 11.02,
+  "sg_wide_qrs_pct_int": 47.46,
+  "sg_wide_qrs_pct_low": 41.53,
+  "sg_wide_qrs_pct_omi_in_int": 41.94,
+  "sg_wide_qrs_ri_ppv": 0.269231,
+  "sg_wide_qrs_ri_spec": 0.913832,
+  "sg_wide_qrs_ro_npv": 0.979592,
+  "sg_wide_qrs_ro_sens": 0.870968,
+  "sg_wide_qrs_sens_at_spec80": 0.580645,
+  "sg_wide_qrs_sens_at_spec93": 0.419355,
+  "split50_external_mean_auroc": 0.868036,
+  "split50_external_sd_auroc": 0.005994,
+  "split50_internal_mean_auroc": 0.880884,
+  "split50_internal_sd_auroc": 0.025142,
+  "split99_external_pctile": 46.0,
+  "split99_internal_pctile": 84.0,
+  "st80_only_logreg_ext_auroc": 0.659104,
+  "tamp_to_tampinfl1_median_derivation": 2.4088,
+  "tamp_to_tampinfl1_median_external": 0.8657,
+  "trelamp_negative_count_derivation": 0,
+  "trelamp_negative_count_external": 2985,
+  "trelamp_negative_pct_external": 90.81,
+  "trelamp_univariate_auroc_derivation": 0.65737,
+  "trelamp_univariate_auroc_external": 0.356986
 }</script>
           <div class="table-wrap">
             <table class="metrics-table" id="metrics-table">
@@ -917,314 +864,154 @@ uv run --frozen python case_24/reproduce_audit.py &amp;&amp; uv run --frozen pyt
               </thead>
               <tbody>
                 
-                  <tr data-metric-haystack="case_id case_24">
-                    <td><code>case_id</code></td>
-                    <td class="metric-val"><code>case_24</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.adversarial_cohort_auroc 0.992144">
-                    <td><code>external_distribution_sign_discrepancy.adversarial_cohort_auroc</code></td>
+                  <tr data-metric-haystack="adversarial_cohort_auroc 0.992144">
+                    <td><code>adversarial_cohort_auroc</code></td>
                     <td class="metric-val"><code>0.992144</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.framing distribution_sign_discrepancy_not_proven_corruption">
-                    <td><code>external_distribution_sign_discrepancy.framing</code></td>
-                    <td class="metric-val"><code>distribution_sign_discrepancy_not_proven_corruption</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_auc_ci95_high 0.92373">
+                    <td><code>histgb_70_ext_auc_ci95_high</code></td>
+                    <td class="metric-val"><code>0.92373</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.logreg_70_unshifted_ext_auroc 0.8559">
-                    <td><code>external_distribution_sign_discrepancy.logreg_70_unshifted_ext_auroc</code></td>
-                    <td class="metric-val"><code>0.8559</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_auc_ci95_low 0.886063">
+                    <td><code>histgb_70_ext_auc_ci95_low</code></td>
+                    <td class="metric-val"><code>0.886063</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.logreg_74_frozen_scaler_ext_auroc 0.360356">
-                    <td><code>external_distribution_sign_discrepancy.logreg_74_frozen_scaler_ext_auroc</code></td>
-                    <td class="metric-val"><code>0.360356</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.notebook_rf_drop_trelamp_ext_auroc 0.877216">
-                    <td><code>external_distribution_sign_discrepancy.notebook_rf_drop_trelamp_ext_auroc</code></td>
-                    <td class="metric-val"><code>0.877216</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.tamp_to_tampinfl1_median_derivation 2.4088">
-                    <td><code>external_distribution_sign_discrepancy.tamp_to_tampinfl1_median_derivation</code></td>
-                    <td class="metric-val"><code>2.4088</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.tamp_to_tampinfl1_median_external 0.8657">
-                    <td><code>external_distribution_sign_discrepancy.tamp_to_tampinfl1_median_external</code></td>
-                    <td class="metric-val"><code>0.8657</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_negative_count_derivation 0">
-                    <td><code>external_distribution_sign_discrepancy.trelamp_negative_count_derivation</code></td>
-                    <td class="metric-val"><code>0</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_negative_count_external 2985">
-                    <td><code>external_distribution_sign_discrepancy.trelamp_negative_count_external</code></td>
-                    <td class="metric-val"><code>2985</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_negative_pct_external 90.81">
-                    <td><code>external_distribution_sign_discrepancy.trelamp_negative_pct_external</code></td>
-                    <td class="metric-val"><code>90.81</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_univariate_auroc_derivation 0.65737">
-                    <td><code>external_distribution_sign_discrepancy.trelamp_univariate_auroc_derivation</code></td>
-                    <td class="metric-val"><code>0.65737</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="external_distribution_sign_discrepancy.trelamp_univariate_auroc_external 0.356986">
-                    <td><code>external_distribution_sign_discrepancy.trelamp_univariate_auroc_external</code></td>
-                    <td class="metric-val"><code>0.356986</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.auc_ci95 [0.886063, 0.92373]">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.auc_ci95</code></td>
-                    <td class="metric-val"><code>[0.886063, 0.92373]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.descriptive_boot_frac_gt_clin058 0.994">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.descriptive_boot_frac_gt_clin058</code></td>
-                    <td class="metric-val"><code>0.994</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.descriptive_boot_frac_gt_dxl079 0.944">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.descriptive_boot_frac_gt_dxl079</code></td>
-                    <td class="metric-val"><code>0.944</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.sens_at_spec80_ci95 [0.782564, 0.884128]">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.sens_at_spec80_ci95</code></td>
-                    <td class="metric-val"><code>[0.782564, 0.884128]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_boot.sens_at_spec93_ci95 [0.600981, 0.728157]">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_boot.sens_at_spec93_ci95</code></td>
-                    <td class="metric-val"><code>[0.600981, 0.728157]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.auprc 0.486613">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.auprc</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_auprc 0.486613">
+                    <td><code>histgb_70_ext_auprc</code></td>
                     <td class="metric-val"><code>0.486613</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.auroc 0.905102">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.auroc</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_auroc 0.905102">
+                    <td><code>histgb_70_ext_auroc</code></td>
                     <td class="metric-val"><code>0.905102</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.brier 0.044206">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.brier</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_boot_frac_gt_clin058 0.994">
+                    <td><code>histgb_70_ext_boot_frac_gt_clin058</code></td>
+                    <td class="metric-val"><code>0.994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="histgb_70_ext_boot_frac_gt_dxl079 0.944">
+                    <td><code>histgb_70_ext_boot_frac_gt_dxl079</code></td>
+                    <td class="metric-val"><code>0.944</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="histgb_70_ext_brier 0.044206">
+                    <td><code>histgb_70_ext_brier</code></td>
                     <td class="metric-val"><code>0.044206</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.n 3287">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.n</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_n 3287">
+                    <td><code>histgb_70_ext_n</code></td>
                     <td class="metric-val"><code>3287</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.n_high 247">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.n_high</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_n_high 247">
+                    <td><code>histgb_70_ext_n_high</code></td>
                     <td class="metric-val"><code>247</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.n_int 625">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.n_int</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_n_int 625">
+                    <td><code>histgb_70_ext_n_int</code></td>
                     <td class="metric-val"><code>625</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.n_low 2415">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.n_low</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_n_low 2415">
+                    <td><code>histgb_70_ext_n_low</code></td>
                     <td class="metric-val"><code>2415</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.omi 209">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.omi</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_omi 209">
+                    <td><code>histgb_70_ext_omi</code></td>
                     <td class="metric-val"><code>209</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.omi_int 64">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.omi_int</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_omi_int 64">
+                    <td><code>histgb_70_ext_omi_int</code></td>
                     <td class="metric-val"><code>64</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.pct_high 7.51">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.pct_high</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_pct_high 7.51">
+                    <td><code>histgb_70_ext_pct_high</code></td>
                     <td class="metric-val"><code>7.51</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.pct_int 19.01">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.pct_int</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_pct_int 19.01">
+                    <td><code>histgb_70_ext_pct_int</code></td>
                     <td class="metric-val"><code>19.01</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.pct_low 73.47">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.pct_low</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_pct_low 73.47">
+                    <td><code>histgb_70_ext_pct_low</code></td>
                     <td class="metric-val"><code>73.47</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.pct_omi_in_int 30.62">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.pct_omi_in_int</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_pct_omi_in_int 30.62">
+                    <td><code>histgb_70_ext_pct_omi_in_int</code></td>
                     <td class="metric-val"><code>30.62</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.ri_ppv 0.465587">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.ri_ppv</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_ri_ppv 0.465587">
+                    <td><code>histgb_70_ext_ri_ppv</code></td>
                     <td class="metric-val"><code>0.465587</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.ri_spec 0.957115">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.ri_spec</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_ri_spec 0.957115">
+                    <td><code>histgb_70_ext_ri_spec</code></td>
                     <td class="metric-val"><code>0.957115</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.ro_npv 0.987578">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.ro_npv</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_ro_npv 0.987578">
+                    <td><code>histgb_70_ext_ro_npv</code></td>
                     <td class="metric-val"><code>0.987578</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.ro_sens 0.856459">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.ro_sens</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_ro_sens 0.856459">
+                    <td><code>histgb_70_ext_ro_sens</code></td>
                     <td class="metric-val"><code>0.856459</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.sens_at_spec80 0.832536">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.sens_at_spec80</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_s80_ci95_high 0.884128">
+                    <td><code>histgb_70_ext_s80_ci95_high</code></td>
+                    <td class="metric-val"><code>0.884128</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="histgb_70_ext_s80_ci95_low 0.782564">
+                    <td><code>histgb_70_ext_s80_ci95_low</code></td>
+                    <td class="metric-val"><code>0.782564</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="histgb_70_ext_s93_ci95_high 0.728157">
+                    <td><code>histgb_70_ext_s93_ci95_high</code></td>
+                    <td class="metric-val"><code>0.728157</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="histgb_70_ext_s93_ci95_low 0.600981">
+                    <td><code>histgb_70_ext_s93_ci95_low</code></td>
+                    <td class="metric-val"><code>0.600981</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="histgb_70_ext_sens_at_spec80 0.832536">
+                    <td><code>histgb_70_ext_sens_at_spec80</code></td>
                     <td class="metric-val"><code>0.832536</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.histgb_70_unshifted_ext.sens_at_spec93 0.665072">
-                    <td><code>multilead_signal_comparison.histgb_70_unshifted_ext.sens_at_spec93</code></td>
+                  <tr data-metric-haystack="histgb_70_ext_sens_at_spec93 0.665072">
+                    <td><code>histgb_70_ext_sens_at_spec93</code></td>
                     <td class="metric-val"><code>0.665072</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.auc_ci95 [0.871996, 0.916947]">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.auc_ci95</code></td>
-                    <td class="metric-val"><code>[0.871996, 0.916947]</code></td>
+                  <tr data-metric-haystack="logreg_70_unshifted_ext_auroc 0.8559">
+                    <td><code>logreg_70_unshifted_ext_auroc</code></td>
+                    <td class="metric-val"><code>0.8559</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.descriptive_boot_frac_gt_clin058 0.993">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.descriptive_boot_frac_gt_clin058</code></td>
-                    <td class="metric-val"><code>0.993</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.descriptive_boot_frac_gt_dxl079 0.901">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.descriptive_boot_frac_gt_dxl079</code></td>
-                    <td class="metric-val"><code>0.901</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.sens_at_spec80_ci95 [0.772931, 0.875016]">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.sens_at_spec80_ci95</code></td>
-                    <td class="metric-val"><code>[0.772931, 0.875016]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_boot.sens_at_spec93_ci95 [0.598958, 0.739913]">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_boot.sens_at_spec93_ci95</code></td>
-                    <td class="metric-val"><code>[0.598958, 0.739913]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.auprc 0.509591">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.auprc</code></td>
-                    <td class="metric-val"><code>0.509591</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.auroc 0.894437">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.auroc</code></td>
-                    <td class="metric-val"><code>0.894437</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.brier 0.045433">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.brier</code></td>
-                    <td class="metric-val"><code>0.045433</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.n 3287">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.n</code></td>
-                    <td class="metric-val"><code>3287</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.n_high 180">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.n_high</code></td>
-                    <td class="metric-val"><code>180</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.n_int 443">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.n_int</code></td>
-                    <td class="metric-val"><code>443</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.n_low 2664">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.n_low</code></td>
-                    <td class="metric-val"><code>2664</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.omi 209">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.omi</code></td>
-                    <td class="metric-val"><code>209</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.omi_int 70">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.omi_int</code></td>
-                    <td class="metric-val"><code>70</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.pct_high 5.48">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.pct_high</code></td>
-                    <td class="metric-val"><code>5.48</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.pct_int 13.48">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.pct_int</code></td>
-                    <td class="metric-val"><code>13.48</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.pct_low 81.05">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.pct_low</code></td>
-                    <td class="metric-val"><code>81.05</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.pct_omi_in_int 33.49">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.pct_omi_in_int</code></td>
-                    <td class="metric-val"><code>33.49</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.ri_ppv 0.544444">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.ri_ppv</code></td>
-                    <td class="metric-val"><code>0.544444</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.ri_spec 0.973359">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.ri_spec</code></td>
-                    <td class="metric-val"><code>0.973359</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.ro_npv 0.98461">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.ro_npv</code></td>
-                    <td class="metric-val"><code>0.98461</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.ro_sens 0.803828">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.ro_sens</code></td>
-                    <td class="metric-val"><code>0.803828</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.sens_at_spec80 0.822967">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.sens_at_spec80</code></td>
-                    <td class="metric-val"><code>0.822967</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.rf300_70_unshifted_ext.sens_at_spec93 0.674641">
-                    <td><code>multilead_signal_comparison.rf300_70_unshifted_ext.sens_at_spec93</code></td>
-                    <td class="metric-val"><code>0.674641</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="multilead_signal_comparison.st80_only_logreg_ext_auroc 0.659104">
-                    <td><code>multilead_signal_comparison.st80_only_logreg_ext_auroc</code></td>
-                    <td class="metric-val"><code>0.659104</code></td>
+                  <tr data-metric-haystack="logreg_74_frozen_scaler_ext_auroc 0.360356">
+                    <td><code>logreg_74_frozen_scaler_ext_auroc</code></td>
+                    <td class="metric-val"><code>0.360356</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="n_derivation 4026">
@@ -1237,219 +1024,239 @@ uv run --frozen python case_24/reproduce_audit.py &amp;&amp; uv run --frozen pyt
                     <td class="metric-val"><code>3287</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_boot.auc_ci95 [0.841828, 0.89538]">
-                    <td><code>notebook_rf_external_boot.auc_ci95</code></td>
-                    <td class="metric-val"><code>[0.841828, 0.89538]</code></td>
+                  <tr data-metric-haystack="nb_ext_auc_ci95_high 0.89538">
+                    <td><code>nb_ext_auc_ci95_high</code></td>
+                    <td class="metric-val"><code>0.89538</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_boot.descriptive_boot_frac_gt_clin058 0.595">
-                    <td><code>notebook_rf_external_boot.descriptive_boot_frac_gt_clin058</code></td>
-                    <td class="metric-val"><code>0.595</code></td>
+                  <tr data-metric-haystack="nb_ext_auc_ci95_low 0.841828">
+                    <td><code>nb_ext_auc_ci95_low</code></td>
+                    <td class="metric-val"><code>0.841828</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_boot.descriptive_boot_frac_gt_dxl079 0.209">
-                    <td><code>notebook_rf_external_boot.descriptive_boot_frac_gt_dxl079</code></td>
-                    <td class="metric-val"><code>0.209</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="notebook_rf_external_boot.sens_at_spec80_ci95 [0.702969, 0.823796]">
-                    <td><code>notebook_rf_external_boot.sens_at_spec80_ci95</code></td>
-                    <td class="metric-val"><code>[0.702969, 0.823796]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="notebook_rf_external_boot.sens_at_spec93_ci95 [0.519048, 0.659597]">
-                    <td><code>notebook_rf_external_boot.sens_at_spec93_ci95</code></td>
-                    <td class="metric-val"><code>[0.519048, 0.659597]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="notebook_rf_external_val.auprc 0.465279">
-                    <td><code>notebook_rf_external_val.auprc</code></td>
+                  <tr data-metric-haystack="nb_ext_auprc 0.465279">
+                    <td><code>nb_ext_auprc</code></td>
                     <td class="metric-val"><code>0.465279</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.auroc 0.867775">
-                    <td><code>notebook_rf_external_val.auroc</code></td>
+                  <tr data-metric-haystack="nb_ext_auroc 0.867775">
+                    <td><code>nb_ext_auroc</code></td>
                     <td class="metric-val"><code>0.867775</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.brier 0.044727">
-                    <td><code>notebook_rf_external_val.brier</code></td>
+                  <tr data-metric-haystack="nb_ext_boot_frac_gt_clin058 0.595">
+                    <td><code>nb_ext_boot_frac_gt_clin058</code></td>
+                    <td class="metric-val"><code>0.595</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nb_ext_boot_frac_gt_dxl079 0.209">
+                    <td><code>nb_ext_boot_frac_gt_dxl079</code></td>
+                    <td class="metric-val"><code>0.209</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nb_ext_brier 0.044727">
+                    <td><code>nb_ext_brier</code></td>
                     <td class="metric-val"><code>0.044727</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.n 3287">
-                    <td><code>notebook_rf_external_val.n</code></td>
+                  <tr data-metric-haystack="nb_ext_n 3287">
+                    <td><code>nb_ext_n</code></td>
                     <td class="metric-val"><code>3287</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.n_high 222">
-                    <td><code>notebook_rf_external_val.n_high</code></td>
+                  <tr data-metric-haystack="nb_ext_n_high 222">
+                    <td><code>nb_ext_n_high</code></td>
                     <td class="metric-val"><code>222</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.n_int 758">
-                    <td><code>notebook_rf_external_val.n_int</code></td>
+                  <tr data-metric-haystack="nb_ext_n_int 758">
+                    <td><code>nb_ext_n_int</code></td>
                     <td class="metric-val"><code>758</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.n_low 2307">
-                    <td><code>notebook_rf_external_val.n_low</code></td>
+                  <tr data-metric-haystack="nb_ext_n_low 2307">
+                    <td><code>nb_ext_n_low</code></td>
                     <td class="metric-val"><code>2307</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.omi 209">
-                    <td><code>notebook_rf_external_val.omi</code></td>
+                  <tr data-metric-haystack="nb_ext_omi 209">
+                    <td><code>nb_ext_omi</code></td>
                     <td class="metric-val"><code>209</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.omi_int 71">
-                    <td><code>notebook_rf_external_val.omi_int</code></td>
+                  <tr data-metric-haystack="nb_ext_omi_int 71">
+                    <td><code>nb_ext_omi_int</code></td>
                     <td class="metric-val"><code>71</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.pct_high 6.75">
-                    <td><code>notebook_rf_external_val.pct_high</code></td>
+                  <tr data-metric-haystack="nb_ext_pct_high 6.75">
+                    <td><code>nb_ext_pct_high</code></td>
                     <td class="metric-val"><code>6.75</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.pct_int 23.06">
-                    <td><code>notebook_rf_external_val.pct_int</code></td>
+                  <tr data-metric-haystack="nb_ext_pct_int 23.06">
+                    <td><code>nb_ext_pct_int</code></td>
                     <td class="metric-val"><code>23.06</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.pct_low 70.19">
-                    <td><code>notebook_rf_external_val.pct_low</code></td>
+                  <tr data-metric-haystack="nb_ext_pct_low 70.19">
+                    <td><code>nb_ext_pct_low</code></td>
                     <td class="metric-val"><code>70.19</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.pct_omi_in_int 33.97">
-                    <td><code>notebook_rf_external_val.pct_omi_in_int</code></td>
+                  <tr data-metric-haystack="nb_ext_pct_omi_in_int 33.97">
+                    <td><code>nb_ext_pct_omi_in_int</code></td>
                     <td class="metric-val"><code>33.97</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.ri_ppv 0.45045">
-                    <td><code>notebook_rf_external_val.ri_ppv</code></td>
+                  <tr data-metric-haystack="nb_ext_ri_ppv 0.45045">
+                    <td><code>nb_ext_ri_ppv</code></td>
                     <td class="metric-val"><code>0.45045</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.ri_spec 0.960364">
-                    <td><code>notebook_rf_external_val.ri_spec</code></td>
+                  <tr data-metric-haystack="nb_ext_ri_spec 0.960364">
+                    <td><code>nb_ext_ri_spec</code></td>
                     <td class="metric-val"><code>0.960364</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.ro_npv 0.983528">
-                    <td><code>notebook_rf_external_val.ro_npv</code></td>
+                  <tr data-metric-haystack="nb_ext_ro_npv 0.983528">
+                    <td><code>nb_ext_ro_npv</code></td>
                     <td class="metric-val"><code>0.983528</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.ro_sens 0.818182">
-                    <td><code>notebook_rf_external_val.ro_sens</code></td>
+                  <tr data-metric-haystack="nb_ext_ro_sens 0.818182">
+                    <td><code>nb_ext_ro_sens</code></td>
                     <td class="metric-val"><code>0.818182</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.sens_at_spec80 0.760766">
-                    <td><code>notebook_rf_external_val.sens_at_spec80</code></td>
+                  <tr data-metric-haystack="nb_ext_s80_ci95_high 0.823796">
+                    <td><code>nb_ext_s80_ci95_high</code></td>
+                    <td class="metric-val"><code>0.823796</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nb_ext_s80_ci95_low 0.702969">
+                    <td><code>nb_ext_s80_ci95_low</code></td>
+                    <td class="metric-val"><code>0.702969</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nb_ext_s93_ci95_high 0.659597">
+                    <td><code>nb_ext_s93_ci95_high</code></td>
+                    <td class="metric-val"><code>0.659597</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nb_ext_s93_ci95_low 0.519048">
+                    <td><code>nb_ext_s93_ci95_low</code></td>
+                    <td class="metric-val"><code>0.519048</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nb_ext_sens_at_spec80 0.760766">
+                    <td><code>nb_ext_sens_at_spec80</code></td>
                     <td class="metric-val"><code>0.760766</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_external_val.sens_at_spec93 0.588517">
-                    <td><code>notebook_rf_external_val.sens_at_spec93</code></td>
+                  <tr data-metric-haystack="nb_ext_sens_at_spec93 0.588517">
+                    <td><code>nb_ext_sens_at_spec93</code></td>
                     <td class="metric-val"><code>0.588517</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.auprc 0.561524">
-                    <td><code>notebook_rf_internal_test.auprc</code></td>
+                  <tr data-metric-haystack="nb_int_auprc 0.561524">
+                    <td><code>nb_int_auprc</code></td>
                     <td class="metric-val"><code>0.561524</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.auroc 0.910901">
-                    <td><code>notebook_rf_internal_test.auroc</code></td>
+                  <tr data-metric-haystack="nb_int_auroc 0.910901">
+                    <td><code>nb_int_auroc</code></td>
                     <td class="metric-val"><code>0.910901</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.brier 0.032428">
-                    <td><code>notebook_rf_internal_test.brier</code></td>
+                  <tr data-metric-haystack="nb_int_brier 0.032428">
+                    <td><code>nb_int_brier</code></td>
                     <td class="metric-val"><code>0.032428</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.n 806">
-                    <td><code>notebook_rf_internal_test.n</code></td>
+                  <tr data-metric-haystack="nb_int_n 806">
+                    <td><code>nb_int_n</code></td>
                     <td class="metric-val"><code>806</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.n_high 36">
-                    <td><code>notebook_rf_internal_test.n_high</code></td>
+                  <tr data-metric-haystack="nb_int_n_high 36">
+                    <td><code>nb_int_n_high</code></td>
                     <td class="metric-val"><code>36</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.n_int 168">
-                    <td><code>notebook_rf_internal_test.n_int</code></td>
+                  <tr data-metric-haystack="nb_int_n_int 168">
+                    <td><code>nb_int_n_int</code></td>
                     <td class="metric-val"><code>168</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.n_low 602">
-                    <td><code>notebook_rf_internal_test.n_low</code></td>
+                  <tr data-metric-haystack="nb_int_n_low 602">
+                    <td><code>nb_int_n_low</code></td>
                     <td class="metric-val"><code>602</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.omi 42">
-                    <td><code>notebook_rf_internal_test.omi</code></td>
+                  <tr data-metric-haystack="nb_int_omi 42">
+                    <td><code>nb_int_omi</code></td>
                     <td class="metric-val"><code>42</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.omi_int 19">
-                    <td><code>notebook_rf_internal_test.omi_int</code></td>
+                  <tr data-metric-haystack="nb_int_omi_int 19">
+                    <td><code>nb_int_omi_int</code></td>
                     <td class="metric-val"><code>19</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.pct_high 4.47">
-                    <td><code>notebook_rf_internal_test.pct_high</code></td>
+                  <tr data-metric-haystack="nb_int_pct_high 4.47">
+                    <td><code>nb_int_pct_high</code></td>
                     <td class="metric-val"><code>4.47</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.pct_int 20.84">
-                    <td><code>notebook_rf_internal_test.pct_int</code></td>
+                  <tr data-metric-haystack="nb_int_pct_int 20.84">
+                    <td><code>nb_int_pct_int</code></td>
                     <td class="metric-val"><code>20.84</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.pct_low 74.69">
-                    <td><code>notebook_rf_internal_test.pct_low</code></td>
+                  <tr data-metric-haystack="nb_int_pct_low 74.69">
+                    <td><code>nb_int_pct_low</code></td>
                     <td class="metric-val"><code>74.69</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.pct_omi_in_int 45.24">
-                    <td><code>notebook_rf_internal_test.pct_omi_in_int</code></td>
+                  <tr data-metric-haystack="nb_int_pct_omi_in_int 45.24">
+                    <td><code>nb_int_pct_omi_in_int</code></td>
                     <td class="metric-val"><code>45.24</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.ri_ppv 0.527778">
-                    <td><code>notebook_rf_internal_test.ri_ppv</code></td>
+                  <tr data-metric-haystack="nb_int_ri_ppv 0.527778">
+                    <td><code>nb_int_ri_ppv</code></td>
                     <td class="metric-val"><code>0.527778</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.ri_spec 0.977749">
-                    <td><code>notebook_rf_internal_test.ri_spec</code></td>
+                  <tr data-metric-haystack="nb_int_ri_spec 0.977749">
+                    <td><code>nb_int_ri_spec</code></td>
                     <td class="metric-val"><code>0.977749</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.ro_npv 0.993355">
-                    <td><code>notebook_rf_internal_test.ro_npv</code></td>
+                  <tr data-metric-haystack="nb_int_ro_npv 0.993355">
+                    <td><code>nb_int_ro_npv</code></td>
                     <td class="metric-val"><code>0.993355</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.ro_sens 0.904762">
-                    <td><code>notebook_rf_internal_test.ro_sens</code></td>
+                  <tr data-metric-haystack="nb_int_ro_sens 0.904762">
+                    <td><code>nb_int_ro_sens</code></td>
                     <td class="metric-val"><code>0.904762</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.sens_at_spec80 0.880952">
-                    <td><code>notebook_rf_internal_test.sens_at_spec80</code></td>
+                  <tr data-metric-haystack="nb_int_sens_at_spec80 0.880952">
+                    <td><code>nb_int_sens_at_spec80</code></td>
                     <td class="metric-val"><code>0.880952</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="notebook_rf_internal_test.sens_at_spec93 0.666667">
-                    <td><code>notebook_rf_internal_test.sens_at_spec93</code></td>
+                  <tr data-metric-haystack="nb_int_sens_at_spec93 0.666667">
+                    <td><code>nb_int_sens_at_spec93</code></td>
                     <td class="metric-val"><code>0.666667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nb_rf_drop_trelamp_ext_auroc 0.877216">
+                    <td><code>nb_rf_drop_trelamp_ext_auroc</code></td>
+                    <td class="metric-val"><code>0.877216</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="omi_derivation 210">
@@ -1462,11 +1269,6 @@ uv run --frozen python case_24/reproduce_audit.py &amp;&amp; uv run --frozen pyt
                     <td class="metric-val"><code>209</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="post_execution_review_note materiality review: multi-lead ecg ml signal is genuine (histgb 70-feature auroc 0.9051 vs st80-only 0.6591), but 2,985/3,287 negative external trelamp values reflect a major external distribution/sign discrepancy (not proven corruption), 2-threshold (3-tier) triage gains must be separated from single-threshold comparisons, and exact rf operating metrics show scikit-learn version sensitivity.">
-                    <td><code>post_execution_review_note</code></td>
-                    <td class="metric-val"><code>Materiality review: multi-lead ECG ML signal is genuine (HistGB 70-feature AUROC 0.9051 vs ST80-only 0.6591), but 2,985/3,287 negative external TrelAmp values reflect a major external distribution/sign discrepancy (not proven corruption), 2-threshold (3-tier) triage gains must be separated from single-threshold comparisons, and exact RF operating metrics show scikit-learn version sensitivity.</code></td>
-                  </tr>
-                
                   <tr data-metric-haystack="prevalence_derivation_pct 5.22">
                     <td><code>prevalence_derivation_pct</code></td>
                     <td class="metric-val"><code>5.22</code></td>
@@ -1477,424 +1279,589 @@ uv run --frozen python case_24/reproduce_audit.py &amp;&amp; uv run --frozen pyt
                     <td class="metric-val"><code>6.36</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="rev1_automated_verdict fragile">
-                    <td><code>rev1_automated_verdict</code></td>
-                    <td class="metric-val"><code>fragile</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_auc_ci95_high 0.916947">
+                    <td><code>rf300_70_ext_auc_ci95_high</code></td>
+                    <td class="metric-val"><code>0.916947</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="sklearn_version 1.7.0">
-                    <td><code>sklearn_version</code></td>
-                    <td class="metric-val"><code>1.7.0</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_auc_ci95_low 0.871996">
+                    <td><code>rf300_70_ext_auc_ci95_low</code></td>
+                    <td class="metric-val"><code>0.871996</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="split50_multiverse.external_mean_auroc 0.868036">
-                    <td><code>split50_multiverse.external_mean_auroc</code></td>
-                    <td class="metric-val"><code>0.868036</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_auprc 0.509591">
+                    <td><code>rf300_70_ext_auprc</code></td>
+                    <td class="metric-val"><code>0.509591</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="split50_multiverse.external_sd_auroc 0.005994">
-                    <td><code>split50_multiverse.external_sd_auroc</code></td>
-                    <td class="metric-val"><code>0.005994</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_auroc 0.894437">
+                    <td><code>rf300_70_ext_auroc</code></td>
+                    <td class="metric-val"><code>0.894437</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="split50_multiverse.internal_mean_auroc 0.880884">
-                    <td><code>split50_multiverse.internal_mean_auroc</code></td>
-                    <td class="metric-val"><code>0.880884</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_boot_frac_gt_clin058 0.993">
+                    <td><code>rf300_70_ext_boot_frac_gt_clin058</code></td>
+                    <td class="metric-val"><code>0.993</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="split50_multiverse.internal_sd_auroc 0.025142">
-                    <td><code>split50_multiverse.internal_sd_auroc</code></td>
-                    <td class="metric-val"><code>0.025142</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_boot_frac_gt_dxl079 0.901">
+                    <td><code>rf300_70_ext_boot_frac_gt_dxl079</code></td>
+                    <td class="metric-val"><code>0.901</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="split50_multiverse.split99_external_pctile 46">
-                    <td><code>split50_multiverse.split99_external_pctile</code></td>
-                    <td class="metric-val"><code>46</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_brier 0.045433">
+                    <td><code>rf300_70_ext_brier</code></td>
+                    <td class="metric-val"><code>0.045433</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="split50_multiverse.split99_internal_pctile 84">
-                    <td><code>split50_multiverse.split99_internal_pctile</code></td>
-                    <td class="metric-val"><code>84</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_n 3287">
+                    <td><code>rf300_70_ext_n</code></td>
+                    <td class="metric-val"><code>3287</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.auprc 0.578201">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.auprc</code></td>
-                    <td class="metric-val"><code>0.578201</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_n_high 180">
+                    <td><code>rf300_70_ext_n_high</code></td>
+                    <td class="metric-val"><code>180</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.auroc 0.868301">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.auroc</code></td>
-                    <td class="metric-val"><code>0.868301</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_n_int 443">
+                    <td><code>rf300_70_ext_n_int</code></td>
+                    <td class="metric-val"><code>443</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.brier 0.091199">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.brier</code></td>
-                    <td class="metric-val"><code>0.091199</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_n_low 2664">
+                    <td><code>rf300_70_ext_n_low</code></td>
+                    <td class="metric-val"><code>2664</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.n 1066">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.n</code></td>
-                    <td class="metric-val"><code>1066</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_omi 209">
+                    <td><code>rf300_70_ext_omi</code></td>
+                    <td class="metric-val"><code>209</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.n_high 196">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.n_high</code></td>
-                    <td class="metric-val"><code>196</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_omi_int 70">
+                    <td><code>rf300_70_ext_omi_int</code></td>
+                    <td class="metric-val"><code>70</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.n_int 402">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.n_int</code></td>
-                    <td class="metric-val"><code>402</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_pct_high 5.48">
+                    <td><code>rf300_70_ext_pct_high</code></td>
+                    <td class="metric-val"><code>5.48</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.n_low 468">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.n_low</code></td>
-                    <td class="metric-val"><code>468</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_pct_int 13.48">
+                    <td><code>rf300_70_ext_pct_int</code></td>
+                    <td class="metric-val"><code>13.48</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.omi 158">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.omi</code></td>
-                    <td class="metric-val"><code>158</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_pct_low 81.05">
+                    <td><code>rf300_70_ext_pct_low</code></td>
+                    <td class="metric-val"><code>81.05</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.omi_int 54">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.omi_int</code></td>
-                    <td class="metric-val"><code>54</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_pct_omi_in_int 33.49">
+                    <td><code>rf300_70_ext_pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>33.49</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.pct_high 18.39">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.pct_high</code></td>
-                    <td class="metric-val"><code>18.39</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_ri_ppv 0.544444">
+                    <td><code>rf300_70_ext_ri_ppv</code></td>
+                    <td class="metric-val"><code>0.544444</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.pct_int 37.71">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.pct_int</code></td>
-                    <td class="metric-val"><code>37.71</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_ri_spec 0.973359">
+                    <td><code>rf300_70_ext_ri_spec</code></td>
+                    <td class="metric-val"><code>0.973359</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.pct_low 43.9">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.pct_low</code></td>
-                    <td class="metric-val"><code>43.9</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_ro_npv 0.98461">
+                    <td><code>rf300_70_ext_ro_npv</code></td>
+                    <td class="metric-val"><code>0.98461</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.pct_omi_in_int 34.18">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.pct_omi_in_int</code></td>
-                    <td class="metric-val"><code>34.18</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_ro_sens 0.803828">
+                    <td><code>rf300_70_ext_ro_sens</code></td>
+                    <td class="metric-val"><code>0.803828</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.ri_ppv 0.489796">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.ri_ppv</code></td>
-                    <td class="metric-val"><code>0.489796</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_s80_ci95_high 0.875016">
+                    <td><code>rf300_70_ext_s80_ci95_high</code></td>
+                    <td class="metric-val"><code>0.875016</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.ri_spec 0.889868">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.ri_spec</code></td>
-                    <td class="metric-val"><code>0.889868</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_s80_ci95_low 0.772931">
+                    <td><code>rf300_70_ext_s80_ci95_low</code></td>
+                    <td class="metric-val"><code>0.772931</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.ro_npv 0.982906">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.ro_npv</code></td>
-                    <td class="metric-val"><code>0.982906</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_s93_ci95_high 0.739913">
+                    <td><code>rf300_70_ext_s93_ci95_high</code></td>
+                    <td class="metric-val"><code>0.739913</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.ro_sens 0.949367">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.ro_sens</code></td>
-                    <td class="metric-val"><code>0.949367</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_s93_ci95_low 0.598958">
+                    <td><code>rf300_70_ext_s93_ci95_low</code></td>
+                    <td class="metric-val"><code>0.598958</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.sens_at_spec80 0.759494">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.sens_at_spec80</code></td>
-                    <td class="metric-val"><code>0.759494</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_sens_at_spec80 0.822967">
+                    <td><code>rf300_70_ext_sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.822967</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_flagged.sens_at_spec93 0.556962">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_flagged.sens_at_spec93</code></td>
-                    <td class="metric-val"><code>0.556962</code></td>
+                  <tr data-metric-haystack="rf300_70_ext_sens_at_spec93 0.674641">
+                    <td><code>rf300_70_ext_sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.674641</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.auprc 0.079012">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.auprc</code></td>
-                    <td class="metric-val"><code>0.079012</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.auroc 0.725151">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.auroc</code></td>
-                    <td class="metric-val"><code>0.725151</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.brier 0.022421">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.brier</code></td>
-                    <td class="metric-val"><code>0.022421</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.n 2221">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.n</code></td>
-                    <td class="metric-val"><code>2221</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_high 26">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_high</code></td>
-                    <td class="metric-val"><code>26</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_int 356">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_int</code></td>
-                    <td class="metric-val"><code>356</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_low 1839">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.n_low</code></td>
-                    <td class="metric-val"><code>1839</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.omi 51">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.omi</code></td>
-                    <td class="metric-val"><code>51</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.omi_int 17">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.omi_int</code></td>
-                    <td class="metric-val"><code>17</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_high 1.17">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_high</code></td>
-                    <td class="metric-val"><code>1.17</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_int 16.03">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_int</code></td>
-                    <td class="metric-val"><code>16.03</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_low 82.8">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_low</code></td>
-                    <td class="metric-val"><code>82.8</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_omi_in_int 33.33">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.pct_omi_in_int</code></td>
-                    <td class="metric-val"><code>33.33</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.ri_ppv 0.153846">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.ri_ppv</code></td>
-                    <td class="metric-val"><code>0.153846</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.ri_spec 0.989862">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.ri_spec</code></td>
-                    <td class="metric-val"><code>0.989862</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.ro_npv 0.983687">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.ro_npv</code></td>
-                    <td class="metric-val"><code>0.983687</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.ro_sens 0.411765">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.ro_sens</code></td>
-                    <td class="metric-val"><code>0.411765</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.sens_at_spec80 0.54902">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.sens_at_spec80</code></td>
-                    <td class="metric-val"><code>0.54902</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.contiguous_st80_nonflagged.sens_at_spec93 0.215686">
-                    <td><code>subgroups_external_notebook_rf.contiguous_st80_nonflagged.sens_at_spec93</code></td>
-                    <td class="metric-val"><code>0.215686</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.auprc 0.494976">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.auprc</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_auprc 0.494976">
+                    <td><code>sg_narrow_qrs_auprc</code></td>
                     <td class="metric-val"><code>0.494976</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.auroc 0.881498">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.auroc</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_auroc 0.881498">
+                    <td><code>sg_narrow_qrs_auroc</code></td>
                     <td class="metric-val"><code>0.881498</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.brier 0.043272">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.brier</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_brier 0.043272">
+                    <td><code>sg_narrow_qrs_brier</code></td>
                     <td class="metric-val"><code>0.043272</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.n 2815">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.n</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_n 2815">
+                    <td><code>sg_narrow_qrs_n</code></td>
                     <td class="metric-val"><code>2815</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.n_high 170">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.n_high</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_n_high 170">
+                    <td><code>sg_narrow_qrs_n_high</code></td>
                     <td class="metric-val"><code>170</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.n_int 534">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.n_int</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_n_int 534">
+                    <td><code>sg_narrow_qrs_n_int</code></td>
                     <td class="metric-val"><code>534</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.n_low 2111">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.n_low</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_n_low 2111">
+                    <td><code>sg_narrow_qrs_n_low</code></td>
                     <td class="metric-val"><code>2111</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.omi 178">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.omi</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_omi 178">
+                    <td><code>sg_narrow_qrs_omi</code></td>
                     <td class="metric-val"><code>178</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.omi_int 58">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.omi_int</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_omi_int 58">
+                    <td><code>sg_narrow_qrs_omi_int</code></td>
                     <td class="metric-val"><code>58</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.pct_high 6.04">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.pct_high</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_pct_high 6.04">
+                    <td><code>sg_narrow_qrs_pct_high</code></td>
                     <td class="metric-val"><code>6.04</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.pct_int 18.97">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.pct_int</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_pct_int 18.97">
+                    <td><code>sg_narrow_qrs_pct_int</code></td>
                     <td class="metric-val"><code>18.97</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.pct_low 74.99">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.pct_low</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_pct_low 74.99">
+                    <td><code>sg_narrow_qrs_pct_low</code></td>
                     <td class="metric-val"><code>74.99</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.pct_omi_in_int 32.58">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.pct_omi_in_int</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_pct_omi_in_int 32.58">
+                    <td><code>sg_narrow_qrs_pct_omi_in_int</code></td>
                     <td class="metric-val"><code>32.58</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.ri_ppv 0.505882">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.ri_ppv</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_ri_ppv 0.505882">
+                    <td><code>sg_narrow_qrs_ri_ppv</code></td>
                     <td class="metric-val"><code>0.505882</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.ri_spec 0.968146">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.ri_spec</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_ri_spec 0.968146">
+                    <td><code>sg_narrow_qrs_ri_spec</code></td>
                     <td class="metric-val"><code>0.968146</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.ro_npv 0.983894">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.ro_npv</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_ro_npv 0.983894">
+                    <td><code>sg_narrow_qrs_ro_npv</code></td>
                     <td class="metric-val"><code>0.983894</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.ro_sens 0.808989">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.ro_sens</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_ro_sens 0.808989">
+                    <td><code>sg_narrow_qrs_ro_sens</code></td>
                     <td class="metric-val"><code>0.808989</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.sens_at_spec80 0.808989">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.sens_at_spec80</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_sens_at_spec80 0.808989">
+                    <td><code>sg_narrow_qrs_sens_at_spec80</code></td>
                     <td class="metric-val"><code>0.808989</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.narrow_qrs_lt120.sens_at_spec93 0.623596">
-                    <td><code>subgroups_external_notebook_rf.narrow_qrs_lt120.sens_at_spec93</code></td>
+                  <tr data-metric-haystack="sg_narrow_qrs_sens_at_spec93 0.623596">
+                    <td><code>sg_narrow_qrs_sens_at_spec93</code></td>
                     <td class="metric-val"><code>0.623596</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.auprc 0.361725">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.auprc</code></td>
-                    <td class="metric-val"><code>0.361725</code></td>
+                  <tr data-metric-haystack="sg_st80_flagged_auprc 0.578201">
+                    <td><code>sg_st80_flagged_auprc</code></td>
+                    <td class="metric-val"><code>0.578201</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.auroc 0.776351">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.auroc</code></td>
-                    <td class="metric-val"><code>0.776351</code></td>
+                  <tr data-metric-haystack="sg_st80_flagged_auroc 0.868301">
+                    <td><code>sg_st80_flagged_auroc</code></td>
+                    <td class="metric-val"><code>0.868301</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.brier 0.053399">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.brier</code></td>
-                    <td class="metric-val"><code>0.053399</code></td>
+                  <tr data-metric-haystack="sg_st80_flagged_brier 0.091199">
+                    <td><code>sg_st80_flagged_brier</code></td>
+                    <td class="metric-val"><code>0.091199</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.n 472">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.n</code></td>
-                    <td class="metric-val"><code>472</code></td>
+                  <tr data-metric-haystack="sg_st80_flagged_n 1066">
+                    <td><code>sg_st80_flagged_n</code></td>
+                    <td class="metric-val"><code>1066</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.n_high 52">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.n_high</code></td>
-                    <td class="metric-val"><code>52</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.n_int 224">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.n_int</code></td>
-                    <td class="metric-val"><code>224</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.n_low 196">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.n_low</code></td>
+                  <tr data-metric-haystack="sg_st80_flagged_n_high 196">
+                    <td><code>sg_st80_flagged_n_high</code></td>
                     <td class="metric-val"><code>196</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.omi 31">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.omi</code></td>
+                  <tr data-metric-haystack="sg_st80_flagged_n_int 402">
+                    <td><code>sg_st80_flagged_n_int</code></td>
+                    <td class="metric-val"><code>402</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_n_low 468">
+                    <td><code>sg_st80_flagged_n_low</code></td>
+                    <td class="metric-val"><code>468</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_omi 158">
+                    <td><code>sg_st80_flagged_omi</code></td>
+                    <td class="metric-val"><code>158</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_omi_int 54">
+                    <td><code>sg_st80_flagged_omi_int</code></td>
+                    <td class="metric-val"><code>54</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_pct_high 18.39">
+                    <td><code>sg_st80_flagged_pct_high</code></td>
+                    <td class="metric-val"><code>18.39</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_pct_int 37.71">
+                    <td><code>sg_st80_flagged_pct_int</code></td>
+                    <td class="metric-val"><code>37.71</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_pct_low 43.9">
+                    <td><code>sg_st80_flagged_pct_low</code></td>
+                    <td class="metric-val"><code>43.9</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_pct_omi_in_int 34.18">
+                    <td><code>sg_st80_flagged_pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>34.18</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_ri_ppv 0.489796">
+                    <td><code>sg_st80_flagged_ri_ppv</code></td>
+                    <td class="metric-val"><code>0.489796</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_ri_spec 0.889868">
+                    <td><code>sg_st80_flagged_ri_spec</code></td>
+                    <td class="metric-val"><code>0.889868</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_ro_npv 0.982906">
+                    <td><code>sg_st80_flagged_ro_npv</code></td>
+                    <td class="metric-val"><code>0.982906</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_ro_sens 0.949367">
+                    <td><code>sg_st80_flagged_ro_sens</code></td>
+                    <td class="metric-val"><code>0.949367</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_sens_at_spec80 0.759494">
+                    <td><code>sg_st80_flagged_sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.759494</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_flagged_sens_at_spec93 0.556962">
+                    <td><code>sg_st80_flagged_sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.556962</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_auprc 0.079012">
+                    <td><code>sg_st80_nonflagged_auprc</code></td>
+                    <td class="metric-val"><code>0.079012</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_auroc 0.725151">
+                    <td><code>sg_st80_nonflagged_auroc</code></td>
+                    <td class="metric-val"><code>0.725151</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_brier 0.022421">
+                    <td><code>sg_st80_nonflagged_brier</code></td>
+                    <td class="metric-val"><code>0.022421</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_n 2221">
+                    <td><code>sg_st80_nonflagged_n</code></td>
+                    <td class="metric-val"><code>2221</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_n_high 26">
+                    <td><code>sg_st80_nonflagged_n_high</code></td>
+                    <td class="metric-val"><code>26</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_n_int 356">
+                    <td><code>sg_st80_nonflagged_n_int</code></td>
+                    <td class="metric-val"><code>356</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_n_low 1839">
+                    <td><code>sg_st80_nonflagged_n_low</code></td>
+                    <td class="metric-val"><code>1839</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_omi 51">
+                    <td><code>sg_st80_nonflagged_omi</code></td>
+                    <td class="metric-val"><code>51</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_omi_int 17">
+                    <td><code>sg_st80_nonflagged_omi_int</code></td>
+                    <td class="metric-val"><code>17</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_pct_high 1.17">
+                    <td><code>sg_st80_nonflagged_pct_high</code></td>
+                    <td class="metric-val"><code>1.17</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_pct_int 16.03">
+                    <td><code>sg_st80_nonflagged_pct_int</code></td>
+                    <td class="metric-val"><code>16.03</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_pct_low 82.8">
+                    <td><code>sg_st80_nonflagged_pct_low</code></td>
+                    <td class="metric-val"><code>82.8</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_pct_omi_in_int 33.33">
+                    <td><code>sg_st80_nonflagged_pct_omi_in_int</code></td>
+                    <td class="metric-val"><code>33.33</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_ri_ppv 0.153846">
+                    <td><code>sg_st80_nonflagged_ri_ppv</code></td>
+                    <td class="metric-val"><code>0.153846</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_ri_spec 0.989862">
+                    <td><code>sg_st80_nonflagged_ri_spec</code></td>
+                    <td class="metric-val"><code>0.989862</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_ro_npv 0.983687">
+                    <td><code>sg_st80_nonflagged_ro_npv</code></td>
+                    <td class="metric-val"><code>0.983687</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_ro_sens 0.411765">
+                    <td><code>sg_st80_nonflagged_ro_sens</code></td>
+                    <td class="metric-val"><code>0.411765</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_sens_at_spec80 0.54902">
+                    <td><code>sg_st80_nonflagged_sens_at_spec80</code></td>
+                    <td class="metric-val"><code>0.54902</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_st80_nonflagged_sens_at_spec93 0.215686">
+                    <td><code>sg_st80_nonflagged_sens_at_spec93</code></td>
+                    <td class="metric-val"><code>0.215686</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_wide_qrs_auprc 0.361725">
+                    <td><code>sg_wide_qrs_auprc</code></td>
+                    <td class="metric-val"><code>0.361725</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_wide_qrs_auroc 0.776351">
+                    <td><code>sg_wide_qrs_auroc</code></td>
+                    <td class="metric-val"><code>0.776351</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_wide_qrs_brier 0.053399">
+                    <td><code>sg_wide_qrs_brier</code></td>
+                    <td class="metric-val"><code>0.053399</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_wide_qrs_n 472">
+                    <td><code>sg_wide_qrs_n</code></td>
+                    <td class="metric-val"><code>472</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_wide_qrs_n_high 52">
+                    <td><code>sg_wide_qrs_n_high</code></td>
+                    <td class="metric-val"><code>52</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_wide_qrs_n_int 224">
+                    <td><code>sg_wide_qrs_n_int</code></td>
+                    <td class="metric-val"><code>224</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_wide_qrs_n_low 196">
+                    <td><code>sg_wide_qrs_n_low</code></td>
+                    <td class="metric-val"><code>196</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sg_wide_qrs_omi 31">
+                    <td><code>sg_wide_qrs_omi</code></td>
                     <td class="metric-val"><code>31</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.omi_int 13">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.omi_int</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_omi_int 13">
+                    <td><code>sg_wide_qrs_omi_int</code></td>
                     <td class="metric-val"><code>13</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.pct_high 11.02">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.pct_high</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_pct_high 11.02">
+                    <td><code>sg_wide_qrs_pct_high</code></td>
                     <td class="metric-val"><code>11.02</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.pct_int 47.46">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.pct_int</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_pct_int 47.46">
+                    <td><code>sg_wide_qrs_pct_int</code></td>
                     <td class="metric-val"><code>47.46</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.pct_low 41.53">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.pct_low</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_pct_low 41.53">
+                    <td><code>sg_wide_qrs_pct_low</code></td>
                     <td class="metric-val"><code>41.53</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.pct_omi_in_int 41.94">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.pct_omi_in_int</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_pct_omi_in_int 41.94">
+                    <td><code>sg_wide_qrs_pct_omi_in_int</code></td>
                     <td class="metric-val"><code>41.94</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.ri_ppv 0.269231">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.ri_ppv</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_ri_ppv 0.269231">
+                    <td><code>sg_wide_qrs_ri_ppv</code></td>
                     <td class="metric-val"><code>0.269231</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.ri_spec 0.913832">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.ri_spec</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_ri_spec 0.913832">
+                    <td><code>sg_wide_qrs_ri_spec</code></td>
                     <td class="metric-val"><code>0.913832</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.ro_npv 0.979592">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.ro_npv</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_ro_npv 0.979592">
+                    <td><code>sg_wide_qrs_ro_npv</code></td>
                     <td class="metric-val"><code>0.979592</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.ro_sens 0.870968">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.ro_sens</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_ro_sens 0.870968">
+                    <td><code>sg_wide_qrs_ro_sens</code></td>
                     <td class="metric-val"><code>0.870968</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.sens_at_spec80 0.580645">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.sens_at_spec80</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_sens_at_spec80 0.580645">
+                    <td><code>sg_wide_qrs_sens_at_spec80</code></td>
                     <td class="metric-val"><code>0.580645</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="subgroups_external_notebook_rf.wide_qrs_ge120.sens_at_spec93 0.419355">
-                    <td><code>subgroups_external_notebook_rf.wide_qrs_ge120.sens_at_spec93</code></td>
+                  <tr data-metric-haystack="sg_wide_qrs_sens_at_spec93 0.419355">
+                    <td><code>sg_wide_qrs_sens_at_spec93</code></td>
                     <td class="metric-val"><code>0.419355</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_external_mean_auroc 0.868036">
+                    <td><code>split50_external_mean_auroc</code></td>
+                    <td class="metric-val"><code>0.868036</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_external_sd_auroc 0.005994">
+                    <td><code>split50_external_sd_auroc</code></td>
+                    <td class="metric-val"><code>0.005994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_internal_mean_auroc 0.880884">
+                    <td><code>split50_internal_mean_auroc</code></td>
+                    <td class="metric-val"><code>0.880884</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split50_internal_sd_auroc 0.025142">
+                    <td><code>split50_internal_sd_auroc</code></td>
+                    <td class="metric-val"><code>0.025142</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split99_external_pctile 46">
+                    <td><code>split99_external_pctile</code></td>
+                    <td class="metric-val"><code>46</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="split99_internal_pctile 84">
+                    <td><code>split99_internal_pctile</code></td>
+                    <td class="metric-val"><code>84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="st80_only_logreg_ext_auroc 0.659104">
+                    <td><code>st80_only_logreg_ext_auroc</code></td>
+                    <td class="metric-val"><code>0.659104</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tamp_to_tampinfl1_median_derivation 2.4088">
+                    <td><code>tamp_to_tampinfl1_median_derivation</code></td>
+                    <td class="metric-val"><code>2.4088</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tamp_to_tampinfl1_median_external 0.8657">
+                    <td><code>tamp_to_tampinfl1_median_external</code></td>
+                    <td class="metric-val"><code>0.8657</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="trelamp_negative_count_derivation 0">
+                    <td><code>trelamp_negative_count_derivation</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="trelamp_negative_count_external 2985">
+                    <td><code>trelamp_negative_count_external</code></td>
+                    <td class="metric-val"><code>2985</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="trelamp_negative_pct_external 90.81">
+                    <td><code>trelamp_negative_pct_external</code></td>
+                    <td class="metric-val"><code>90.81</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="trelamp_univariate_auroc_derivation 0.65737">
+                    <td><code>trelamp_univariate_auroc_derivation</code></td>
+                    <td class="metric-val"><code>0.65737</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="trelamp_univariate_auroc_external 0.356986">
+                    <td><code>trelamp_univariate_auroc_external</code></td>
+                    <td class="metric-val"><code>0.356986</code></td>
                   </tr>
                 
               </tbody>

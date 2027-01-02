@@ -124,7 +124,7 @@
         
         
           <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
-            Verified Metrics (216)
+            Verified Metrics (113)
           </button>
         
         <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
@@ -898,269 +898,124 @@ python3 make_figures.py</code></pre></div>
               <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
             </label>
             <div class="metrics-actions">
-              <span class="muted" id="metrics-count">216 verified metrics</span>
+              <span class="muted" id="metrics-count">113 verified metrics</span>
               <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
             </div>
           </div>
           <script type="application/json" id="metrics-json-data">{
-  "n_total": 247,
-  "n_responders": 62,
-  "n_nonresponders": 185,
-  "n_pdl1_known": 201,
-  "n_rad_known": 187,
-  "n_ihc_present": 105,
-  "n_ihc_missing": 142,
-  "n_ihc_present_pdl1_pos": 105,
-  "n_resp_ihc_present": 42,
-  "n_resp_ihc_missing": 20,
-  "resp_rate_ihc_present": 0.4,
-  "resp_rate_ihc_missing": 0.140845,
-  "dyam_auc": 0.798169,
-  "dyam_ci_lo": 0.735292,
-  "dyam_ci_hi": 0.861046,
-  "dyam_fold_mean_auc": 0.778684,
-  "dyam_zpool_auc": 0.782302,
-  "dyam_ap_r": 0.560114,
-  "dyam_ihcg_auc": 0.782563,
-  "dyam_radgen_auc": 0.759285,
-  "tps_auc": 0.728901,
-  "raw_tps_auc": 0.743626,
-  "tmb_auc": 0.606408,
-  "gen_comb_auc": 0.654795,
-  "rad_avg_auc": 0.647203,
-  "mavg_auc": 0.723888,
-  "stack_nomiss_auc": 0.750828,
-  "raw_tabular_auc": 0.738056,
-  "p_dyam_vs_tmb": 8.540046298290778e-06,
-  "p_dyam_vs_rad": 0.0004627359445100546,
-  "p_dyam_vs_mavg": 0.012735287396909913,
-  "p_dyam_vs_tps": 0.10510263751892022,
-  "p_dyam_vs_raw_tps": 0.1718623754643671,
-  "p_dyam_vs_radgen": 0.13105980891830907,
-  "p_dyam_vs_stack_nomiss": 0.12900349461204355,
-  "p_dyam_vs_raw_tabular": 0.0942721492313795,
-  "mask_ihc_auc": 0.668439,
-  "mask_ihc_ci_lo": 0.600523,
-  "mask_ihc_ci_hi": 0.736356,
-  "mask_ihc_fisher_p": 5.982043564681217e-06,
-  "ihc_neg_ihcg_auc": 0.736066,
-  "ihc_neg_ihcg_ci_lo": 0.612393,
-  "ihc_neg_ihcg_ci_hi": 0.859738,
-  "ihc_neg_radgen_auc": 0.797131,
-  "ihc_neg_radgen_ci_lo": 0.689469,
-  "ihc_neg_radgen_ci_hi": 0.904794,
-  "ihc_neg_dauc": -0.061066,
-  "ihc_neg_ci_lo": -0.12194,
-  "ihc_neg_ci_hi": -0.000192,
-  "ihc_neg_p": 0.049279154400763296,
-  "ihc_pos_ihcg_auc": 0.790249,
-  "ihc_pos_ihcg_ci_lo": 0.700896,
-  "ihc_pos_ihcg_ci_hi": 0.879603,
-  "ihc_pos_radgen_auc": 0.743008,
-  "ihc_pos_radgen_ci_lo": 0.645977,
-  "ihc_pos_radgen_ci_hi": 0.84004,
-  "ihc_pos_dauc": 0.047241,
-  "ihc_pos_p": 0.23914990919621304,
   "cox_egfr_hr": 3.468629,
   "cox_egfr_p": 0.0001431327656171779,
   "cox_stk11_hr": 1.605174,
   "cox_stk11_p": 0.01040002250203343,
   "cox_tmb_hr": 0.078647,
   "cox_tmb_p": 0.0008457739557471997,
-  "gen_comb_source_ci_lo": 0.576579,
+  "dauc_dyam_vs_mavg": 0.074281,
+  "dauc_dyam_vs_rad": 0.154412,
+  "dauc_dyam_vs_radgen": 0.038884,
+  "dauc_dyam_vs_raw_tabular": 0.060113,
+  "dauc_dyam_vs_raw_tps": 0.059536,
+  "dauc_dyam_vs_stack_nomiss": 0.047341,
+  "dauc_dyam_vs_tmb": 0.191761,
+  "dauc_dyam_vs_tps": 0.074261,
+  "dyam_ap_r": 0.560114,
+  "dyam_auc": 0.798169,
+  "dyam_ci_hi": 0.861046,
+  "dyam_ci_lo": 0.735292,
+  "dyam_fold_mean_auc": 0.778684,
+  "dyam_ihcg_auc": 0.782563,
+  "dyam_ihcg_ci_hi": 0.849161,
+  "dyam_ihcg_ci_lo": 0.715965,
+  "dyam_pdl1_matched_auc": 0.803162,
+  "dyam_radgen_auc": 0.759285,
+  "dyam_radgen_ci_hi": 0.825777,
+  "dyam_radgen_ci_lo": 0.692793,
+  "dyam_zpool_auc": 0.782302,
+  "gen_comb_auc": 0.654795,
+  "gen_comb_ci_hi": 0.733013,
+  "gen_comb_ci_lo": 0.576577,
   "gen_comb_source_ci_hi": 0.733012,
-  "ihcg_valid_source_ci_lo": 0.60123,
+  "gen_comb_source_ci_lo": 0.576579,
+  "ihc_neg_ci_hi": -0.000192,
+  "ihc_neg_ci_lo": -0.12194,
+  "ihc_neg_dauc": -0.061066,
+  "ihc_neg_ihcg_auc": 0.736066,
+  "ihc_neg_ihcg_ci_hi": 0.859738,
+  "ihc_neg_ihcg_ci_lo": 0.612393,
+  "ihc_neg_p": 0.049279154400763296,
+  "ihc_neg_radgen_auc": 0.797131,
+  "ihc_neg_radgen_ci_hi": 0.904794,
+  "ihc_neg_radgen_ci_lo": 0.689469,
+  "ihc_pos_dauc": 0.047241,
+  "ihc_pos_ihcg_auc": 0.790249,
+  "ihc_pos_ihcg_ci_hi": 0.879603,
+  "ihc_pos_ihcg_ci_lo": 0.700896,
+  "ihc_pos_p": 0.23914990919621304,
+  "ihc_pos_radgen_auc": 0.743008,
+  "ihc_pos_radgen_ci_hi": 0.84004,
+  "ihc_pos_radgen_ci_lo": 0.645977,
   "ihcg_valid_source_ci_hi": 0.887492,
-  "pfs_4mo_ratio_dyam": 3.110294,
-  "pfs_4mo_ratio_lr": 1.705098,
-  "pfs_6c_m1_ratio": 3.841346,
-  "pfs_6c_m1_err": 0.130063,
-  "pdl1_zero_n": 91,
+  "ihcg_valid_source_ci_lo": 0.60123,
+  "mask_ihc_auc": 0.668439,
+  "mask_ihc_ci_hi": 0.736356,
+  "mask_ihc_ci_lo": 0.600523,
+  "mask_ihc_fisher_p": 5.982043564681217e-06,
+  "mavg_auc": 0.723888,
+  "mavg_ci_hi": 0.794402,
+  "mavg_ci_lo": 0.653375,
+  "n_ihc_missing": 142,
+  "n_ihc_present": 105,
+  "n_ihc_present_pdl1_pos": 105,
+  "n_nonresponders": 185,
+  "n_pdl1_known": 201,
+  "n_rad_known": 187,
+  "n_resp_ihc_missing": 20,
+  "n_resp_ihc_present": 42,
+  "n_responders": 62,
+  "n_total": 247,
+  "p_dyam_vs_mavg": 0.012735287396909913,
+  "p_dyam_vs_rad": 0.0004627359445100546,
+  "p_dyam_vs_radgen": 0.13105980891830907,
+  "p_dyam_vs_raw_tabular": 0.0942721492313795,
+  "p_dyam_vs_raw_tps": 0.1718623754643671,
+  "p_dyam_vs_stack_nomiss": 0.12900349461204355,
+  "p_dyam_vs_tmb": 8.540046298290778e-06,
+  "p_dyam_vs_tps": 0.10510263751892022,
   "pdl1_1_49_n": 40,
   "pdl1_ge50_n": 70,
   "pdl1_missing_n": 46,
-  "headline_models": {
-    "DyAM Rad+IHC-A+Gen+PDL1": {
-      "n": 247,
-      "auc": 0.798169,
-      "ci_lo": 0.735292,
-      "ci_hi": 0.861046,
-      "fold_mean": 0.778684,
-      "zpool": 0.782302,
-      "ap_r": 0.560114
-    },
-    "DyAM Rad+IHC-G+Gen": {
-      "n": 247,
-      "auc": 0.782563,
-      "ci_lo": 0.715965,
-      "ci_hi": 0.849161,
-      "fold_mean": 0.766306,
-      "zpool": 0.770445,
-      "ap_r": 0.554223
-    },
-    "DyAM Rad+Gen": {
-      "n": 247,
-      "auc": 0.759285,
-      "ci_lo": 0.692793,
-      "ci_hi": 0.825777,
-      "fold_mean": 0.761713,
-      "zpool": 0.751351,
-      "ap_r": 0.502746
-    },
-    "LR PDL1-TPS": {
-      "n": 201,
-      "auc": 0.728901,
-      "ci_lo": 0.64674,
-      "ci_hi": 0.811062,
-      "fold_mean": 0.752996,
-      "zpool": 0.727116,
-      "ap_r": 0.493156
-    },
-    "LR Gen-Only-TMB": {
-      "n": 247,
-      "auc": 0.606408,
-      "ci_lo": 0.520564,
-      "ci_hi": 0.692252,
-      "fold_mean": 0.62055,
-      "zpool": 0.615388,
-      "ap_r": 0.354026
-    },
-    "LR Gen-Combined": {
-      "n": 247,
-      "auc": 0.654795,
-      "ci_lo": 0.576577,
-      "ci_hi": 0.733013,
-      "fold_mean": 0.668972,
-      "zpool": 0.654098,
-      "ap_r": 0.374312
-    },
-    "LR Rad-Average": {
-      "n": 187,
-      "auc": 0.647203,
-      "ci_lo": 0.56279,
-      "ci_hi": 0.731616,
-      "fold_mean": null,
-      "zpool": null,
-      "ap_r": 0.351937
-    },
-    "LR Multimodal-Average": {
-      "n": 247,
-      "auc": 0.723888,
-      "ci_lo": 0.653375,
-      "ci_hi": 0.794402,
-      "fold_mean": null,
-      "zpool": null,
-      "ap_r": 0.41283
-    }
-  },
-  "paired_comparisons": {
-    "LR Gen-Only-TMB": {
-      "n": 247,
-      "dyam_auc": 0.798169,
-      "comp_auc": 0.606408,
-      "delta_auc": 0.191761,
-      "ci_lo": 0.107322,
-      "ci_hi": 0.2762,
-      "p": 8.540046298290778e-06
-    },
-    "LR Rad-Average": {
-      "n": 187,
-      "dyam_auc": 0.801615,
-      "comp_auc": 0.647203,
-      "delta_auc": 0.154412,
-      "ci_lo": 0.067977,
-      "ci_hi": 0.240847,
-      "p": 0.0004627359445100546
-    },
-    "LR Multimodal-Average": {
-      "n": 247,
-      "dyam_auc": 0.798169,
-      "comp_auc": 0.723888,
-      "delta_auc": 0.074281,
-      "ci_lo": 0.015836,
-      "ci_hi": 0.132725,
-      "p": 0.012735287396909913
-    },
-    "LR PDL1-TPS": {
-      "n": 201,
-      "dyam_auc": 0.803162,
-      "comp_auc": 0.728901,
-      "delta_auc": 0.074261,
-      "ci_lo": -0.015552,
-      "ci_hi": 0.164073,
-      "p": 0.10510263751892022
-    },
-    "DyAM Rad+Gen": {
-      "n": 247,
-      "dyam_auc": 0.798169,
-      "comp_auc": 0.759285,
-      "delta_auc": 0.038884,
-      "ci_lo": -0.01159,
-      "ci_hi": 0.089358,
-      "p": 0.13105980891830907
-    },
-    "Raw PD-L1 Score": {
-      "n": 201,
-      "dyam_auc": 0.803162,
-      "comp_auc": 0.743626,
-      "comp_ci_lo": 0.667732,
-      "comp_ci_hi": 0.819519,
-      "delta_auc": 0.059536,
-      "ci_lo": -0.025874,
-      "ci_hi": 0.144946,
-      "p": 0.1718623754643671
-    }
-  },
-  "tabular_baselines": {
-    "Stack(Rad+TPS+IHC+Gen,nomiss)": {
-      "n": 247,
-      "auc": 0.750828,
-      "ci_lo": 0.684879,
-      "ci_hi": 0.816778,
-      "dyam_auc": 0.798169,
-      "delta_auc": 0.047341,
-      "delta_ci_lo": -0.013783,
-      "delta_ci_hi": 0.108464,
-      "p": 0.12900349461204355
-    },
-    "Raw(TPS+miss+pos+TMB,same10F)": {
-      "n": 247,
-      "auc": 0.738056,
-      "ci_lo": 0.668462,
-      "ci_hi": 0.80765,
-      "dyam_auc": 0.798169,
-      "delta_auc": 0.060113,
-      "delta_ci_lo": -0.010301,
-      "delta_ci_hi": 0.130527,
-      "p": 0.0942721492313795
-    }
-  },
-  "pfs_4mo_dyam": {
-    "q1_prog_rate": 0.258065,
-    "q1_events": 16,
-    "q1_n": 62,
-    "q4_prog_rate": 0.802657,
-    "q4_events": 49,
-    "q4_n": 62,
-    "ratio": 3.110294,
-    "binom_ci_lo": 2.003119,
-    "binom_ci_hi": 4.829433,
-    "poisson_ci_lo": 1.768902,
-    "poisson_ci_hi": 5.468888
-  },
-  "pfs_4mo_lr": {
-    "q1_prog_rate": 0.403226,
-    "q1_events": 25,
-    "q1_n": 62,
-    "q4_prog_rate": 0.68754,
-    "q4_events": 42,
-    "q4_n": 62,
-    "ratio": 1.705098,
-    "binom_ci_lo": 1.205392,
-    "binom_ci_hi": 2.411961,
-    "poisson_ci_lo": 1.039267,
-    "poisson_ci_hi": 2.797509
-  }
+  "pdl1_zero_n": 91,
+  "pfs_4mo_dyam_binom_ci_hi": 4.829433,
+  "pfs_4mo_dyam_binom_ci_lo": 2.003119,
+  "pfs_4mo_dyam_poisson_ci_hi": 5.468888,
+  "pfs_4mo_dyam_poisson_ci_lo": 1.768902,
+  "pfs_4mo_dyam_q1_rate": 0.258065,
+  "pfs_4mo_dyam_q4_rate": 0.802657,
+  "pfs_4mo_lr_binom_ci_hi": 2.411961,
+  "pfs_4mo_lr_binom_ci_lo": 1.205392,
+  "pfs_4mo_ratio_dyam": 3.110294,
+  "pfs_4mo_ratio_lr": 1.705098,
+  "pfs_6c_m1_err": 0.130063,
+  "pfs_6c_m1_ratio": 3.841346,
+  "rad_avg_auc": 0.647203,
+  "rad_avg_ci_hi": 0.731616,
+  "rad_avg_ci_lo": 0.56279,
+  "raw_tabular_auc": 0.738056,
+  "raw_tabular_ci_hi": 0.80765,
+  "raw_tabular_ci_lo": 0.668462,
+  "raw_tps_auc": 0.743626,
+  "raw_tps_ci_hi": 0.819519,
+  "raw_tps_ci_lo": 0.667732,
+  "resp_rate_ihc_missing": 0.140845,
+  "resp_rate_ihc_present": 0.4,
+  "stack_nomiss_auc": 0.750828,
+  "stack_nomiss_ci_hi": 0.816778,
+  "stack_nomiss_ci_lo": 0.684879,
+  "tmb_auc": 0.606408,
+  "tmb_ci_hi": 0.692252,
+  "tmb_ci_lo": 0.520564,
+  "tps_auc": 0.728901,
+  "tps_ci_hi": 0.811062,
+  "tps_ci_lo": 0.64674
 }</script>
           <div class="table-wrap">
             <table class="metrics-table" id="metrics-table">
@@ -1202,6 +1057,46 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.000845774</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="dauc_dyam_vs_mavg 0.074281">
+                    <td><code>dauc_dyam_vs_mavg</code></td>
+                    <td class="metric-val"><code>0.074281</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dauc_dyam_vs_rad 0.154412">
+                    <td><code>dauc_dyam_vs_rad</code></td>
+                    <td class="metric-val"><code>0.154412</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dauc_dyam_vs_radgen 0.038884">
+                    <td><code>dauc_dyam_vs_radgen</code></td>
+                    <td class="metric-val"><code>0.038884</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dauc_dyam_vs_raw_tabular 0.060113">
+                    <td><code>dauc_dyam_vs_raw_tabular</code></td>
+                    <td class="metric-val"><code>0.060113</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dauc_dyam_vs_raw_tps 0.059536">
+                    <td><code>dauc_dyam_vs_raw_tps</code></td>
+                    <td class="metric-val"><code>0.059536</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dauc_dyam_vs_stack_nomiss 0.047341">
+                    <td><code>dauc_dyam_vs_stack_nomiss</code></td>
+                    <td class="metric-val"><code>0.047341</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dauc_dyam_vs_tmb 0.191761">
+                    <td><code>dauc_dyam_vs_tmb</code></td>
+                    <td class="metric-val"><code>0.191761</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dauc_dyam_vs_tps 0.074261">
+                    <td><code>dauc_dyam_vs_tps</code></td>
+                    <td class="metric-val"><code>0.074261</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="dyam_ap_r 0.560114">
                     <td><code>dyam_ap_r</code></td>
                     <td class="metric-val"><code>0.560114</code></td>
@@ -1232,9 +1127,34 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.782563</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="dyam_ihcg_ci_hi 0.849161">
+                    <td><code>dyam_ihcg_ci_hi</code></td>
+                    <td class="metric-val"><code>0.849161</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_ihcg_ci_lo 0.715965">
+                    <td><code>dyam_ihcg_ci_lo</code></td>
+                    <td class="metric-val"><code>0.715965</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_pdl1_matched_auc 0.803162">
+                    <td><code>dyam_pdl1_matched_auc</code></td>
+                    <td class="metric-val"><code>0.803162</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="dyam_radgen_auc 0.759285">
                     <td><code>dyam_radgen_auc</code></td>
                     <td class="metric-val"><code>0.759285</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_radgen_ci_hi 0.825777">
+                    <td><code>dyam_radgen_ci_hi</code></td>
+                    <td class="metric-val"><code>0.825777</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_radgen_ci_lo 0.692793">
+                    <td><code>dyam_radgen_ci_lo</code></td>
+                    <td class="metric-val"><code>0.692793</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="dyam_zpool_auc 0.782302">
@@ -1247,6 +1167,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.654795</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="gen_comb_ci_hi 0.733013">
+                    <td><code>gen_comb_ci_hi</code></td>
+                    <td class="metric-val"><code>0.733013</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gen_comb_ci_lo 0.576577">
+                    <td><code>gen_comb_ci_lo</code></td>
+                    <td class="metric-val"><code>0.576577</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="gen_comb_source_ci_hi 0.733012">
                     <td><code>gen_comb_source_ci_hi</code></td>
                     <td class="metric-val"><code>0.733012</code></td>
@@ -1255,286 +1185,6 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="gen_comb_source_ci_lo 0.576579">
                     <td><code>gen_comb_source_ci_lo</code></td>
                     <td class="metric-val"><code>0.576579</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+gen.ap_r 0.502746">
-                    <td><code>headline_models.DyAM Rad+Gen.ap_r</code></td>
-                    <td class="metric-val"><code>0.502746</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+gen.auc 0.759285">
-                    <td><code>headline_models.DyAM Rad+Gen.auc</code></td>
-                    <td class="metric-val"><code>0.759285</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+gen.ci_hi 0.825777">
-                    <td><code>headline_models.DyAM Rad+Gen.ci_hi</code></td>
-                    <td class="metric-val"><code>0.825777</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+gen.ci_lo 0.692793">
-                    <td><code>headline_models.DyAM Rad+Gen.ci_lo</code></td>
-                    <td class="metric-val"><code>0.692793</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+gen.fold_mean 0.761713">
-                    <td><code>headline_models.DyAM Rad+Gen.fold_mean</code></td>
-                    <td class="metric-val"><code>0.761713</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+gen.n 247">
-                    <td><code>headline_models.DyAM Rad+Gen.n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+gen.zpool 0.751351">
-                    <td><code>headline_models.DyAM Rad+Gen.zpool</code></td>
-                    <td class="metric-val"><code>0.751351</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.ap_r 0.560114">
-                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.ap_r</code></td>
-                    <td class="metric-val"><code>0.560114</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.auc 0.798169">
-                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.auc</code></td>
-                    <td class="metric-val"><code>0.798169</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.ci_hi 0.861046">
-                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.ci_hi</code></td>
-                    <td class="metric-val"><code>0.861046</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.ci_lo 0.735292">
-                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.ci_lo</code></td>
-                    <td class="metric-val"><code>0.735292</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.fold_mean 0.778684">
-                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.fold_mean</code></td>
-                    <td class="metric-val"><code>0.778684</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.n 247">
-                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.zpool 0.782302">
-                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.zpool</code></td>
-                    <td class="metric-val"><code>0.782302</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.ap_r 0.554223">
-                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.ap_r</code></td>
-                    <td class="metric-val"><code>0.554223</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.auc 0.782563">
-                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.auc</code></td>
-                    <td class="metric-val"><code>0.782563</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.ci_hi 0.849161">
-                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.ci_hi</code></td>
-                    <td class="metric-val"><code>0.849161</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.ci_lo 0.715965">
-                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.ci_lo</code></td>
-                    <td class="metric-val"><code>0.715965</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.fold_mean 0.766306">
-                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.fold_mean</code></td>
-                    <td class="metric-val"><code>0.766306</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.n 247">
-                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.zpool 0.770445">
-                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.zpool</code></td>
-                    <td class="metric-val"><code>0.770445</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-combined.ap_r 0.374312">
-                    <td><code>headline_models.LR Gen-Combined.ap_r</code></td>
-                    <td class="metric-val"><code>0.374312</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-combined.auc 0.654795">
-                    <td><code>headline_models.LR Gen-Combined.auc</code></td>
-                    <td class="metric-val"><code>0.654795</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-combined.ci_hi 0.733013">
-                    <td><code>headline_models.LR Gen-Combined.ci_hi</code></td>
-                    <td class="metric-val"><code>0.733013</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-combined.ci_lo 0.576577">
-                    <td><code>headline_models.LR Gen-Combined.ci_lo</code></td>
-                    <td class="metric-val"><code>0.576577</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-combined.fold_mean 0.668972">
-                    <td><code>headline_models.LR Gen-Combined.fold_mean</code></td>
-                    <td class="metric-val"><code>0.668972</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-combined.n 247">
-                    <td><code>headline_models.LR Gen-Combined.n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-combined.zpool 0.654098">
-                    <td><code>headline_models.LR Gen-Combined.zpool</code></td>
-                    <td class="metric-val"><code>0.654098</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.ap_r 0.354026">
-                    <td><code>headline_models.LR Gen-Only-TMB.ap_r</code></td>
-                    <td class="metric-val"><code>0.354026</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.auc 0.606408">
-                    <td><code>headline_models.LR Gen-Only-TMB.auc</code></td>
-                    <td class="metric-val"><code>0.606408</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.ci_hi 0.692252">
-                    <td><code>headline_models.LR Gen-Only-TMB.ci_hi</code></td>
-                    <td class="metric-val"><code>0.692252</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.ci_lo 0.520564">
-                    <td><code>headline_models.LR Gen-Only-TMB.ci_lo</code></td>
-                    <td class="metric-val"><code>0.520564</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.fold_mean 0.62055">
-                    <td><code>headline_models.LR Gen-Only-TMB.fold_mean</code></td>
-                    <td class="metric-val"><code>0.62055</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.n 247">
-                    <td><code>headline_models.LR Gen-Only-TMB.n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.zpool 0.615388">
-                    <td><code>headline_models.LR Gen-Only-TMB.zpool</code></td>
-                    <td class="metric-val"><code>0.615388</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr multimodal-average.ap_r 0.41283">
-                    <td><code>headline_models.LR Multimodal-Average.ap_r</code></td>
-                    <td class="metric-val"><code>0.41283</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr multimodal-average.auc 0.723888">
-                    <td><code>headline_models.LR Multimodal-Average.auc</code></td>
-                    <td class="metric-val"><code>0.723888</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr multimodal-average.ci_hi 0.794402">
-                    <td><code>headline_models.LR Multimodal-Average.ci_hi</code></td>
-                    <td class="metric-val"><code>0.794402</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr multimodal-average.ci_lo 0.653375">
-                    <td><code>headline_models.LR Multimodal-Average.ci_lo</code></td>
-                    <td class="metric-val"><code>0.653375</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr multimodal-average.fold_mean null">
-                    <td><code>headline_models.LR Multimodal-Average.fold_mean</code></td>
-                    <td class="metric-val"><code>null</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr multimodal-average.n 247">
-                    <td><code>headline_models.LR Multimodal-Average.n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr multimodal-average.zpool null">
-                    <td><code>headline_models.LR Multimodal-Average.zpool</code></td>
-                    <td class="metric-val"><code>null</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr pdl1-tps.ap_r 0.493156">
-                    <td><code>headline_models.LR PDL1-TPS.ap_r</code></td>
-                    <td class="metric-val"><code>0.493156</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr pdl1-tps.auc 0.728901">
-                    <td><code>headline_models.LR PDL1-TPS.auc</code></td>
-                    <td class="metric-val"><code>0.728901</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr pdl1-tps.ci_hi 0.811062">
-                    <td><code>headline_models.LR PDL1-TPS.ci_hi</code></td>
-                    <td class="metric-val"><code>0.811062</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr pdl1-tps.ci_lo 0.64674">
-                    <td><code>headline_models.LR PDL1-TPS.ci_lo</code></td>
-                    <td class="metric-val"><code>0.64674</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr pdl1-tps.fold_mean 0.752996">
-                    <td><code>headline_models.LR PDL1-TPS.fold_mean</code></td>
-                    <td class="metric-val"><code>0.752996</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr pdl1-tps.n 201">
-                    <td><code>headline_models.LR PDL1-TPS.n</code></td>
-                    <td class="metric-val"><code>201</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr pdl1-tps.zpool 0.727116">
-                    <td><code>headline_models.LR PDL1-TPS.zpool</code></td>
-                    <td class="metric-val"><code>0.727116</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr rad-average.ap_r 0.351937">
-                    <td><code>headline_models.LR Rad-Average.ap_r</code></td>
-                    <td class="metric-val"><code>0.351937</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr rad-average.auc 0.647203">
-                    <td><code>headline_models.LR Rad-Average.auc</code></td>
-                    <td class="metric-val"><code>0.647203</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr rad-average.ci_hi 0.731616">
-                    <td><code>headline_models.LR Rad-Average.ci_hi</code></td>
-                    <td class="metric-val"><code>0.731616</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr rad-average.ci_lo 0.56279">
-                    <td><code>headline_models.LR Rad-Average.ci_lo</code></td>
-                    <td class="metric-val"><code>0.56279</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr rad-average.fold_mean null">
-                    <td><code>headline_models.LR Rad-Average.fold_mean</code></td>
-                    <td class="metric-val"><code>null</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr rad-average.n 187">
-                    <td><code>headline_models.LR Rad-Average.n</code></td>
-                    <td class="metric-val"><code>187</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="headline_models.lr rad-average.zpool null">
-                    <td><code>headline_models.LR Rad-Average.zpool</code></td>
-                    <td class="metric-val"><code>null</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="ihc_neg_ci_hi -0.000192">
@@ -1662,6 +1312,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.723888</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="mavg_ci_hi 0.794402">
+                    <td><code>mavg_ci_hi</code></td>
+                    <td class="metric-val"><code>0.794402</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mavg_ci_lo 0.653375">
+                    <td><code>mavg_ci_lo</code></td>
+                    <td class="metric-val"><code>0.653375</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="n_ihc_missing 142">
                     <td><code>n_ihc_missing</code></td>
                     <td class="metric-val"><code>142</code></td>
@@ -1752,226 +1412,6 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.105103</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.ci_hi 0.089358">
-                    <td><code>paired_comparisons.DyAM Rad+Gen.ci_hi</code></td>
-                    <td class="metric-val"><code>0.089358</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.ci_lo -0.01159">
-                    <td><code>paired_comparisons.DyAM Rad+Gen.ci_lo</code></td>
-                    <td class="metric-val"><code>-0.01159</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.comp_auc 0.759285">
-                    <td><code>paired_comparisons.DyAM Rad+Gen.comp_auc</code></td>
-                    <td class="metric-val"><code>0.759285</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.delta_auc 0.038884">
-                    <td><code>paired_comparisons.DyAM Rad+Gen.delta_auc</code></td>
-                    <td class="metric-val"><code>0.038884</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.dyam_auc 0.798169">
-                    <td><code>paired_comparisons.DyAM Rad+Gen.dyam_auc</code></td>
-                    <td class="metric-val"><code>0.798169</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.n 247">
-                    <td><code>paired_comparisons.DyAM Rad+Gen.n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.p 0.13106">
-                    <td><code>paired_comparisons.DyAM Rad+Gen.p</code></td>
-                    <td class="metric-val"><code>0.13106</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.ci_hi 0.2762">
-                    <td><code>paired_comparisons.LR Gen-Only-TMB.ci_hi</code></td>
-                    <td class="metric-val"><code>0.2762</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.ci_lo 0.107322">
-                    <td><code>paired_comparisons.LR Gen-Only-TMB.ci_lo</code></td>
-                    <td class="metric-val"><code>0.107322</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.comp_auc 0.606408">
-                    <td><code>paired_comparisons.LR Gen-Only-TMB.comp_auc</code></td>
-                    <td class="metric-val"><code>0.606408</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.delta_auc 0.191761">
-                    <td><code>paired_comparisons.LR Gen-Only-TMB.delta_auc</code></td>
-                    <td class="metric-val"><code>0.191761</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.dyam_auc 0.798169">
-                    <td><code>paired_comparisons.LR Gen-Only-TMB.dyam_auc</code></td>
-                    <td class="metric-val"><code>0.798169</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.n 247">
-                    <td><code>paired_comparisons.LR Gen-Only-TMB.n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.p 8.54005e-06">
-                    <td><code>paired_comparisons.LR Gen-Only-TMB.p</code></td>
-                    <td class="metric-val"><code>8.54005e-06</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.ci_hi 0.132725">
-                    <td><code>paired_comparisons.LR Multimodal-Average.ci_hi</code></td>
-                    <td class="metric-val"><code>0.132725</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.ci_lo 0.015836">
-                    <td><code>paired_comparisons.LR Multimodal-Average.ci_lo</code></td>
-                    <td class="metric-val"><code>0.015836</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.comp_auc 0.723888">
-                    <td><code>paired_comparisons.LR Multimodal-Average.comp_auc</code></td>
-                    <td class="metric-val"><code>0.723888</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.delta_auc 0.074281">
-                    <td><code>paired_comparisons.LR Multimodal-Average.delta_auc</code></td>
-                    <td class="metric-val"><code>0.074281</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.dyam_auc 0.798169">
-                    <td><code>paired_comparisons.LR Multimodal-Average.dyam_auc</code></td>
-                    <td class="metric-val"><code>0.798169</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.n 247">
-                    <td><code>paired_comparisons.LR Multimodal-Average.n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.p 0.0127353">
-                    <td><code>paired_comparisons.LR Multimodal-Average.p</code></td>
-                    <td class="metric-val"><code>0.0127353</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.ci_hi 0.164073">
-                    <td><code>paired_comparisons.LR PDL1-TPS.ci_hi</code></td>
-                    <td class="metric-val"><code>0.164073</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.ci_lo -0.015552">
-                    <td><code>paired_comparisons.LR PDL1-TPS.ci_lo</code></td>
-                    <td class="metric-val"><code>-0.015552</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.comp_auc 0.728901">
-                    <td><code>paired_comparisons.LR PDL1-TPS.comp_auc</code></td>
-                    <td class="metric-val"><code>0.728901</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.delta_auc 0.074261">
-                    <td><code>paired_comparisons.LR PDL1-TPS.delta_auc</code></td>
-                    <td class="metric-val"><code>0.074261</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.dyam_auc 0.803162">
-                    <td><code>paired_comparisons.LR PDL1-TPS.dyam_auc</code></td>
-                    <td class="metric-val"><code>0.803162</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.n 201">
-                    <td><code>paired_comparisons.LR PDL1-TPS.n</code></td>
-                    <td class="metric-val"><code>201</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.p 0.105103">
-                    <td><code>paired_comparisons.LR PDL1-TPS.p</code></td>
-                    <td class="metric-val"><code>0.105103</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr rad-average.ci_hi 0.240847">
-                    <td><code>paired_comparisons.LR Rad-Average.ci_hi</code></td>
-                    <td class="metric-val"><code>0.240847</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr rad-average.ci_lo 0.067977">
-                    <td><code>paired_comparisons.LR Rad-Average.ci_lo</code></td>
-                    <td class="metric-val"><code>0.067977</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr rad-average.comp_auc 0.647203">
-                    <td><code>paired_comparisons.LR Rad-Average.comp_auc</code></td>
-                    <td class="metric-val"><code>0.647203</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr rad-average.delta_auc 0.154412">
-                    <td><code>paired_comparisons.LR Rad-Average.delta_auc</code></td>
-                    <td class="metric-val"><code>0.154412</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr rad-average.dyam_auc 0.801615">
-                    <td><code>paired_comparisons.LR Rad-Average.dyam_auc</code></td>
-                    <td class="metric-val"><code>0.801615</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr rad-average.n 187">
-                    <td><code>paired_comparisons.LR Rad-Average.n</code></td>
-                    <td class="metric-val"><code>187</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.lr rad-average.p 0.000462736">
-                    <td><code>paired_comparisons.LR Rad-Average.p</code></td>
-                    <td class="metric-val"><code>0.000462736</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.ci_hi 0.144946">
-                    <td><code>paired_comparisons.Raw PD-L1 Score.ci_hi</code></td>
-                    <td class="metric-val"><code>0.144946</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.ci_lo -0.025874">
-                    <td><code>paired_comparisons.Raw PD-L1 Score.ci_lo</code></td>
-                    <td class="metric-val"><code>-0.025874</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.comp_auc 0.743626">
-                    <td><code>paired_comparisons.Raw PD-L1 Score.comp_auc</code></td>
-                    <td class="metric-val"><code>0.743626</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.comp_ci_hi 0.819519">
-                    <td><code>paired_comparisons.Raw PD-L1 Score.comp_ci_hi</code></td>
-                    <td class="metric-val"><code>0.819519</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.comp_ci_lo 0.667732">
-                    <td><code>paired_comparisons.Raw PD-L1 Score.comp_ci_lo</code></td>
-                    <td class="metric-val"><code>0.667732</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.delta_auc 0.059536">
-                    <td><code>paired_comparisons.Raw PD-L1 Score.delta_auc</code></td>
-                    <td class="metric-val"><code>0.059536</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.dyam_auc 0.803162">
-                    <td><code>paired_comparisons.Raw PD-L1 Score.dyam_auc</code></td>
-                    <td class="metric-val"><code>0.803162</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.n 201">
-                    <td><code>paired_comparisons.Raw PD-L1 Score.n</code></td>
-                    <td class="metric-val"><code>201</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.p 0.171862">
-                    <td><code>paired_comparisons.Raw PD-L1 Score.p</code></td>
-                    <td class="metric-val"><code>0.171862</code></td>
-                  </tr>
-                
                   <tr data-metric-haystack="pdl1_1_49_n 40">
                     <td><code>pdl1_1_49_n</code></td>
                     <td class="metric-val"><code>40</code></td>
@@ -1992,114 +1432,44 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>91</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pfs_4mo_dyam.binom_ci_hi 4.82943">
-                    <td><code>pfs_4mo_dyam.binom_ci_hi</code></td>
+                  <tr data-metric-haystack="pfs_4mo_dyam_binom_ci_hi 4.82943">
+                    <td><code>pfs_4mo_dyam_binom_ci_hi</code></td>
                     <td class="metric-val"><code>4.82943</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pfs_4mo_dyam.binom_ci_lo 2.00312">
-                    <td><code>pfs_4mo_dyam.binom_ci_lo</code></td>
+                  <tr data-metric-haystack="pfs_4mo_dyam_binom_ci_lo 2.00312">
+                    <td><code>pfs_4mo_dyam_binom_ci_lo</code></td>
                     <td class="metric-val"><code>2.00312</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pfs_4mo_dyam.poisson_ci_hi 5.46889">
-                    <td><code>pfs_4mo_dyam.poisson_ci_hi</code></td>
+                  <tr data-metric-haystack="pfs_4mo_dyam_poisson_ci_hi 5.46889">
+                    <td><code>pfs_4mo_dyam_poisson_ci_hi</code></td>
                     <td class="metric-val"><code>5.46889</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pfs_4mo_dyam.poisson_ci_lo 1.7689">
-                    <td><code>pfs_4mo_dyam.poisson_ci_lo</code></td>
+                  <tr data-metric-haystack="pfs_4mo_dyam_poisson_ci_lo 1.7689">
+                    <td><code>pfs_4mo_dyam_poisson_ci_lo</code></td>
                     <td class="metric-val"><code>1.7689</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pfs_4mo_dyam.q1_events 16">
-                    <td><code>pfs_4mo_dyam.q1_events</code></td>
-                    <td class="metric-val"><code>16</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_dyam.q1_n 62">
-                    <td><code>pfs_4mo_dyam.q1_n</code></td>
-                    <td class="metric-val"><code>62</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_dyam.q1_prog_rate 0.258065">
-                    <td><code>pfs_4mo_dyam.q1_prog_rate</code></td>
+                  <tr data-metric-haystack="pfs_4mo_dyam_q1_rate 0.258065">
+                    <td><code>pfs_4mo_dyam_q1_rate</code></td>
                     <td class="metric-val"><code>0.258065</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pfs_4mo_dyam.q4_events 49">
-                    <td><code>pfs_4mo_dyam.q4_events</code></td>
-                    <td class="metric-val"><code>49</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_dyam.q4_n 62">
-                    <td><code>pfs_4mo_dyam.q4_n</code></td>
-                    <td class="metric-val"><code>62</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_dyam.q4_prog_rate 0.802657">
-                    <td><code>pfs_4mo_dyam.q4_prog_rate</code></td>
+                  <tr data-metric-haystack="pfs_4mo_dyam_q4_rate 0.802657">
+                    <td><code>pfs_4mo_dyam_q4_rate</code></td>
                     <td class="metric-val"><code>0.802657</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pfs_4mo_dyam.ratio 3.11029">
-                    <td><code>pfs_4mo_dyam.ratio</code></td>
-                    <td class="metric-val"><code>3.11029</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.binom_ci_hi 2.41196">
-                    <td><code>pfs_4mo_lr.binom_ci_hi</code></td>
+                  <tr data-metric-haystack="pfs_4mo_lr_binom_ci_hi 2.41196">
+                    <td><code>pfs_4mo_lr_binom_ci_hi</code></td>
                     <td class="metric-val"><code>2.41196</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pfs_4mo_lr.binom_ci_lo 1.20539">
-                    <td><code>pfs_4mo_lr.binom_ci_lo</code></td>
+                  <tr data-metric-haystack="pfs_4mo_lr_binom_ci_lo 1.20539">
+                    <td><code>pfs_4mo_lr_binom_ci_lo</code></td>
                     <td class="metric-val"><code>1.20539</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.poisson_ci_hi 2.79751">
-                    <td><code>pfs_4mo_lr.poisson_ci_hi</code></td>
-                    <td class="metric-val"><code>2.79751</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.poisson_ci_lo 1.03927">
-                    <td><code>pfs_4mo_lr.poisson_ci_lo</code></td>
-                    <td class="metric-val"><code>1.03927</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.q1_events 25">
-                    <td><code>pfs_4mo_lr.q1_events</code></td>
-                    <td class="metric-val"><code>25</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.q1_n 62">
-                    <td><code>pfs_4mo_lr.q1_n</code></td>
-                    <td class="metric-val"><code>62</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.q1_prog_rate 0.403226">
-                    <td><code>pfs_4mo_lr.q1_prog_rate</code></td>
-                    <td class="metric-val"><code>0.403226</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.q4_events 42">
-                    <td><code>pfs_4mo_lr.q4_events</code></td>
-                    <td class="metric-val"><code>42</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.q4_n 62">
-                    <td><code>pfs_4mo_lr.q4_n</code></td>
-                    <td class="metric-val"><code>62</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.q4_prog_rate 0.68754">
-                    <td><code>pfs_4mo_lr.q4_prog_rate</code></td>
-                    <td class="metric-val"><code>0.68754</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="pfs_4mo_lr.ratio 1.7051">
-                    <td><code>pfs_4mo_lr.ratio</code></td>
-                    <td class="metric-val"><code>1.7051</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="pfs_4mo_ratio_dyam 3.11029">
@@ -2127,14 +1497,44 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.647203</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="rad_avg_ci_hi 0.731616">
+                    <td><code>rad_avg_ci_hi</code></td>
+                    <td class="metric-val"><code>0.731616</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rad_avg_ci_lo 0.56279">
+                    <td><code>rad_avg_ci_lo</code></td>
+                    <td class="metric-val"><code>0.56279</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="raw_tabular_auc 0.738056">
                     <td><code>raw_tabular_auc</code></td>
                     <td class="metric-val"><code>0.738056</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="raw_tabular_ci_hi 0.80765">
+                    <td><code>raw_tabular_ci_hi</code></td>
+                    <td class="metric-val"><code>0.80765</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_tabular_ci_lo 0.668462">
+                    <td><code>raw_tabular_ci_lo</code></td>
+                    <td class="metric-val"><code>0.668462</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="raw_tps_auc 0.743626">
                     <td><code>raw_tps_auc</code></td>
                     <td class="metric-val"><code>0.743626</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_tps_ci_hi 0.819519">
+                    <td><code>raw_tps_ci_hi</code></td>
+                    <td class="metric-val"><code>0.819519</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_tps_ci_lo 0.667732">
+                    <td><code>raw_tps_ci_lo</code></td>
+                    <td class="metric-val"><code>0.667732</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="resp_rate_ihc_missing 0.140845">
@@ -2152,94 +1552,14 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.750828</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).auc 0.738056">
-                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).auc</code></td>
-                    <td class="metric-val"><code>0.738056</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).ci_hi 0.80765">
-                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).ci_hi</code></td>
-                    <td class="metric-val"><code>0.80765</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).ci_lo 0.668462">
-                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).ci_lo</code></td>
-                    <td class="metric-val"><code>0.668462</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).delta_auc 0.060113">
-                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).delta_auc</code></td>
-                    <td class="metric-val"><code>0.060113</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).delta_ci_hi 0.130527">
-                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).delta_ci_hi</code></td>
-                    <td class="metric-val"><code>0.130527</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).delta_ci_lo -0.010301">
-                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).delta_ci_lo</code></td>
-                    <td class="metric-val"><code>-0.010301</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).dyam_auc 0.798169">
-                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).dyam_auc</code></td>
-                    <td class="metric-val"><code>0.798169</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).n 247">
-                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).p 0.0942721">
-                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).p</code></td>
-                    <td class="metric-val"><code>0.0942721</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).auc 0.750828">
-                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).auc</code></td>
-                    <td class="metric-val"><code>0.750828</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).ci_hi 0.816778">
-                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).ci_hi</code></td>
+                  <tr data-metric-haystack="stack_nomiss_ci_hi 0.816778">
+                    <td><code>stack_nomiss_ci_hi</code></td>
                     <td class="metric-val"><code>0.816778</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).ci_lo 0.684879">
-                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).ci_lo</code></td>
+                  <tr data-metric-haystack="stack_nomiss_ci_lo 0.684879">
+                    <td><code>stack_nomiss_ci_lo</code></td>
                     <td class="metric-val"><code>0.684879</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).delta_auc 0.047341">
-                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).delta_auc</code></td>
-                    <td class="metric-val"><code>0.047341</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).delta_ci_hi 0.108464">
-                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).delta_ci_hi</code></td>
-                    <td class="metric-val"><code>0.108464</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).delta_ci_lo -0.013783">
-                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).delta_ci_lo</code></td>
-                    <td class="metric-val"><code>-0.013783</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).dyam_auc 0.798169">
-                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).dyam_auc</code></td>
-                    <td class="metric-val"><code>0.798169</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).n 247">
-                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).n</code></td>
-                    <td class="metric-val"><code>247</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).p 0.129003">
-                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).p</code></td>
-                    <td class="metric-val"><code>0.129003</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="tmb_auc 0.606408">
@@ -2247,9 +1567,29 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.606408</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="tmb_ci_hi 0.692252">
+                    <td><code>tmb_ci_hi</code></td>
+                    <td class="metric-val"><code>0.692252</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tmb_ci_lo 0.520564">
+                    <td><code>tmb_ci_lo</code></td>
+                    <td class="metric-val"><code>0.520564</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="tps_auc 0.728901">
                     <td><code>tps_auc</code></td>
                     <td class="metric-val"><code>0.728901</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tps_ci_hi 0.811062">
+                    <td><code>tps_ci_hi</code></td>
+                    <td class="metric-val"><code>0.811062</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tps_ci_lo 0.64674">
+                    <td><code>tps_ci_lo</code></td>
+                    <td class="metric-val"><code>0.64674</code></td>
                   </tr>
                 
               </tbody>

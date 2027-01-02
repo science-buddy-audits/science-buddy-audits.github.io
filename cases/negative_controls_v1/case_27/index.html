@@ -124,7 +124,7 @@
         
         
           <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
-            Verified Metrics (220)
+            Verified Metrics (140)
           </button>
         
         <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
@@ -830,281 +830,151 @@ python3 make_figures.py</code></pre></div>
               <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
             </label>
             <div class="metrics-actions">
-              <span class="muted" id="metrics-count">220 verified metrics</span>
+              <span class="muted" id="metrics-count">140 verified metrics</span>
               <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
             </div>
           </div>
           <script type="application/json" id="metrics-json-data">{
-  "s2_n": 5951,
-  "s2_overall_acc": 0.907411,
-  "s2_macro_ba": 0.932028,
-  "s2_reported_ba": 0.932,
-  "s2_per_class_ba": {
-    "Lymphocyte": 0.942026,
-    "Cancer": 0.933138,
-    "Other": 0.917072,
-    "Stromal": 0.935875
-  },
-  "s3_n": 5082,
-  "s3_overall_acc": 0.897678,
-  "s3_macro_ba": 0.912941,
-  "s3_reported_ba": 0.913,
-  "s3_per_class_ba": {
-    "Lymphocyte": 0.891008,
-    "Cancer": 0.93354,
-    "Other": 0.877641,
-    "Stromal": 0.949574
-  },
-  "s7_mr_computed_sum": 21808759,
-  "s7_mr_reported_total": 18228331,
-  "s7_mr_diff": 3580428,
-  "s7_diag_reported_median": 1478764,
-  "s7_diag_reported_range_hi": 329544,
-  "rdata_missing": true,
-  "r_loads_rdata": true,
-  "tx_n_all": 100,
-  "tx_events_all": 41,
-  "tx_n_regional": 85,
-  "tx_events_regional": 39,
-  "tx_n_luad_lusc_mv": 78,
-  "tx_events_luad_lusc_mv": 34,
-  "tx_reg_hist_counts": {
-    "LUAD": 49,
-    "LUSC": 30,
-    "Other": 6
-  },
-  "tx_med_dfs_all100": 923.0,
-  "tx_med_dfs_reg85": 915.0,
-  "la_n_all": 970,
-  "la_events_all": 512,
-  "la_med_rfs_all": 684.5,
-  "la_n_stage_complete": 827,
-  "la_events_stage_complete": 427,
-  "la_n_stage_missing": 143,
-  "la_events_stage_missing": 85,
-  "la_n_pack_years_nonna": 758,
-  "la_events_pack_years_nonna": 393,
-  "la_n_pack_years_missing": 212,
-  "la_events_pack_years_missing": 119,
-  "la_n_complete_case": 651,
-  "la_events_complete_case": 328,
-  "tx1_hr": 1.390658,
-  "tx1_p": 0.002012580581470208,
-  "tx2_hr": 2.67758,
-  "tx2_p": 0.0024905735275697165,
-  "tx2_km_p": 0.001704077869425861,
-  "tx4_hr": 1.401847,
-  "tx4_p": 0.01930259301079854,
-  "tx5_hr": 2.81592,
-  "tx5_p": 0.007434225040551185,
-  "tx6_cold_hr": 1.518629,
-  "tx6_cold_p": 0.02924451562055074,
-  "tx6_lym_hr": 1.015275,
-  "tx6_lym_p": 0.5289582910483622,
-  "tx_models": {
-    "tx1_unadj_cont": {
-      "hr": 1.390658,
-      "ci_lo": 1.128051,
-      "ci_hi": 1.714399,
-      "p": 0.002012580581470208,
-      "n": 85,
-      "events": 39
-    },
-    "tx2_unadj_bin": {
-      "hr": 2.67758,
-      "ci_lo": 1.414332,
-      "ci_hi": 5.06913,
-      "p": 0.0024905735275697165,
-      "n": 85,
-      "events": 39
-    },
-    "tx4_mv_cont": {
-      "hr": 1.401847,
-      "ci_lo": 1.056346,
-      "ci_hi": 1.860352,
-      "p": 0.01930259301079854,
-      "n": 78,
-      "events": 34
-    },
-    "tx5_mv_bin": {
-      "hr": 2.81592,
-      "ci_lo": 1.319469,
-      "ci_hi": 6.009543,
-      "p": 0.007434225040551185,
-      "n": 78,
-      "events": 34
-    },
-    "tx6_mv_joint_cold": {
-      "hr": 1.518629,
-      "ci_lo": 1.043104,
-      "ci_hi": 2.210935,
-      "p": 0.02924451562055074,
-      "n": 78,
-      "events": 34
-    },
-    "tx6_mv_joint_lym": {
-      "hr": 1.015275,
-      "ci_lo": 0.968476,
-      "ci_hi": 1.064335,
-      "p": 0.5289582910483622,
-      "n": 78,
-      "events": 34
-    }
-  },
+  "la1_ci_hi": 1.172903,
+  "la1_ci_lo": 1.072597,
   "la1_hr": 1.121629,
   "la1_p": 4.83085319697184e-07,
   "la1_ph_p": 0.05794498803924272,
+  "la2_ci_hi": 1.737669,
+  "la2_ci_lo": 1.225676,
   "la2_hr": 1.45939,
-  "la2_p": 2.1836949361564733e-05,
   "la2_km_p": 1.9574352025047356e-05,
+  "la2_p": 2.1836949361564733e-05,
+  "la3_cold_ci_hi": 1.186673,
+  "la3_cold_ci_lo": 1.034928,
   "la3_cold_hr": 1.108206,
   "la3_cold_p": 0.0032445233777345776,
+  "la3_lym_ci_hi": 1.016637,
+  "la3_lym_ci_lo": 0.973808,
   "la3_lym_hr": 0.994992,
   "la3_lym_p": 0.6474779172428164,
+  "la4_ci_hi": 1.168011,
+  "la4_ci_lo": 1.06136,
   "la4_hr": 1.11341,
   "la4_p": 1.0928917186522824e-05,
+  "la5_ci_hi": 0.979483,
+  "la5_ci_lo": 0.948749,
   "la5_hr": 0.963994,
   "la5_p": 6.518106822959246e-06,
+  "la6_cold_ci_hi": 1.131417,
+  "la6_cold_ci_lo": 0.96797,
   "la6_cold_hr": 1.046508,
   "la6_cold_p": 0.25341970373266826,
+  "la6_lym_ci_hi": 0.999409,
+  "la6_lym_ci_lo": 0.950841,
   "la6_lym_hr": 0.974822,
   "la6_lym_p": 0.044804968080710404,
+  "la7_cold_ci_hi": 1.588284,
+  "la7_cold_ci_lo": 0.895254,
   "la7_cold_hr": 1.192442,
   "la7_cold_p": 0.22881643106137955,
+  "la7_lym_ci_hi": 0.997356,
+  "la7_lym_ci_lo": 0.951747,
   "la7_lym_hr": 0.974285,
   "la7_lym_p": 0.02913310727550309,
+  "la8_cold_ci_hi": 1.573442,
+  "la8_cold_ci_lo": 0.816803,
   "la8_cold_hr": 1.133663,
   "la8_cold_p": 0.4532066551007974,
+  "la8_lym_ci_hi": 0.997715,
+  "la8_lym_ci_lo": 0.944208,
   "la8_lym_hr": 0.970593,
   "la8_lym_p": 0.033782267060856644,
+  "la9_cold_ci_hi": 1.129323,
+  "la9_cold_ci_lo": 0.982455,
   "la9_cold_hr": 1.053332,
   "la9_cold_p": 0.14376117593063995,
+  "la9_lym_ci_hi": 1.003944,
+  "la9_lym_ci_lo": 0.960408,
   "la9_lym_hr": 0.981935,
   "la9_lym_p": 0.10698037465209284,
+  "la_events_all": 512,
+  "la_events_complete_case": 328,
+  "la_events_pack_years_missing": 119,
+  "la_events_pack_years_nonna": 393,
+  "la_events_stage_complete": 427,
+  "la_events_stage_missing": 85,
+  "la_med_rfs_all": 684.5,
+  "la_n_all": 970,
+  "la_n_complete_case": 651,
+  "la_n_pack_years_missing": 212,
+  "la_n_pack_years_nonna": 758,
+  "la_n_stage_complete": 827,
+  "la_n_stage_missing": 143,
   "la_ncold_hr_attenuation_ratio": 0.939913,
-  "la_models": {
-    "la1_unadj_cont": {
-      "hr": 1.121629,
-      "ci_lo": 1.072597,
-      "ci_hi": 1.172903,
-      "p": 4.83085319697184e-07,
-      "n": 970,
-      "events": 512
-    },
-    "la2_unadj_bin": {
-      "hr": 1.45939,
-      "ci_lo": 1.225676,
-      "ci_hi": 1.737669,
-      "p": 2.1836949361564733e-05,
-      "n": 970,
-      "events": 512
-    },
-    "la3_unadj_joint_cold": {
-      "hr": 1.108206,
-      "ci_lo": 1.034928,
-      "ci_hi": 1.186673,
-      "p": 0.0032445233777345776,
-      "n": 970,
-      "events": 512
-    },
-    "la3_unadj_joint_lym": {
-      "hr": 0.994992,
-      "ci_lo": 0.973808,
-      "ci_hi": 1.016637,
-      "p": 0.6474779172428164,
-      "n": 970,
-      "events": 512
-    },
-    "la4_mv_single_cold": {
-      "hr": 1.11341,
-      "ci_lo": 1.06136,
-      "ci_hi": 1.168011,
-      "p": 1.0928917186522824e-05,
-      "n": 827,
-      "events": 427
-    },
-    "la5_mv_single_lym": {
-      "hr": 0.963994,
-      "ci_lo": 0.948749,
-      "ci_hi": 0.979483,
-      "p": 6.518106822959246e-06,
-      "n": 827,
-      "events": 427
-    },
-    "la6_mv_joint_cold": {
-      "hr": 1.046508,
-      "ci_lo": 0.96797,
-      "ci_hi": 1.131417,
-      "p": 0.25341970373266826,
-      "n": 827,
-      "events": 427
-    },
-    "la6_mv_joint_lym": {
-      "hr": 0.974822,
-      "ci_lo": 0.950841,
-      "ci_hi": 0.999409,
-      "p": 0.044804968080710404,
-      "n": 827,
-      "events": 427
-    },
-    "la7_mv_joint_bin_cold": {
-      "hr": 1.192442,
-      "ci_lo": 0.895254,
-      "ci_hi": 1.588284,
-      "p": 0.22881643106137955,
-      "n": 827,
-      "events": 427
-    },
-    "la7_mv_joint_bin_lym": {
-      "hr": 0.974285,
-      "ci_lo": 0.951747,
-      "ci_hi": 0.997356,
-      "p": 0.02913310727550309,
-      "n": 827,
-      "events": 427
-    },
-    "la8_mv_joint_cc_cold": {
-      "hr": 1.133663,
-      "ci_lo": 0.816803,
-      "ci_hi": 1.573442,
-      "p": 0.4532066551007974,
-      "n": 651,
-      "events": 328
-    },
-    "la8_mv_joint_cc_lym": {
-      "hr": 0.970593,
-      "ci_lo": 0.944208,
-      "ci_hi": 0.997715,
-      "p": 0.033782267060856644,
-      "n": 651,
-      "events": 328
-    },
-    "la9_mv_joint_missind_cold": {
-      "hr": 1.053332,
-      "ci_lo": 0.982455,
-      "ci_hi": 1.129323,
-      "p": 0.14376117593063995,
-      "n": 970,
-      "events": 512
-    },
-    "la9_mv_joint_missind_lym": {
-      "hr": 0.981935,
-      "ci_lo": 0.960408,
-      "ci_hi": 1.003944,
-      "p": 0.10698037465209284,
-      "n": 970,
-      "events": 512
-    }
-  },
-  "la_spearman_rho": -0.8581,
   "la_pearson_r": -0.744,
+  "la_pk_miss_med_rfs": 370.5,
+  "la_pk_obs_med_rfs": 779.0,
+  "la_spearman_rho": -0.8581,
+  "la_stage_miss_med_rfs": 571.0,
+  "la_stage_obs_med_rfs": 714.0,
   "la_vif": 2.24,
   "missing_pack_years_lr_p": 0.00012160566727013586,
   "missing_stage_lr_p": 0.01907109746523092,
-  "la_pk_obs_med_rfs": 779.0,
-  "la_pk_miss_med_rfs": 370.5,
-  "la_stage_obs_med_rfs": 714.0,
-  "la_stage_miss_med_rfs": 571.0
+  "r_loads_rdata": true,
+  "rdata_missing": true,
+  "s2_ba_cancer": 0.933138,
+  "s2_ba_lymphocyte": 0.942026,
+  "s2_ba_other": 0.917072,
+  "s2_ba_stromal": 0.935875,
+  "s2_macro_ba": 0.932028,
+  "s2_n": 5951,
+  "s2_overall_acc": 0.907411,
+  "s2_reported_ba": 0.932,
+  "s3_ba_cancer": 0.93354,
+  "s3_ba_lymphocyte": 0.891008,
+  "s3_ba_other": 0.877641,
+  "s3_ba_stromal": 0.949574,
+  "s3_macro_ba": 0.912941,
+  "s3_n": 5082,
+  "s3_overall_acc": 0.897678,
+  "s3_reported_ba": 0.913,
+  "s7_diag_reported_median": 1478764,
+  "s7_diag_reported_range_hi": 329544,
+  "s7_mr_computed_sum": 21808759,
+  "s7_mr_diff": 3580428,
+  "s7_mr_reported_total": 18228331,
+  "tx1_ci_hi": 1.714399,
+  "tx1_ci_lo": 1.128051,
+  "tx1_hr": 1.390658,
+  "tx1_p": 0.002012580581470208,
+  "tx2_ci_hi": 5.06913,
+  "tx2_ci_lo": 1.414332,
+  "tx2_hr": 2.67758,
+  "tx2_km_p": 0.001704077869425861,
+  "tx2_p": 0.0024905735275697165,
+  "tx4_ci_hi": 1.860352,
+  "tx4_ci_lo": 1.056346,
+  "tx4_hr": 1.401847,
+  "tx4_p": 0.01930259301079854,
+  "tx5_ci_hi": 6.009543,
+  "tx5_ci_lo": 1.319469,
+  "tx5_hr": 2.81592,
+  "tx5_p": 0.007434225040551185,
+  "tx6_cold_ci_hi": 2.210935,
+  "tx6_cold_ci_lo": 1.043104,
+  "tx6_cold_hr": 1.518629,
+  "tx6_cold_p": 0.02924451562055074,
+  "tx6_lym_ci_hi": 1.064335,
+  "tx6_lym_ci_lo": 0.968476,
+  "tx6_lym_hr": 1.015275,
+  "tx6_lym_p": 0.5289582910483622,
+  "tx_events_all": 41,
+  "tx_events_luad_lusc_mv": 34,
+  "tx_events_regional": 39,
+  "tx_med_dfs_all100": 923.0,
+  "tx_med_dfs_reg85": 915.0,
+  "tx_n_all": 100,
+  "tx_n_luad_lusc_mv": 78,
+  "tx_n_regional": 85,
+  "tx_reg_hist_luad": 49,
+  "tx_reg_hist_lusc": 30,
+  "tx_reg_hist_other": 6
 }</script>
           <div class="table-wrap">
             <table class="metrics-table" id="metrics-table">
@@ -1115,6 +985,16 @@ python3 make_figures.py</code></pre></div>
                 </tr>
               </thead>
               <tbody>
+                
+                  <tr data-metric-haystack="la1_ci_hi 1.1729">
+                    <td><code>la1_ci_hi</code></td>
+                    <td class="metric-val"><code>1.1729</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la1_ci_lo 1.0726">
+                    <td><code>la1_ci_lo</code></td>
+                    <td class="metric-val"><code>1.0726</code></td>
+                  </tr>
                 
                   <tr data-metric-haystack="la1_hr 1.12163">
                     <td><code>la1_hr</code></td>
@@ -1129,6 +1009,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="la1_ph_p 0.057945">
                     <td><code>la1_ph_p</code></td>
                     <td class="metric-val"><code>0.057945</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la2_ci_hi 1.73767">
+                    <td><code>la2_ci_hi</code></td>
+                    <td class="metric-val"><code>1.73767</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la2_ci_lo 1.22568">
+                    <td><code>la2_ci_lo</code></td>
+                    <td class="metric-val"><code>1.22568</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="la2_hr 1.45939">
@@ -1146,6 +1036,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>2.18369e-05</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="la3_cold_ci_hi 1.18667">
+                    <td><code>la3_cold_ci_hi</code></td>
+                    <td class="metric-val"><code>1.18667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la3_cold_ci_lo 1.03493">
+                    <td><code>la3_cold_ci_lo</code></td>
+                    <td class="metric-val"><code>1.03493</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="la3_cold_hr 1.10821">
                     <td><code>la3_cold_hr</code></td>
                     <td class="metric-val"><code>1.10821</code></td>
@@ -1154,6 +1054,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="la3_cold_p 0.00324452">
                     <td><code>la3_cold_p</code></td>
                     <td class="metric-val"><code>0.00324452</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la3_lym_ci_hi 1.01664">
+                    <td><code>la3_lym_ci_hi</code></td>
+                    <td class="metric-val"><code>1.01664</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la3_lym_ci_lo 0.973808">
+                    <td><code>la3_lym_ci_lo</code></td>
+                    <td class="metric-val"><code>0.973808</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="la3_lym_hr 0.994992">
@@ -1166,6 +1076,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.647478</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="la4_ci_hi 1.16801">
+                    <td><code>la4_ci_hi</code></td>
+                    <td class="metric-val"><code>1.16801</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la4_ci_lo 1.06136">
+                    <td><code>la4_ci_lo</code></td>
+                    <td class="metric-val"><code>1.06136</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="la4_hr 1.11341">
                     <td><code>la4_hr</code></td>
                     <td class="metric-val"><code>1.11341</code></td>
@@ -1174,6 +1094,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="la4_p 1.09289e-05">
                     <td><code>la4_p</code></td>
                     <td class="metric-val"><code>1.09289e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la5_ci_hi 0.979483">
+                    <td><code>la5_ci_hi</code></td>
+                    <td class="metric-val"><code>0.979483</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la5_ci_lo 0.948749">
+                    <td><code>la5_ci_lo</code></td>
+                    <td class="metric-val"><code>0.948749</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="la5_hr 0.963994">
@@ -1186,6 +1116,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>6.51811e-06</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="la6_cold_ci_hi 1.13142">
+                    <td><code>la6_cold_ci_hi</code></td>
+                    <td class="metric-val"><code>1.13142</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la6_cold_ci_lo 0.96797">
+                    <td><code>la6_cold_ci_lo</code></td>
+                    <td class="metric-val"><code>0.96797</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="la6_cold_hr 1.04651">
                     <td><code>la6_cold_hr</code></td>
                     <td class="metric-val"><code>1.04651</code></td>
@@ -1194,6 +1134,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="la6_cold_p 0.25342">
                     <td><code>la6_cold_p</code></td>
                     <td class="metric-val"><code>0.25342</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la6_lym_ci_hi 0.999409">
+                    <td><code>la6_lym_ci_hi</code></td>
+                    <td class="metric-val"><code>0.999409</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la6_lym_ci_lo 0.950841">
+                    <td><code>la6_lym_ci_lo</code></td>
+                    <td class="metric-val"><code>0.950841</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="la6_lym_hr 0.974822">
@@ -1206,6 +1156,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.044805</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="la7_cold_ci_hi 1.58828">
+                    <td><code>la7_cold_ci_hi</code></td>
+                    <td class="metric-val"><code>1.58828</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la7_cold_ci_lo 0.895254">
+                    <td><code>la7_cold_ci_lo</code></td>
+                    <td class="metric-val"><code>0.895254</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="la7_cold_hr 1.19244">
                     <td><code>la7_cold_hr</code></td>
                     <td class="metric-val"><code>1.19244</code></td>
@@ -1214,6 +1174,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="la7_cold_p 0.228816">
                     <td><code>la7_cold_p</code></td>
                     <td class="metric-val"><code>0.228816</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la7_lym_ci_hi 0.997356">
+                    <td><code>la7_lym_ci_hi</code></td>
+                    <td class="metric-val"><code>0.997356</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la7_lym_ci_lo 0.951747">
+                    <td><code>la7_lym_ci_lo</code></td>
+                    <td class="metric-val"><code>0.951747</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="la7_lym_hr 0.974285">
@@ -1226,6 +1196,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.0291331</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="la8_cold_ci_hi 1.57344">
+                    <td><code>la8_cold_ci_hi</code></td>
+                    <td class="metric-val"><code>1.57344</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la8_cold_ci_lo 0.816803">
+                    <td><code>la8_cold_ci_lo</code></td>
+                    <td class="metric-val"><code>0.816803</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="la8_cold_hr 1.13366">
                     <td><code>la8_cold_hr</code></td>
                     <td class="metric-val"><code>1.13366</code></td>
@@ -1234,6 +1214,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="la8_cold_p 0.453207">
                     <td><code>la8_cold_p</code></td>
                     <td class="metric-val"><code>0.453207</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la8_lym_ci_hi 0.997715">
+                    <td><code>la8_lym_ci_hi</code></td>
+                    <td class="metric-val"><code>0.997715</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la8_lym_ci_lo 0.944208">
+                    <td><code>la8_lym_ci_lo</code></td>
+                    <td class="metric-val"><code>0.944208</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="la8_lym_hr 0.970593">
@@ -1246,6 +1236,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.0337823</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="la9_cold_ci_hi 1.12932">
+                    <td><code>la9_cold_ci_hi</code></td>
+                    <td class="metric-val"><code>1.12932</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la9_cold_ci_lo 0.982455">
+                    <td><code>la9_cold_ci_lo</code></td>
+                    <td class="metric-val"><code>0.982455</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="la9_cold_hr 1.05333">
                     <td><code>la9_cold_hr</code></td>
                     <td class="metric-val"><code>1.05333</code></td>
@@ -1254,6 +1254,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="la9_cold_p 0.143761">
                     <td><code>la9_cold_p</code></td>
                     <td class="metric-val"><code>0.143761</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la9_lym_ci_hi 1.00394">
+                    <td><code>la9_lym_ci_hi</code></td>
+                    <td class="metric-val"><code>1.00394</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la9_lym_ci_lo 0.960408">
+                    <td><code>la9_lym_ci_lo</code></td>
+                    <td class="metric-val"><code>0.960408</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="la9_lym_hr 0.981935">
@@ -1299,426 +1309,6 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="la_med_rfs_all 684.5">
                     <td><code>la_med_rfs_all</code></td>
                     <td class="metric-val"><code>684.5</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la1_unadj_cont.ci_hi 1.1729">
-                    <td><code>la_models.la1_unadj_cont.ci_hi</code></td>
-                    <td class="metric-val"><code>1.1729</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la1_unadj_cont.ci_lo 1.0726">
-                    <td><code>la_models.la1_unadj_cont.ci_lo</code></td>
-                    <td class="metric-val"><code>1.0726</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la1_unadj_cont.events 512">
-                    <td><code>la_models.la1_unadj_cont.events</code></td>
-                    <td class="metric-val"><code>512</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la1_unadj_cont.hr 1.12163">
-                    <td><code>la_models.la1_unadj_cont.hr</code></td>
-                    <td class="metric-val"><code>1.12163</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la1_unadj_cont.n 970">
-                    <td><code>la_models.la1_unadj_cont.n</code></td>
-                    <td class="metric-val"><code>970</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la1_unadj_cont.p 4.83085e-07">
-                    <td><code>la_models.la1_unadj_cont.p</code></td>
-                    <td class="metric-val"><code>4.83085e-07</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la2_unadj_bin.ci_hi 1.73767">
-                    <td><code>la_models.la2_unadj_bin.ci_hi</code></td>
-                    <td class="metric-val"><code>1.73767</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la2_unadj_bin.ci_lo 1.22568">
-                    <td><code>la_models.la2_unadj_bin.ci_lo</code></td>
-                    <td class="metric-val"><code>1.22568</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la2_unadj_bin.events 512">
-                    <td><code>la_models.la2_unadj_bin.events</code></td>
-                    <td class="metric-val"><code>512</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la2_unadj_bin.hr 1.45939">
-                    <td><code>la_models.la2_unadj_bin.hr</code></td>
-                    <td class="metric-val"><code>1.45939</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la2_unadj_bin.n 970">
-                    <td><code>la_models.la2_unadj_bin.n</code></td>
-                    <td class="metric-val"><code>970</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la2_unadj_bin.p 2.18369e-05">
-                    <td><code>la_models.la2_unadj_bin.p</code></td>
-                    <td class="metric-val"><code>2.18369e-05</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.ci_hi 1.18667">
-                    <td><code>la_models.la3_unadj_joint_cold.ci_hi</code></td>
-                    <td class="metric-val"><code>1.18667</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.ci_lo 1.03493">
-                    <td><code>la_models.la3_unadj_joint_cold.ci_lo</code></td>
-                    <td class="metric-val"><code>1.03493</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.events 512">
-                    <td><code>la_models.la3_unadj_joint_cold.events</code></td>
-                    <td class="metric-val"><code>512</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.hr 1.10821">
-                    <td><code>la_models.la3_unadj_joint_cold.hr</code></td>
-                    <td class="metric-val"><code>1.10821</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.n 970">
-                    <td><code>la_models.la3_unadj_joint_cold.n</code></td>
-                    <td class="metric-val"><code>970</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.p 0.00324452">
-                    <td><code>la_models.la3_unadj_joint_cold.p</code></td>
-                    <td class="metric-val"><code>0.00324452</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.ci_hi 1.01664">
-                    <td><code>la_models.la3_unadj_joint_lym.ci_hi</code></td>
-                    <td class="metric-val"><code>1.01664</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.ci_lo 0.973808">
-                    <td><code>la_models.la3_unadj_joint_lym.ci_lo</code></td>
-                    <td class="metric-val"><code>0.973808</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.events 512">
-                    <td><code>la_models.la3_unadj_joint_lym.events</code></td>
-                    <td class="metric-val"><code>512</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.hr 0.994992">
-                    <td><code>la_models.la3_unadj_joint_lym.hr</code></td>
-                    <td class="metric-val"><code>0.994992</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.n 970">
-                    <td><code>la_models.la3_unadj_joint_lym.n</code></td>
-                    <td class="metric-val"><code>970</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.p 0.647478">
-                    <td><code>la_models.la3_unadj_joint_lym.p</code></td>
-                    <td class="metric-val"><code>0.647478</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la4_mv_single_cold.ci_hi 1.16801">
-                    <td><code>la_models.la4_mv_single_cold.ci_hi</code></td>
-                    <td class="metric-val"><code>1.16801</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la4_mv_single_cold.ci_lo 1.06136">
-                    <td><code>la_models.la4_mv_single_cold.ci_lo</code></td>
-                    <td class="metric-val"><code>1.06136</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la4_mv_single_cold.events 427">
-                    <td><code>la_models.la4_mv_single_cold.events</code></td>
-                    <td class="metric-val"><code>427</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la4_mv_single_cold.hr 1.11341">
-                    <td><code>la_models.la4_mv_single_cold.hr</code></td>
-                    <td class="metric-val"><code>1.11341</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la4_mv_single_cold.n 827">
-                    <td><code>la_models.la4_mv_single_cold.n</code></td>
-                    <td class="metric-val"><code>827</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la4_mv_single_cold.p 1.09289e-05">
-                    <td><code>la_models.la4_mv_single_cold.p</code></td>
-                    <td class="metric-val"><code>1.09289e-05</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la5_mv_single_lym.ci_hi 0.979483">
-                    <td><code>la_models.la5_mv_single_lym.ci_hi</code></td>
-                    <td class="metric-val"><code>0.979483</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la5_mv_single_lym.ci_lo 0.948749">
-                    <td><code>la_models.la5_mv_single_lym.ci_lo</code></td>
-                    <td class="metric-val"><code>0.948749</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la5_mv_single_lym.events 427">
-                    <td><code>la_models.la5_mv_single_lym.events</code></td>
-                    <td class="metric-val"><code>427</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la5_mv_single_lym.hr 0.963994">
-                    <td><code>la_models.la5_mv_single_lym.hr</code></td>
-                    <td class="metric-val"><code>0.963994</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la5_mv_single_lym.n 827">
-                    <td><code>la_models.la5_mv_single_lym.n</code></td>
-                    <td class="metric-val"><code>827</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la5_mv_single_lym.p 6.51811e-06">
-                    <td><code>la_models.la5_mv_single_lym.p</code></td>
-                    <td class="metric-val"><code>6.51811e-06</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.ci_hi 1.13142">
-                    <td><code>la_models.la6_mv_joint_cold.ci_hi</code></td>
-                    <td class="metric-val"><code>1.13142</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.ci_lo 0.96797">
-                    <td><code>la_models.la6_mv_joint_cold.ci_lo</code></td>
-                    <td class="metric-val"><code>0.96797</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.events 427">
-                    <td><code>la_models.la6_mv_joint_cold.events</code></td>
-                    <td class="metric-val"><code>427</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.hr 1.04651">
-                    <td><code>la_models.la6_mv_joint_cold.hr</code></td>
-                    <td class="metric-val"><code>1.04651</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.n 827">
-                    <td><code>la_models.la6_mv_joint_cold.n</code></td>
-                    <td class="metric-val"><code>827</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.p 0.25342">
-                    <td><code>la_models.la6_mv_joint_cold.p</code></td>
-                    <td class="metric-val"><code>0.25342</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.ci_hi 0.999409">
-                    <td><code>la_models.la6_mv_joint_lym.ci_hi</code></td>
-                    <td class="metric-val"><code>0.999409</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.ci_lo 0.950841">
-                    <td><code>la_models.la6_mv_joint_lym.ci_lo</code></td>
-                    <td class="metric-val"><code>0.950841</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.events 427">
-                    <td><code>la_models.la6_mv_joint_lym.events</code></td>
-                    <td class="metric-val"><code>427</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.hr 0.974822">
-                    <td><code>la_models.la6_mv_joint_lym.hr</code></td>
-                    <td class="metric-val"><code>0.974822</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.n 827">
-                    <td><code>la_models.la6_mv_joint_lym.n</code></td>
-                    <td class="metric-val"><code>827</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.p 0.044805">
-                    <td><code>la_models.la6_mv_joint_lym.p</code></td>
-                    <td class="metric-val"><code>0.044805</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.ci_hi 1.58828">
-                    <td><code>la_models.la7_mv_joint_bin_cold.ci_hi</code></td>
-                    <td class="metric-val"><code>1.58828</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.ci_lo 0.895254">
-                    <td><code>la_models.la7_mv_joint_bin_cold.ci_lo</code></td>
-                    <td class="metric-val"><code>0.895254</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.events 427">
-                    <td><code>la_models.la7_mv_joint_bin_cold.events</code></td>
-                    <td class="metric-val"><code>427</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.hr 1.19244">
-                    <td><code>la_models.la7_mv_joint_bin_cold.hr</code></td>
-                    <td class="metric-val"><code>1.19244</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.n 827">
-                    <td><code>la_models.la7_mv_joint_bin_cold.n</code></td>
-                    <td class="metric-val"><code>827</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.p 0.228816">
-                    <td><code>la_models.la7_mv_joint_bin_cold.p</code></td>
-                    <td class="metric-val"><code>0.228816</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.ci_hi 0.997356">
-                    <td><code>la_models.la7_mv_joint_bin_lym.ci_hi</code></td>
-                    <td class="metric-val"><code>0.997356</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.ci_lo 0.951747">
-                    <td><code>la_models.la7_mv_joint_bin_lym.ci_lo</code></td>
-                    <td class="metric-val"><code>0.951747</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.events 427">
-                    <td><code>la_models.la7_mv_joint_bin_lym.events</code></td>
-                    <td class="metric-val"><code>427</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.hr 0.974285">
-                    <td><code>la_models.la7_mv_joint_bin_lym.hr</code></td>
-                    <td class="metric-val"><code>0.974285</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.n 827">
-                    <td><code>la_models.la7_mv_joint_bin_lym.n</code></td>
-                    <td class="metric-val"><code>827</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.p 0.0291331">
-                    <td><code>la_models.la7_mv_joint_bin_lym.p</code></td>
-                    <td class="metric-val"><code>0.0291331</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.ci_hi 1.57344">
-                    <td><code>la_models.la8_mv_joint_cc_cold.ci_hi</code></td>
-                    <td class="metric-val"><code>1.57344</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.ci_lo 0.816803">
-                    <td><code>la_models.la8_mv_joint_cc_cold.ci_lo</code></td>
-                    <td class="metric-val"><code>0.816803</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.events 328">
-                    <td><code>la_models.la8_mv_joint_cc_cold.events</code></td>
-                    <td class="metric-val"><code>328</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.hr 1.13366">
-                    <td><code>la_models.la8_mv_joint_cc_cold.hr</code></td>
-                    <td class="metric-val"><code>1.13366</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.n 651">
-                    <td><code>la_models.la8_mv_joint_cc_cold.n</code></td>
-                    <td class="metric-val"><code>651</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.p 0.453207">
-                    <td><code>la_models.la8_mv_joint_cc_cold.p</code></td>
-                    <td class="metric-val"><code>0.453207</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.ci_hi 0.997715">
-                    <td><code>la_models.la8_mv_joint_cc_lym.ci_hi</code></td>
-                    <td class="metric-val"><code>0.997715</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.ci_lo 0.944208">
-                    <td><code>la_models.la8_mv_joint_cc_lym.ci_lo</code></td>
-                    <td class="metric-val"><code>0.944208</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.events 328">
-                    <td><code>la_models.la8_mv_joint_cc_lym.events</code></td>
-                    <td class="metric-val"><code>328</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.hr 0.970593">
-                    <td><code>la_models.la8_mv_joint_cc_lym.hr</code></td>
-                    <td class="metric-val"><code>0.970593</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.n 651">
-                    <td><code>la_models.la8_mv_joint_cc_lym.n</code></td>
-                    <td class="metric-val"><code>651</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.p 0.0337823">
-                    <td><code>la_models.la8_mv_joint_cc_lym.p</code></td>
-                    <td class="metric-val"><code>0.0337823</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.ci_hi 1.12932">
-                    <td><code>la_models.la9_mv_joint_missind_cold.ci_hi</code></td>
-                    <td class="metric-val"><code>1.12932</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.ci_lo 0.982455">
-                    <td><code>la_models.la9_mv_joint_missind_cold.ci_lo</code></td>
-                    <td class="metric-val"><code>0.982455</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.events 512">
-                    <td><code>la_models.la9_mv_joint_missind_cold.events</code></td>
-                    <td class="metric-val"><code>512</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.hr 1.05333">
-                    <td><code>la_models.la9_mv_joint_missind_cold.hr</code></td>
-                    <td class="metric-val"><code>1.05333</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.n 970">
-                    <td><code>la_models.la9_mv_joint_missind_cold.n</code></td>
-                    <td class="metric-val"><code>970</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.p 0.143761">
-                    <td><code>la_models.la9_mv_joint_missind_cold.p</code></td>
-                    <td class="metric-val"><code>0.143761</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.ci_hi 1.00394">
-                    <td><code>la_models.la9_mv_joint_missind_lym.ci_hi</code></td>
-                    <td class="metric-val"><code>1.00394</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.ci_lo 0.960408">
-                    <td><code>la_models.la9_mv_joint_missind_lym.ci_lo</code></td>
-                    <td class="metric-val"><code>0.960408</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.events 512">
-                    <td><code>la_models.la9_mv_joint_missind_lym.events</code></td>
-                    <td class="metric-val"><code>512</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.hr 0.981935">
-                    <td><code>la_models.la9_mv_joint_missind_lym.hr</code></td>
-                    <td class="metric-val"><code>0.981935</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.n 970">
-                    <td><code>la_models.la9_mv_joint_missind_lym.n</code></td>
-                    <td class="metric-val"><code>970</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.p 0.10698">
-                    <td><code>la_models.la9_mv_joint_missind_lym.p</code></td>
-                    <td class="metric-val"><code>0.10698</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="la_n_all 970">
@@ -1811,6 +1401,26 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>True</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="s2_ba_cancer 0.933138">
+                    <td><code>s2_ba_cancer</code></td>
+                    <td class="metric-val"><code>0.933138</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_ba_lymphocyte 0.942026">
+                    <td><code>s2_ba_lymphocyte</code></td>
+                    <td class="metric-val"><code>0.942026</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_ba_other 0.917072">
+                    <td><code>s2_ba_other</code></td>
+                    <td class="metric-val"><code>0.917072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_ba_stromal 0.935875">
+                    <td><code>s2_ba_stromal</code></td>
+                    <td class="metric-val"><code>0.935875</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="s2_macro_ba 0.932028">
                     <td><code>s2_macro_ba</code></td>
                     <td class="metric-val"><code>0.932028</code></td>
@@ -1826,29 +1436,29 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.907411</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="s2_per_class_ba.cancer 0.933138">
-                    <td><code>s2_per_class_ba.Cancer</code></td>
-                    <td class="metric-val"><code>0.933138</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="s2_per_class_ba.lymphocyte 0.942026">
-                    <td><code>s2_per_class_ba.Lymphocyte</code></td>
-                    <td class="metric-val"><code>0.942026</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="s2_per_class_ba.other 0.917072">
-                    <td><code>s2_per_class_ba.Other</code></td>
-                    <td class="metric-val"><code>0.917072</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="s2_per_class_ba.stromal 0.935875">
-                    <td><code>s2_per_class_ba.Stromal</code></td>
-                    <td class="metric-val"><code>0.935875</code></td>
-                  </tr>
-                
                   <tr data-metric-haystack="s2_reported_ba 0.932">
                     <td><code>s2_reported_ba</code></td>
                     <td class="metric-val"><code>0.932</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_ba_cancer 0.93354">
+                    <td><code>s3_ba_cancer</code></td>
+                    <td class="metric-val"><code>0.93354</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_ba_lymphocyte 0.891008">
+                    <td><code>s3_ba_lymphocyte</code></td>
+                    <td class="metric-val"><code>0.891008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_ba_other 0.877641">
+                    <td><code>s3_ba_other</code></td>
+                    <td class="metric-val"><code>0.877641</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_ba_stromal 0.949574">
+                    <td><code>s3_ba_stromal</code></td>
+                    <td class="metric-val"><code>0.949574</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="s3_macro_ba 0.912941">
@@ -1864,26 +1474,6 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="s3_overall_acc 0.897678">
                     <td><code>s3_overall_acc</code></td>
                     <td class="metric-val"><code>0.897678</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="s3_per_class_ba.cancer 0.93354">
-                    <td><code>s3_per_class_ba.Cancer</code></td>
-                    <td class="metric-val"><code>0.93354</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="s3_per_class_ba.lymphocyte 0.891008">
-                    <td><code>s3_per_class_ba.Lymphocyte</code></td>
-                    <td class="metric-val"><code>0.891008</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="s3_per_class_ba.other 0.877641">
-                    <td><code>s3_per_class_ba.Other</code></td>
-                    <td class="metric-val"><code>0.877641</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="s3_per_class_ba.stromal 0.949574">
-                    <td><code>s3_per_class_ba.Stromal</code></td>
-                    <td class="metric-val"><code>0.949574</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="s3_reported_ba 0.913">
@@ -1916,6 +1506,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>18228331</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="tx1_ci_hi 1.7144">
+                    <td><code>tx1_ci_hi</code></td>
+                    <td class="metric-val"><code>1.7144</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx1_ci_lo 1.12805">
+                    <td><code>tx1_ci_lo</code></td>
+                    <td class="metric-val"><code>1.12805</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="tx1_hr 1.39066">
                     <td><code>tx1_hr</code></td>
                     <td class="metric-val"><code>1.39066</code></td>
@@ -1924,6 +1524,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="tx1_p 0.00201258">
                     <td><code>tx1_p</code></td>
                     <td class="metric-val"><code>0.00201258</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx2_ci_hi 5.06913">
+                    <td><code>tx2_ci_hi</code></td>
+                    <td class="metric-val"><code>5.06913</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx2_ci_lo 1.41433">
+                    <td><code>tx2_ci_lo</code></td>
+                    <td class="metric-val"><code>1.41433</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="tx2_hr 2.67758">
@@ -1941,6 +1551,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.00249057</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="tx4_ci_hi 1.86035">
+                    <td><code>tx4_ci_hi</code></td>
+                    <td class="metric-val"><code>1.86035</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx4_ci_lo 1.05635">
+                    <td><code>tx4_ci_lo</code></td>
+                    <td class="metric-val"><code>1.05635</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="tx4_hr 1.40185">
                     <td><code>tx4_hr</code></td>
                     <td class="metric-val"><code>1.40185</code></td>
@@ -1949,6 +1569,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="tx4_p 0.0193026">
                     <td><code>tx4_p</code></td>
                     <td class="metric-val"><code>0.0193026</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx5_ci_hi 6.00954">
+                    <td><code>tx5_ci_hi</code></td>
+                    <td class="metric-val"><code>6.00954</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx5_ci_lo 1.31947">
+                    <td><code>tx5_ci_lo</code></td>
+                    <td class="metric-val"><code>1.31947</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="tx5_hr 2.81592">
@@ -1961,6 +1591,16 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.00743423</code></td>
                   </tr>
                 
+                  <tr data-metric-haystack="tx6_cold_ci_hi 2.21094">
+                    <td><code>tx6_cold_ci_hi</code></td>
+                    <td class="metric-val"><code>2.21094</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx6_cold_ci_lo 1.0431">
+                    <td><code>tx6_cold_ci_lo</code></td>
+                    <td class="metric-val"><code>1.0431</code></td>
+                  </tr>
+                
                   <tr data-metric-haystack="tx6_cold_hr 1.51863">
                     <td><code>tx6_cold_hr</code></td>
                     <td class="metric-val"><code>1.51863</code></td>
@@ -1969,6 +1609,16 @@ python3 make_figures.py</code></pre></div>
                   <tr data-metric-haystack="tx6_cold_p 0.0292445">
                     <td><code>tx6_cold_p</code></td>
                     <td class="metric-val"><code>0.0292445</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx6_lym_ci_hi 1.06434">
+                    <td><code>tx6_lym_ci_hi</code></td>
+                    <td class="metric-val"><code>1.06434</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx6_lym_ci_lo 0.968476">
+                    <td><code>tx6_lym_ci_lo</code></td>
+                    <td class="metric-val"><code>0.968476</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="tx6_lym_hr 1.01527">
@@ -2006,186 +1656,6 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>915</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.ci_hi 1.7144">
-                    <td><code>tx_models.tx1_unadj_cont.ci_hi</code></td>
-                    <td class="metric-val"><code>1.7144</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.ci_lo 1.12805">
-                    <td><code>tx_models.tx1_unadj_cont.ci_lo</code></td>
-                    <td class="metric-val"><code>1.12805</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.events 39">
-                    <td><code>tx_models.tx1_unadj_cont.events</code></td>
-                    <td class="metric-val"><code>39</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.hr 1.39066">
-                    <td><code>tx_models.tx1_unadj_cont.hr</code></td>
-                    <td class="metric-val"><code>1.39066</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.n 85">
-                    <td><code>tx_models.tx1_unadj_cont.n</code></td>
-                    <td class="metric-val"><code>85</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.p 0.00201258">
-                    <td><code>tx_models.tx1_unadj_cont.p</code></td>
-                    <td class="metric-val"><code>0.00201258</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.ci_hi 5.06913">
-                    <td><code>tx_models.tx2_unadj_bin.ci_hi</code></td>
-                    <td class="metric-val"><code>5.06913</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.ci_lo 1.41433">
-                    <td><code>tx_models.tx2_unadj_bin.ci_lo</code></td>
-                    <td class="metric-val"><code>1.41433</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.events 39">
-                    <td><code>tx_models.tx2_unadj_bin.events</code></td>
-                    <td class="metric-val"><code>39</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.hr 2.67758">
-                    <td><code>tx_models.tx2_unadj_bin.hr</code></td>
-                    <td class="metric-val"><code>2.67758</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.n 85">
-                    <td><code>tx_models.tx2_unadj_bin.n</code></td>
-                    <td class="metric-val"><code>85</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.p 0.00249057">
-                    <td><code>tx_models.tx2_unadj_bin.p</code></td>
-                    <td class="metric-val"><code>0.00249057</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx4_mv_cont.ci_hi 1.86035">
-                    <td><code>tx_models.tx4_mv_cont.ci_hi</code></td>
-                    <td class="metric-val"><code>1.86035</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx4_mv_cont.ci_lo 1.05635">
-                    <td><code>tx_models.tx4_mv_cont.ci_lo</code></td>
-                    <td class="metric-val"><code>1.05635</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx4_mv_cont.events 34">
-                    <td><code>tx_models.tx4_mv_cont.events</code></td>
-                    <td class="metric-val"><code>34</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx4_mv_cont.hr 1.40185">
-                    <td><code>tx_models.tx4_mv_cont.hr</code></td>
-                    <td class="metric-val"><code>1.40185</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx4_mv_cont.n 78">
-                    <td><code>tx_models.tx4_mv_cont.n</code></td>
-                    <td class="metric-val"><code>78</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx4_mv_cont.p 0.0193026">
-                    <td><code>tx_models.tx4_mv_cont.p</code></td>
-                    <td class="metric-val"><code>0.0193026</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx5_mv_bin.ci_hi 6.00954">
-                    <td><code>tx_models.tx5_mv_bin.ci_hi</code></td>
-                    <td class="metric-val"><code>6.00954</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx5_mv_bin.ci_lo 1.31947">
-                    <td><code>tx_models.tx5_mv_bin.ci_lo</code></td>
-                    <td class="metric-val"><code>1.31947</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx5_mv_bin.events 34">
-                    <td><code>tx_models.tx5_mv_bin.events</code></td>
-                    <td class="metric-val"><code>34</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx5_mv_bin.hr 2.81592">
-                    <td><code>tx_models.tx5_mv_bin.hr</code></td>
-                    <td class="metric-val"><code>2.81592</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx5_mv_bin.n 78">
-                    <td><code>tx_models.tx5_mv_bin.n</code></td>
-                    <td class="metric-val"><code>78</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx5_mv_bin.p 0.00743423">
-                    <td><code>tx_models.tx5_mv_bin.p</code></td>
-                    <td class="metric-val"><code>0.00743423</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.ci_hi 2.21094">
-                    <td><code>tx_models.tx6_mv_joint_cold.ci_hi</code></td>
-                    <td class="metric-val"><code>2.21094</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.ci_lo 1.0431">
-                    <td><code>tx_models.tx6_mv_joint_cold.ci_lo</code></td>
-                    <td class="metric-val"><code>1.0431</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.events 34">
-                    <td><code>tx_models.tx6_mv_joint_cold.events</code></td>
-                    <td class="metric-val"><code>34</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.hr 1.51863">
-                    <td><code>tx_models.tx6_mv_joint_cold.hr</code></td>
-                    <td class="metric-val"><code>1.51863</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.n 78">
-                    <td><code>tx_models.tx6_mv_joint_cold.n</code></td>
-                    <td class="metric-val"><code>78</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.p 0.0292445">
-                    <td><code>tx_models.tx6_mv_joint_cold.p</code></td>
-                    <td class="metric-val"><code>0.0292445</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.ci_hi 1.06434">
-                    <td><code>tx_models.tx6_mv_joint_lym.ci_hi</code></td>
-                    <td class="metric-val"><code>1.06434</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.ci_lo 0.968476">
-                    <td><code>tx_models.tx6_mv_joint_lym.ci_lo</code></td>
-                    <td class="metric-val"><code>0.968476</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.events 34">
-                    <td><code>tx_models.tx6_mv_joint_lym.events</code></td>
-                    <td class="metric-val"><code>34</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.hr 1.01527">
-                    <td><code>tx_models.tx6_mv_joint_lym.hr</code></td>
-                    <td class="metric-val"><code>1.01527</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.n 78">
-                    <td><code>tx_models.tx6_mv_joint_lym.n</code></td>
-                    <td class="metric-val"><code>78</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.p 0.528958">
-                    <td><code>tx_models.tx6_mv_joint_lym.p</code></td>
-                    <td class="metric-val"><code>0.528958</code></td>
-                  </tr>
-                
                   <tr data-metric-haystack="tx_n_all 100">
                     <td><code>tx_n_all</code></td>
                     <td class="metric-val"><code>100</code></td>
@@ -2201,18 +1671,18 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>85</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="tx_reg_hist_counts.luad 49">
-                    <td><code>tx_reg_hist_counts.LUAD</code></td>
+                  <tr data-metric-haystack="tx_reg_hist_luad 49">
+                    <td><code>tx_reg_hist_luad</code></td>
                     <td class="metric-val"><code>49</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="tx_reg_hist_counts.lusc 30">
-                    <td><code>tx_reg_hist_counts.LUSC</code></td>
+                  <tr data-metric-haystack="tx_reg_hist_lusc 30">
+                    <td><code>tx_reg_hist_lusc</code></td>
                     <td class="metric-val"><code>30</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="tx_reg_hist_counts.other 6">
-                    <td><code>tx_reg_hist_counts.Other</code></td>
+                  <tr data-metric-haystack="tx_reg_hist_other 6">
+                    <td><code>tx_reg_hist_other</code></td>
                     <td class="metric-val"><code>6</code></td>
                   </tr>
                 

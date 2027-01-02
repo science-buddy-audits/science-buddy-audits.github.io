@@ -124,7 +124,7 @@
         
         
           <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
-            Verified Metrics (212)
+            Verified Metrics (165)
           </button>
         
         <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
@@ -801,459 +801,214 @@ uv run --frozen python case_13/make_figures.py</code></pre></div>
               <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
             </label>
             <div class="metrics-actions">
-              <span class="muted" id="metrics-count">212 verified metrics</span>
+              <span class="muted" id="metrics-count">165 verified metrics</span>
               <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
             </div>
           </div>
           <script type="application/json" id="metrics-json-data">{
-  "case_id": "case_13",
-  "rev1_automated_verdict": "invalidated",
-  "post_execution_review_endorsed_verdict": "fragile",
-  "post_execution_review_note": "Original Rev. 1 automated verdict is INVALIDATED (preserved unchanged); Independent Post-Execution Scientific Review separately endorses FRAGILE on exploratory neuroimaging because behavioral gains replicate, the reported nonsignificant H1-H3 regressions reproduce, and full-cohort DiD (p=0.01656) and exact 65,536-pattern FA sign-flip permutation (FWER p=0.03275, cluster-mass p=0.02820) survive at N=16.",
+  "c1_ndr_mean_diff": -42.7117,
+  "c1_ndr_paired_p": 4.592014173138932e-05,
+  "c1_ndr_paired_t": 5.4204,
+  "c1_perc_paired_p": 2.705492325591589e-06,
+  "c1_perc_paired_t": -6.8724,
+  "c2_hvf_mean_improve": 28.3094,
+  "c2_hvf_ndr_adj_r2": 0.22603,
+  "c2_hvf_ndr_f": 5.38059,
+  "c2_hvf_ndr_n": 16,
+  "c2_hvf_ndr_no_r011_adj_r2": 0.124696,
+  "c2_hvf_ndr_no_r011_n": 15,
+  "c2_hvf_ndr_no_r011_p": 0.10720158,
+  "c2_hvf_ndr_no_r011_r": -0.432687,
+  "c2_hvf_ndr_p": 0.03598553,
+  "c2_hvf_ndr_r": -0.526904,
+  "c2_hvf_net_mean": 23.6631,
+  "c2_hvf_net_p": 0.020021,
+  "c2_hvf_net_t": 2.602,
+  "c2_hvf_p": 0.004581,
+  "did_fa_mean": 0.028486,
+  "did_fa_n": 16,
+  "did_fa_p": 0.016557,
+  "did_fa_t": 2.69702,
+  "disp_loo_displacements": [
+    4.62,
+    1.491,
+    2.496,
+    3.561,
+    5.694,
+    1.982,
+    22.365,
+    1.701,
+    4.031,
+    13.456,
+    0.511,
+    1.228,
+    3.27,
+    2.158,
+    12.379,
+    0.982
+  ],
+  "disp_loo_fa_changes": [
+    0.015593,
+    0.028604,
+    0.000585,
+    -0.001131,
+    0.031726,
+    0.027656,
+    0.132994,
+    -0.038198,
+    0.011217,
+    0.07065,
+    -0.015732,
+    -0.000407,
+    -9.4e-05,
+    -0.021903,
+    0.050041,
+    0.012533
+  ],
+  "disp_loo_max_did_p": 0.030662,
+  "disp_loo_max_fa_p": 0.14938,
+  "disp_loo_min_did_p": 0.007173,
+  "disp_loo_min_fa_p": 0.039486,
+  "disp_lt10_did_paired_p": 0.084377,
+  "disp_lt10_fa_lmm_p": 0.157062,
+  "disp_lt10_fa_paired_p": 0.510527,
+  "disp_lt10_mean_fa_change": 0.003881,
+  "disp_lt10_n_kept": 13,
+  "disp_p_blind_vs_sight": 0.02007,
+  "disp_p_vs_fa": 1.6566494508401453e-06,
+  "disp_r2_vs_fa": 0.815631,
+  "disp_r_blind_vs_sight": 0.574,
+  "disp_r_vs_fa": 0.90312,
+  "disp_top3_values": [
+    22.365,
+    13.456,
+    12.379
+  ],
+  "distal_fa_diff_median_lag1_ac": 0.9292,
+  "distal_fa_lmm_beta": 0.019008,
+  "distal_fa_lmm_p": 5.679718019398816e-10,
+  "distal_fa_lmm_resid_lag1_ac": 0.948,
+  "distal_fa_lmm_se": 0.003066,
+  "distal_fa_mean_change": 0.019008,
+  "distal_fa_ndr_adj_r2": 0.014176,
+  "distal_fa_ndr_n": 16,
+  "distal_fa_ndr_p": 0.28879908,
+  "distal_fa_ndr_r": -0.282662,
+  "distal_fa_ndr_r2": 0.079898,
+  "distal_fa_paired_p": 0.080618,
+  "distal_fa_paired_se": 0.010146,
+  "distal_fa_paired_t": 1.87349,
+  "distal_fa_se_inflation_ratio": 3.309,
+  "distal_fa_wilcoxon_p": 0.116669,
+  "distal_isovf_diff_median_lag1_ac": 0.9306,
+  "distal_isovf_lmm_beta": 0.000382,
+  "distal_isovf_lmm_p": 0.8319846653644517,
+  "distal_isovf_lmm_resid_lag1_ac": 0.9522,
+  "distal_isovf_lmm_se": 0.001801,
+  "distal_isovf_mean_change": 0.000382,
+  "distal_isovf_paired_p": 0.945387,
+  "distal_isovf_paired_se": 0.005485,
+  "distal_isovf_paired_t": 0.06966,
+  "distal_isovf_se_inflation_ratio": 3.046,
+  "distal_isovf_wilcoxon_p": 1.0,
+  "distal_md_diff_median_lag1_ac": 0.9435,
+  "distal_md_lmm_beta": -0.008102,
+  "distal_md_lmm_p": 0.05674754156189692,
+  "distal_md_lmm_resid_lag1_ac": 0.9656,
+  "distal_md_lmm_se": 0.004253,
+  "distal_md_mean_change": -0.008102,
+  "distal_md_paired_p": 0.64897,
+  "distal_md_paired_se": 0.017444,
+  "distal_md_paired_t": -0.46449,
+  "distal_md_se_inflation_ratio": 4.102,
+  "distal_md_wilcoxon_p": 0.899933,
+  "distal_ndi_diff_median_lag1_ac": 0.9497,
+  "distal_ndi_lmm_beta": 0.008731,
+  "distal_ndi_lmm_p": 0.0011438106733290942,
+  "distal_ndi_lmm_resid_lag1_ac": 0.9626,
+  "distal_ndi_lmm_se": 0.002684,
+  "distal_ndi_mean_change": 0.008731,
+  "distal_ndi_paired_p": 0.317493,
+  "distal_ndi_paired_se": 0.008443,
+  "distal_ndi_paired_t": 1.03406,
+  "distal_ndi_se_inflation_ratio": 3.145,
+  "distal_ndi_wilcoxon_p": 0.781952,
+  "distal_odi_diff_median_lag1_ac": 0.9346,
+  "distal_odi_lmm_beta": -0.016205,
+  "distal_odi_lmm_p": 1.1715928649637133e-06,
+  "distal_odi_lmm_resid_lag1_ac": 0.9334,
+  "distal_odi_lmm_se": 0.003334,
+  "distal_odi_mean_change": -0.016205,
+  "distal_odi_paired_p": 0.219315,
+  "distal_odi_paired_se": 0.01264,
+  "distal_odi_paired_t": -1.28197,
+  "distal_odi_se_inflation_ratio": 3.791,
+  "distal_odi_wilcoxon_p": 0.32251,
+  "h1_adj_r2": 0.004482,
+  "h1_f": 1.06754,
+  "h1_n": 16,
+  "h1_p": 0.31902192,
+  "h1_r": -0.266177,
+  "h1_r2": 0.07085,
+  "h2_adj_r2": -0.006873,
+  "h2_f": 0.91126,
+  "h2_n": 14,
+  "h2_p": 0.35861433,
+  "h2_r": -0.265667,
+  "h2_r2": 0.070579,
+  "h3_adj_r2": 0.057928,
+  "h3_f": 1.92234,
+  "h3_n": 16,
+  "h3_p_one_sided_pos": 0.09364119,
+  "h3_p_two_sided": 0.18728238,
+  "h3_r": 0.347466,
+  "h3_r2": 0.120732,
   "n_beh_mri": 18,
-  "n_hvf": 16,
   "n_distal_trained": 16,
   "n_distal_untrained": 8,
-  "c1_ndr_mean_diff": -42.7117,
-  "c1_ndr_paired_t": 5.4204,
-  "c1_ndr_paired_p": 4.592014173138932e-05,
-  "c1_perc_paired_t": -6.8724,
-  "c1_perc_paired_p": 2.705492325591589e-06,
-  "c2_hvf_mean_improve": 28.3094,
-  "c2_hvf_p": 0.004581,
-  "c2_hvf_net_mean": 23.6631,
-  "c2_hvf_net_t": 2.602,
-  "c2_hvf_net_p": 0.020021,
-  "c2_hvf_ndr_ols": {
-    "n": 16,
-    "slope": -0.509089,
-    "r": -0.526904,
-    "r2": 0.277628,
-    "adj_r2": 0.22603,
-    "f_stat": 5.38059,
-    "p_two_sided": 0.03598553,
-    "p_one_sided_positive": 0.98200724
-  },
-  "c2_hvf_ndr_no_r011_ols": {
-    "n": 15,
-    "slope": -0.24699,
-    "r": -0.432687,
-    "r2": 0.187218,
-    "adj_r2": 0.124696,
-    "f_stat": 2.99444,
-    "p_two_sided": 0.10720158,
-    "p_one_sided_positive": 0.94639921
-  },
-  "registered_h1_ols": {
-    "n": 16,
-    "slope": -493.252859,
-    "r": -0.266177,
-    "r2": 0.07085,
-    "adj_r2": 0.004482,
-    "f_stat": 1.06754,
-    "p_two_sided": 0.31902192,
-    "p_one_sided_positive": 0.84048904
-  },
-  "registered_h2_ols": {
-    "n": 14,
-    "slope": -411.710553,
-    "r": -0.265667,
-    "r2": 0.070579,
-    "adj_r2": -0.006873,
-    "f_stat": 0.91126,
-    "p_two_sided": 0.35861433,
-    "p_one_sided_positive": 0.82069283
-  },
-  "registered_h3_ols": {
-    "n": 16,
-    "slope": 412.009731,
-    "r": 0.347466,
-    "r2": 0.120732,
-    "adj_r2": 0.057928,
-    "f_stat": 1.92234,
-    "p_two_sided": 0.18728238,
-    "p_one_sided_positive": 0.09364119
-  },
-  "distal_fa_ndr_ols": {
-    "n": 16,
-    "slope": -225.80925,
-    "r": -0.282662,
-    "r2": 0.079898,
-    "adj_r2": 0.014176,
-    "f_stat": 1.2157,
-    "p_two_sided": 0.28879908,
-    "p_one_sided_positive": 0.85560046
-  },
-  "exploratory_distal_trained_5_metrics": {
-    "fa": {
-      "n_participants": 16,
-      "n_nodes": 26,
-      "mean_change": 0.019008,
-      "lmm_beta": 0.019008,
-      "lmm_se": 0.003066,
-      "lmm_p": 5.679718019398816e-10,
-      "lmm_resid_lag1_ac": 0.948,
-      "paired_se": 0.010146,
-      "se_inflation_ratio": 3.309,
-      "paired_t": 1.87349,
-      "paired_p": 0.080618,
-      "wilcoxon_p": 0.116669,
-      "diff_median_lag1_ac": 0.9292
-    },
-    "ndi": {
-      "n_participants": 16,
-      "n_nodes": 26,
-      "mean_change": 0.008731,
-      "lmm_beta": 0.008731,
-      "lmm_se": 0.002684,
-      "lmm_p": 0.0011438106733290942,
-      "lmm_resid_lag1_ac": 0.9626,
-      "paired_se": 0.008443,
-      "se_inflation_ratio": 3.145,
-      "paired_t": 1.03406,
-      "paired_p": 0.317493,
-      "wilcoxon_p": 0.781952,
-      "diff_median_lag1_ac": 0.9497
-    },
-    "odi": {
-      "n_participants": 16,
-      "n_nodes": 26,
-      "mean_change": -0.016205,
-      "lmm_beta": -0.016205,
-      "lmm_se": 0.003334,
-      "lmm_p": 1.1715928649637133e-06,
-      "lmm_resid_lag1_ac": 0.9334,
-      "paired_se": 0.01264,
-      "se_inflation_ratio": 3.791,
-      "paired_t": -1.28197,
-      "paired_p": 0.219315,
-      "wilcoxon_p": 0.32251,
-      "diff_median_lag1_ac": 0.9346
-    },
-    "md": {
-      "n_participants": 16,
-      "n_nodes": 26,
-      "mean_change": -0.008102,
-      "lmm_beta": -0.008102,
-      "lmm_se": 0.004253,
-      "lmm_p": 0.05674754156189692,
-      "lmm_resid_lag1_ac": 0.9656,
-      "paired_se": 0.017444,
-      "se_inflation_ratio": 4.102,
-      "paired_t": -0.46449,
-      "paired_p": 0.64897,
-      "wilcoxon_p": 0.899933,
-      "diff_median_lag1_ac": 0.9435
-    },
-    "isovf": {
-      "n_participants": 16,
-      "n_nodes": 26,
-      "mean_change": 0.000382,
-      "lmm_beta": 0.000382,
-      "lmm_se": 0.001801,
-      "lmm_p": 0.8319846653644517,
-      "lmm_resid_lag1_ac": 0.9522,
-      "paired_se": 0.005485,
-      "se_inflation_ratio": 3.046,
-      "paired_t": 0.06966,
-      "paired_p": 0.945387,
-      "wilcoxon_p": 1.0,
-      "diff_median_lag1_ac": 0.9306
-    }
-  },
-  "full_cohort_did_fa": {
-    "n": 16,
-    "mean_did": 0.028486,
-    "t_stat": 2.69702,
-    "p_value": 0.016557
-  },
-  "exact_sign_permutation_fa_26nodes": {
-    "tested_family_scope": "26 distal ipsilesional dLGN-hMT+ FA nodes only",
-    "total_enumerated_patterns": 65536,
-    "obs_max_abs_t": 3.21341,
-    "exact_max_abs_t_fwer_p": 0.032745,
-    "t_cluster_threshold": 2.13145,
-    "obs_max_cluster_mass": 17.097,
-    "exact_max_cluster_mass_p": 0.028198
-  },
-  "displacement_sensitivity_coord_units": {
-    "coordinate_units_note": "Euclidean centroid shift computed in supplied CSV coordinate columns (x_coords, y_coords, z_coords); physical millimeter equivalence and causal artifact attribution require unprovided registration metadata.",
-    "top3_subjects": [
-      "R013",
-      "R017",
-      "R023"
-    ],
-    "top3_displacements": [
-      22.365,
-      13.456,
-      12.379
-    ],
-    "r_disp_vs_fa_change": 0.90312,
-    "r2_disp_vs_fa_change": 0.815631,
-    "p_disp_vs_fa_change": 1.6566494508401453e-06,
-    "r_blind_vs_sight_disp": 0.574,
-    "p_blind_vs_sight_disp": 0.02007,
-    "loo_min_did_p": 0.007173,
-    "loo_max_did_p": 0.030662,
-    "loo_min_fa_p": 0.039486,
-    "loo_max_fa_p": 0.14938,
-    "lt10_n_kept": 13,
-    "lt10_mean_fa_change": 0.003881,
-    "lt10_fa_lmm_p": 0.157062,
-    "lt10_fa_paired_p": 0.510527,
-    "lt10_did_paired_p": 0.084377,
-    "leave_one_out": [
-      {
-        "dropped_subject": "R002",
-        "displacement_coord_units": 4.62,
-        "subject_fa_change": 0.015593,
-        "loo_fa_p": 0.097816,
-        "loo_did_p": 0.019606
-      },
-      {
-        "dropped_subject": "R003",
-        "displacement_coord_units": 1.491,
-        "subject_fa_change": 0.028604,
-        "loo_fa_p": 0.111828,
-        "loo_did_p": 0.023813
-      },
-      {
-        "dropped_subject": "R005",
-        "displacement_coord_units": 2.496,
-        "subject_fa_change": 0.000585,
-        "loo_fa_p": 0.081145,
-        "loo_did_p": 0.01979
-      },
-      {
-        "dropped_subject": "R007",
-        "displacement_coord_units": 3.561,
-        "subject_fa_change": -0.001131,
-        "loo_fa_p": 0.079227,
-        "loo_did_p": 0.013995
-      },
-      {
-        "dropped_subject": "R010",
-        "displacement_coord_units": 5.694,
-        "subject_fa_change": 0.031726,
-        "loo_fa_p": 0.115085,
-        "loo_did_p": 0.029403
-      },
-      {
-        "dropped_subject": "R011",
-        "displacement_coord_units": 1.982,
-        "subject_fa_change": 0.027656,
-        "loo_fa_p": 0.11083,
-        "loo_did_p": 0.027681
-      },
-      {
-        "dropped_subject": "R013",
-        "displacement_coord_units": 22.365,
-        "subject_fa_change": 0.132994,
-        "loo_fa_p": 0.134717,
-        "loo_did_p": 0.030052
-      },
-      {
-        "dropped_subject": "R014",
-        "displacement_coord_units": 1.701,
-        "subject_fa_change": -0.038198,
-        "loo_fa_p": 0.039486,
-        "loo_did_p": 0.007173
-      },
-      {
-        "dropped_subject": "R015",
-        "displacement_coord_units": 4.031,
-        "subject_fa_change": 0.011217,
-        "loo_fa_p": 0.09299,
-        "loo_did_p": 0.023893
-      },
-      {
-        "dropped_subject": "R017",
-        "displacement_coord_units": 13.456,
-        "subject_fa_change": 0.07065,
-        "loo_fa_p": 0.14938,
-        "loo_did_p": 0.030418
-      },
-      {
-        "dropped_subject": "R018",
-        "displacement_coord_units": 0.511,
-        "subject_fa_change": -0.015732,
-        "loo_fa_p": 0.063023,
-        "loo_did_p": 0.012613
-      },
-      {
-        "dropped_subject": "R019",
-        "displacement_coord_units": 1.228,
-        "subject_fa_change": -0.000407,
-        "loo_fa_p": 0.080036,
-        "loo_did_p": 0.027827
-      },
-      {
-        "dropped_subject": "R020",
-        "displacement_coord_units": 3.27,
-        "subject_fa_change": -9.4e-05,
-        "loo_fa_p": 0.080386,
-        "loo_did_p": 0.018198
-      },
-      {
-        "dropped_subject": "R022",
-        "displacement_coord_units": 2.158,
-        "subject_fa_change": -0.021903,
-        "loo_fa_p": 0.056323,
-        "loo_did_p": 0.011712
-      },
-      {
-        "dropped_subject": "R023",
-        "displacement_coord_units": 12.379,
-        "subject_fa_change": 0.050041,
-        "loo_fa_p": 0.132971,
-        "loo_did_p": 0.030662
-      },
-      {
-        "dropped_subject": "R024",
-        "displacement_coord_units": 0.982,
-        "subject_fa_change": 0.012533,
-        "loo_fa_p": 0.094446,
-        "loo_did_p": 0.02232
-      }
-    ],
-    "threshold_grid": [
-      {
-        "threshold_coord_units": 5.0,
-        "label": "disp < 5",
-        "n_kept": 12,
-        "n_excluded": 4,
-        "mean_fa_change": 0.00156,
-        "fa_lmm_p": 0.586511,
-        "fa_paired_p": 0.788877,
-        "did_paired_p": 0.167056
-      },
-      {
-        "threshold_coord_units": 8.0,
-        "label": "disp < 8",
-        "n_kept": 13,
-        "n_excluded": 3,
-        "mean_fa_change": 0.003881,
-        "fa_lmm_p": 0.157062,
-        "fa_paired_p": 0.510527,
-        "did_paired_p": 0.084377
-      },
-      {
-        "threshold_coord_units": 10.0,
-        "label": "disp < 10",
-        "n_kept": 13,
-        "n_excluded": 3,
-        "mean_fa_change": 0.003881,
-        "fa_lmm_p": 0.157062,
-        "fa_paired_p": 0.510527,
-        "did_paired_p": 0.084377
-      },
-      {
-        "threshold_coord_units": 12.0,
-        "label": "disp < 12",
-        "n_kept": 13,
-        "n_excluded": 3,
-        "mean_fa_change": 0.003881,
-        "fa_lmm_p": 0.157062,
-        "fa_paired_p": 0.510527,
-        "did_paired_p": 0.084377
-      },
-      {
-        "threshold_coord_units": 15.0,
-        "label": "disp < 15",
-        "n_kept": 15,
-        "n_excluded": 1,
-        "mean_fa_change": 0.011409,
-        "fa_lmm_p": 6.8e-05,
-        "fa_paired_p": 0.134717,
-        "did_paired_p": 0.030052
-      },
-      {
-        "threshold_coord_units": 20.0,
-        "label": "disp < 20",
-        "n_kept": 15,
-        "n_excluded": 1,
-        "mean_fa_change": 0.011409,
-        "fa_lmm_p": 6.8e-05,
-        "fa_paired_p": 0.134717,
-        "did_paired_p": 0.030052
-      },
-      {
-        "threshold_coord_units": null,
-        "label": "all_cohort",
-        "n_kept": 16,
-        "n_excluded": 0,
-        "mean_fa_change": 0.019008,
-        "fa_lmm_p": 0.0,
-        "fa_paired_p": 0.080618,
-        "did_paired_p": 0.016557
-      }
-    ]
-  },
-  "untrained_v1_v2_distal": {
-    "r012_displacement_coord_units": 28.547,
-    "metrics": {
-      "md": {
-        "n_all": 8,
-        "mean_change_n8": 0.015238,
-        "lmm_p_n8": 0.007963,
-        "lmm_resid_lag1_ac": 0.943,
-        "se_inflation_ratio": 5.189,
-        "paired_p_n8": 0.624794,
-        "r_disp": 0.9697,
-        "p_rdisp": 6.8e-05,
-        "mean_change_no_r012": -0.013886,
-        "paired_p_no_r012": 0.104459
-      },
-      "isovf": {
-        "n_all": 8,
-        "mean_change_n8": 0.006586,
-        "lmm_p_n8": 0.011807,
-        "lmm_resid_lag1_ac": 0.9541,
-        "se_inflation_ratio": 3.094,
-        "paired_p_n8": 0.442634,
-        "r_disp": 0.9474,
-        "p_rdisp": 0.00035,
-        "mean_change_no_r012": -0.000991,
-        "paired_p_no_r012": 0.773152
-      },
-      "fa": {
-        "n_all": 8,
-        "mean_change_n8": 0.002751,
-        "lmm_p_n8": 0.531222,
-        "lmm_resid_lag1_ac": 0.9597,
-        "se_inflation_ratio": 2.452,
-        "paired_p_n8": 0.805806,
-        "r_disp": 0.3468,
-        "p_rdisp": 0.400006,
-        "mean_change_no_r012": -0.001048,
-        "paired_p_no_r012": 0.931194
-      },
-      "ndi": {
-        "n_all": 8,
-        "mean_change_n8": 0.000332,
-        "lmm_p_n8": 0.919102,
-        "lmm_resid_lag1_ac": 0.9631,
-        "se_inflation_ratio": 3.361,
-        "paired_p_n8": 0.976736,
-        "r_disp": -0.8491,
-        "p_rdisp": 0.007654,
-        "mean_change_no_r012": 0.009885,
-        "paired_p_no_r012": 0.163724
-      },
-      "odi": {
-        "n_all": 8,
-        "mean_change_n8": -0.005622,
-        "lmm_p_n8": 0.274711,
-        "lmm_resid_lag1_ac": 0.9419,
-        "se_inflation_ratio": 2.277,
-        "paired_p_n8": 0.646056,
-        "r_disp": -0.5189,
-        "p_rdisp": 0.187569,
-        "mean_change_no_r012": 0.000489,
-        "paired_p_no_r012": 0.967625
-      }
-    }
-  }
+  "n_hvf": 16,
+  "perm_fa_cluster_mass_p": 0.028198,
+  "perm_fa_fwer_p": 0.032745,
+  "perm_fa_obs_cluster_mass": 17.097,
+  "perm_fa_obs_max_abs_t": 3.21341,
+  "perm_fa_t_cluster_thresh": 2.13145,
+  "perm_fa_total_patterns": 65536,
+  "untrained_fa_lmm_p_n8": 0.531222,
+  "untrained_fa_mean_n8": 0.002751,
+  "untrained_fa_mean_no_r012": -0.001048,
+  "untrained_fa_paired_p_n8": 0.805806,
+  "untrained_fa_paired_p_no_r012": 0.931194,
+  "untrained_fa_r_disp": 0.3468,
+  "untrained_fa_se_ratio": 2.452,
+  "untrained_isovf_lmm_p_n8": 0.011807,
+  "untrained_isovf_mean_n8": 0.006586,
+  "untrained_isovf_mean_no_r012": -0.000991,
+  "untrained_isovf_paired_p_n8": 0.442634,
+  "untrained_isovf_paired_p_no_r012": 0.773152,
+  "untrained_isovf_r_disp": 0.9474,
+  "untrained_isovf_se_ratio": 3.094,
+  "untrained_md_lmm_p_n8": 0.007963,
+  "untrained_md_mean_n8": 0.015238,
+  "untrained_md_mean_no_r012": -0.013886,
+  "untrained_md_paired_p_n8": 0.624794,
+  "untrained_md_paired_p_no_r012": 0.104459,
+  "untrained_md_r_disp": 0.9697,
+  "untrained_md_se_ratio": 5.189,
+  "untrained_ndi_lmm_p_n8": 0.919102,
+  "untrained_ndi_mean_n8": 0.000332,
+  "untrained_ndi_mean_no_r012": 0.009885,
+  "untrained_ndi_paired_p_n8": 0.976736,
+  "untrained_ndi_paired_p_no_r012": 0.163724,
+  "untrained_ndi_r_disp": -0.8491,
+  "untrained_ndi_se_ratio": 3.361,
+  "untrained_odi_lmm_p_n8": 0.274711,
+  "untrained_odi_mean_n8": -0.005622,
+  "untrained_odi_mean_no_r012": 0.000489,
+  "untrained_odi_paired_p_n8": 0.646056,
+  "untrained_odi_paired_p_no_r012": 0.967625,
+  "untrained_odi_r_disp": -0.5189,
+  "untrained_odi_se_ratio": 2.277,
+  "untrained_r012_disp": 28.547
 }</script>
           <div class="table-wrap">
             <table class="metrics-table" id="metrics-table">
@@ -1295,84 +1050,49 @@ uv run --frozen python case_13/make_figures.py</code></pre></div>
                     <td class="metric-val"><code>28.3094</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_ols.adj_r2 0.124696">
-                    <td><code>c2_hvf_ndr_no_r011_ols.adj_r2</code></td>
-                    <td class="metric-val"><code>0.124696</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_ols.f_stat 2.99444">
-                    <td><code>c2_hvf_ndr_no_r011_ols.f_stat</code></td>
-                    <td class="metric-val"><code>2.99444</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_ols.n 15">
-                    <td><code>c2_hvf_ndr_no_r011_ols.n</code></td>
-                    <td class="metric-val"><code>15</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_ols.p_one_sided_positive 0.946399">
-                    <td><code>c2_hvf_ndr_no_r011_ols.p_one_sided_positive</code></td>
-                    <td class="metric-val"><code>0.946399</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_ols.p_two_sided 0.107202">
-                    <td><code>c2_hvf_ndr_no_r011_ols.p_two_sided</code></td>
-                    <td class="metric-val"><code>0.107202</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_ols.r -0.432687">
-                    <td><code>c2_hvf_ndr_no_r011_ols.r</code></td>
-                    <td class="metric-val"><code>-0.432687</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_ols.r2 0.187218">
-                    <td><code>c2_hvf_ndr_no_r011_ols.r2</code></td>
-                    <td class="metric-val"><code>0.187218</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_ols.slope -0.24699">
-                    <td><code>c2_hvf_ndr_no_r011_ols.slope</code></td>
-                    <td class="metric-val"><code>-0.24699</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_ols.adj_r2 0.22603">
-                    <td><code>c2_hvf_ndr_ols.adj_r2</code></td>
+                  <tr data-metric-haystack="c2_hvf_ndr_adj_r2 0.22603">
+                    <td><code>c2_hvf_ndr_adj_r2</code></td>
                     <td class="metric-val"><code>0.22603</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_hvf_ndr_ols.f_stat 5.38059">
-                    <td><code>c2_hvf_ndr_ols.f_stat</code></td>
+                  <tr data-metric-haystack="c2_hvf_ndr_f 5.38059">
+                    <td><code>c2_hvf_ndr_f</code></td>
                     <td class="metric-val"><code>5.38059</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_hvf_ndr_ols.n 16">
-                    <td><code>c2_hvf_ndr_ols.n</code></td>
+                  <tr data-metric-haystack="c2_hvf_ndr_n 16">
+                    <td><code>c2_hvf_ndr_n</code></td>
                     <td class="metric-val"><code>16</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_hvf_ndr_ols.p_one_sided_positive 0.982007">
-                    <td><code>c2_hvf_ndr_ols.p_one_sided_positive</code></td>
-                    <td class="metric-val"><code>0.982007</code></td>
+                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_adj_r2 0.124696">
+                    <td><code>c2_hvf_ndr_no_r011_adj_r2</code></td>
+                    <td class="metric-val"><code>0.124696</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_hvf_ndr_ols.p_two_sided 0.0359855">
-                    <td><code>c2_hvf_ndr_ols.p_two_sided</code></td>
+                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_n 15">
+                    <td><code>c2_hvf_ndr_no_r011_n</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_p 0.107202">
+                    <td><code>c2_hvf_ndr_no_r011_p</code></td>
+                    <td class="metric-val"><code>0.107202</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_hvf_ndr_no_r011_r -0.432687">
+                    <td><code>c2_hvf_ndr_no_r011_r</code></td>
+                    <td class="metric-val"><code>-0.432687</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c2_hvf_ndr_p 0.0359855">
+                    <td><code>c2_hvf_ndr_p</code></td>
                     <td class="metric-val"><code>0.0359855</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c2_hvf_ndr_ols.r -0.526904">
-                    <td><code>c2_hvf_ndr_ols.r</code></td>
+                  <tr data-metric-haystack="c2_hvf_ndr_r -0.526904">
+                    <td><code>c2_hvf_ndr_r</code></td>
                     <td class="metric-val"><code>-0.526904</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_ols.r2 0.277628">
-                    <td><code>c2_hvf_ndr_ols.r2</code></td>
-                    <td class="metric-val"><code>0.277628</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c2_hvf_ndr_ols.slope -0.509089">
-                    <td><code>c2_hvf_ndr_ols.slope</code></td>
-                    <td class="metric-val"><code>-0.509089</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="c2_hvf_net_mean 23.6631">
@@ -1395,524 +1115,504 @@ uv run --frozen python case_13/make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.004581</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="case_id case_13">
-                    <td><code>case_id</code></td>
-                    <td class="metric-val"><code>case_13</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.coordinate_units_note euclidean centroid shift computed in supplied csv coordinate columns (x_coords, y_coords, z_coords); physical millimeter equivalence and causal artifact attribution require unprovided registration metadata.">
-                    <td><code>displacement_sensitivity_coord_units.coordinate_units_note</code></td>
-                    <td class="metric-val"><code>Euclidean centroid shift computed in supplied CSV coordinate columns (x_coords, y_coords, z_coords); physical millimeter equivalence and causal artifact attribution require unprovided registration metadata.</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.leave_one_out [16 items]">
-                    <td><code>displacement_sensitivity_coord_units.leave_one_out</code></td>
-                    <td class="metric-val"><code>[16 items]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.loo_max_did_p 0.030662">
-                    <td><code>displacement_sensitivity_coord_units.loo_max_did_p</code></td>
-                    <td class="metric-val"><code>0.030662</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.loo_max_fa_p 0.14938">
-                    <td><code>displacement_sensitivity_coord_units.loo_max_fa_p</code></td>
-                    <td class="metric-val"><code>0.14938</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.loo_min_did_p 0.007173">
-                    <td><code>displacement_sensitivity_coord_units.loo_min_did_p</code></td>
-                    <td class="metric-val"><code>0.007173</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.loo_min_fa_p 0.039486">
-                    <td><code>displacement_sensitivity_coord_units.loo_min_fa_p</code></td>
-                    <td class="metric-val"><code>0.039486</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.lt10_did_paired_p 0.084377">
-                    <td><code>displacement_sensitivity_coord_units.lt10_did_paired_p</code></td>
-                    <td class="metric-val"><code>0.084377</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.lt10_fa_lmm_p 0.157062">
-                    <td><code>displacement_sensitivity_coord_units.lt10_fa_lmm_p</code></td>
-                    <td class="metric-val"><code>0.157062</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.lt10_fa_paired_p 0.510527">
-                    <td><code>displacement_sensitivity_coord_units.lt10_fa_paired_p</code></td>
-                    <td class="metric-val"><code>0.510527</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.lt10_mean_fa_change 0.003881">
-                    <td><code>displacement_sensitivity_coord_units.lt10_mean_fa_change</code></td>
-                    <td class="metric-val"><code>0.003881</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.lt10_n_kept 13">
-                    <td><code>displacement_sensitivity_coord_units.lt10_n_kept</code></td>
-                    <td class="metric-val"><code>13</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.p_blind_vs_sight_disp 0.02007">
-                    <td><code>displacement_sensitivity_coord_units.p_blind_vs_sight_disp</code></td>
-                    <td class="metric-val"><code>0.02007</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.p_disp_vs_fa_change 1.65665e-06">
-                    <td><code>displacement_sensitivity_coord_units.p_disp_vs_fa_change</code></td>
-                    <td class="metric-val"><code>1.65665e-06</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.r2_disp_vs_fa_change 0.815631">
-                    <td><code>displacement_sensitivity_coord_units.r2_disp_vs_fa_change</code></td>
-                    <td class="metric-val"><code>0.815631</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.r_blind_vs_sight_disp 0.574">
-                    <td><code>displacement_sensitivity_coord_units.r_blind_vs_sight_disp</code></td>
-                    <td class="metric-val"><code>0.574</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.r_disp_vs_fa_change 0.90312">
-                    <td><code>displacement_sensitivity_coord_units.r_disp_vs_fa_change</code></td>
-                    <td class="metric-val"><code>0.90312</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.threshold_grid [7 items]">
-                    <td><code>displacement_sensitivity_coord_units.threshold_grid</code></td>
-                    <td class="metric-val"><code>[7 items]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.top3_displacements [22.365, 13.456, 12.379]">
-                    <td><code>displacement_sensitivity_coord_units.top3_displacements</code></td>
-                    <td class="metric-val"><code>[22.365, 13.456, 12.379]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="displacement_sensitivity_coord_units.top3_subjects ["r013", "r017", "r023"]">
-                    <td><code>displacement_sensitivity_coord_units.top3_subjects</code></td>
-                    <td class="metric-val"><code>["R013", "R017", "R023"]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="distal_fa_ndr_ols.adj_r2 0.014176">
-                    <td><code>distal_fa_ndr_ols.adj_r2</code></td>
-                    <td class="metric-val"><code>0.014176</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="distal_fa_ndr_ols.f_stat 1.2157">
-                    <td><code>distal_fa_ndr_ols.f_stat</code></td>
-                    <td class="metric-val"><code>1.2157</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="distal_fa_ndr_ols.n 16">
-                    <td><code>distal_fa_ndr_ols.n</code></td>
-                    <td class="metric-val"><code>16</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="distal_fa_ndr_ols.p_one_sided_positive 0.8556">
-                    <td><code>distal_fa_ndr_ols.p_one_sided_positive</code></td>
-                    <td class="metric-val"><code>0.8556</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="distal_fa_ndr_ols.p_two_sided 0.288799">
-                    <td><code>distal_fa_ndr_ols.p_two_sided</code></td>
-                    <td class="metric-val"><code>0.288799</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="distal_fa_ndr_ols.r -0.282662">
-                    <td><code>distal_fa_ndr_ols.r</code></td>
-                    <td class="metric-val"><code>-0.282662</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="distal_fa_ndr_ols.r2 0.079898">
-                    <td><code>distal_fa_ndr_ols.r2</code></td>
-                    <td class="metric-val"><code>0.079898</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="distal_fa_ndr_ols.slope -225.809">
-                    <td><code>distal_fa_ndr_ols.slope</code></td>
-                    <td class="metric-val"><code>-225.809</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exact_sign_permutation_fa_26nodes.exact_max_abs_t_fwer_p 0.032745">
-                    <td><code>exact_sign_permutation_fa_26nodes.exact_max_abs_t_fwer_p</code></td>
-                    <td class="metric-val"><code>0.032745</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exact_sign_permutation_fa_26nodes.exact_max_cluster_mass_p 0.028198">
-                    <td><code>exact_sign_permutation_fa_26nodes.exact_max_cluster_mass_p</code></td>
-                    <td class="metric-val"><code>0.028198</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exact_sign_permutation_fa_26nodes.obs_max_abs_t 3.21341">
-                    <td><code>exact_sign_permutation_fa_26nodes.obs_max_abs_t</code></td>
-                    <td class="metric-val"><code>3.21341</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exact_sign_permutation_fa_26nodes.obs_max_cluster_mass 17.097">
-                    <td><code>exact_sign_permutation_fa_26nodes.obs_max_cluster_mass</code></td>
-                    <td class="metric-val"><code>17.097</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exact_sign_permutation_fa_26nodes.t_cluster_threshold 2.13145">
-                    <td><code>exact_sign_permutation_fa_26nodes.t_cluster_threshold</code></td>
-                    <td class="metric-val"><code>2.13145</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exact_sign_permutation_fa_26nodes.tested_family_scope 26 distal ipsilesional dlgn-hmt+ fa nodes only">
-                    <td><code>exact_sign_permutation_fa_26nodes.tested_family_scope</code></td>
-                    <td class="metric-val"><code>26 distal ipsilesional dLGN-hMT+ FA nodes only</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exact_sign_permutation_fa_26nodes.total_enumerated_patterns 65536">
-                    <td><code>exact_sign_permutation_fa_26nodes.total_enumerated_patterns</code></td>
-                    <td class="metric-val"><code>65536</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.diff_median_lag1_ac 0.9292">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.diff_median_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9292</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.lmm_beta 0.019008">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.lmm_beta</code></td>
-                    <td class="metric-val"><code>0.019008</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.lmm_p 5.67972e-10">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.lmm_p</code></td>
-                    <td class="metric-val"><code>5.67972e-10</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.lmm_resid_lag1_ac 0.948">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.948</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.lmm_se 0.003066">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.lmm_se</code></td>
-                    <td class="metric-val"><code>0.003066</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.mean_change 0.019008">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.mean_change</code></td>
-                    <td class="metric-val"><code>0.019008</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.n_nodes 26">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.n_nodes</code></td>
-                    <td class="metric-val"><code>26</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.n_participants 16">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.n_participants</code></td>
-                    <td class="metric-val"><code>16</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.paired_p 0.080618">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.paired_p</code></td>
-                    <td class="metric-val"><code>0.080618</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.paired_se 0.010146">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.paired_se</code></td>
-                    <td class="metric-val"><code>0.010146</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.paired_t 1.87349">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.paired_t</code></td>
-                    <td class="metric-val"><code>1.87349</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.se_inflation_ratio 3.309">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.se_inflation_ratio</code></td>
-                    <td class="metric-val"><code>3.309</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.fa.wilcoxon_p 0.116669">
-                    <td><code>exploratory_distal_trained_5_metrics.fa.wilcoxon_p</code></td>
-                    <td class="metric-val"><code>0.116669</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.diff_median_lag1_ac 0.9306">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.diff_median_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9306</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.lmm_beta 0.000382">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.lmm_beta</code></td>
-                    <td class="metric-val"><code>0.000382</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.lmm_p 0.831985">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.lmm_p</code></td>
-                    <td class="metric-val"><code>0.831985</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.lmm_resid_lag1_ac 0.9522">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9522</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.lmm_se 0.001801">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.lmm_se</code></td>
-                    <td class="metric-val"><code>0.001801</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.mean_change 0.000382">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.mean_change</code></td>
-                    <td class="metric-val"><code>0.000382</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.n_nodes 26">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.n_nodes</code></td>
-                    <td class="metric-val"><code>26</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.n_participants 16">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.n_participants</code></td>
-                    <td class="metric-val"><code>16</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.paired_p 0.945387">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.paired_p</code></td>
-                    <td class="metric-val"><code>0.945387</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.paired_se 0.005485">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.paired_se</code></td>
-                    <td class="metric-val"><code>0.005485</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.paired_t 0.06966">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.paired_t</code></td>
-                    <td class="metric-val"><code>0.06966</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.se_inflation_ratio 3.046">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.se_inflation_ratio</code></td>
-                    <td class="metric-val"><code>3.046</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.isovf.wilcoxon_p 1">
-                    <td><code>exploratory_distal_trained_5_metrics.isovf.wilcoxon_p</code></td>
-                    <td class="metric-val"><code>1</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.diff_median_lag1_ac 0.9435">
-                    <td><code>exploratory_distal_trained_5_metrics.md.diff_median_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9435</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.lmm_beta -0.008102">
-                    <td><code>exploratory_distal_trained_5_metrics.md.lmm_beta</code></td>
-                    <td class="metric-val"><code>-0.008102</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.lmm_p 0.0567475">
-                    <td><code>exploratory_distal_trained_5_metrics.md.lmm_p</code></td>
-                    <td class="metric-val"><code>0.0567475</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.lmm_resid_lag1_ac 0.9656">
-                    <td><code>exploratory_distal_trained_5_metrics.md.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9656</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.lmm_se 0.004253">
-                    <td><code>exploratory_distal_trained_5_metrics.md.lmm_se</code></td>
-                    <td class="metric-val"><code>0.004253</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.mean_change -0.008102">
-                    <td><code>exploratory_distal_trained_5_metrics.md.mean_change</code></td>
-                    <td class="metric-val"><code>-0.008102</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.n_nodes 26">
-                    <td><code>exploratory_distal_trained_5_metrics.md.n_nodes</code></td>
-                    <td class="metric-val"><code>26</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.n_participants 16">
-                    <td><code>exploratory_distal_trained_5_metrics.md.n_participants</code></td>
-                    <td class="metric-val"><code>16</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.paired_p 0.64897">
-                    <td><code>exploratory_distal_trained_5_metrics.md.paired_p</code></td>
-                    <td class="metric-val"><code>0.64897</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.paired_se 0.017444">
-                    <td><code>exploratory_distal_trained_5_metrics.md.paired_se</code></td>
-                    <td class="metric-val"><code>0.017444</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.paired_t -0.46449">
-                    <td><code>exploratory_distal_trained_5_metrics.md.paired_t</code></td>
-                    <td class="metric-val"><code>-0.46449</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.se_inflation_ratio 4.102">
-                    <td><code>exploratory_distal_trained_5_metrics.md.se_inflation_ratio</code></td>
-                    <td class="metric-val"><code>4.102</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.md.wilcoxon_p 0.899933">
-                    <td><code>exploratory_distal_trained_5_metrics.md.wilcoxon_p</code></td>
-                    <td class="metric-val"><code>0.899933</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.diff_median_lag1_ac 0.9497">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.diff_median_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9497</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.lmm_beta 0.008731">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.lmm_beta</code></td>
-                    <td class="metric-val"><code>0.008731</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.lmm_p 0.00114381">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.lmm_p</code></td>
-                    <td class="metric-val"><code>0.00114381</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.lmm_resid_lag1_ac 0.9626">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9626</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.lmm_se 0.002684">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.lmm_se</code></td>
-                    <td class="metric-val"><code>0.002684</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.mean_change 0.008731">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.mean_change</code></td>
-                    <td class="metric-val"><code>0.008731</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.n_nodes 26">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.n_nodes</code></td>
-                    <td class="metric-val"><code>26</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.n_participants 16">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.n_participants</code></td>
-                    <td class="metric-val"><code>16</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.paired_p 0.317493">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.paired_p</code></td>
-                    <td class="metric-val"><code>0.317493</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.paired_se 0.008443">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.paired_se</code></td>
-                    <td class="metric-val"><code>0.008443</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.paired_t 1.03406">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.paired_t</code></td>
-                    <td class="metric-val"><code>1.03406</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.se_inflation_ratio 3.145">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.se_inflation_ratio</code></td>
-                    <td class="metric-val"><code>3.145</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.ndi.wilcoxon_p 0.781952">
-                    <td><code>exploratory_distal_trained_5_metrics.ndi.wilcoxon_p</code></td>
-                    <td class="metric-val"><code>0.781952</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.diff_median_lag1_ac 0.9346">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.diff_median_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9346</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.lmm_beta -0.016205">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.lmm_beta</code></td>
-                    <td class="metric-val"><code>-0.016205</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.lmm_p 1.17159e-06">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.lmm_p</code></td>
-                    <td class="metric-val"><code>1.17159e-06</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.lmm_resid_lag1_ac 0.9334">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9334</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.lmm_se 0.003334">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.lmm_se</code></td>
-                    <td class="metric-val"><code>0.003334</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.mean_change -0.016205">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.mean_change</code></td>
-                    <td class="metric-val"><code>-0.016205</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.n_nodes 26">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.n_nodes</code></td>
-                    <td class="metric-val"><code>26</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.n_participants 16">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.n_participants</code></td>
-                    <td class="metric-val"><code>16</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.paired_p 0.219315">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.paired_p</code></td>
-                    <td class="metric-val"><code>0.219315</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.paired_se 0.01264">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.paired_se</code></td>
-                    <td class="metric-val"><code>0.01264</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.paired_t -1.28197">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.paired_t</code></td>
-                    <td class="metric-val"><code>-1.28197</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.se_inflation_ratio 3.791">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.se_inflation_ratio</code></td>
-                    <td class="metric-val"><code>3.791</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="exploratory_distal_trained_5_metrics.odi.wilcoxon_p 0.32251">
-                    <td><code>exploratory_distal_trained_5_metrics.odi.wilcoxon_p</code></td>
-                    <td class="metric-val"><code>0.32251</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="full_cohort_did_fa.mean_did 0.028486">
-                    <td><code>full_cohort_did_fa.mean_did</code></td>
+                  <tr data-metric-haystack="did_fa_mean 0.028486">
+                    <td><code>did_fa_mean</code></td>
                     <td class="metric-val"><code>0.028486</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="full_cohort_did_fa.n 16">
-                    <td><code>full_cohort_did_fa.n</code></td>
+                  <tr data-metric-haystack="did_fa_n 16">
+                    <td><code>did_fa_n</code></td>
                     <td class="metric-val"><code>16</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="full_cohort_did_fa.p_value 0.016557">
-                    <td><code>full_cohort_did_fa.p_value</code></td>
+                  <tr data-metric-haystack="did_fa_p 0.016557">
+                    <td><code>did_fa_p</code></td>
                     <td class="metric-val"><code>0.016557</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="full_cohort_did_fa.t_stat 2.69702">
-                    <td><code>full_cohort_did_fa.t_stat</code></td>
+                  <tr data-metric-haystack="did_fa_t 2.69702">
+                    <td><code>did_fa_t</code></td>
                     <td class="metric-val"><code>2.69702</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_loo_displacements [16 items]">
+                    <td><code>disp_loo_displacements</code></td>
+                    <td class="metric-val"><code>[16 items]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_loo_fa_changes [16 items]">
+                    <td><code>disp_loo_fa_changes</code></td>
+                    <td class="metric-val"><code>[16 items]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_loo_max_did_p 0.030662">
+                    <td><code>disp_loo_max_did_p</code></td>
+                    <td class="metric-val"><code>0.030662</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_loo_max_fa_p 0.14938">
+                    <td><code>disp_loo_max_fa_p</code></td>
+                    <td class="metric-val"><code>0.14938</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_loo_min_did_p 0.007173">
+                    <td><code>disp_loo_min_did_p</code></td>
+                    <td class="metric-val"><code>0.007173</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_loo_min_fa_p 0.039486">
+                    <td><code>disp_loo_min_fa_p</code></td>
+                    <td class="metric-val"><code>0.039486</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_lt10_did_paired_p 0.084377">
+                    <td><code>disp_lt10_did_paired_p</code></td>
+                    <td class="metric-val"><code>0.084377</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_lt10_fa_lmm_p 0.157062">
+                    <td><code>disp_lt10_fa_lmm_p</code></td>
+                    <td class="metric-val"><code>0.157062</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_lt10_fa_paired_p 0.510527">
+                    <td><code>disp_lt10_fa_paired_p</code></td>
+                    <td class="metric-val"><code>0.510527</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_lt10_mean_fa_change 0.003881">
+                    <td><code>disp_lt10_mean_fa_change</code></td>
+                    <td class="metric-val"><code>0.003881</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_lt10_n_kept 13">
+                    <td><code>disp_lt10_n_kept</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_p_blind_vs_sight 0.02007">
+                    <td><code>disp_p_blind_vs_sight</code></td>
+                    <td class="metric-val"><code>0.02007</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_p_vs_fa 1.65665e-06">
+                    <td><code>disp_p_vs_fa</code></td>
+                    <td class="metric-val"><code>1.65665e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_r2_vs_fa 0.815631">
+                    <td><code>disp_r2_vs_fa</code></td>
+                    <td class="metric-val"><code>0.815631</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_r_blind_vs_sight 0.574">
+                    <td><code>disp_r_blind_vs_sight</code></td>
+                    <td class="metric-val"><code>0.574</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_r_vs_fa 0.90312">
+                    <td><code>disp_r_vs_fa</code></td>
+                    <td class="metric-val"><code>0.90312</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="disp_top3_values [22.365, 13.456, 12.379]">
+                    <td><code>disp_top3_values</code></td>
+                    <td class="metric-val"><code>[22.365, 13.456, 12.379]</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_diff_median_lag1_ac 0.9292">
+                    <td><code>distal_fa_diff_median_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.9292</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_lmm_beta 0.019008">
+                    <td><code>distal_fa_lmm_beta</code></td>
+                    <td class="metric-val"><code>0.019008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_lmm_p 5.67972e-10">
+                    <td><code>distal_fa_lmm_p</code></td>
+                    <td class="metric-val"><code>5.67972e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_lmm_resid_lag1_ac 0.948">
+                    <td><code>distal_fa_lmm_resid_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.948</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_lmm_se 0.003066">
+                    <td><code>distal_fa_lmm_se</code></td>
+                    <td class="metric-val"><code>0.003066</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_mean_change 0.019008">
+                    <td><code>distal_fa_mean_change</code></td>
+                    <td class="metric-val"><code>0.019008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_ndr_adj_r2 0.014176">
+                    <td><code>distal_fa_ndr_adj_r2</code></td>
+                    <td class="metric-val"><code>0.014176</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_ndr_n 16">
+                    <td><code>distal_fa_ndr_n</code></td>
+                    <td class="metric-val"><code>16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_ndr_p 0.288799">
+                    <td><code>distal_fa_ndr_p</code></td>
+                    <td class="metric-val"><code>0.288799</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_ndr_r -0.282662">
+                    <td><code>distal_fa_ndr_r</code></td>
+                    <td class="metric-val"><code>-0.282662</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_ndr_r2 0.079898">
+                    <td><code>distal_fa_ndr_r2</code></td>
+                    <td class="metric-val"><code>0.079898</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_paired_p 0.080618">
+                    <td><code>distal_fa_paired_p</code></td>
+                    <td class="metric-val"><code>0.080618</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_paired_se 0.010146">
+                    <td><code>distal_fa_paired_se</code></td>
+                    <td class="metric-val"><code>0.010146</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_paired_t 1.87349">
+                    <td><code>distal_fa_paired_t</code></td>
+                    <td class="metric-val"><code>1.87349</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_se_inflation_ratio 3.309">
+                    <td><code>distal_fa_se_inflation_ratio</code></td>
+                    <td class="metric-val"><code>3.309</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_fa_wilcoxon_p 0.116669">
+                    <td><code>distal_fa_wilcoxon_p</code></td>
+                    <td class="metric-val"><code>0.116669</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_diff_median_lag1_ac 0.9306">
+                    <td><code>distal_isovf_diff_median_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.9306</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_lmm_beta 0.000382">
+                    <td><code>distal_isovf_lmm_beta</code></td>
+                    <td class="metric-val"><code>0.000382</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_lmm_p 0.831985">
+                    <td><code>distal_isovf_lmm_p</code></td>
+                    <td class="metric-val"><code>0.831985</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_lmm_resid_lag1_ac 0.9522">
+                    <td><code>distal_isovf_lmm_resid_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.9522</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_lmm_se 0.001801">
+                    <td><code>distal_isovf_lmm_se</code></td>
+                    <td class="metric-val"><code>0.001801</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_mean_change 0.000382">
+                    <td><code>distal_isovf_mean_change</code></td>
+                    <td class="metric-val"><code>0.000382</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_paired_p 0.945387">
+                    <td><code>distal_isovf_paired_p</code></td>
+                    <td class="metric-val"><code>0.945387</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_paired_se 0.005485">
+                    <td><code>distal_isovf_paired_se</code></td>
+                    <td class="metric-val"><code>0.005485</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_paired_t 0.06966">
+                    <td><code>distal_isovf_paired_t</code></td>
+                    <td class="metric-val"><code>0.06966</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_se_inflation_ratio 3.046">
+                    <td><code>distal_isovf_se_inflation_ratio</code></td>
+                    <td class="metric-val"><code>3.046</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_isovf_wilcoxon_p 1">
+                    <td><code>distal_isovf_wilcoxon_p</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_diff_median_lag1_ac 0.9435">
+                    <td><code>distal_md_diff_median_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.9435</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_lmm_beta -0.008102">
+                    <td><code>distal_md_lmm_beta</code></td>
+                    <td class="metric-val"><code>-0.008102</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_lmm_p 0.0567475">
+                    <td><code>distal_md_lmm_p</code></td>
+                    <td class="metric-val"><code>0.0567475</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_lmm_resid_lag1_ac 0.9656">
+                    <td><code>distal_md_lmm_resid_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.9656</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_lmm_se 0.004253">
+                    <td><code>distal_md_lmm_se</code></td>
+                    <td class="metric-val"><code>0.004253</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_mean_change -0.008102">
+                    <td><code>distal_md_mean_change</code></td>
+                    <td class="metric-val"><code>-0.008102</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_paired_p 0.64897">
+                    <td><code>distal_md_paired_p</code></td>
+                    <td class="metric-val"><code>0.64897</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_paired_se 0.017444">
+                    <td><code>distal_md_paired_se</code></td>
+                    <td class="metric-val"><code>0.017444</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_paired_t -0.46449">
+                    <td><code>distal_md_paired_t</code></td>
+                    <td class="metric-val"><code>-0.46449</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_se_inflation_ratio 4.102">
+                    <td><code>distal_md_se_inflation_ratio</code></td>
+                    <td class="metric-val"><code>4.102</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_md_wilcoxon_p 0.899933">
+                    <td><code>distal_md_wilcoxon_p</code></td>
+                    <td class="metric-val"><code>0.899933</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_diff_median_lag1_ac 0.9497">
+                    <td><code>distal_ndi_diff_median_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.9497</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_lmm_beta 0.008731">
+                    <td><code>distal_ndi_lmm_beta</code></td>
+                    <td class="metric-val"><code>0.008731</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_lmm_p 0.00114381">
+                    <td><code>distal_ndi_lmm_p</code></td>
+                    <td class="metric-val"><code>0.00114381</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_lmm_resid_lag1_ac 0.9626">
+                    <td><code>distal_ndi_lmm_resid_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.9626</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_lmm_se 0.002684">
+                    <td><code>distal_ndi_lmm_se</code></td>
+                    <td class="metric-val"><code>0.002684</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_mean_change 0.008731">
+                    <td><code>distal_ndi_mean_change</code></td>
+                    <td class="metric-val"><code>0.008731</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_paired_p 0.317493">
+                    <td><code>distal_ndi_paired_p</code></td>
+                    <td class="metric-val"><code>0.317493</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_paired_se 0.008443">
+                    <td><code>distal_ndi_paired_se</code></td>
+                    <td class="metric-val"><code>0.008443</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_paired_t 1.03406">
+                    <td><code>distal_ndi_paired_t</code></td>
+                    <td class="metric-val"><code>1.03406</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_se_inflation_ratio 3.145">
+                    <td><code>distal_ndi_se_inflation_ratio</code></td>
+                    <td class="metric-val"><code>3.145</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_ndi_wilcoxon_p 0.781952">
+                    <td><code>distal_ndi_wilcoxon_p</code></td>
+                    <td class="metric-val"><code>0.781952</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_diff_median_lag1_ac 0.9346">
+                    <td><code>distal_odi_diff_median_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.9346</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_lmm_beta -0.016205">
+                    <td><code>distal_odi_lmm_beta</code></td>
+                    <td class="metric-val"><code>-0.016205</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_lmm_p 1.17159e-06">
+                    <td><code>distal_odi_lmm_p</code></td>
+                    <td class="metric-val"><code>1.17159e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_lmm_resid_lag1_ac 0.9334">
+                    <td><code>distal_odi_lmm_resid_lag1_ac</code></td>
+                    <td class="metric-val"><code>0.9334</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_lmm_se 0.003334">
+                    <td><code>distal_odi_lmm_se</code></td>
+                    <td class="metric-val"><code>0.003334</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_mean_change -0.016205">
+                    <td><code>distal_odi_mean_change</code></td>
+                    <td class="metric-val"><code>-0.016205</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_paired_p 0.219315">
+                    <td><code>distal_odi_paired_p</code></td>
+                    <td class="metric-val"><code>0.219315</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_paired_se 0.01264">
+                    <td><code>distal_odi_paired_se</code></td>
+                    <td class="metric-val"><code>0.01264</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_paired_t -1.28197">
+                    <td><code>distal_odi_paired_t</code></td>
+                    <td class="metric-val"><code>-1.28197</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_se_inflation_ratio 3.791">
+                    <td><code>distal_odi_se_inflation_ratio</code></td>
+                    <td class="metric-val"><code>3.791</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="distal_odi_wilcoxon_p 0.32251">
+                    <td><code>distal_odi_wilcoxon_p</code></td>
+                    <td class="metric-val"><code>0.32251</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h1_adj_r2 0.004482">
+                    <td><code>h1_adj_r2</code></td>
+                    <td class="metric-val"><code>0.004482</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h1_f 1.06754">
+                    <td><code>h1_f</code></td>
+                    <td class="metric-val"><code>1.06754</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h1_n 16">
+                    <td><code>h1_n</code></td>
+                    <td class="metric-val"><code>16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h1_p 0.319022">
+                    <td><code>h1_p</code></td>
+                    <td class="metric-val"><code>0.319022</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h1_r -0.266177">
+                    <td><code>h1_r</code></td>
+                    <td class="metric-val"><code>-0.266177</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h1_r2 0.07085">
+                    <td><code>h1_r2</code></td>
+                    <td class="metric-val"><code>0.07085</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h2_adj_r2 -0.006873">
+                    <td><code>h2_adj_r2</code></td>
+                    <td class="metric-val"><code>-0.006873</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h2_f 0.91126">
+                    <td><code>h2_f</code></td>
+                    <td class="metric-val"><code>0.91126</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h2_n 14">
+                    <td><code>h2_n</code></td>
+                    <td class="metric-val"><code>14</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h2_p 0.358614">
+                    <td><code>h2_p</code></td>
+                    <td class="metric-val"><code>0.358614</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h2_r -0.265667">
+                    <td><code>h2_r</code></td>
+                    <td class="metric-val"><code>-0.265667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h2_r2 0.070579">
+                    <td><code>h2_r2</code></td>
+                    <td class="metric-val"><code>0.070579</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h3_adj_r2 0.057928">
+                    <td><code>h3_adj_r2</code></td>
+                    <td class="metric-val"><code>0.057928</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h3_f 1.92234">
+                    <td><code>h3_f</code></td>
+                    <td class="metric-val"><code>1.92234</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h3_n 16">
+                    <td><code>h3_n</code></td>
+                    <td class="metric-val"><code>16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h3_p_one_sided_pos 0.0936412">
+                    <td><code>h3_p_one_sided_pos</code></td>
+                    <td class="metric-val"><code>0.0936412</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h3_p_two_sided 0.187282">
+                    <td><code>h3_p_two_sided</code></td>
+                    <td class="metric-val"><code>0.187282</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h3_r 0.347466">
+                    <td><code>h3_r</code></td>
+                    <td class="metric-val"><code>0.347466</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="h3_r2 0.120732">
+                    <td><code>h3_r2</code></td>
+                    <td class="metric-val"><code>0.120732</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="n_beh_mri 18">
@@ -1935,393 +1635,213 @@ uv run --frozen python case_13/make_figures.py</code></pre></div>
                     <td class="metric-val"><code>16</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="post_execution_review_endorsed_verdict fragile">
-                    <td><code>post_execution_review_endorsed_verdict</code></td>
-                    <td class="metric-val"><code>fragile</code></td>
+                  <tr data-metric-haystack="perm_fa_cluster_mass_p 0.028198">
+                    <td><code>perm_fa_cluster_mass_p</code></td>
+                    <td class="metric-val"><code>0.028198</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="post_execution_review_note original rev. 1 automated verdict is invalidated (preserved unchanged); independent post-execution scientific review separately endorses fragile on exploratory neuroimaging because behavioral gains replicate, the reported nonsignificant h1-h3 regressions reproduce, and full-cohort did (p=0.01656) and exact 65,536-pattern fa sign-flip permutation (fwer p=0.03275, cluster-mass p=0.02820) survive at n=16.">
-                    <td><code>post_execution_review_note</code></td>
-                    <td class="metric-val"><code>Original Rev. 1 automated verdict is INVALIDATED (preserved unchanged); Independent Post-Execution Scientific Review separately endorses FRAGILE on exploratory neuroimaging because behavioral gains replicate, the reported nonsignificant H1-H3 regressions reproduce, and full-cohort DiD (p=0.01656) and exact 65,536-pattern FA sign-flip permutation (FWER p=0.03275, cluster-mass p=0.02820) survive at N=16.</code></td>
+                  <tr data-metric-haystack="perm_fa_fwer_p 0.032745">
+                    <td><code>perm_fa_fwer_p</code></td>
+                    <td class="metric-val"><code>0.032745</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="registered_h1_ols.adj_r2 0.004482">
-                    <td><code>registered_h1_ols.adj_r2</code></td>
-                    <td class="metric-val"><code>0.004482</code></td>
+                  <tr data-metric-haystack="perm_fa_obs_cluster_mass 17.097">
+                    <td><code>perm_fa_obs_cluster_mass</code></td>
+                    <td class="metric-val"><code>17.097</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="registered_h1_ols.f_stat 1.06754">
-                    <td><code>registered_h1_ols.f_stat</code></td>
-                    <td class="metric-val"><code>1.06754</code></td>
+                  <tr data-metric-haystack="perm_fa_obs_max_abs_t 3.21341">
+                    <td><code>perm_fa_obs_max_abs_t</code></td>
+                    <td class="metric-val"><code>3.21341</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="registered_h1_ols.n 16">
-                    <td><code>registered_h1_ols.n</code></td>
-                    <td class="metric-val"><code>16</code></td>
+                  <tr data-metric-haystack="perm_fa_t_cluster_thresh 2.13145">
+                    <td><code>perm_fa_t_cluster_thresh</code></td>
+                    <td class="metric-val"><code>2.13145</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="registered_h1_ols.p_one_sided_positive 0.840489">
-                    <td><code>registered_h1_ols.p_one_sided_positive</code></td>
-                    <td class="metric-val"><code>0.840489</code></td>
+                  <tr data-metric-haystack="perm_fa_total_patterns 65536">
+                    <td><code>perm_fa_total_patterns</code></td>
+                    <td class="metric-val"><code>65536</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="registered_h1_ols.p_two_sided 0.319022">
-                    <td><code>registered_h1_ols.p_two_sided</code></td>
-                    <td class="metric-val"><code>0.319022</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h1_ols.r -0.266177">
-                    <td><code>registered_h1_ols.r</code></td>
-                    <td class="metric-val"><code>-0.266177</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h1_ols.r2 0.07085">
-                    <td><code>registered_h1_ols.r2</code></td>
-                    <td class="metric-val"><code>0.07085</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h1_ols.slope -493.253">
-                    <td><code>registered_h1_ols.slope</code></td>
-                    <td class="metric-val"><code>-493.253</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h2_ols.adj_r2 -0.006873">
-                    <td><code>registered_h2_ols.adj_r2</code></td>
-                    <td class="metric-val"><code>-0.006873</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h2_ols.f_stat 0.91126">
-                    <td><code>registered_h2_ols.f_stat</code></td>
-                    <td class="metric-val"><code>0.91126</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h2_ols.n 14">
-                    <td><code>registered_h2_ols.n</code></td>
-                    <td class="metric-val"><code>14</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h2_ols.p_one_sided_positive 0.820693">
-                    <td><code>registered_h2_ols.p_one_sided_positive</code></td>
-                    <td class="metric-val"><code>0.820693</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h2_ols.p_two_sided 0.358614">
-                    <td><code>registered_h2_ols.p_two_sided</code></td>
-                    <td class="metric-val"><code>0.358614</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h2_ols.r -0.265667">
-                    <td><code>registered_h2_ols.r</code></td>
-                    <td class="metric-val"><code>-0.265667</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h2_ols.r2 0.070579">
-                    <td><code>registered_h2_ols.r2</code></td>
-                    <td class="metric-val"><code>0.070579</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h2_ols.slope -411.711">
-                    <td><code>registered_h2_ols.slope</code></td>
-                    <td class="metric-val"><code>-411.711</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h3_ols.adj_r2 0.057928">
-                    <td><code>registered_h3_ols.adj_r2</code></td>
-                    <td class="metric-val"><code>0.057928</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h3_ols.f_stat 1.92234">
-                    <td><code>registered_h3_ols.f_stat</code></td>
-                    <td class="metric-val"><code>1.92234</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h3_ols.n 16">
-                    <td><code>registered_h3_ols.n</code></td>
-                    <td class="metric-val"><code>16</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h3_ols.p_one_sided_positive 0.0936412">
-                    <td><code>registered_h3_ols.p_one_sided_positive</code></td>
-                    <td class="metric-val"><code>0.0936412</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h3_ols.p_two_sided 0.187282">
-                    <td><code>registered_h3_ols.p_two_sided</code></td>
-                    <td class="metric-val"><code>0.187282</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h3_ols.r 0.347466">
-                    <td><code>registered_h3_ols.r</code></td>
-                    <td class="metric-val"><code>0.347466</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h3_ols.r2 0.120732">
-                    <td><code>registered_h3_ols.r2</code></td>
-                    <td class="metric-val"><code>0.120732</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="registered_h3_ols.slope 412.01">
-                    <td><code>registered_h3_ols.slope</code></td>
-                    <td class="metric-val"><code>412.01</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="rev1_automated_verdict invalidated">
-                    <td><code>rev1_automated_verdict</code></td>
-                    <td class="metric-val"><code>invalidated</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.lmm_p_n8 0.531222">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.lmm_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_fa_lmm_p_n8 0.531222">
+                    <td><code>untrained_fa_lmm_p_n8</code></td>
                     <td class="metric-val"><code>0.531222</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.lmm_resid_lag1_ac 0.9597">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9597</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.mean_change_n8 0.002751">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.mean_change_n8</code></td>
+                  <tr data-metric-haystack="untrained_fa_mean_n8 0.002751">
+                    <td><code>untrained_fa_mean_n8</code></td>
                     <td class="metric-val"><code>0.002751</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.mean_change_no_r012 -0.001048">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.mean_change_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_fa_mean_no_r012 -0.001048">
+                    <td><code>untrained_fa_mean_no_r012</code></td>
                     <td class="metric-val"><code>-0.001048</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.n_all 8">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.n_all</code></td>
-                    <td class="metric-val"><code>8</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.p_rdisp 0.400006">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.p_rdisp</code></td>
-                    <td class="metric-val"><code>0.400006</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.paired_p_n8 0.805806">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.paired_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_fa_paired_p_n8 0.805806">
+                    <td><code>untrained_fa_paired_p_n8</code></td>
                     <td class="metric-val"><code>0.805806</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.paired_p_no_r012 0.931194">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.paired_p_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_fa_paired_p_no_r012 0.931194">
+                    <td><code>untrained_fa_paired_p_no_r012</code></td>
                     <td class="metric-val"><code>0.931194</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.r_disp 0.3468">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.r_disp</code></td>
+                  <tr data-metric-haystack="untrained_fa_r_disp 0.3468">
+                    <td><code>untrained_fa_r_disp</code></td>
                     <td class="metric-val"><code>0.3468</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.fa.se_inflation_ratio 2.452">
-                    <td><code>untrained_v1_v2_distal.metrics.fa.se_inflation_ratio</code></td>
+                  <tr data-metric-haystack="untrained_fa_se_ratio 2.452">
+                    <td><code>untrained_fa_se_ratio</code></td>
                     <td class="metric-val"><code>2.452</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.lmm_p_n8 0.011807">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.lmm_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_isovf_lmm_p_n8 0.011807">
+                    <td><code>untrained_isovf_lmm_p_n8</code></td>
                     <td class="metric-val"><code>0.011807</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.lmm_resid_lag1_ac 0.9541">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9541</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.mean_change_n8 0.006586">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.mean_change_n8</code></td>
+                  <tr data-metric-haystack="untrained_isovf_mean_n8 0.006586">
+                    <td><code>untrained_isovf_mean_n8</code></td>
                     <td class="metric-val"><code>0.006586</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.mean_change_no_r012 -0.000991">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.mean_change_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_isovf_mean_no_r012 -0.000991">
+                    <td><code>untrained_isovf_mean_no_r012</code></td>
                     <td class="metric-val"><code>-0.000991</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.n_all 8">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.n_all</code></td>
-                    <td class="metric-val"><code>8</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.p_rdisp 0.00035">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.p_rdisp</code></td>
-                    <td class="metric-val"><code>0.00035</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.paired_p_n8 0.442634">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.paired_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_isovf_paired_p_n8 0.442634">
+                    <td><code>untrained_isovf_paired_p_n8</code></td>
                     <td class="metric-val"><code>0.442634</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.paired_p_no_r012 0.773152">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.paired_p_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_isovf_paired_p_no_r012 0.773152">
+                    <td><code>untrained_isovf_paired_p_no_r012</code></td>
                     <td class="metric-val"><code>0.773152</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.r_disp 0.9474">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.r_disp</code></td>
+                  <tr data-metric-haystack="untrained_isovf_r_disp 0.9474">
+                    <td><code>untrained_isovf_r_disp</code></td>
                     <td class="metric-val"><code>0.9474</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.isovf.se_inflation_ratio 3.094">
-                    <td><code>untrained_v1_v2_distal.metrics.isovf.se_inflation_ratio</code></td>
+                  <tr data-metric-haystack="untrained_isovf_se_ratio 3.094">
+                    <td><code>untrained_isovf_se_ratio</code></td>
                     <td class="metric-val"><code>3.094</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.lmm_p_n8 0.007963">
-                    <td><code>untrained_v1_v2_distal.metrics.md.lmm_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_md_lmm_p_n8 0.007963">
+                    <td><code>untrained_md_lmm_p_n8</code></td>
                     <td class="metric-val"><code>0.007963</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.lmm_resid_lag1_ac 0.943">
-                    <td><code>untrained_v1_v2_distal.metrics.md.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.943</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.mean_change_n8 0.015238">
-                    <td><code>untrained_v1_v2_distal.metrics.md.mean_change_n8</code></td>
+                  <tr data-metric-haystack="untrained_md_mean_n8 0.015238">
+                    <td><code>untrained_md_mean_n8</code></td>
                     <td class="metric-val"><code>0.015238</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.mean_change_no_r012 -0.013886">
-                    <td><code>untrained_v1_v2_distal.metrics.md.mean_change_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_md_mean_no_r012 -0.013886">
+                    <td><code>untrained_md_mean_no_r012</code></td>
                     <td class="metric-val"><code>-0.013886</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.n_all 8">
-                    <td><code>untrained_v1_v2_distal.metrics.md.n_all</code></td>
-                    <td class="metric-val"><code>8</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.p_rdisp 6.8e-05">
-                    <td><code>untrained_v1_v2_distal.metrics.md.p_rdisp</code></td>
-                    <td class="metric-val"><code>6.8e-05</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.paired_p_n8 0.624794">
-                    <td><code>untrained_v1_v2_distal.metrics.md.paired_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_md_paired_p_n8 0.624794">
+                    <td><code>untrained_md_paired_p_n8</code></td>
                     <td class="metric-val"><code>0.624794</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.paired_p_no_r012 0.104459">
-                    <td><code>untrained_v1_v2_distal.metrics.md.paired_p_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_md_paired_p_no_r012 0.104459">
+                    <td><code>untrained_md_paired_p_no_r012</code></td>
                     <td class="metric-val"><code>0.104459</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.r_disp 0.9697">
-                    <td><code>untrained_v1_v2_distal.metrics.md.r_disp</code></td>
+                  <tr data-metric-haystack="untrained_md_r_disp 0.9697">
+                    <td><code>untrained_md_r_disp</code></td>
                     <td class="metric-val"><code>0.9697</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.md.se_inflation_ratio 5.189">
-                    <td><code>untrained_v1_v2_distal.metrics.md.se_inflation_ratio</code></td>
+                  <tr data-metric-haystack="untrained_md_se_ratio 5.189">
+                    <td><code>untrained_md_se_ratio</code></td>
                     <td class="metric-val"><code>5.189</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.lmm_p_n8 0.919102">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.lmm_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_ndi_lmm_p_n8 0.919102">
+                    <td><code>untrained_ndi_lmm_p_n8</code></td>
                     <td class="metric-val"><code>0.919102</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.lmm_resid_lag1_ac 0.9631">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9631</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.mean_change_n8 0.000332">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.mean_change_n8</code></td>
+                  <tr data-metric-haystack="untrained_ndi_mean_n8 0.000332">
+                    <td><code>untrained_ndi_mean_n8</code></td>
                     <td class="metric-val"><code>0.000332</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.mean_change_no_r012 0.009885">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.mean_change_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_ndi_mean_no_r012 0.009885">
+                    <td><code>untrained_ndi_mean_no_r012</code></td>
                     <td class="metric-val"><code>0.009885</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.n_all 8">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.n_all</code></td>
-                    <td class="metric-val"><code>8</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.p_rdisp 0.007654">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.p_rdisp</code></td>
-                    <td class="metric-val"><code>0.007654</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.paired_p_n8 0.976736">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.paired_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_ndi_paired_p_n8 0.976736">
+                    <td><code>untrained_ndi_paired_p_n8</code></td>
                     <td class="metric-val"><code>0.976736</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.paired_p_no_r012 0.163724">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.paired_p_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_ndi_paired_p_no_r012 0.163724">
+                    <td><code>untrained_ndi_paired_p_no_r012</code></td>
                     <td class="metric-val"><code>0.163724</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.r_disp -0.8491">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.r_disp</code></td>
+                  <tr data-metric-haystack="untrained_ndi_r_disp -0.8491">
+                    <td><code>untrained_ndi_r_disp</code></td>
                     <td class="metric-val"><code>-0.8491</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.ndi.se_inflation_ratio 3.361">
-                    <td><code>untrained_v1_v2_distal.metrics.ndi.se_inflation_ratio</code></td>
+                  <tr data-metric-haystack="untrained_ndi_se_ratio 3.361">
+                    <td><code>untrained_ndi_se_ratio</code></td>
                     <td class="metric-val"><code>3.361</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.lmm_p_n8 0.274711">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.lmm_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_odi_lmm_p_n8 0.274711">
+                    <td><code>untrained_odi_lmm_p_n8</code></td>
                     <td class="metric-val"><code>0.274711</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.lmm_resid_lag1_ac 0.9419">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.lmm_resid_lag1_ac</code></td>
-                    <td class="metric-val"><code>0.9419</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.mean_change_n8 -0.005622">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.mean_change_n8</code></td>
+                  <tr data-metric-haystack="untrained_odi_mean_n8 -0.005622">
+                    <td><code>untrained_odi_mean_n8</code></td>
                     <td class="metric-val"><code>-0.005622</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.mean_change_no_r012 0.000489">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.mean_change_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_odi_mean_no_r012 0.000489">
+                    <td><code>untrained_odi_mean_no_r012</code></td>
                     <td class="metric-val"><code>0.000489</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.n_all 8">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.n_all</code></td>
-                    <td class="metric-val"><code>8</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.p_rdisp 0.187569">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.p_rdisp</code></td>
-                    <td class="metric-val"><code>0.187569</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.paired_p_n8 0.646056">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.paired_p_n8</code></td>
+                  <tr data-metric-haystack="untrained_odi_paired_p_n8 0.646056">
+                    <td><code>untrained_odi_paired_p_n8</code></td>
                     <td class="metric-val"><code>0.646056</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.paired_p_no_r012 0.967625">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.paired_p_no_r012</code></td>
+                  <tr data-metric-haystack="untrained_odi_paired_p_no_r012 0.967625">
+                    <td><code>untrained_odi_paired_p_no_r012</code></td>
                     <td class="metric-val"><code>0.967625</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.r_disp -0.5189">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.r_disp</code></td>
+                  <tr data-metric-haystack="untrained_odi_r_disp -0.5189">
+                    <td><code>untrained_odi_r_disp</code></td>
                     <td class="metric-val"><code>-0.5189</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.metrics.odi.se_inflation_ratio 2.277">
-                    <td><code>untrained_v1_v2_distal.metrics.odi.se_inflation_ratio</code></td>
+                  <tr data-metric-haystack="untrained_odi_se_ratio 2.277">
+                    <td><code>untrained_odi_se_ratio</code></td>
                     <td class="metric-val"><code>2.277</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="untrained_v1_v2_distal.r012_displacement_coord_units 28.547">
-                    <td><code>untrained_v1_v2_distal.r012_displacement_coord_units</code></td>
+                  <tr data-metric-haystack="untrained_r012_disp 28.547">
+                    <td><code>untrained_r012_disp</code></td>
                     <td class="metric-val"><code>28.547</code></td>
                   </tr>
                 

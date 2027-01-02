@@ -124,7 +124,7 @@
         
         
           <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
-            Verified Metrics (164)
+            Verified Metrics (90)
           </button>
         
         <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
@@ -727,7 +727,7 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
               <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
             </label>
             <div class="metrics-actions">
-              <span class="muted" id="metrics-count">164 verified metrics</span>
+              <span class="muted" id="metrics-count">90 verified metrics</span>
               <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
             </div>
           </div>
@@ -737,127 +737,6 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
   "continuous_log1p_tmb_loocv_rho": -0.022,
   "faithful_nested_exact_model_recovery_n": 7,
   "faithful_nested_failed_folds": 0,
-  "faithful_nested_fold_records": [
-    {
-      "held_out_cancer": "BLCA",
-      "observed_os_tmb_power": 1.5978,
-      "predicted_os_tmb_power": 1.8426,
-      "selected_features": [
-        "M1 macrophage",
-        "PDL1 gene expression",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "BRCA",
-      "observed_os_tmb_power": 2.7488,
-      "predicted_os_tmb_power": 2.7661,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "COAD",
-      "observed_os_tmb_power": 2.1335,
-      "predicted_os_tmb_power": 2.2729,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "ESCA",
-      "observed_os_tmb_power": 2.6317,
-      "predicted_os_tmb_power": 1.6037,
-      "selected_features": [
-        "Tumor purity",
-        "M1 macrophage",
-        "CPS"
-      ]
-    },
-    {
-      "held_out_cancer": "GBM",
-      "observed_os_tmb_power": 1.3719,
-      "predicted_os_tmb_power": 1.2924,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "HNSC",
-      "observed_os_tmb_power": 1.7058,
-      "predicted_os_tmb_power": 2.3393,
-      "selected_features": [
-        "M1 macrophage",
-        "Tumor purity"
-      ]
-    },
-    {
-      "held_out_cancer": "LIHC",
-      "observed_os_tmb_power": 2.838,
-      "predicted_os_tmb_power": 2.1264,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "NSCLC",
-      "observed_os_tmb_power": 1.4147,
-      "predicted_os_tmb_power": 1.0604,
-      "selected_features": [
-        "Tumor purity",
-        "M1 macrophage"
-      ]
-    },
-    {
-      "held_out_cancer": "OV",
-      "observed_os_tmb_power": 3.3226,
-      "predicted_os_tmb_power": 2.7453,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "PAAD",
-      "observed_os_tmb_power": 0.2062,
-      "predicted_os_tmb_power": 2.5226,
-      "selected_features": [
-        "CD4+ resting T-cells"
-      ]
-    },
-    {
-      "held_out_cancer": "SARC",
-      "observed_os_tmb_power": 1.8666,
-      "predicted_os_tmb_power": 2.4791,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "SKCM",
-      "observed_os_tmb_power": 1.7446,
-      "predicted_os_tmb_power": 2.7145,
-      "selected_features": [
-        "Tumor purity",
-        "M1 macrophage",
-        "CPS"
-      ]
-    },
-    {
-      "held_out_cancer": "UCEC",
-      "observed_os_tmb_power": 2.4175,
-      "predicted_os_tmb_power": 2.043,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    }
-  ],
   "faithful_nested_loocv_p": 0.2159,
   "faithful_nested_loocv_r2": -0.1827,
   "faithful_nested_loocv_rho": 0.3681,
@@ -867,9 +746,7 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
   "faithful_obs_loocv_r2": 0.6817,
   "faithful_obs_loocv_rho": 0.7637,
   "faithful_obs_n_ranking_analyses": 12,
-  "faithful_obs_selected_model_features": "M1 macrophage; Resting dendritic cells",
   "faithful_obs_selected_model_k": 2,
-  "faithful_obs_selected_top2_bot2": "Tumor purity; M1 macrophage; Resting dendritic cells; CPS",
   "faithful_obs_split_tie_entries": 6,
   "faithful_perm2000_matched_r2_p": 0.008,
   "faithful_perm2000_matched_rho_p": 0.0655,
@@ -879,18 +756,11 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
   "faithful_perm2000_null_p95_r2": 0.4698,
   "faithful_perm2000_null_p95_rho": 0.7747,
   "faithful_perm2000_r2_exceedances": 15,
-  "faithful_perm2000_r2_tested_statistic": "selected_non_nested_observed_r2",
   "faithful_perm2000_rho_exceedances": 130,
-  "faithful_perm2000_rho_tested_statistic": "selected_non_nested_observed_rho",
   "faithful_perm2000_seed": 42,
   "faithful_sig_subset_orr_n": 3,
   "faithful_sig_subset_os_n": 8,
   "faithful_sig_subset_pfs_n": 4,
-  "faithful_spec_eligibility": "OS=13 (excl KIRC separation); PFS=12 (excl GBM NA, KIRC separation); ORR=11 finite (excl GBM NA, BRCA/KIRC Inf; PAAD OR=0 kept; 10 strictly positive)",
-  "faithful_spec_model_selection": "Exhaustive 15 non-empty subsets of top-2 + bottom-2 features via OLS LOOCV on OS 1/HR maximizing Spearman rho (scores rounded to 12 decimals; deterministic COMBOS_15 order tie-break: smaller k first, then lexicographic)",
-  "faithful_spec_permutation_null": "Joint permutation of 14 cancer-type outcome rows (OS/PFS/ORR effect sizes & p-values together) preserving cross-endpoint dependence & missingness; B=2000, seed=42, boundary-safe exceedance >= obs - 1e-12, exact (exceedances+1)/(B+1), testing selected NON-NESTED observed rho and R²",
-  "faithful_spec_ranking": "Manuscript-aligned reconstruction: 12 signed correlation analyses (OS/PFS/ORR x all/sig x Spearman/Pearson); correlations rounded to 12 decimals before average-rank ties, degenerate NaNs omitted from feature mean, mean ranks rounded to 12 decimals before mergesort tie-break; top-2 + bottom-2 modulators",
-  "faithful_spec_sig_subset": "Per-endpoint BH-FDR < 0.1 (two-sided Cox Wald p for OS/PFS, Fisher exact p for ORR); subsets with <3 cancers skipped",
   "fixed2_adj_cox_loocv_p": 0.0024,
   "fixed2_adj_cox_loocv_r2": 0.5849,
   "fixed2_adj_cox_loocv_rho": 0.7637,
@@ -905,7 +775,6 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
   "m1_os_spearman_rho": 0.6052,
   "mcgrail_cd8_snvneo_p": 0.7479,
   "mcgrail_cd8_snvneo_rho": -0.0989,
-  "model_selection_tie_breaking_convention": "Strict improvement on round(loocv_rho, 12) over COMBOS_15 order (k=1..4, lexicographic)",
   "n_cancer_types_orr_analyzable": 10,
   "n_cancer_types_orr_finite": 11,
   "n_cancer_types_os_analyzable": 13,
@@ -920,7 +789,6 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
   "os_only_sensitivity_nested_loocv_p": 0.5171,
   "os_only_sensitivity_nested_loocv_r2": -0.7091,
   "os_only_sensitivity_nested_loocv_rho": -0.1978,
-  "os_only_sensitivity_obs_selected_features": "Tumor purity; CD4+ resting T-cells; M1 macrophage",
   "os_only_sensitivity_obs_selected_k": 3,
   "os_only_sensitivity_obs_selected_r2": 0.7407,
   "os_only_sensitivity_obs_selected_rho": 0.9121,
@@ -940,88 +808,10 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
   "permutation_exceedance_tolerance": 1e-12,
   "pfs_min_bh_fdr_q": 0.4092,
   "pfs_n_features_fdr_lt01": 0,
-  "ranking_tie_breaking_convention": "scipy.stats.rankdata(np.round(corrs, 12), method='average'); np.argsort(-np.round(avg_rank, 12), kind='mergesort')",
   "rdc_os_bh_fdr_q": 0.7073,
   "rdc_os_spearman_p": 0.2053,
   "rdc_os_spearman_rho": -0.3761,
   "tie_handling_decimals": 12,
-  "tie_handling_policy": "Round computed correlations and mean ranks to 12 decimal places immediately before rankdata(..., method='average') and mergesort, uniformly across observed, nested training-fold, and permutation rankings; raw inputs, outcomes, and predictions are never rounded",
-  "tie_precision_sensitivity": {
-    "decimals_10": {
-      "draws_changed_features_vs_unrounded": 40,
-      "draws_changed_r2_exceedance_vs_unrounded": [],
-      "draws_changed_rho_exceedance_vs_unrounded": [
-        963
-      ],
-      "draws_with_split_ties": 1963,
-      "formerly_split_tie_entries": 19264,
-      "null_median_r2": -0.0124,
-      "null_median_rho": 0.456,
-      "null_p95_r2": 0.4698,
-      "null_p95_rho": 0.7747,
-      "obs_loocv_r2": 0.6817,
-      "obs_loocv_rho": 0.7637,
-      "perm_r2_exceedances": 15,
-      "perm_r2_p": 0.008,
-      "perm_rho_exceedances": 130,
-      "perm_rho_p": 0.0655
-    },
-    "decimals_12": {
-      "draws_changed_features_vs_unrounded": 40,
-      "draws_changed_r2_exceedance_vs_unrounded": [],
-      "draws_changed_rho_exceedance_vs_unrounded": [
-        963
-      ],
-      "draws_with_split_ties": 1963,
-      "formerly_split_tie_entries": 19262,
-      "null_median_r2": -0.0124,
-      "null_median_rho": 0.456,
-      "null_p95_r2": 0.4698,
-      "null_p95_rho": 0.7747,
-      "obs_loocv_r2": 0.6817,
-      "obs_loocv_rho": 0.7637,
-      "perm_r2_exceedances": 15,
-      "perm_r2_p": 0.008,
-      "perm_rho_exceedances": 130,
-      "perm_rho_p": 0.0655
-    },
-    "decimals_14": {
-      "draws_changed_features_vs_unrounded": 40,
-      "draws_changed_r2_exceedance_vs_unrounded": [],
-      "draws_changed_rho_exceedance_vs_unrounded": [
-        963
-      ],
-      "draws_with_split_ties": 1963,
-      "formerly_split_tie_entries": 19180,
-      "null_median_r2": -0.0124,
-      "null_median_rho": 0.456,
-      "null_p95_r2": 0.4698,
-      "null_p95_rho": 0.7747,
-      "obs_loocv_r2": 0.6817,
-      "obs_loocv_rho": 0.7637,
-      "perm_r2_exceedances": 15,
-      "perm_r2_p": 0.008,
-      "perm_rho_exceedances": 130,
-      "perm_rho_p": 0.0655
-    },
-    "unrounded": {
-      "draws_changed_features_vs_unrounded": 0,
-      "draws_changed_r2_exceedance_vs_unrounded": [],
-      "draws_changed_rho_exceedance_vs_unrounded": [],
-      "draws_with_split_ties": 0,
-      "formerly_split_tie_entries": 0,
-      "null_median_r2": -0.0126,
-      "null_median_rho": 0.456,
-      "null_p95_r2": 0.4705,
-      "null_p95_rho": 0.7747,
-      "obs_loocv_r2": 0.6817,
-      "obs_loocv_rho": 0.7637,
-      "perm_r2_exceedances": 15,
-      "perm_r2_p": 0.008,
-      "perm_rho_exceedances": 129,
-      "perm_rho_p": 0.065
-    }
-  },
   "top20_incancer_loocv_p": 0.005,
   "top20_incancer_loocv_r2": -0.7799,
   "top20_incancer_loocv_rho": -0.7253,
@@ -1066,11 +856,6 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
                   <tr data-metric-haystack="faithful_nested_failed_folds 0">
                     <td><code>faithful_nested_failed_folds</code></td>
                     <td class="metric-val"><code>0</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="faithful_nested_fold_records [13 items]">
-                    <td><code>faithful_nested_fold_records</code></td>
-                    <td class="metric-val"><code>[13 items]</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="faithful_nested_loocv_p 0.2159">
@@ -1118,19 +903,9 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
                     <td class="metric-val"><code>12</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="faithful_obs_selected_model_features m1 macrophage; resting dendritic cells">
-                    <td><code>faithful_obs_selected_model_features</code></td>
-                    <td class="metric-val"><code>M1 macrophage; Resting dendritic cells</code></td>
-                  </tr>
-                
                   <tr data-metric-haystack="faithful_obs_selected_model_k 2">
                     <td><code>faithful_obs_selected_model_k</code></td>
                     <td class="metric-val"><code>2</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="faithful_obs_selected_top2_bot2 tumor purity; m1 macrophage; resting dendritic cells; cps">
-                    <td><code>faithful_obs_selected_top2_bot2</code></td>
-                    <td class="metric-val"><code>Tumor purity; M1 macrophage; Resting dendritic cells; CPS</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="faithful_obs_split_tie_entries 6">
@@ -1178,19 +953,9 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
                     <td class="metric-val"><code>15</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="faithful_perm2000_r2_tested_statistic selected_non_nested_observed_r2">
-                    <td><code>faithful_perm2000_r2_tested_statistic</code></td>
-                    <td class="metric-val"><code>selected_non_nested_observed_r2</code></td>
-                  </tr>
-                
                   <tr data-metric-haystack="faithful_perm2000_rho_exceedances 130">
                     <td><code>faithful_perm2000_rho_exceedances</code></td>
                     <td class="metric-val"><code>130</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="faithful_perm2000_rho_tested_statistic selected_non_nested_observed_rho">
-                    <td><code>faithful_perm2000_rho_tested_statistic</code></td>
-                    <td class="metric-val"><code>selected_non_nested_observed_rho</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="faithful_perm2000_seed 42">
@@ -1211,31 +976,6 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
                   <tr data-metric-haystack="faithful_sig_subset_pfs_n 4">
                     <td><code>faithful_sig_subset_pfs_n</code></td>
                     <td class="metric-val"><code>4</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="faithful_spec_eligibility os=13 (excl kirc separation); pfs=12 (excl gbm na, kirc separation); orr=11 finite (excl gbm na, brca/kirc inf; paad or=0 kept; 10 strictly positive)">
-                    <td><code>faithful_spec_eligibility</code></td>
-                    <td class="metric-val"><code>OS=13 (excl KIRC separation); PFS=12 (excl GBM NA, KIRC separation); ORR=11 finite (excl GBM NA, BRCA/KIRC Inf; PAAD OR=0 kept; 10 strictly positive)</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="faithful_spec_model_selection exhaustive 15 non-empty subsets of top-2 + bottom-2 features via ols loocv on os 1/hr maximizing spearman rho (scores rounded to 12 decimals; deterministic combos_15 order tie-break: smaller k first, then lexicographic)">
-                    <td><code>faithful_spec_model_selection</code></td>
-                    <td class="metric-val"><code>Exhaustive 15 non-empty subsets of top-2 + bottom-2 features via OLS LOOCV on OS 1/HR maximizing Spearman rho (scores rounded to 12 decimals; deterministic COMBOS_15 order tie-break: smaller k first, then lexicographic)</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="faithful_spec_permutation_null joint permutation of 14 cancer-type outcome rows (os/pfs/orr effect sizes & p-values together) preserving cross-endpoint dependence & missingness; b=2000, seed=42, boundary-safe exceedance >= obs - 1e-12, exact (exceedances+1)/(b+1), testing selected non-nested observed rho and r²">
-                    <td><code>faithful_spec_permutation_null</code></td>
-                    <td class="metric-val"><code>Joint permutation of 14 cancer-type outcome rows (OS/PFS/ORR effect sizes & p-values together) preserving cross-endpoint dependence & missingness; B=2000, seed=42, boundary-safe exceedance >= obs - 1e-12, exact (exceedances+1)/(B+1), testing selected NON-NESTED observed rho and R²</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="faithful_spec_ranking manuscript-aligned reconstruction: 12 signed correlation analyses (os/pfs/orr x all/sig x spearman/pearson); correlations rounded to 12 decimals before average-rank ties, degenerate nans omitted from feature mean, mean ranks rounded to 12 decimals before mergesort tie-break; top-2 + bottom-2 modulators">
-                    <td><code>faithful_spec_ranking</code></td>
-                    <td class="metric-val"><code>Manuscript-aligned reconstruction: 12 signed correlation analyses (OS/PFS/ORR x all/sig x Spearman/Pearson); correlations rounded to 12 decimals before average-rank ties, degenerate NaNs omitted from feature mean, mean ranks rounded to 12 decimals before mergesort tie-break; top-2 + bottom-2 modulators</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="faithful_spec_sig_subset per-endpoint bh-fdr < 0.1 (two-sided cox wald p for os/pfs, fisher exact p for orr); subsets with <3 cancers skipped">
-                    <td><code>faithful_spec_sig_subset</code></td>
-                    <td class="metric-val"><code>Per-endpoint BH-FDR < 0.1 (two-sided Cox Wald p for OS/PFS, Fisher exact p for ORR); subsets with <3 cancers skipped</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="fixed2_adj_cox_loocv_p 0.0024">
@@ -1308,11 +1048,6 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
                     <td class="metric-val"><code>-0.0989</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="model_selection_tie_breaking_convention strict improvement on round(loocv_rho, 12) over combos_15 order (k=1..4, lexicographic)">
-                    <td><code>model_selection_tie_breaking_convention</code></td>
-                    <td class="metric-val"><code>Strict improvement on round(loocv_rho, 12) over COMBOS_15 order (k=1..4, lexicographic)</code></td>
-                  </tr>
-                
                   <tr data-metric-haystack="n_cancer_types_orr_analyzable 10">
                     <td><code>n_cancer_types_orr_analyzable</code></td>
                     <td class="metric-val"><code>10</code></td>
@@ -1381,11 +1116,6 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
                   <tr data-metric-haystack="os_only_sensitivity_nested_loocv_rho -0.1978">
                     <td><code>os_only_sensitivity_nested_loocv_rho</code></td>
                     <td class="metric-val"><code>-0.1978</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="os_only_sensitivity_obs_selected_features tumor purity; cd4+ resting t-cells; m1 macrophage">
-                    <td><code>os_only_sensitivity_obs_selected_features</code></td>
-                    <td class="metric-val"><code>Tumor purity; CD4+ resting T-cells; M1 macrophage</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="os_only_sensitivity_obs_selected_k 3">
@@ -1483,11 +1213,6 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="ranking_tie_breaking_convention scipy.stats.rankdata(np.round(corrs, 12), method='average'); np.argsort(-np.round(avg_rank, 12), kind='mergesort')">
-                    <td><code>ranking_tie_breaking_convention</code></td>
-                    <td class="metric-val"><code>scipy.stats.rankdata(np.round(corrs, 12), method='average'); np.argsort(-np.round(avg_rank, 12), kind='mergesort')</code></td>
-                  </tr>
-                
                   <tr data-metric-haystack="rdc_os_bh_fdr_q 0.7073">
                     <td><code>rdc_os_bh_fdr_q</code></td>
                     <td class="metric-val"><code>0.7073</code></td>
@@ -1506,311 +1231,6 @@ uv run --frozen python case_17/make_figures.py</code></pre></div>
                   <tr data-metric-haystack="tie_handling_decimals 12">
                     <td><code>tie_handling_decimals</code></td>
                     <td class="metric-val"><code>12</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_handling_policy round computed correlations and mean ranks to 12 decimal places immediately before rankdata(..., method='average') and mergesort, uniformly across observed, nested training-fold, and permutation rankings; raw inputs, outcomes, and predictions are never rounded">
-                    <td><code>tie_handling_policy</code></td>
-                    <td class="metric-val"><code>Round computed correlations and mean ranks to 12 decimal places immediately before rankdata(..., method='average') and mergesort, uniformly across observed, nested training-fold, and permutation rankings; raw inputs, outcomes, and predictions are never rounded</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.draws_changed_features_vs_unrounded 40">
-                    <td><code>tie_precision_sensitivity.decimals_10.draws_changed_features_vs_unrounded</code></td>
-                    <td class="metric-val"><code>40</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.draws_changed_r2_exceedance_vs_unrounded []">
-                    <td><code>tie_precision_sensitivity.decimals_10.draws_changed_r2_exceedance_vs_unrounded</code></td>
-                    <td class="metric-val"><code>[]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.draws_changed_rho_exceedance_vs_unrounded [963]">
-                    <td><code>tie_precision_sensitivity.decimals_10.draws_changed_rho_exceedance_vs_unrounded</code></td>
-                    <td class="metric-val"><code>[963]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.draws_with_split_ties 1963">
-                    <td><code>tie_precision_sensitivity.decimals_10.draws_with_split_ties</code></td>
-                    <td class="metric-val"><code>1963</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.formerly_split_tie_entries 19264">
-                    <td><code>tie_precision_sensitivity.decimals_10.formerly_split_tie_entries</code></td>
-                    <td class="metric-val"><code>19264</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.null_median_r2 -0.0124">
-                    <td><code>tie_precision_sensitivity.decimals_10.null_median_r2</code></td>
-                    <td class="metric-val"><code>-0.0124</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.null_median_rho 0.456">
-                    <td><code>tie_precision_sensitivity.decimals_10.null_median_rho</code></td>
-                    <td class="metric-val"><code>0.456</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.null_p95_r2 0.4698">
-                    <td><code>tie_precision_sensitivity.decimals_10.null_p95_r2</code></td>
-                    <td class="metric-val"><code>0.4698</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.null_p95_rho 0.7747">
-                    <td><code>tie_precision_sensitivity.decimals_10.null_p95_rho</code></td>
-                    <td class="metric-val"><code>0.7747</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.obs_loocv_r2 0.6817">
-                    <td><code>tie_precision_sensitivity.decimals_10.obs_loocv_r2</code></td>
-                    <td class="metric-val"><code>0.6817</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.obs_loocv_rho 0.7637">
-                    <td><code>tie_precision_sensitivity.decimals_10.obs_loocv_rho</code></td>
-                    <td class="metric-val"><code>0.7637</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.perm_r2_exceedances 15">
-                    <td><code>tie_precision_sensitivity.decimals_10.perm_r2_exceedances</code></td>
-                    <td class="metric-val"><code>15</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.perm_r2_p 0.008">
-                    <td><code>tie_precision_sensitivity.decimals_10.perm_r2_p</code></td>
-                    <td class="metric-val"><code>0.008</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.perm_rho_exceedances 130">
-                    <td><code>tie_precision_sensitivity.decimals_10.perm_rho_exceedances</code></td>
-                    <td class="metric-val"><code>130</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_10.perm_rho_p 0.0655">
-                    <td><code>tie_precision_sensitivity.decimals_10.perm_rho_p</code></td>
-                    <td class="metric-val"><code>0.0655</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.draws_changed_features_vs_unrounded 40">
-                    <td><code>tie_precision_sensitivity.decimals_12.draws_changed_features_vs_unrounded</code></td>
-                    <td class="metric-val"><code>40</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.draws_changed_r2_exceedance_vs_unrounded []">
-                    <td><code>tie_precision_sensitivity.decimals_12.draws_changed_r2_exceedance_vs_unrounded</code></td>
-                    <td class="metric-val"><code>[]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.draws_changed_rho_exceedance_vs_unrounded [963]">
-                    <td><code>tie_precision_sensitivity.decimals_12.draws_changed_rho_exceedance_vs_unrounded</code></td>
-                    <td class="metric-val"><code>[963]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.draws_with_split_ties 1963">
-                    <td><code>tie_precision_sensitivity.decimals_12.draws_with_split_ties</code></td>
-                    <td class="metric-val"><code>1963</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.formerly_split_tie_entries 19262">
-                    <td><code>tie_precision_sensitivity.decimals_12.formerly_split_tie_entries</code></td>
-                    <td class="metric-val"><code>19262</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.null_median_r2 -0.0124">
-                    <td><code>tie_precision_sensitivity.decimals_12.null_median_r2</code></td>
-                    <td class="metric-val"><code>-0.0124</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.null_median_rho 0.456">
-                    <td><code>tie_precision_sensitivity.decimals_12.null_median_rho</code></td>
-                    <td class="metric-val"><code>0.456</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.null_p95_r2 0.4698">
-                    <td><code>tie_precision_sensitivity.decimals_12.null_p95_r2</code></td>
-                    <td class="metric-val"><code>0.4698</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.null_p95_rho 0.7747">
-                    <td><code>tie_precision_sensitivity.decimals_12.null_p95_rho</code></td>
-                    <td class="metric-val"><code>0.7747</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.obs_loocv_r2 0.6817">
-                    <td><code>tie_precision_sensitivity.decimals_12.obs_loocv_r2</code></td>
-                    <td class="metric-val"><code>0.6817</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.obs_loocv_rho 0.7637">
-                    <td><code>tie_precision_sensitivity.decimals_12.obs_loocv_rho</code></td>
-                    <td class="metric-val"><code>0.7637</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.perm_r2_exceedances 15">
-                    <td><code>tie_precision_sensitivity.decimals_12.perm_r2_exceedances</code></td>
-                    <td class="metric-val"><code>15</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.perm_r2_p 0.008">
-                    <td><code>tie_precision_sensitivity.decimals_12.perm_r2_p</code></td>
-                    <td class="metric-val"><code>0.008</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.perm_rho_exceedances 130">
-                    <td><code>tie_precision_sensitivity.decimals_12.perm_rho_exceedances</code></td>
-                    <td class="metric-val"><code>130</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_12.perm_rho_p 0.0655">
-                    <td><code>tie_precision_sensitivity.decimals_12.perm_rho_p</code></td>
-                    <td class="metric-val"><code>0.0655</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.draws_changed_features_vs_unrounded 40">
-                    <td><code>tie_precision_sensitivity.decimals_14.draws_changed_features_vs_unrounded</code></td>
-                    <td class="metric-val"><code>40</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.draws_changed_r2_exceedance_vs_unrounded []">
-                    <td><code>tie_precision_sensitivity.decimals_14.draws_changed_r2_exceedance_vs_unrounded</code></td>
-                    <td class="metric-val"><code>[]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.draws_changed_rho_exceedance_vs_unrounded [963]">
-                    <td><code>tie_precision_sensitivity.decimals_14.draws_changed_rho_exceedance_vs_unrounded</code></td>
-                    <td class="metric-val"><code>[963]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.draws_with_split_ties 1963">
-                    <td><code>tie_precision_sensitivity.decimals_14.draws_with_split_ties</code></td>
-                    <td class="metric-val"><code>1963</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.formerly_split_tie_entries 19180">
-                    <td><code>tie_precision_sensitivity.decimals_14.formerly_split_tie_entries</code></td>
-                    <td class="metric-val"><code>19180</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.null_median_r2 -0.0124">
-                    <td><code>tie_precision_sensitivity.decimals_14.null_median_r2</code></td>
-                    <td class="metric-val"><code>-0.0124</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.null_median_rho 0.456">
-                    <td><code>tie_precision_sensitivity.decimals_14.null_median_rho</code></td>
-                    <td class="metric-val"><code>0.456</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.null_p95_r2 0.4698">
-                    <td><code>tie_precision_sensitivity.decimals_14.null_p95_r2</code></td>
-                    <td class="metric-val"><code>0.4698</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.null_p95_rho 0.7747">
-                    <td><code>tie_precision_sensitivity.decimals_14.null_p95_rho</code></td>
-                    <td class="metric-val"><code>0.7747</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.obs_loocv_r2 0.6817">
-                    <td><code>tie_precision_sensitivity.decimals_14.obs_loocv_r2</code></td>
-                    <td class="metric-val"><code>0.6817</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.obs_loocv_rho 0.7637">
-                    <td><code>tie_precision_sensitivity.decimals_14.obs_loocv_rho</code></td>
-                    <td class="metric-val"><code>0.7637</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.perm_r2_exceedances 15">
-                    <td><code>tie_precision_sensitivity.decimals_14.perm_r2_exceedances</code></td>
-                    <td class="metric-val"><code>15</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.perm_r2_p 0.008">
-                    <td><code>tie_precision_sensitivity.decimals_14.perm_r2_p</code></td>
-                    <td class="metric-val"><code>0.008</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.perm_rho_exceedances 130">
-                    <td><code>tie_precision_sensitivity.decimals_14.perm_rho_exceedances</code></td>
-                    <td class="metric-val"><code>130</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.decimals_14.perm_rho_p 0.0655">
-                    <td><code>tie_precision_sensitivity.decimals_14.perm_rho_p</code></td>
-                    <td class="metric-val"><code>0.0655</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.draws_changed_features_vs_unrounded 0">
-                    <td><code>tie_precision_sensitivity.unrounded.draws_changed_features_vs_unrounded</code></td>
-                    <td class="metric-val"><code>0</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.draws_changed_r2_exceedance_vs_unrounded []">
-                    <td><code>tie_precision_sensitivity.unrounded.draws_changed_r2_exceedance_vs_unrounded</code></td>
-                    <td class="metric-val"><code>[]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.draws_changed_rho_exceedance_vs_unrounded []">
-                    <td><code>tie_precision_sensitivity.unrounded.draws_changed_rho_exceedance_vs_unrounded</code></td>
-                    <td class="metric-val"><code>[]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.draws_with_split_ties 0">
-                    <td><code>tie_precision_sensitivity.unrounded.draws_with_split_ties</code></td>
-                    <td class="metric-val"><code>0</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.formerly_split_tie_entries 0">
-                    <td><code>tie_precision_sensitivity.unrounded.formerly_split_tie_entries</code></td>
-                    <td class="metric-val"><code>0</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.null_median_r2 -0.0126">
-                    <td><code>tie_precision_sensitivity.unrounded.null_median_r2</code></td>
-                    <td class="metric-val"><code>-0.0126</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.null_median_rho 0.456">
-                    <td><code>tie_precision_sensitivity.unrounded.null_median_rho</code></td>
-                    <td class="metric-val"><code>0.456</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.null_p95_r2 0.4705">
-                    <td><code>tie_precision_sensitivity.unrounded.null_p95_r2</code></td>
-                    <td class="metric-val"><code>0.4705</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.null_p95_rho 0.7747">
-                    <td><code>tie_precision_sensitivity.unrounded.null_p95_rho</code></td>
-                    <td class="metric-val"><code>0.7747</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.obs_loocv_r2 0.6817">
-                    <td><code>tie_precision_sensitivity.unrounded.obs_loocv_r2</code></td>
-                    <td class="metric-val"><code>0.6817</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.obs_loocv_rho 0.7637">
-                    <td><code>tie_precision_sensitivity.unrounded.obs_loocv_rho</code></td>
-                    <td class="metric-val"><code>0.7637</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.perm_r2_exceedances 15">
-                    <td><code>tie_precision_sensitivity.unrounded.perm_r2_exceedances</code></td>
-                    <td class="metric-val"><code>15</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.perm_r2_p 0.008">
-                    <td><code>tie_precision_sensitivity.unrounded.perm_r2_p</code></td>
-                    <td class="metric-val"><code>0.008</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.perm_rho_exceedances 129">
-                    <td><code>tie_precision_sensitivity.unrounded.perm_rho_exceedances</code></td>
-                    <td class="metric-val"><code>129</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="tie_precision_sensitivity.unrounded.perm_rho_p 0.065">
-                    <td><code>tie_precision_sensitivity.unrounded.perm_rho_p</code></td>
-                    <td class="metric-val"><code>0.065</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="top20_incancer_loocv_p 0.005">

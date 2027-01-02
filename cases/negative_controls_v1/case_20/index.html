@@ -124,7 +124,7 @@
         
         
           <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
-            Verified Metrics (151)
+            Verified Metrics (148)
           </button>
         
         <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
@@ -683,850 +683,195 @@ uv run --frozen python case_20/make_figures.py</code></pre></div>
               <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
             </label>
             <div class="metrics-actions">
-              <span class="muted" id="metrics-count">151 verified metrics</span>
+              <span class="muted" id="metrics-count">148 verified metrics</span>
               <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
             </div>
           </div>
           <script type="application/json" id="metrics-json-data">{
-  "case_id": "case_20",
-  "rev1_automated_verdict": "invalidated",
-  "post_execution_review_endorsed_verdict": "fragile",
-  "post_execution_review_note": "Original Rev. 1 automated verdict is INVALIDATED; Independent Post-Execution Review identified an auditor-side multi-change error in the Rev. 1 verifier (simultaneously altering dates, week binning, aggregation, drop-NA, and log10 scale) and endorses FRAGILE for the genuine 48/148 mixed-format date bug and Spring 2021 vs Spring 2022 seasonal contradiction.",
-  "date_audit": {
-    "total_date_rows": 148,
-    "dates_changed_by_repair": 48,
-    "chronological_reversals_author": 29,
-    "chronological_reversals_repaired": 0,
-    "weekday_consistency_author": 138,
-    "weekday_consistency_repaired": 148,
-    "pmmov22_overlap_author": 42,
-    "pmmov22_overlap_repaired": 60,
-    "row_weighted_month_round_shift_pct": 43.92,
-    "obs_weighted_month_round_shift_pct": 45.5,
-    "outliers_gt_1e12": 15
-  },
-  "key_factorial_specs": {
-    "author_faithful_raw": {
-      "spec_id": "author_round_max_zero_raw",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 209,
-      "n_dorms": 11,
-      "spearman_rho": 0.189636,
-      "spearman_rho2": 0.035962,
-      "spearman_p": 0.005957942646325457,
-      "lme_coef": -2.806513926184303e-12,
-      "lme_se": 7.391200654969232e-12,
-      "lme_t": -0.37971,
-      "lme_df": 197,
-      "lme_p": 0.70457
-    },
-    "date_only_repair_raw": {
-      "spec_id": "repaired_round_max_zero_raw",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 191,
-      "n_dorms": 11,
-      "spearman_rho": 0.252813,
-      "spearman_rho2": 0.063914,
-      "spearman_p": 0.00041791689585258423,
-      "lme_coef": -2.8015389826086205e-12,
-      "lme_se": 7.650488164448459e-12,
-      "lme_t": -0.36619,
-      "lme_df": 179,
-      "lme_p": 0.714655
-    },
-    "author_scale_only_log10": {
-      "spec_id": "author_round_max_zero_log10",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 209,
-      "n_dorms": 11,
-      "spearman_rho": 0.189636,
-      "spearman_rho2": 0.035962,
-      "spearman_p": 0.005957942646325457,
-      "lme_coef": 0.6666260008404895,
-      "lme_se": 0.1464493894583562,
-      "lme_t": 4.55192,
-      "lme_df": 197,
-      "lme_p": 9e-06
-    },
-    "date_and_scale_log10": {
-      "spec_id": "repaired_round_max_zero_log10",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 191,
-      "n_dorms": 11,
-      "spearman_rho": 0.252813,
-      "spearman_rho2": 0.063914,
-      "spearman_p": 0.00041791689585258423,
-      "lme_coef": 0.740348380360197,
-      "lme_se": 0.15062776815904982,
-      "lme_t": 4.91509,
-      "lme_df": 179,
-      "lme_p": 2e-06
-    },
-    "rev1_profiled_reml_raw": {
-      "spec_id": "repaired_floor_mean_drop_raw",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "raw",
-      "n": 59,
-      "n_dorms": 11,
-      "spearman_rho": 0.422873,
-      "spearman_rho2": 0.178822,
-      "spearman_p": 0.0008478704218419389,
-      "lme_coef": 4.6300959193960495e-08,
-      "lme_se": 3.4896151962237834e-08,
-      "lme_t": 1.32682,
-      "lme_df": 47,
-      "lme_p": 0.190978
-    },
-    "rev1_profiled_reml_log10": {
-      "spec_id": "repaired_floor_mean_drop_log10",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "log10",
-      "n": 59,
-      "n_dorms": 11,
-      "spearman_rho": 0.422873,
-      "spearman_rho2": 0.178822,
-      "spearman_p": 0.0008478704218419389,
-      "lme_coef": 1.048983215062221,
-      "lme_se": 0.3756304775946767,
-      "lme_t": 2.79259,
-      "lme_df": 47,
-      "lme_p": 0.007539
-    }
-  },
+  "author_faithful_raw_lme_coef": -2.806513926184303e-12,
+  "author_faithful_raw_lme_df": 197,
+  "author_faithful_raw_lme_p": 0.70457,
+  "author_faithful_raw_lme_se": 7.391200654969232e-12,
+  "author_faithful_raw_lme_t": -0.37971,
+  "author_faithful_raw_n": 209,
+  "author_faithful_raw_n_dorms": 11,
+  "author_faithful_raw_spearman_p": 0.005957942646325457,
+  "author_faithful_raw_spearman_rho": 0.189636,
+  "author_faithful_raw_spearman_rho2": 0.035962,
+  "author_scale_only_log10_lme_coef": 0.6666260008404895,
+  "author_scale_only_log10_lme_df": 197,
+  "author_scale_only_log10_lme_p": 9e-06,
+  "author_scale_only_log10_lme_se": 0.1464493894583562,
+  "author_scale_only_log10_lme_t": 4.55192,
+  "author_scale_only_log10_n": 209,
+  "author_scale_only_log10_n_dorms": 11,
+  "author_scale_only_log10_spearman_p": 0.005957942646325457,
+  "author_scale_only_log10_spearman_rho": 0.189636,
+  "author_scale_only_log10_spearman_rho2": 0.035962,
+  "av4_n_partial_lt1e12": 62,
+  "av4_n_pmmov_true_ratio": 53,
+  "av4_n_raw": 64,
+  "av4_partial_p": 1.865246991559894e-10,
+  "av4_partial_r": 0.7032,
+  "av4_pmmov_true_ratio_p": 2.4304836901879946e-20,
+  "av4_pmmov_true_ratio_rho2": 0.8153,
+  "av4_raw_p": 6.32131502308391e-27,
+  "av4_raw_rho": 0.9201,
+  "av4_raw_rho2": 0.8466,
+  "barbee_n_partial_lt1e12": 75,
+  "barbee_n_pmmov_true_ratio": 58,
+  "barbee_n_raw": 76,
+  "barbee_partial_p": 1.3995654313911397e-10,
+  "barbee_partial_r": 0.6581,
+  "barbee_pmmov_true_ratio_p": 2.4607130690726896e-20,
+  "barbee_pmmov_true_ratio_rho2": 0.7849,
+  "barbee_raw_p": 3.1660907679505553e-28,
+  "barbee_raw_rho": 0.8988,
+  "barbee_raw_rho2": 0.8079,
+  "chronological_reversals_author": 29,
+  "chronological_reversals_repaired": 0,
+  "date_and_scale_log10_lme_coef": 0.740348380360197,
+  "date_and_scale_log10_lme_df": 179,
+  "date_and_scale_log10_lme_p": 2e-06,
+  "date_and_scale_log10_lme_se": 0.15062776815904982,
+  "date_and_scale_log10_lme_t": 4.91509,
+  "date_and_scale_log10_n": 191,
+  "date_and_scale_log10_n_dorms": 11,
+  "date_and_scale_log10_spearman_p": 0.00041791689585258423,
+  "date_and_scale_log10_spearman_rho": 0.252813,
+  "date_and_scale_log10_spearman_rho2": 0.063914,
+  "date_only_repair_raw_lme_coef": -2.8015389826086205e-12,
+  "date_only_repair_raw_lme_df": 179,
+  "date_only_repair_raw_lme_p": 0.714655,
+  "date_only_repair_raw_lme_se": 7.650488164448459e-12,
+  "date_only_repair_raw_lme_t": -0.36619,
+  "date_only_repair_raw_n": 191,
+  "date_only_repair_raw_n_dorms": 11,
+  "date_only_repair_raw_spearman_p": 0.00041791689585258423,
+  "date_only_repair_raw_spearman_rho": 0.252813,
+  "date_only_repair_raw_spearman_rho2": 0.063914,
+  "dates_changed_by_repair": 48,
+  "dorm_date_adjusted_lt1e12_f": 4.8256,
+  "dorm_date_adjusted_lt1e12_p": 9.26168147353828e-07,
+  "dorm_unadjusted_1way_f": 0.8614,
+  "dorm_unadjusted_1way_p": 0.5694,
+  "factorial_lme_p_log10_author": [
+    9e-06,
+    0.001142,
+    2.7e-05,
+    0.001464,
+    6e-06,
+    0.001964,
+    1e-05,
+    0.002262
+  ],
+  "factorial_lme_p_log10_repaired": [
+    2e-06,
+    0.002698,
+    6e-06,
+    0.003517,
+    8e-06,
+    0.006785,
+    1.2e-05,
+    0.007539
+  ],
+  "factorial_lme_p_raw_author": [
+    0.70457,
+    0.090646,
+    0.703372,
+    0.169547,
+    0.708719,
+    0.102062,
+    0.707898,
+    0.123373
+  ],
+  "factorial_lme_p_raw_repaired": [
+    0.714655,
+    0.097736,
+    0.714129,
+    0.275099,
+    0.699071,
+    0.122531,
+    0.699115,
+    0.190978
+  ],
+  "factorial_log10_max_lme_p": 0.007539,
+  "factorial_log10_min_lme_p": 2e-06,
   "factorial_matrix_n_specs": 32,
-  "factorial_matrix": [
-    {
-      "spec_id": "author_round_max_zero_raw",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 209,
-      "n_dorms": 11,
-      "spearman_rho": 0.189636,
-      "spearman_rho2": 0.035962,
-      "spearman_p": 0.005957942646325457,
-      "lme_coef": -2.806513926184303e-12,
-      "lme_se": 7.391200654969232e-12,
-      "lme_t": -0.37971,
-      "lme_df": 197,
-      "lme_p": 0.70457
-    },
-    {
-      "spec_id": "author_round_max_zero_log10",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 209,
-      "n_dorms": 11,
-      "spearman_rho": 0.189636,
-      "spearman_rho2": 0.035962,
-      "spearman_p": 0.005957942646325457,
-      "lme_coef": 0.6666260008404895,
-      "lme_se": 0.1464493894583562,
-      "lme_t": 4.55192,
-      "lme_df": 197,
-      "lme_p": 9e-06
-    },
-    {
-      "spec_id": "author_round_max_drop_raw",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "drop_na",
-      "rna_scale": "raw",
-      "n": 58,
-      "n_dorms": 11,
-      "spearman_rho": 0.414657,
-      "spearman_rho2": 0.171941,
-      "spearman_p": 0.001211241135982866,
-      "lme_coef": 3.424040685018448e-08,
-      "lme_se": 1.9811802151756423e-08,
-      "lme_t": 1.72828,
-      "lme_df": 46,
-      "lme_p": 0.090646
-    },
-    {
-      "spec_id": "author_round_max_drop_log10",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "drop_na",
-      "rna_scale": "log10",
-      "n": 58,
-      "n_dorms": 11,
-      "spearman_rho": 0.414657,
-      "spearman_rho2": 0.171941,
-      "spearman_p": 0.001211241135982866,
-      "lme_coef": 1.2956789247996359,
-      "lme_se": 0.3734071755110444,
-      "lme_t": 3.46988,
-      "lme_df": 46,
-      "lme_p": 0.001142
-    },
-    {
-      "spec_id": "author_round_mean_zero_raw",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "mean",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 209,
-      "n_dorms": 11,
-      "spearman_rho": 0.18813,
-      "spearman_rho2": 0.035393,
-      "spearman_p": 0.00637482238950116,
-      "lme_coef": -2.818445258542634e-12,
-      "lme_se": 7.391162289517413e-12,
-      "lme_t": -0.38133,
-      "lme_df": 197,
-      "lme_p": 0.703372
-    },
-    {
-      "spec_id": "author_round_mean_zero_log10",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "mean",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 209,
-      "n_dorms": 11,
-      "spearman_rho": 0.18813,
-      "spearman_rho2": 0.035393,
-      "spearman_p": 0.00637482238950116,
-      "lme_coef": 0.6469701017695352,
-      "lme_se": 0.15064015235838923,
-      "lme_t": 4.29481,
-      "lme_df": 197,
-      "lme_p": 2.7e-05
-    },
-    {
-      "spec_id": "author_round_mean_drop_raw",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "raw",
-      "n": 58,
-      "n_dorms": 11,
-      "spearman_rho": 0.427484,
-      "spearman_rho2": 0.182743,
-      "spearman_p": 0.0008170412951365714,
-      "lme_coef": 7.012664535921234e-08,
-      "lme_se": 5.0249699073538365e-08,
-      "lme_t": 1.39556,
-      "lme_df": 46,
-      "lme_p": 0.169547
-    },
-    {
-      "spec_id": "author_round_mean_drop_log10",
-      "date_mode": "author",
-      "week_binning": "round",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "log10",
-      "n": 58,
-      "n_dorms": 11,
-      "spearman_rho": 0.427484,
-      "spearman_rho2": 0.182743,
-      "spearman_p": 0.0008170412951365714,
-      "lme_coef": 1.3331539191653377,
-      "lme_se": 0.3938151187878982,
-      "lme_t": 3.38523,
-      "lme_df": 46,
-      "lme_p": 0.001464
-    },
-    {
-      "spec_id": "author_floor_max_zero_raw",
-      "date_mode": "author",
-      "week_binning": "floor",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 186,
-      "n_dorms": 11,
-      "spearman_rho": 0.247971,
-      "spearman_rho2": 0.06149,
-      "spearman_p": 0.0006436258528546103,
-      "lme_coef": -2.9142534848478106e-12,
-      "lme_se": 7.788178529651651e-12,
-      "lme_t": -0.37419,
-      "lme_df": 174,
-      "lme_p": 0.708719
-    },
-    {
-      "spec_id": "author_floor_max_zero_log10",
-      "date_mode": "author",
-      "week_binning": "floor",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 186,
-      "n_dorms": 11,
-      "spearman_rho": 0.247971,
-      "spearman_rho2": 0.06149,
-      "spearman_p": 0.0006436258528546103,
-      "lme_coef": 0.7474181526048259,
-      "lme_se": 0.15973629119360166,
-      "lme_t": 4.67908,
-      "lme_df": 174,
-      "lme_p": 6e-06
-    },
-    {
-      "spec_id": "author_floor_max_drop_raw",
-      "date_mode": "author",
-      "week_binning": "floor",
-      "weekly_agg": "max",
-      "missing_clinical": "drop_na",
-      "rna_scale": "raw",
-      "n": 58,
-      "n_dorms": 11,
-      "spearman_rho": 0.456498,
-      "spearman_rho2": 0.20839,
-      "spearman_p": 0.00031611143065632944,
-      "lme_coef": 3.289856517800794e-08,
-      "lme_se": 1.9720538438272635e-08,
-      "lme_t": 1.66824,
-      "lme_df": 46,
-      "lme_p": 0.102062
-    },
-    {
-      "spec_id": "author_floor_max_drop_log10",
-      "date_mode": "author",
-      "week_binning": "floor",
-      "weekly_agg": "max",
-      "missing_clinical": "drop_na",
-      "rna_scale": "log10",
-      "n": 58,
-      "n_dorms": 11,
-      "spearman_rho": 0.456498,
-      "spearman_rho2": 0.20839,
-      "spearman_p": 0.00031611143065632944,
-      "lme_coef": 1.2254626984110837,
-      "lme_se": 0.37321687176053514,
-      "lme_t": 3.28351,
-      "lme_df": 46,
-      "lme_p": 0.001964
-    },
-    {
-      "spec_id": "author_floor_mean_zero_raw",
-      "date_mode": "author",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 186,
-      "n_dorms": 11,
-      "spearman_rho": 0.244435,
-      "spearman_rho2": 0.059748,
-      "spearman_p": 0.0007728931147260474,
-      "lme_coef": -2.92285526999712e-12,
-      "lme_se": 7.788145347959939e-12,
-      "lme_t": -0.3753,
-      "lme_df": 174,
-      "lme_p": 0.707898
-    },
-    {
-      "spec_id": "author_floor_mean_zero_log10",
-      "date_mode": "author",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 186,
-      "n_dorms": 11,
-      "spearman_rho": 0.244435,
-      "spearman_rho2": 0.059748,
-      "spearman_p": 0.0007728931147260474,
-      "lme_coef": 0.7436772549040465,
-      "lme_se": 0.16365344905764162,
-      "lme_t": 4.54422,
-      "lme_df": 174,
-      "lme_p": 1e-05
-    },
-    {
-      "spec_id": "author_floor_mean_drop_raw",
-      "date_mode": "author",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "raw",
-      "n": 58,
-      "n_dorms": 11,
-      "spearman_rho": 0.463892,
-      "spearman_rho2": 0.215195,
-      "spearman_p": 0.0002447746797640846,
-      "lme_coef": 5.7833983353827504e-08,
-      "lme_se": 3.6847437013146794e-08,
-      "lme_t": 1.56955,
-      "lme_df": 46,
-      "lme_p": 0.123373
-    },
-    {
-      "spec_id": "author_floor_mean_drop_log10",
-      "date_mode": "author",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "log10",
-      "n": 58,
-      "n_dorms": 11,
-      "spearman_rho": 0.463892,
-      "spearman_rho2": 0.215195,
-      "spearman_p": 0.0002447746797640846,
-      "lme_coef": 1.2380015766732142,
-      "lme_se": 0.38280931406391727,
-      "lme_t": 3.23399,
-      "lme_df": 46,
-      "lme_p": 0.002262
-    },
-    {
-      "spec_id": "repaired_round_max_zero_raw",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 191,
-      "n_dorms": 11,
-      "spearman_rho": 0.252813,
-      "spearman_rho2": 0.063914,
-      "spearman_p": 0.00041791689585258423,
-      "lme_coef": -2.8015389826086205e-12,
-      "lme_se": 7.650488164448459e-12,
-      "lme_t": -0.36619,
-      "lme_df": 179,
-      "lme_p": 0.714655
-    },
-    {
-      "spec_id": "repaired_round_max_zero_log10",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 191,
-      "n_dorms": 11,
-      "spearman_rho": 0.252813,
-      "spearman_rho2": 0.063914,
-      "spearman_p": 0.00041791689585258423,
-      "lme_coef": 0.740348380360197,
-      "lme_se": 0.15062776815904982,
-      "lme_t": 4.91509,
-      "lme_df": 179,
-      "lme_p": 2e-06
-    },
-    {
-      "spec_id": "repaired_round_max_drop_raw",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "drop_na",
-      "rna_scale": "raw",
-      "n": 61,
-      "n_dorms": 11,
-      "spearman_rho": 0.37393,
-      "spearman_rho2": 0.139824,
-      "spearman_p": 0.0029918597216869952,
-      "lme_coef": 3.2320803801232104e-08,
-      "lme_se": 1.9145567296795933e-08,
-      "lme_t": 1.68816,
-      "lme_df": 49,
-      "lme_p": 0.097736
-    },
-    {
-      "spec_id": "repaired_round_max_drop_log10",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "max",
-      "missing_clinical": "drop_na",
-      "rna_scale": "log10",
-      "n": 61,
-      "n_dorms": 11,
-      "spearman_rho": 0.37393,
-      "spearman_rho2": 0.139824,
-      "spearman_p": 0.0029918597216869952,
-      "lme_coef": 1.1292485499776705,
-      "lme_se": 0.357273678589383,
-      "lme_t": 3.16074,
-      "lme_df": 49,
-      "lme_p": 0.002698
-    },
-    {
-      "spec_id": "repaired_round_mean_zero_raw",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "mean",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 191,
-      "n_dorms": 11,
-      "spearman_rho": 0.249944,
-      "spearman_rho2": 0.062472,
-      "spearman_p": 0.00048821958973609884,
-      "lme_coef": -5.613963618437614e-12,
-      "lme_se": 1.5301168056395637e-11,
-      "lme_t": -0.3669,
-      "lme_df": 179,
-      "lme_p": 0.714129
-    },
-    {
-      "spec_id": "repaired_round_mean_zero_log10",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "mean",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 191,
-      "n_dorms": 11,
-      "spearman_rho": 0.249944,
-      "spearman_rho2": 0.062472,
-      "spearman_p": 0.00048821958973609884,
-      "lme_coef": 0.7251413387828703,
-      "lme_se": 0.1548963076061402,
-      "lme_t": 4.68146,
-      "lme_df": 179,
-      "lme_p": 6e-06
-    },
-    {
-      "spec_id": "repaired_round_mean_drop_raw",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "raw",
-      "n": 61,
-      "n_dorms": 11,
-      "spearman_rho": 0.403445,
-      "spearman_rho2": 0.162768,
-      "spearman_p": 0.001263960526816287,
-      "lme_coef": 4.925238559798502e-08,
-      "lme_se": 4.462341402992905e-08,
-      "lme_t": 1.10373,
-      "lme_df": 49,
-      "lme_p": 0.275099
-    },
-    {
-      "spec_id": "repaired_round_mean_drop_log10",
-      "date_mode": "repaired",
-      "week_binning": "round",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "log10",
-      "n": 61,
-      "n_dorms": 11,
-      "spearman_rho": 0.403445,
-      "spearman_rho2": 0.162768,
-      "spearman_p": 0.001263960526816287,
-      "lme_coef": 1.1425201698582392,
-      "lme_se": 0.3725381137562938,
-      "lme_t": 3.06685,
-      "lme_df": 49,
-      "lme_p": 0.003517
-    },
-    {
-      "spec_id": "repaired_floor_max_zero_raw",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 180,
-      "n_dorms": 11,
-      "spearman_rho": 0.284802,
-      "spearman_rho2": 0.081112,
-      "spearman_p": 0.00010664081482504731,
-      "lme_coef": -3.04984957387181e-12,
-      "lme_se": 7.87591466182577e-12,
-      "lme_t": -0.38724,
-      "lme_df": 168,
-      "lme_p": 0.699071
-    },
-    {
-      "spec_id": "repaired_floor_max_zero_log10",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "max",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 180,
-      "n_dorms": 11,
-      "spearman_rho": 0.284802,
-      "spearman_rho2": 0.081112,
-      "spearman_p": 0.00010664081482504731,
-      "lme_coef": 0.7200564929944866,
-      "lme_se": 0.15664955664315286,
-      "lme_t": 4.59661,
-      "lme_df": 168,
-      "lme_p": 8e-06
-    },
-    {
-      "spec_id": "repaired_floor_max_drop_raw",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "max",
-      "missing_clinical": "drop_na",
-      "rna_scale": "raw",
-      "n": 59,
-      "n_dorms": 11,
-      "spearman_rho": 0.413808,
-      "spearman_rho2": 0.171237,
-      "spearman_p": 0.001122490654391212,
-      "lme_coef": 3.052686360743081e-08,
-      "lme_se": 1.9412307193705014e-08,
-      "lme_t": 1.57255,
-      "lme_df": 47,
-      "lme_p": 0.122531
-    },
-    {
-      "spec_id": "repaired_floor_max_drop_log10",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "max",
-      "missing_clinical": "drop_na",
-      "rna_scale": "log10",
-      "n": 59,
-      "n_dorms": 11,
-      "spearman_rho": 0.413808,
-      "spearman_rho2": 0.171237,
-      "spearman_p": 0.001122490654391212,
-      "lme_coef": 1.0518830752528212,
-      "lme_se": 0.37139092068930796,
-      "lme_t": 2.83228,
-      "lme_df": 47,
-      "lme_p": 0.006785
-    },
-    {
-      "spec_id": "repaired_floor_mean_zero_raw",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "raw",
-      "n": 180,
-      "n_dorms": 11,
-      "spearman_rho": 0.275071,
-      "spearman_rho2": 0.075664,
-      "spearman_p": 0.00018614826627549476,
-      "lme_coef": -6.098850997148446e-12,
-      "lme_se": 1.5752075310434815e-11,
-      "lme_t": -0.38718,
-      "lme_df": 168,
-      "lme_p": 0.699115
-    },
-    {
-      "spec_id": "repaired_floor_mean_zero_log10",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "zero_fill",
-      "rna_scale": "log10",
-      "n": 180,
-      "n_dorms": 11,
-      "spearman_rho": 0.275071,
-      "spearman_rho2": 0.075664,
-      "spearman_p": 0.00018614826627549476,
-      "lme_coef": 0.7195895161562935,
-      "lme_se": 0.15956424409510933,
-      "lme_t": 4.50972,
-      "lme_df": 168,
-      "lme_p": 1.2e-05
-    },
-    {
-      "spec_id": "repaired_floor_mean_drop_raw",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "raw",
-      "n": 59,
-      "n_dorms": 11,
-      "spearman_rho": 0.422873,
-      "spearman_rho2": 0.178822,
-      "spearman_p": 0.0008478704218419389,
-      "lme_coef": 4.6300959193960495e-08,
-      "lme_se": 3.4896151962237834e-08,
-      "lme_t": 1.32682,
-      "lme_df": 47,
-      "lme_p": 0.190978
-    },
-    {
-      "spec_id": "repaired_floor_mean_drop_log10",
-      "date_mode": "repaired",
-      "week_binning": "floor",
-      "weekly_agg": "mean",
-      "missing_clinical": "drop_na",
-      "rna_scale": "log10",
-      "n": 59,
-      "n_dorms": 11,
-      "spearman_rho": 0.422873,
-      "spearman_rho2": 0.178822,
-      "spearman_p": 0.0008478704218419389,
-      "lme_coef": 1.048983215062221,
-      "lme_se": 0.3756304775946767,
-      "lme_t": 2.79259,
-      "lme_df": 47,
-      "lme_p": 0.007539
-    }
-  ],
-  "rev1_statsmodels_estimator_comparison": [
-    {
-      "spec": "repaired_floor_mean_drop_raw",
-      "estimator": "statsmodels_MixedLM_REML_asymptotic_z",
-      "n": 59,
-      "converged": false,
-      "coef": 4.630114819857912e-08,
-      "se": 4.146424386493373e-08,
-      "z_stat": 1.11665,
-      "p_value_z": 0.264143
-    },
-    {
-      "spec": "repaired_floor_mean_drop_log10",
-      "estimator": "statsmodels_MixedLM_REML_asymptotic_z",
-      "n": 59,
-      "converged": true,
-      "coef": 1.0489832154481715,
-      "se": 0.39660848958040973,
-      "z_stat": 2.64488,
-      "p_value_z": 0.008172
-    }
-  ],
-  "grab_vs_composite": {
-    "Aggie.V4": {
-      "n_raw": 64,
-      "raw_rho": 0.9201,
-      "raw_rho2": 0.8466,
-      "raw_p": 6.32131502308391e-27,
-      "n_partial_lt1e12": 62,
-      "partial_r": 0.7032,
-      "partial_p": 1.865246991559894e-10,
-      "n_pmmov_true_ratio": 53,
-      "pmmov_true_ratio_rho2": 0.8153,
-      "pmmov_true_ratio_p": 2.4304836901879946e-20
-    },
-    "Barbee": {
-      "n_raw": 76,
-      "raw_rho": 0.8988,
-      "raw_rho2": 0.8079,
-      "raw_p": 3.1660907679505553e-28,
-      "n_partial_lt1e12": 75,
-      "partial_r": 0.6581,
-      "partial_p": 1.3995654313911397e-10,
-      "n_pmmov_true_ratio": 58,
-      "pmmov_true_ratio_rho2": 0.7849,
-      "pmmov_true_ratio_p": 2.4607130690726896e-20
-    }
-  },
-  "across_dormitory_anova": {
-    "paper_unadjusted_1way_f": 0.8614,
-    "paper_unadjusted_1way_p": 0.5694,
-    "n_grab_all": 933,
-    "date_adjusted_lt1e12_f": 4.8256,
-    "date_adjusted_lt1e12_p": 9.26168147353828e-07,
-    "n_grab_lt1e12": 921
-  },
-  "seasonal_and_year_shift": {
-    "overall_2022_minus_2021_log10": 2.0394,
-    "overall_2022_vs_2021_fold": 109.5,
-    "overall_2022_vs_2021_p": 1.56527678500894e-66,
-    "spring_2022_minus_2021_log10": 2.3304,
-    "spring_2022_vs_2021_fold": 214.0,
-    "spring_2022_vs_2021_p": 4.134843345115654e-28,
-    "kw_2021_p": 0.630923,
-    "kw_2022_p": 8.600068506788794e-06,
-    "mw_2022_spring_vs_summer_p": 5.577150479732783e-06,
-    "mw_2022_spring_vs_fall_p": 0.1498,
-    "semester_summaries_jan_apr": [
-      {
-        "year": 2021,
-        "semester": "Fall",
-        "n": 219,
-        "geom_mean": 37779.19,
-        "mean_log10": 4.5773,
-        "median": 19239.5,
-        "median_log10": 4.2842
-      },
-      {
-        "year": 2021,
-        "semester": "Spring",
-        "n": 91,
-        "geom_mean": 31391.45,
-        "mean_log10": 4.4968,
-        "median": 25818.78,
-        "median_log10": 4.4119
-      },
-      {
-        "year": 2021,
-        "semester": "Summer",
-        "n": 34,
-        "geom_mean": 16095.13,
-        "mean_log10": 4.2067,
-        "median": 17277.34,
-        "median_log10": 4.2373
-      },
-      {
-        "year": 2022,
-        "semester": "Fall",
-        "n": 241,
-        "geom_mean": 3655591.95,
-        "mean_log10": 6.563,
-        "median": 3396861.52,
-        "median_log10": 6.5311
-      },
-      {
-        "year": 2022,
-        "semester": "Spring",
-        "n": 183,
-        "geom_mean": 6718326.18,
-        "mean_log10": 6.8273,
-        "median": 5273303.14,
-        "median_log10": 6.7221
-      },
-      {
-        "year": 2022,
-        "semester": "Summer",
-        "n": 64,
-        "geom_mean": 596021.95,
-        "mean_log10": 5.7753,
-        "median": 618877.19,
-        "median_log10": 5.7881
-      },
-      {
-        "year": 2023,
-        "semester": "Spring",
-        "n": 258,
-        "geom_mean": 4497752.03,
-        "mean_log10": 6.653,
-        "median": 680989.07,
-        "median_log10": 5.8331
-      }
-    ]
-  }
+  "factorial_raw_max_lme_p": 0.714655,
+  "factorial_raw_min_lme_p": 0.090646,
+  "kw_2021_p": 0.630923,
+  "kw_2022_p": 8.600068506788794e-06,
+  "mw_2022_spring_vs_fall_p": 0.1498,
+  "mw_2022_spring_vs_summer_p": 5.577150479732783e-06,
+  "n_grab_all": 933,
+  "n_grab_lt1e12": 921,
+  "n_rna_nonmissing_obs": 1090,
+  "obs_weighted_month_round_shift_pct": 45.5,
+  "outliers_gt_1e12": 15,
+  "overall_2022_minus_2021_log10": 2.0394,
+  "overall_2022_vs_2021_fold": 109.5,
+  "overall_2022_vs_2021_p": 1.56527678500894e-66,
+  "pmmov22_overlap_author": 42,
+  "pmmov22_overlap_repaired": 60,
+  "rev1_profiled_reml_log10_lme_coef": 1.048983215062221,
+  "rev1_profiled_reml_log10_lme_df": 47,
+  "rev1_profiled_reml_log10_lme_p": 0.007539,
+  "rev1_profiled_reml_log10_lme_se": 0.3756304775946767,
+  "rev1_profiled_reml_log10_lme_t": 2.79259,
+  "rev1_profiled_reml_log10_n": 59,
+  "rev1_profiled_reml_log10_n_dorms": 11,
+  "rev1_profiled_reml_log10_spearman_p": 0.0008478704218419389,
+  "rev1_profiled_reml_log10_spearman_rho": 0.422873,
+  "rev1_profiled_reml_log10_spearman_rho2": 0.178822,
+  "rev1_profiled_reml_raw_lme_coef": 4.6300959193960495e-08,
+  "rev1_profiled_reml_raw_lme_df": 47,
+  "rev1_profiled_reml_raw_lme_p": 0.190978,
+  "rev1_profiled_reml_raw_lme_se": 3.4896151962237834e-08,
+  "rev1_profiled_reml_raw_lme_t": 1.32682,
+  "rev1_profiled_reml_raw_n": 59,
+  "rev1_profiled_reml_raw_n_dorms": 11,
+  "rev1_profiled_reml_raw_spearman_p": 0.0008478704218419389,
+  "rev1_profiled_reml_raw_spearman_rho": 0.422873,
+  "rev1_profiled_reml_raw_spearman_rho2": 0.178822,
+  "rev1_sm_log10_coef": 1.0489832154481715,
+  "rev1_sm_log10_converged": true,
+  "rev1_sm_log10_n": 59,
+  "rev1_sm_log10_p_z": 0.008172,
+  "rev1_sm_log10_z": 2.64488,
+  "rev1_sm_raw_coef": 4.630114819857912e-08,
+  "rev1_sm_raw_converged": false,
+  "rev1_sm_raw_n": 59,
+  "rev1_sm_raw_p_z": 0.264143,
+  "rev1_sm_raw_z": 1.11665,
+  "row_weighted_month_round_shift_pct": 43.92,
+  "sem_2021_fall_geom_mean": 37779.19,
+  "sem_2021_fall_mean_log10": 4.5773,
+  "sem_2021_fall_n": 219,
+  "sem_2021_spring_geom_mean": 31391.45,
+  "sem_2021_spring_mean_log10": 4.4968,
+  "sem_2021_spring_n": 91,
+  "sem_2021_summer_geom_mean": 16095.13,
+  "sem_2021_summer_mean_log10": 4.2067,
+  "sem_2021_summer_n": 34,
+  "sem_2022_fall_geom_mean": 3655591.95,
+  "sem_2022_fall_mean_log10": 6.563,
+  "sem_2022_fall_n": 241,
+  "sem_2022_spring_geom_mean": 6718326.18,
+  "sem_2022_spring_mean_log10": 6.8273,
+  "sem_2022_spring_n": 183,
+  "sem_2022_summer_geom_mean": 596021.95,
+  "sem_2022_summer_mean_log10": 5.7753,
+  "sem_2022_summer_n": 64,
+  "sem_2023_spring_geom_mean": 4497752.03,
+  "sem_2023_spring_mean_log10": 6.653,
+  "sem_2023_spring_n": 258,
+  "spring_2022_minus_2021_log10": 2.3304,
+  "spring_2022_vs_2021_fold": 214.0,
+  "spring_2022_vs_2021_p": 4.134843345115654e-28,
+  "total_date_rows": 148,
+  "weekday_consistency_author": 138,
+  "weekday_consistency_repaired": 148
 }</script>
           <div class="table-wrap">
             <table class="metrics-table" id="metrics-table">
@@ -1538,99 +883,369 @@ uv run --frozen python case_20/make_figures.py</code></pre></div>
               </thead>
               <tbody>
                 
-                  <tr data-metric-haystack="across_dormitory_anova.date_adjusted_lt1e12_f 4.8256">
-                    <td><code>across_dormitory_anova.date_adjusted_lt1e12_f</code></td>
-                    <td class="metric-val"><code>4.8256</code></td>
+                  <tr data-metric-haystack="author_faithful_raw_lme_coef -2.80651e-12">
+                    <td><code>author_faithful_raw_lme_coef</code></td>
+                    <td class="metric-val"><code>-2.80651e-12</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="across_dormitory_anova.date_adjusted_lt1e12_p 9.26168e-07">
-                    <td><code>across_dormitory_anova.date_adjusted_lt1e12_p</code></td>
-                    <td class="metric-val"><code>9.26168e-07</code></td>
+                  <tr data-metric-haystack="author_faithful_raw_lme_df 197">
+                    <td><code>author_faithful_raw_lme_df</code></td>
+                    <td class="metric-val"><code>197</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="across_dormitory_anova.n_grab_all 933">
-                    <td><code>across_dormitory_anova.n_grab_all</code></td>
-                    <td class="metric-val"><code>933</code></td>
+                  <tr data-metric-haystack="author_faithful_raw_lme_p 0.70457">
+                    <td><code>author_faithful_raw_lme_p</code></td>
+                    <td class="metric-val"><code>0.70457</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="across_dormitory_anova.n_grab_lt1e12 921">
-                    <td><code>across_dormitory_anova.n_grab_lt1e12</code></td>
-                    <td class="metric-val"><code>921</code></td>
+                  <tr data-metric-haystack="author_faithful_raw_lme_se 7.3912e-12">
+                    <td><code>author_faithful_raw_lme_se</code></td>
+                    <td class="metric-val"><code>7.3912e-12</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="across_dormitory_anova.paper_unadjusted_1way_f 0.8614">
-                    <td><code>across_dormitory_anova.paper_unadjusted_1way_f</code></td>
-                    <td class="metric-val"><code>0.8614</code></td>
+                  <tr data-metric-haystack="author_faithful_raw_lme_t -0.37971">
+                    <td><code>author_faithful_raw_lme_t</code></td>
+                    <td class="metric-val"><code>-0.37971</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="across_dormitory_anova.paper_unadjusted_1way_p 0.5694">
-                    <td><code>across_dormitory_anova.paper_unadjusted_1way_p</code></td>
-                    <td class="metric-val"><code>0.5694</code></td>
+                  <tr data-metric-haystack="author_faithful_raw_n 209">
+                    <td><code>author_faithful_raw_n</code></td>
+                    <td class="metric-val"><code>209</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="case_id case_20">
-                    <td><code>case_id</code></td>
-                    <td class="metric-val"><code>case_20</code></td>
+                  <tr data-metric-haystack="author_faithful_raw_n_dorms 11">
+                    <td><code>author_faithful_raw_n_dorms</code></td>
+                    <td class="metric-val"><code>11</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.chronological_reversals_author 29">
-                    <td><code>date_audit.chronological_reversals_author</code></td>
+                  <tr data-metric-haystack="author_faithful_raw_spearman_p 0.00595794">
+                    <td><code>author_faithful_raw_spearman_p</code></td>
+                    <td class="metric-val"><code>0.00595794</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_faithful_raw_spearman_rho 0.189636">
+                    <td><code>author_faithful_raw_spearman_rho</code></td>
+                    <td class="metric-val"><code>0.189636</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_faithful_raw_spearman_rho2 0.035962">
+                    <td><code>author_faithful_raw_spearman_rho2</code></td>
+                    <td class="metric-val"><code>0.035962</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_lme_coef 0.666626">
+                    <td><code>author_scale_only_log10_lme_coef</code></td>
+                    <td class="metric-val"><code>0.666626</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_lme_df 197">
+                    <td><code>author_scale_only_log10_lme_df</code></td>
+                    <td class="metric-val"><code>197</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_lme_p 9e-06">
+                    <td><code>author_scale_only_log10_lme_p</code></td>
+                    <td class="metric-val"><code>9e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_lme_se 0.146449">
+                    <td><code>author_scale_only_log10_lme_se</code></td>
+                    <td class="metric-val"><code>0.146449</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_lme_t 4.55192">
+                    <td><code>author_scale_only_log10_lme_t</code></td>
+                    <td class="metric-val"><code>4.55192</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_n 209">
+                    <td><code>author_scale_only_log10_n</code></td>
+                    <td class="metric-val"><code>209</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_n_dorms 11">
+                    <td><code>author_scale_only_log10_n_dorms</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_spearman_p 0.00595794">
+                    <td><code>author_scale_only_log10_spearman_p</code></td>
+                    <td class="metric-val"><code>0.00595794</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_spearman_rho 0.189636">
+                    <td><code>author_scale_only_log10_spearman_rho</code></td>
+                    <td class="metric-val"><code>0.189636</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="author_scale_only_log10_spearman_rho2 0.035962">
+                    <td><code>author_scale_only_log10_spearman_rho2</code></td>
+                    <td class="metric-val"><code>0.035962</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_n_partial_lt1e12 62">
+                    <td><code>av4_n_partial_lt1e12</code></td>
+                    <td class="metric-val"><code>62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_n_pmmov_true_ratio 53">
+                    <td><code>av4_n_pmmov_true_ratio</code></td>
+                    <td class="metric-val"><code>53</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_n_raw 64">
+                    <td><code>av4_n_raw</code></td>
+                    <td class="metric-val"><code>64</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_partial_p 1.86525e-10">
+                    <td><code>av4_partial_p</code></td>
+                    <td class="metric-val"><code>1.86525e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_partial_r 0.7032">
+                    <td><code>av4_partial_r</code></td>
+                    <td class="metric-val"><code>0.7032</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_pmmov_true_ratio_p 2.43048e-20">
+                    <td><code>av4_pmmov_true_ratio_p</code></td>
+                    <td class="metric-val"><code>2.43048e-20</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_pmmov_true_ratio_rho2 0.8153">
+                    <td><code>av4_pmmov_true_ratio_rho2</code></td>
+                    <td class="metric-val"><code>0.8153</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_raw_p 6.32132e-27">
+                    <td><code>av4_raw_p</code></td>
+                    <td class="metric-val"><code>6.32132e-27</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_raw_rho 0.9201">
+                    <td><code>av4_raw_rho</code></td>
+                    <td class="metric-val"><code>0.9201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="av4_raw_rho2 0.8466">
+                    <td><code>av4_raw_rho2</code></td>
+                    <td class="metric-val"><code>0.8466</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_n_partial_lt1e12 75">
+                    <td><code>barbee_n_partial_lt1e12</code></td>
+                    <td class="metric-val"><code>75</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_n_pmmov_true_ratio 58">
+                    <td><code>barbee_n_pmmov_true_ratio</code></td>
+                    <td class="metric-val"><code>58</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_n_raw 76">
+                    <td><code>barbee_n_raw</code></td>
+                    <td class="metric-val"><code>76</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_partial_p 1.39957e-10">
+                    <td><code>barbee_partial_p</code></td>
+                    <td class="metric-val"><code>1.39957e-10</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_partial_r 0.6581">
+                    <td><code>barbee_partial_r</code></td>
+                    <td class="metric-val"><code>0.6581</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_pmmov_true_ratio_p 2.46071e-20">
+                    <td><code>barbee_pmmov_true_ratio_p</code></td>
+                    <td class="metric-val"><code>2.46071e-20</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_pmmov_true_ratio_rho2 0.7849">
+                    <td><code>barbee_pmmov_true_ratio_rho2</code></td>
+                    <td class="metric-val"><code>0.7849</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_raw_p 3.16609e-28">
+                    <td><code>barbee_raw_p</code></td>
+                    <td class="metric-val"><code>3.16609e-28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_raw_rho 0.8988">
+                    <td><code>barbee_raw_rho</code></td>
+                    <td class="metric-val"><code>0.8988</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="barbee_raw_rho2 0.8079">
+                    <td><code>barbee_raw_rho2</code></td>
+                    <td class="metric-val"><code>0.8079</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="chronological_reversals_author 29">
+                    <td><code>chronological_reversals_author</code></td>
                     <td class="metric-val"><code>29</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.chronological_reversals_repaired 0">
-                    <td><code>date_audit.chronological_reversals_repaired</code></td>
+                  <tr data-metric-haystack="chronological_reversals_repaired 0">
+                    <td><code>chronological_reversals_repaired</code></td>
                     <td class="metric-val"><code>0</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.dates_changed_by_repair 48">
-                    <td><code>date_audit.dates_changed_by_repair</code></td>
+                  <tr data-metric-haystack="date_and_scale_log10_lme_coef 0.740348">
+                    <td><code>date_and_scale_log10_lme_coef</code></td>
+                    <td class="metric-val"><code>0.740348</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_and_scale_log10_lme_df 179">
+                    <td><code>date_and_scale_log10_lme_df</code></td>
+                    <td class="metric-val"><code>179</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_and_scale_log10_lme_p 2e-06">
+                    <td><code>date_and_scale_log10_lme_p</code></td>
+                    <td class="metric-val"><code>2e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_and_scale_log10_lme_se 0.150628">
+                    <td><code>date_and_scale_log10_lme_se</code></td>
+                    <td class="metric-val"><code>0.150628</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_and_scale_log10_lme_t 4.91509">
+                    <td><code>date_and_scale_log10_lme_t</code></td>
+                    <td class="metric-val"><code>4.91509</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_and_scale_log10_n 191">
+                    <td><code>date_and_scale_log10_n</code></td>
+                    <td class="metric-val"><code>191</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_and_scale_log10_n_dorms 11">
+                    <td><code>date_and_scale_log10_n_dorms</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_and_scale_log10_spearman_p 0.000417917">
+                    <td><code>date_and_scale_log10_spearman_p</code></td>
+                    <td class="metric-val"><code>0.000417917</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_and_scale_log10_spearman_rho 0.252813">
+                    <td><code>date_and_scale_log10_spearman_rho</code></td>
+                    <td class="metric-val"><code>0.252813</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_and_scale_log10_spearman_rho2 0.063914">
+                    <td><code>date_and_scale_log10_spearman_rho2</code></td>
+                    <td class="metric-val"><code>0.063914</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_lme_coef -2.80154e-12">
+                    <td><code>date_only_repair_raw_lme_coef</code></td>
+                    <td class="metric-val"><code>-2.80154e-12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_lme_df 179">
+                    <td><code>date_only_repair_raw_lme_df</code></td>
+                    <td class="metric-val"><code>179</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_lme_p 0.714655">
+                    <td><code>date_only_repair_raw_lme_p</code></td>
+                    <td class="metric-val"><code>0.714655</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_lme_se 7.65049e-12">
+                    <td><code>date_only_repair_raw_lme_se</code></td>
+                    <td class="metric-val"><code>7.65049e-12</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_lme_t -0.36619">
+                    <td><code>date_only_repair_raw_lme_t</code></td>
+                    <td class="metric-val"><code>-0.36619</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_n 191">
+                    <td><code>date_only_repair_raw_n</code></td>
+                    <td class="metric-val"><code>191</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_n_dorms 11">
+                    <td><code>date_only_repair_raw_n_dorms</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_spearman_p 0.000417917">
+                    <td><code>date_only_repair_raw_spearman_p</code></td>
+                    <td class="metric-val"><code>0.000417917</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_spearman_rho 0.252813">
+                    <td><code>date_only_repair_raw_spearman_rho</code></td>
+                    <td class="metric-val"><code>0.252813</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="date_only_repair_raw_spearman_rho2 0.063914">
+                    <td><code>date_only_repair_raw_spearman_rho2</code></td>
+                    <td class="metric-val"><code>0.063914</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dates_changed_by_repair 48">
+                    <td><code>dates_changed_by_repair</code></td>
                     <td class="metric-val"><code>48</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.obs_weighted_month_round_shift_pct 45.5">
-                    <td><code>date_audit.obs_weighted_month_round_shift_pct</code></td>
-                    <td class="metric-val"><code>45.5</code></td>
+                  <tr data-metric-haystack="dorm_date_adjusted_lt1e12_f 4.8256">
+                    <td><code>dorm_date_adjusted_lt1e12_f</code></td>
+                    <td class="metric-val"><code>4.8256</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.outliers_gt_1e12 15">
-                    <td><code>date_audit.outliers_gt_1e12</code></td>
-                    <td class="metric-val"><code>15</code></td>
+                  <tr data-metric-haystack="dorm_date_adjusted_lt1e12_p 9.26168e-07">
+                    <td><code>dorm_date_adjusted_lt1e12_p</code></td>
+                    <td class="metric-val"><code>9.26168e-07</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.pmmov22_overlap_author 42">
-                    <td><code>date_audit.pmmov22_overlap_author</code></td>
-                    <td class="metric-val"><code>42</code></td>
+                  <tr data-metric-haystack="dorm_unadjusted_1way_f 0.8614">
+                    <td><code>dorm_unadjusted_1way_f</code></td>
+                    <td class="metric-val"><code>0.8614</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.pmmov22_overlap_repaired 60">
-                    <td><code>date_audit.pmmov22_overlap_repaired</code></td>
-                    <td class="metric-val"><code>60</code></td>
+                  <tr data-metric-haystack="dorm_unadjusted_1way_p 0.5694">
+                    <td><code>dorm_unadjusted_1way_p</code></td>
+                    <td class="metric-val"><code>0.5694</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.row_weighted_month_round_shift_pct 43.92">
-                    <td><code>date_audit.row_weighted_month_round_shift_pct</code></td>
-                    <td class="metric-val"><code>43.92</code></td>
+                  <tr data-metric-haystack="factorial_lme_p_log10_author [8 items]">
+                    <td><code>factorial_lme_p_log10_author</code></td>
+                    <td class="metric-val"><code>[8 items]</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.total_date_rows 148">
-                    <td><code>date_audit.total_date_rows</code></td>
-                    <td class="metric-val"><code>148</code></td>
+                  <tr data-metric-haystack="factorial_lme_p_log10_repaired [8 items]">
+                    <td><code>factorial_lme_p_log10_repaired</code></td>
+                    <td class="metric-val"><code>[8 items]</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.weekday_consistency_author 138">
-                    <td><code>date_audit.weekday_consistency_author</code></td>
-                    <td class="metric-val"><code>138</code></td>
+                  <tr data-metric-haystack="factorial_lme_p_raw_author [8 items]">
+                    <td><code>factorial_lme_p_raw_author</code></td>
+                    <td class="metric-val"><code>[8 items]</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="date_audit.weekday_consistency_repaired 148">
-                    <td><code>date_audit.weekday_consistency_repaired</code></td>
-                    <td class="metric-val"><code>148</code></td>
+                  <tr data-metric-haystack="factorial_lme_p_raw_repaired [8 items]">
+                    <td><code>factorial_lme_p_raw_repaired</code></td>
+                    <td class="metric-val"><code>[8 items]</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="factorial_matrix [32 items]">
-                    <td><code>factorial_matrix</code></td>
-                    <td class="metric-val"><code>[32 items]</code></td>
+                  <tr data-metric-haystack="factorial_log10_max_lme_p 0.007539">
+                    <td><code>factorial_log10_max_lme_p</code></td>
+                    <td class="metric-val"><code>0.007539</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="factorial_log10_min_lme_p 2e-06">
+                    <td><code>factorial_log10_min_lme_p</code></td>
+                    <td class="metric-val"><code>2e-06</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="factorial_matrix_n_specs 32">
@@ -1638,659 +1253,374 @@ uv run --frozen python case_20/make_figures.py</code></pre></div>
                     <td class="metric-val"><code>32</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.n_partial_lt1e12 62">
-                    <td><code>grab_vs_composite.Aggie.V4.n_partial_lt1e12</code></td>
-                    <td class="metric-val"><code>62</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.n_pmmov_true_ratio 53">
-                    <td><code>grab_vs_composite.Aggie.V4.n_pmmov_true_ratio</code></td>
-                    <td class="metric-val"><code>53</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.n_raw 64">
-                    <td><code>grab_vs_composite.Aggie.V4.n_raw</code></td>
-                    <td class="metric-val"><code>64</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.partial_p 1.86525e-10">
-                    <td><code>grab_vs_composite.Aggie.V4.partial_p</code></td>
-                    <td class="metric-val"><code>1.86525e-10</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.partial_r 0.7032">
-                    <td><code>grab_vs_composite.Aggie.V4.partial_r</code></td>
-                    <td class="metric-val"><code>0.7032</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.pmmov_true_ratio_p 2.43048e-20">
-                    <td><code>grab_vs_composite.Aggie.V4.pmmov_true_ratio_p</code></td>
-                    <td class="metric-val"><code>2.43048e-20</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.pmmov_true_ratio_rho2 0.8153">
-                    <td><code>grab_vs_composite.Aggie.V4.pmmov_true_ratio_rho2</code></td>
-                    <td class="metric-val"><code>0.8153</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.raw_p 6.32132e-27">
-                    <td><code>grab_vs_composite.Aggie.V4.raw_p</code></td>
-                    <td class="metric-val"><code>6.32132e-27</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.raw_rho 0.9201">
-                    <td><code>grab_vs_composite.Aggie.V4.raw_rho</code></td>
-                    <td class="metric-val"><code>0.9201</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.aggie.v4.raw_rho2 0.8466">
-                    <td><code>grab_vs_composite.Aggie.V4.raw_rho2</code></td>
-                    <td class="metric-val"><code>0.8466</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.n_partial_lt1e12 75">
-                    <td><code>grab_vs_composite.Barbee.n_partial_lt1e12</code></td>
-                    <td class="metric-val"><code>75</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.n_pmmov_true_ratio 58">
-                    <td><code>grab_vs_composite.Barbee.n_pmmov_true_ratio</code></td>
-                    <td class="metric-val"><code>58</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.n_raw 76">
-                    <td><code>grab_vs_composite.Barbee.n_raw</code></td>
-                    <td class="metric-val"><code>76</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.partial_p 1.39957e-10">
-                    <td><code>grab_vs_composite.Barbee.partial_p</code></td>
-                    <td class="metric-val"><code>1.39957e-10</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.partial_r 0.6581">
-                    <td><code>grab_vs_composite.Barbee.partial_r</code></td>
-                    <td class="metric-val"><code>0.6581</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.pmmov_true_ratio_p 2.46071e-20">
-                    <td><code>grab_vs_composite.Barbee.pmmov_true_ratio_p</code></td>
-                    <td class="metric-val"><code>2.46071e-20</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.pmmov_true_ratio_rho2 0.7849">
-                    <td><code>grab_vs_composite.Barbee.pmmov_true_ratio_rho2</code></td>
-                    <td class="metric-val"><code>0.7849</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.raw_p 3.16609e-28">
-                    <td><code>grab_vs_composite.Barbee.raw_p</code></td>
-                    <td class="metric-val"><code>3.16609e-28</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.raw_rho 0.8988">
-                    <td><code>grab_vs_composite.Barbee.raw_rho</code></td>
-                    <td class="metric-val"><code>0.8988</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="grab_vs_composite.barbee.raw_rho2 0.8079">
-                    <td><code>grab_vs_composite.Barbee.raw_rho2</code></td>
-                    <td class="metric-val"><code>0.8079</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.date_mode author">
-                    <td><code>key_factorial_specs.author_faithful_raw.date_mode</code></td>
-                    <td class="metric-val"><code>author</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.lme_coef -2.80651e-12">
-                    <td><code>key_factorial_specs.author_faithful_raw.lme_coef</code></td>
-                    <td class="metric-val"><code>-2.80651e-12</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.lme_df 197">
-                    <td><code>key_factorial_specs.author_faithful_raw.lme_df</code></td>
-                    <td class="metric-val"><code>197</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.lme_p 0.70457">
-                    <td><code>key_factorial_specs.author_faithful_raw.lme_p</code></td>
-                    <td class="metric-val"><code>0.70457</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.lme_se 7.3912e-12">
-                    <td><code>key_factorial_specs.author_faithful_raw.lme_se</code></td>
-                    <td class="metric-val"><code>7.3912e-12</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.lme_t -0.37971">
-                    <td><code>key_factorial_specs.author_faithful_raw.lme_t</code></td>
-                    <td class="metric-val"><code>-0.37971</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.missing_clinical zero_fill">
-                    <td><code>key_factorial_specs.author_faithful_raw.missing_clinical</code></td>
-                    <td class="metric-val"><code>zero_fill</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.n 209">
-                    <td><code>key_factorial_specs.author_faithful_raw.n</code></td>
-                    <td class="metric-val"><code>209</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.n_dorms 11">
-                    <td><code>key_factorial_specs.author_faithful_raw.n_dorms</code></td>
-                    <td class="metric-val"><code>11</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.rna_scale raw">
-                    <td><code>key_factorial_specs.author_faithful_raw.rna_scale</code></td>
-                    <td class="metric-val"><code>raw</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.spearman_p 0.00595794">
-                    <td><code>key_factorial_specs.author_faithful_raw.spearman_p</code></td>
-                    <td class="metric-val"><code>0.00595794</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.spearman_rho 0.189636">
-                    <td><code>key_factorial_specs.author_faithful_raw.spearman_rho</code></td>
-                    <td class="metric-val"><code>0.189636</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.spearman_rho2 0.035962">
-                    <td><code>key_factorial_specs.author_faithful_raw.spearman_rho2</code></td>
-                    <td class="metric-val"><code>0.035962</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.spec_id author_round_max_zero_raw">
-                    <td><code>key_factorial_specs.author_faithful_raw.spec_id</code></td>
-                    <td class="metric-val"><code>author_round_max_zero_raw</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.week_binning round">
-                    <td><code>key_factorial_specs.author_faithful_raw.week_binning</code></td>
-                    <td class="metric-val"><code>round</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_faithful_raw.weekly_agg max">
-                    <td><code>key_factorial_specs.author_faithful_raw.weekly_agg</code></td>
-                    <td class="metric-val"><code>max</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.date_mode author">
-                    <td><code>key_factorial_specs.author_scale_only_log10.date_mode</code></td>
-                    <td class="metric-val"><code>author</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.lme_coef 0.666626">
-                    <td><code>key_factorial_specs.author_scale_only_log10.lme_coef</code></td>
-                    <td class="metric-val"><code>0.666626</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.lme_df 197">
-                    <td><code>key_factorial_specs.author_scale_only_log10.lme_df</code></td>
-                    <td class="metric-val"><code>197</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.lme_p 9e-06">
-                    <td><code>key_factorial_specs.author_scale_only_log10.lme_p</code></td>
-                    <td class="metric-val"><code>9e-06</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.lme_se 0.146449">
-                    <td><code>key_factorial_specs.author_scale_only_log10.lme_se</code></td>
-                    <td class="metric-val"><code>0.146449</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.lme_t 4.55192">
-                    <td><code>key_factorial_specs.author_scale_only_log10.lme_t</code></td>
-                    <td class="metric-val"><code>4.55192</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.missing_clinical zero_fill">
-                    <td><code>key_factorial_specs.author_scale_only_log10.missing_clinical</code></td>
-                    <td class="metric-val"><code>zero_fill</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.n 209">
-                    <td><code>key_factorial_specs.author_scale_only_log10.n</code></td>
-                    <td class="metric-val"><code>209</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.n_dorms 11">
-                    <td><code>key_factorial_specs.author_scale_only_log10.n_dorms</code></td>
-                    <td class="metric-val"><code>11</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.rna_scale log10">
-                    <td><code>key_factorial_specs.author_scale_only_log10.rna_scale</code></td>
-                    <td class="metric-val"><code>log10</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.spearman_p 0.00595794">
-                    <td><code>key_factorial_specs.author_scale_only_log10.spearman_p</code></td>
-                    <td class="metric-val"><code>0.00595794</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.spearman_rho 0.189636">
-                    <td><code>key_factorial_specs.author_scale_only_log10.spearman_rho</code></td>
-                    <td class="metric-val"><code>0.189636</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.spearman_rho2 0.035962">
-                    <td><code>key_factorial_specs.author_scale_only_log10.spearman_rho2</code></td>
-                    <td class="metric-val"><code>0.035962</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.spec_id author_round_max_zero_log10">
-                    <td><code>key_factorial_specs.author_scale_only_log10.spec_id</code></td>
-                    <td class="metric-val"><code>author_round_max_zero_log10</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.week_binning round">
-                    <td><code>key_factorial_specs.author_scale_only_log10.week_binning</code></td>
-                    <td class="metric-val"><code>round</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.author_scale_only_log10.weekly_agg max">
-                    <td><code>key_factorial_specs.author_scale_only_log10.weekly_agg</code></td>
-                    <td class="metric-val"><code>max</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.date_mode repaired">
-                    <td><code>key_factorial_specs.date_and_scale_log10.date_mode</code></td>
-                    <td class="metric-val"><code>repaired</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.lme_coef 0.740348">
-                    <td><code>key_factorial_specs.date_and_scale_log10.lme_coef</code></td>
-                    <td class="metric-val"><code>0.740348</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.lme_df 179">
-                    <td><code>key_factorial_specs.date_and_scale_log10.lme_df</code></td>
-                    <td class="metric-val"><code>179</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.lme_p 2e-06">
-                    <td><code>key_factorial_specs.date_and_scale_log10.lme_p</code></td>
-                    <td class="metric-val"><code>2e-06</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.lme_se 0.150628">
-                    <td><code>key_factorial_specs.date_and_scale_log10.lme_se</code></td>
-                    <td class="metric-val"><code>0.150628</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.lme_t 4.91509">
-                    <td><code>key_factorial_specs.date_and_scale_log10.lme_t</code></td>
-                    <td class="metric-val"><code>4.91509</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.missing_clinical zero_fill">
-                    <td><code>key_factorial_specs.date_and_scale_log10.missing_clinical</code></td>
-                    <td class="metric-val"><code>zero_fill</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.n 191">
-                    <td><code>key_factorial_specs.date_and_scale_log10.n</code></td>
-                    <td class="metric-val"><code>191</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.n_dorms 11">
-                    <td><code>key_factorial_specs.date_and_scale_log10.n_dorms</code></td>
-                    <td class="metric-val"><code>11</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.rna_scale log10">
-                    <td><code>key_factorial_specs.date_and_scale_log10.rna_scale</code></td>
-                    <td class="metric-val"><code>log10</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.spearman_p 0.000417917">
-                    <td><code>key_factorial_specs.date_and_scale_log10.spearman_p</code></td>
-                    <td class="metric-val"><code>0.000417917</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.spearman_rho 0.252813">
-                    <td><code>key_factorial_specs.date_and_scale_log10.spearman_rho</code></td>
-                    <td class="metric-val"><code>0.252813</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.spearman_rho2 0.063914">
-                    <td><code>key_factorial_specs.date_and_scale_log10.spearman_rho2</code></td>
-                    <td class="metric-val"><code>0.063914</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.spec_id repaired_round_max_zero_log10">
-                    <td><code>key_factorial_specs.date_and_scale_log10.spec_id</code></td>
-                    <td class="metric-val"><code>repaired_round_max_zero_log10</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.week_binning round">
-                    <td><code>key_factorial_specs.date_and_scale_log10.week_binning</code></td>
-                    <td class="metric-val"><code>round</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_and_scale_log10.weekly_agg max">
-                    <td><code>key_factorial_specs.date_and_scale_log10.weekly_agg</code></td>
-                    <td class="metric-val"><code>max</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.date_mode repaired">
-                    <td><code>key_factorial_specs.date_only_repair_raw.date_mode</code></td>
-                    <td class="metric-val"><code>repaired</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.lme_coef -2.80154e-12">
-                    <td><code>key_factorial_specs.date_only_repair_raw.lme_coef</code></td>
-                    <td class="metric-val"><code>-2.80154e-12</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.lme_df 179">
-                    <td><code>key_factorial_specs.date_only_repair_raw.lme_df</code></td>
-                    <td class="metric-val"><code>179</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.lme_p 0.714655">
-                    <td><code>key_factorial_specs.date_only_repair_raw.lme_p</code></td>
+                  <tr data-metric-haystack="factorial_raw_max_lme_p 0.714655">
+                    <td><code>factorial_raw_max_lme_p</code></td>
                     <td class="metric-val"><code>0.714655</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.lme_se 7.65049e-12">
-                    <td><code>key_factorial_specs.date_only_repair_raw.lme_se</code></td>
-                    <td class="metric-val"><code>7.65049e-12</code></td>
+                  <tr data-metric-haystack="factorial_raw_min_lme_p 0.090646">
+                    <td><code>factorial_raw_min_lme_p</code></td>
+                    <td class="metric-val"><code>0.090646</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.lme_t -0.36619">
-                    <td><code>key_factorial_specs.date_only_repair_raw.lme_t</code></td>
-                    <td class="metric-val"><code>-0.36619</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.missing_clinical zero_fill">
-                    <td><code>key_factorial_specs.date_only_repair_raw.missing_clinical</code></td>
-                    <td class="metric-val"><code>zero_fill</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.n 191">
-                    <td><code>key_factorial_specs.date_only_repair_raw.n</code></td>
-                    <td class="metric-val"><code>191</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.n_dorms 11">
-                    <td><code>key_factorial_specs.date_only_repair_raw.n_dorms</code></td>
-                    <td class="metric-val"><code>11</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.rna_scale raw">
-                    <td><code>key_factorial_specs.date_only_repair_raw.rna_scale</code></td>
-                    <td class="metric-val"><code>raw</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.spearman_p 0.000417917">
-                    <td><code>key_factorial_specs.date_only_repair_raw.spearman_p</code></td>
-                    <td class="metric-val"><code>0.000417917</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.spearman_rho 0.252813">
-                    <td><code>key_factorial_specs.date_only_repair_raw.spearman_rho</code></td>
-                    <td class="metric-val"><code>0.252813</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.spearman_rho2 0.063914">
-                    <td><code>key_factorial_specs.date_only_repair_raw.spearman_rho2</code></td>
-                    <td class="metric-val"><code>0.063914</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.spec_id repaired_round_max_zero_raw">
-                    <td><code>key_factorial_specs.date_only_repair_raw.spec_id</code></td>
-                    <td class="metric-val"><code>repaired_round_max_zero_raw</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.week_binning round">
-                    <td><code>key_factorial_specs.date_only_repair_raw.week_binning</code></td>
-                    <td class="metric-val"><code>round</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.date_only_repair_raw.weekly_agg max">
-                    <td><code>key_factorial_specs.date_only_repair_raw.weekly_agg</code></td>
-                    <td class="metric-val"><code>max</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.date_mode repaired">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.date_mode</code></td>
-                    <td class="metric-val"><code>repaired</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.lme_coef 1.04898">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.lme_coef</code></td>
-                    <td class="metric-val"><code>1.04898</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.lme_df 47">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.lme_df</code></td>
-                    <td class="metric-val"><code>47</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.lme_p 0.007539">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.lme_p</code></td>
-                    <td class="metric-val"><code>0.007539</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.lme_se 0.37563">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.lme_se</code></td>
-                    <td class="metric-val"><code>0.37563</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.lme_t 2.79259">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.lme_t</code></td>
-                    <td class="metric-val"><code>2.79259</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.missing_clinical drop_na">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.missing_clinical</code></td>
-                    <td class="metric-val"><code>drop_na</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.n 59">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.n</code></td>
-                    <td class="metric-val"><code>59</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.n_dorms 11">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.n_dorms</code></td>
-                    <td class="metric-val"><code>11</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.rna_scale log10">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.rna_scale</code></td>
-                    <td class="metric-val"><code>log10</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.spearman_p 0.00084787">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.spearman_p</code></td>
-                    <td class="metric-val"><code>0.00084787</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.spearman_rho 0.422873">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.spearman_rho</code></td>
-                    <td class="metric-val"><code>0.422873</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.spearman_rho2 0.178822">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.spearman_rho2</code></td>
-                    <td class="metric-val"><code>0.178822</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.spec_id repaired_floor_mean_drop_log10">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.spec_id</code></td>
-                    <td class="metric-val"><code>repaired_floor_mean_drop_log10</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.week_binning floor">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.week_binning</code></td>
-                    <td class="metric-val"><code>floor</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_log10.weekly_agg mean">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_log10.weekly_agg</code></td>
-                    <td class="metric-val"><code>mean</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.date_mode repaired">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.date_mode</code></td>
-                    <td class="metric-val"><code>repaired</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.lme_coef 4.6301e-08">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.lme_coef</code></td>
-                    <td class="metric-val"><code>4.6301e-08</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.lme_df 47">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.lme_df</code></td>
-                    <td class="metric-val"><code>47</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.lme_p 0.190978">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.lme_p</code></td>
-                    <td class="metric-val"><code>0.190978</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.lme_se 3.48962e-08">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.lme_se</code></td>
-                    <td class="metric-val"><code>3.48962e-08</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.lme_t 1.32682">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.lme_t</code></td>
-                    <td class="metric-val"><code>1.32682</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.missing_clinical drop_na">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.missing_clinical</code></td>
-                    <td class="metric-val"><code>drop_na</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.n 59">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.n</code></td>
-                    <td class="metric-val"><code>59</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.n_dorms 11">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.n_dorms</code></td>
-                    <td class="metric-val"><code>11</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.rna_scale raw">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.rna_scale</code></td>
-                    <td class="metric-val"><code>raw</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.spearman_p 0.00084787">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.spearman_p</code></td>
-                    <td class="metric-val"><code>0.00084787</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.spearman_rho 0.422873">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.spearman_rho</code></td>
-                    <td class="metric-val"><code>0.422873</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.spearman_rho2 0.178822">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.spearman_rho2</code></td>
-                    <td class="metric-val"><code>0.178822</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.spec_id repaired_floor_mean_drop_raw">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.spec_id</code></td>
-                    <td class="metric-val"><code>repaired_floor_mean_drop_raw</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.week_binning floor">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.week_binning</code></td>
-                    <td class="metric-val"><code>floor</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="key_factorial_specs.rev1_profiled_reml_raw.weekly_agg mean">
-                    <td><code>key_factorial_specs.rev1_profiled_reml_raw.weekly_agg</code></td>
-                    <td class="metric-val"><code>mean</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="post_execution_review_endorsed_verdict fragile">
-                    <td><code>post_execution_review_endorsed_verdict</code></td>
-                    <td class="metric-val"><code>fragile</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="post_execution_review_note original rev. 1 automated verdict is invalidated; independent post-execution review identified an auditor-side multi-change error in the rev. 1 verifier (simultaneously altering dates, week binning, aggregation, drop-na, and log10 scale) and endorses fragile for the genuine 48/148 mixed-format date bug and spring 2021 vs spring 2022 seasonal contradiction.">
-                    <td><code>post_execution_review_note</code></td>
-                    <td class="metric-val"><code>Original Rev. 1 automated verdict is INVALIDATED; Independent Post-Execution Review identified an auditor-side multi-change error in the Rev. 1 verifier (simultaneously altering dates, week binning, aggregation, drop-NA, and log10 scale) and endorses FRAGILE for the genuine 48/148 mixed-format date bug and Spring 2021 vs Spring 2022 seasonal contradiction.</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="rev1_automated_verdict invalidated">
-                    <td><code>rev1_automated_verdict</code></td>
-                    <td class="metric-val"><code>invalidated</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="rev1_statsmodels_estimator_comparison [2 items]">
-                    <td><code>rev1_statsmodels_estimator_comparison</code></td>
-                    <td class="metric-val"><code>[2 items]</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="seasonal_and_year_shift.kw_2021_p 0.630923">
-                    <td><code>seasonal_and_year_shift.kw_2021_p</code></td>
+                  <tr data-metric-haystack="kw_2021_p 0.630923">
+                    <td><code>kw_2021_p</code></td>
                     <td class="metric-val"><code>0.630923</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.kw_2022_p 8.60007e-06">
-                    <td><code>seasonal_and_year_shift.kw_2022_p</code></td>
+                  <tr data-metric-haystack="kw_2022_p 8.60007e-06">
+                    <td><code>kw_2022_p</code></td>
                     <td class="metric-val"><code>8.60007e-06</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.mw_2022_spring_vs_fall_p 0.1498">
-                    <td><code>seasonal_and_year_shift.mw_2022_spring_vs_fall_p</code></td>
+                  <tr data-metric-haystack="mw_2022_spring_vs_fall_p 0.1498">
+                    <td><code>mw_2022_spring_vs_fall_p</code></td>
                     <td class="metric-val"><code>0.1498</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.mw_2022_spring_vs_summer_p 5.57715e-06">
-                    <td><code>seasonal_and_year_shift.mw_2022_spring_vs_summer_p</code></td>
+                  <tr data-metric-haystack="mw_2022_spring_vs_summer_p 5.57715e-06">
+                    <td><code>mw_2022_spring_vs_summer_p</code></td>
                     <td class="metric-val"><code>5.57715e-06</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.overall_2022_minus_2021_log10 2.0394">
-                    <td><code>seasonal_and_year_shift.overall_2022_minus_2021_log10</code></td>
+                  <tr data-metric-haystack="n_grab_all 933">
+                    <td><code>n_grab_all</code></td>
+                    <td class="metric-val"><code>933</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_grab_lt1e12 921">
+                    <td><code>n_grab_lt1e12</code></td>
+                    <td class="metric-val"><code>921</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_rna_nonmissing_obs 1090">
+                    <td><code>n_rna_nonmissing_obs</code></td>
+                    <td class="metric-val"><code>1090</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="obs_weighted_month_round_shift_pct 45.5">
+                    <td><code>obs_weighted_month_round_shift_pct</code></td>
+                    <td class="metric-val"><code>45.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="outliers_gt_1e12 15">
+                    <td><code>outliers_gt_1e12</code></td>
+                    <td class="metric-val"><code>15</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="overall_2022_minus_2021_log10 2.0394">
+                    <td><code>overall_2022_minus_2021_log10</code></td>
                     <td class="metric-val"><code>2.0394</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.overall_2022_vs_2021_fold 109.5">
-                    <td><code>seasonal_and_year_shift.overall_2022_vs_2021_fold</code></td>
+                  <tr data-metric-haystack="overall_2022_vs_2021_fold 109.5">
+                    <td><code>overall_2022_vs_2021_fold</code></td>
                     <td class="metric-val"><code>109.5</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.overall_2022_vs_2021_p 1.56528e-66">
-                    <td><code>seasonal_and_year_shift.overall_2022_vs_2021_p</code></td>
+                  <tr data-metric-haystack="overall_2022_vs_2021_p 1.56528e-66">
+                    <td><code>overall_2022_vs_2021_p</code></td>
                     <td class="metric-val"><code>1.56528e-66</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.semester_summaries_jan_apr [7 items]">
-                    <td><code>seasonal_and_year_shift.semester_summaries_jan_apr</code></td>
-                    <td class="metric-val"><code>[7 items]</code></td>
+                  <tr data-metric-haystack="pmmov22_overlap_author 42">
+                    <td><code>pmmov22_overlap_author</code></td>
+                    <td class="metric-val"><code>42</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.spring_2022_minus_2021_log10 2.3304">
-                    <td><code>seasonal_and_year_shift.spring_2022_minus_2021_log10</code></td>
+                  <tr data-metric-haystack="pmmov22_overlap_repaired 60">
+                    <td><code>pmmov22_overlap_repaired</code></td>
+                    <td class="metric-val"><code>60</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_lme_coef 1.04898">
+                    <td><code>rev1_profiled_reml_log10_lme_coef</code></td>
+                    <td class="metric-val"><code>1.04898</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_lme_df 47">
+                    <td><code>rev1_profiled_reml_log10_lme_df</code></td>
+                    <td class="metric-val"><code>47</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_lme_p 0.007539">
+                    <td><code>rev1_profiled_reml_log10_lme_p</code></td>
+                    <td class="metric-val"><code>0.007539</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_lme_se 0.37563">
+                    <td><code>rev1_profiled_reml_log10_lme_se</code></td>
+                    <td class="metric-val"><code>0.37563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_lme_t 2.79259">
+                    <td><code>rev1_profiled_reml_log10_lme_t</code></td>
+                    <td class="metric-val"><code>2.79259</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_n 59">
+                    <td><code>rev1_profiled_reml_log10_n</code></td>
+                    <td class="metric-val"><code>59</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_n_dorms 11">
+                    <td><code>rev1_profiled_reml_log10_n_dorms</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_spearman_p 0.00084787">
+                    <td><code>rev1_profiled_reml_log10_spearman_p</code></td>
+                    <td class="metric-val"><code>0.00084787</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_spearman_rho 0.422873">
+                    <td><code>rev1_profiled_reml_log10_spearman_rho</code></td>
+                    <td class="metric-val"><code>0.422873</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_log10_spearman_rho2 0.178822">
+                    <td><code>rev1_profiled_reml_log10_spearman_rho2</code></td>
+                    <td class="metric-val"><code>0.178822</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_lme_coef 4.6301e-08">
+                    <td><code>rev1_profiled_reml_raw_lme_coef</code></td>
+                    <td class="metric-val"><code>4.6301e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_lme_df 47">
+                    <td><code>rev1_profiled_reml_raw_lme_df</code></td>
+                    <td class="metric-val"><code>47</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_lme_p 0.190978">
+                    <td><code>rev1_profiled_reml_raw_lme_p</code></td>
+                    <td class="metric-val"><code>0.190978</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_lme_se 3.48962e-08">
+                    <td><code>rev1_profiled_reml_raw_lme_se</code></td>
+                    <td class="metric-val"><code>3.48962e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_lme_t 1.32682">
+                    <td><code>rev1_profiled_reml_raw_lme_t</code></td>
+                    <td class="metric-val"><code>1.32682</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_n 59">
+                    <td><code>rev1_profiled_reml_raw_n</code></td>
+                    <td class="metric-val"><code>59</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_n_dorms 11">
+                    <td><code>rev1_profiled_reml_raw_n_dorms</code></td>
+                    <td class="metric-val"><code>11</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_spearman_p 0.00084787">
+                    <td><code>rev1_profiled_reml_raw_spearman_p</code></td>
+                    <td class="metric-val"><code>0.00084787</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_spearman_rho 0.422873">
+                    <td><code>rev1_profiled_reml_raw_spearman_rho</code></td>
+                    <td class="metric-val"><code>0.422873</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_profiled_reml_raw_spearman_rho2 0.178822">
+                    <td><code>rev1_profiled_reml_raw_spearman_rho2</code></td>
+                    <td class="metric-val"><code>0.178822</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_log10_coef 1.04898">
+                    <td><code>rev1_sm_log10_coef</code></td>
+                    <td class="metric-val"><code>1.04898</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_log10_converged true">
+                    <td><code>rev1_sm_log10_converged</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_log10_n 59">
+                    <td><code>rev1_sm_log10_n</code></td>
+                    <td class="metric-val"><code>59</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_log10_p_z 0.008172">
+                    <td><code>rev1_sm_log10_p_z</code></td>
+                    <td class="metric-val"><code>0.008172</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_log10_z 2.64488">
+                    <td><code>rev1_sm_log10_z</code></td>
+                    <td class="metric-val"><code>2.64488</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_raw_coef 4.63011e-08">
+                    <td><code>rev1_sm_raw_coef</code></td>
+                    <td class="metric-val"><code>4.63011e-08</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_raw_converged false">
+                    <td><code>rev1_sm_raw_converged</code></td>
+                    <td class="metric-val"><code>False</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_raw_n 59">
+                    <td><code>rev1_sm_raw_n</code></td>
+                    <td class="metric-val"><code>59</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_raw_p_z 0.264143">
+                    <td><code>rev1_sm_raw_p_z</code></td>
+                    <td class="metric-val"><code>0.264143</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rev1_sm_raw_z 1.11665">
+                    <td><code>rev1_sm_raw_z</code></td>
+                    <td class="metric-val"><code>1.11665</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="row_weighted_month_round_shift_pct 43.92">
+                    <td><code>row_weighted_month_round_shift_pct</code></td>
+                    <td class="metric-val"><code>43.92</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2021_fall_geom_mean 37779.2">
+                    <td><code>sem_2021_fall_geom_mean</code></td>
+                    <td class="metric-val"><code>37779.2</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2021_fall_mean_log10 4.5773">
+                    <td><code>sem_2021_fall_mean_log10</code></td>
+                    <td class="metric-val"><code>4.5773</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2021_fall_n 219">
+                    <td><code>sem_2021_fall_n</code></td>
+                    <td class="metric-val"><code>219</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2021_spring_geom_mean 31391.5">
+                    <td><code>sem_2021_spring_geom_mean</code></td>
+                    <td class="metric-val"><code>31391.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2021_spring_mean_log10 4.4968">
+                    <td><code>sem_2021_spring_mean_log10</code></td>
+                    <td class="metric-val"><code>4.4968</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2021_spring_n 91">
+                    <td><code>sem_2021_spring_n</code></td>
+                    <td class="metric-val"><code>91</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2021_summer_geom_mean 16095.1">
+                    <td><code>sem_2021_summer_geom_mean</code></td>
+                    <td class="metric-val"><code>16095.1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2021_summer_mean_log10 4.2067">
+                    <td><code>sem_2021_summer_mean_log10</code></td>
+                    <td class="metric-val"><code>4.2067</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2021_summer_n 34">
+                    <td><code>sem_2021_summer_n</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2022_fall_geom_mean 3.65559e+06">
+                    <td><code>sem_2022_fall_geom_mean</code></td>
+                    <td class="metric-val"><code>3.65559e+06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2022_fall_mean_log10 6.563">
+                    <td><code>sem_2022_fall_mean_log10</code></td>
+                    <td class="metric-val"><code>6.563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2022_fall_n 241">
+                    <td><code>sem_2022_fall_n</code></td>
+                    <td class="metric-val"><code>241</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2022_spring_geom_mean 6.71833e+06">
+                    <td><code>sem_2022_spring_geom_mean</code></td>
+                    <td class="metric-val"><code>6.71833e+06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2022_spring_mean_log10 6.8273">
+                    <td><code>sem_2022_spring_mean_log10</code></td>
+                    <td class="metric-val"><code>6.8273</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2022_spring_n 183">
+                    <td><code>sem_2022_spring_n</code></td>
+                    <td class="metric-val"><code>183</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2022_summer_geom_mean 596022">
+                    <td><code>sem_2022_summer_geom_mean</code></td>
+                    <td class="metric-val"><code>596022</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2022_summer_mean_log10 5.7753">
+                    <td><code>sem_2022_summer_mean_log10</code></td>
+                    <td class="metric-val"><code>5.7753</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2022_summer_n 64">
+                    <td><code>sem_2022_summer_n</code></td>
+                    <td class="metric-val"><code>64</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2023_spring_geom_mean 4.49775e+06">
+                    <td><code>sem_2023_spring_geom_mean</code></td>
+                    <td class="metric-val"><code>4.49775e+06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2023_spring_mean_log10 6.653">
+                    <td><code>sem_2023_spring_mean_log10</code></td>
+                    <td class="metric-val"><code>6.653</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="sem_2023_spring_n 258">
+                    <td><code>sem_2023_spring_n</code></td>
+                    <td class="metric-val"><code>258</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="spring_2022_minus_2021_log10 2.3304">
+                    <td><code>spring_2022_minus_2021_log10</code></td>
                     <td class="metric-val"><code>2.3304</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.spring_2022_vs_2021_fold 214">
-                    <td><code>seasonal_and_year_shift.spring_2022_vs_2021_fold</code></td>
+                  <tr data-metric-haystack="spring_2022_vs_2021_fold 214">
+                    <td><code>spring_2022_vs_2021_fold</code></td>
                     <td class="metric-val"><code>214</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="seasonal_and_year_shift.spring_2022_vs_2021_p 4.13484e-28">
-                    <td><code>seasonal_and_year_shift.spring_2022_vs_2021_p</code></td>
+                  <tr data-metric-haystack="spring_2022_vs_2021_p 4.13484e-28">
+                    <td><code>spring_2022_vs_2021_p</code></td>
                     <td class="metric-val"><code>4.13484e-28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="total_date_rows 148">
+                    <td><code>total_date_rows</code></td>
+                    <td class="metric-val"><code>148</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="weekday_consistency_author 138">
+                    <td><code>weekday_consistency_author</code></td>
+                    <td class="metric-val"><code>138</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="weekday_consistency_repaired 148">
+                    <td><code>weekday_consistency_repaired</code></td>
+                    <td class="metric-val"><code>148</code></td>
                   </tr>
                 
               </tbody>

@@ -124,7 +124,7 @@
         
         
           <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
-            Verified Metrics (154)
+            Verified Metrics (142)
           </button>
         
         <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
@@ -867,199 +867,153 @@ python3 make_figures.py</code></pre></div>
               <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
             </label>
             <div class="metrics-actions">
-              <span class="muted" id="metrics-count">154 verified metrics</span>
+              <span class="muted" id="metrics-count">142 verified metrics</span>
               <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
             </div>
           </div>
           <script type="application/json" id="metrics-json-data">{
-  "n_table_s1": 4612,
-  "n_studies": 13,
-  "n_pattern_labels": 5202,
-  "n_adjusted_tsv": 4509,
-  "max_adj_diff": 0.0,
-  "stad_til_mean": 14.6656,
-  "read_til_mean": 13.0024,
-  "lusc_til_mean": 11.7103,
-  "uvm_til_mean": 0.1571,
-  "study_til_means": {
-    "STAD": 14.6656,
-    "READ": 13.0024,
-    "LUSC": 11.7103,
-    "CESC": 11.0767,
-    "COAD": 8.7677,
-    "SKCM": 8.0611,
-    "PAAD": 7.7909,
-    "BLCA": 7.0739,
-    "UCEC": 6.6961,
-    "LUAD": 6.4335,
-    "BRCA": 3.6604,
-    "PRAD": 2.5255,
-    "UVM": 0.1571
-  },
-  "blca_mol_rho": 0.4535,
-  "blca_mol_p": 5.161239323186016e-16,
-  "blca_mol_n": 288,
-  "uvm_mol_rho": 0.1027,
-  "uvm_mol_p": 0.42331963668150197,
-  "uvm_mol_n": 63,
-  "bh_ce_rho": 0.9455,
-  "bh_ce_p": 0.0,
-  "bh_ce_n": 4506,
-  "br_ncl_rho": 0.9552,
-  "br_ncl_p": 0.0,
-  "br_ncl_n": 4507,
-  "ancova_r2_bh": 0.993367,
   "ancova_n": 4507,
-  "brca_bh_adj_til_rho": -0.4558,
-  "brca_bh_adj_til_p": 1.9010326374821296e-48,
-  "brca_bh_adj_til_n": 921,
-  "brca_bh_adj_area_rho": 0.5151,
-  "brca_bh_adj_area_p": 1.4750950306390547e-63,
-  "skcm_br_adj_area_rho": 0.8352,
-  "skcm_br_adj_area_p": 1.0480394489348246e-100,
-  "skcm_br_adj_area_n": 382,
-  "skcm_br_adj_til_rho": 0.434,
-  "skcm_br_adj_til_p": 5.576142204568539e-19,
-  "brca_tss_log_area_r2": 0.6868,
-  "brca_tss_log_area_n": 924,
-  "paper_reported_bh_sig_count": 5,
+  "ancova_r2_bh": 0.993367,
   "base_bh_sig_count": 1,
-  "winsor_bh_sig_count": 2,
-  "nl_area_bh_sig_count": 0,
-  "brca_base": {
-    "hr": 1.17673,
-    "ci_lo": 1.055899,
-    "ci_hi": 1.311389,
-    "p": 0.0032410013132972318,
-    "p_bh": 0.084266,
-    "n": 919,
-    "ev": 130
-  },
-  "skcm_base": {
-    "hr": 0.767708,
-    "ci_lo": 0.658322,
-    "ci_hi": 0.895269,
-    "p": 0.0007501209986421952,
-    "p_bh": 0.039006,
-    "n": 368,
-    "ev": 177
-  },
-  "brca_winsor": {
-    "hr": 1.241119,
-    "ci_lo": 1.094113,
-    "ci_hi": 1.407876,
-    "p": 0.0007842200843303196,
-    "p_bh": 0.026173,
-    "n": 919,
-    "ev": 130
-  },
-  "skcm_winsor": {
-    "hr": 0.765681,
-    "ci_lo": 0.653045,
-    "ci_hi": 0.897744,
-    "p": 0.0010066709715285977,
-    "p_bh": 0.026173,
-    "n": 368,
-    "ev": 177
-  },
-  "brca_nl": {
-    "hr": 1.097555,
-    "ci_lo": 0.968251,
-    "ci_hi": 1.244128,
-    "p": 0.14553611131537683,
-    "p_bh": 0.822593,
-    "n": 919,
-    "ev": 130
-  },
-  "skcm_nl": {
-    "hr": 0.757929,
-    "ci_lo": 0.637409,
-    "ci_hi": 0.901237,
-    "p": 0.0017077474414570872,
-    "p_bh": 0.088803,
-    "n": 368,
-    "ev": 177
-  },
-  "brca_tss": {
-    "hr": 1.097488,
-    "ci_lo": 0.95756,
-    "ci_hi": 1.257863,
-    "p": 0.1812973406309643,
-    "n": 873,
-    "ev": 130
-  },
-  "skcm_tss": {
-    "hr": 0.6981,
-    "ci_lo": 0.570594,
-    "ci_hi": 0.854098,
-    "p": 0.00047836333909047145,
-    "n": 357,
-    "ev": 177
-  },
-  "skcm_imm_unstrat": {
-    "hr": 1.006001,
-    "ci_lo": 0.729301,
-    "ci_hi": 1.387682,
-    "p": 0.9709178661074775,
-    "n": 79,
-    "ev": 28
-  },
-  "skcm_imm_strat": {
-    "hr": 0.990734,
-    "ci_lo": 0.688541,
-    "ci_hi": 1.425556,
-    "p": 0.9600074291164439,
-    "n": 79,
-    "ev": 28
-  },
-  "brca_log_til": {
-    "hr": 0.783466,
-    "ci_lo": 0.663801,
-    "ci_hi": 0.924703,
-    "p": 0.0039058325006470647,
-    "n": 942,
-    "ev": 134
-  },
-  "skcm_log_til": {
-    "hr": 0.73809,
-    "ci_lo": 0.645803,
-    "ci_hi": 0.843566,
-    "p": 8.343526995857817e-06,
-    "n": 370,
-    "ev": 179
-  },
-  "pattern_counts_5202": {
-    "Brisk Diffuse": 1856,
-    "Brisk Band-like": 1185,
-    "Non-Brisk Multifocal": 1083,
-    "Non-Brisk Focal": 874,
-    "None": 143,
-    "Indeterminate": 61
-  },
-  "c5_brca_non_brisk_focal": {
-    "obs": 386,
-    "exp": 167.16,
-    "p": 6.449684905677563e-84,
-    "p_bh": 2.096147594345208e-82,
-    "n": 4580
-  },
-  "c5_skcm_brisk_band_like": {
-    "obs": 134,
-    "exp": 84.64,
-    "p": 1.4419549901397254e-09,
-    "p_bh": 7.209774950698627e-09,
-    "n": 4580
-  },
-  "c5_immune_c3_brisk_band_like": {
-    "obs": 59,
-    "exp": 162.85,
-    "p": 1.776009803065688e-28,
-    "p_bh": 5.328029409197064e-27,
-    "n": 4082
-  },
+  "bh_ce_n": 4506,
+  "bh_ce_p": 0.0,
+  "bh_ce_rho": 0.9455,
+  "blca_mol_n": 288,
+  "blca_mol_p": 5.161239323186016e-16,
+  "blca_mol_rho": 0.4535,
+  "br_ncl_n": 4507,
+  "br_ncl_p": 0.0,
+  "br_ncl_rho": 0.9552,
+  "brca_base_ci_hi": 1.311389,
+  "brca_base_ci_lo": 1.055899,
+  "brca_base_ev": 130,
+  "brca_base_hr": 1.17673,
+  "brca_base_n": 919,
+  "brca_base_p": 0.0032410013132972318,
+  "brca_base_p_bh": 0.084266,
+  "brca_bh_adj_area_p": 1.4750950306390547e-63,
+  "brca_bh_adj_area_rho": 0.5151,
+  "brca_bh_adj_til_n": 921,
+  "brca_bh_adj_til_p": 1.9010326374821296e-48,
+  "brca_bh_adj_til_rho": -0.4558,
+  "brca_log_til_ci_hi": 0.924703,
+  "brca_log_til_ci_lo": 0.663801,
+  "brca_log_til_ev": 134,
+  "brca_log_til_hr": 0.783466,
+  "brca_log_til_n": 942,
+  "brca_log_til_p": 0.0039058325006470647,
+  "brca_nl_ci_hi": 1.244128,
+  "brca_nl_ci_lo": 0.968251,
+  "brca_nl_ev": 130,
+  "brca_nl_hr": 1.097555,
+  "brca_nl_n": 919,
+  "brca_nl_p": 0.14553611131537683,
+  "brca_nl_p_bh": 0.822593,
+  "brca_til_mean": 3.6604,
+  "brca_tss_ci_hi": 1.257863,
+  "brca_tss_ci_lo": 0.95756,
+  "brca_tss_ev": 130,
+  "brca_tss_hr": 1.097488,
+  "brca_tss_log_area_n": 924,
+  "brca_tss_log_area_r2": 0.6868,
+  "brca_tss_n": 873,
+  "brca_tss_p": 0.1812973406309643,
+  "brca_winsor_ci_hi": 1.407876,
+  "brca_winsor_ci_lo": 1.094113,
+  "brca_winsor_ev": 130,
+  "brca_winsor_hr": 1.241119,
+  "brca_winsor_n": 919,
+  "brca_winsor_p": 0.0007842200843303196,
+  "brca_winsor_p_bh": 0.026173,
+  "c5_brca_nbf_exp": 167.16,
+  "c5_brca_nbf_n": 4580,
+  "c5_brca_nbf_obs": 386,
+  "c5_brca_nbf_p": 6.449684905677563e-84,
+  "c5_brca_nbf_p_bh": 2.096147594345208e-82,
+  "c5_immune_c3_bbl_exp": 162.85,
+  "c5_immune_c3_bbl_n": 4082,
+  "c5_immune_c3_bbl_obs": 59,
+  "c5_immune_c3_bbl_p": 1.776009803065688e-28,
+  "c5_immune_c3_bbl_p_bh": 5.328029409197064e-27,
+  "c5_skcm_bbl_exp": 84.64,
+  "c5_skcm_bbl_obs": 134,
+  "c5_skcm_bbl_p": 1.4419549901397254e-09,
+  "c5_skcm_bbl_p_bh": 7.209774950698627e-09,
   "c6_ols_lymph_beta": 0.02443,
+  "c6_ols_lymph_n": 4263,
   "c6_ols_lymph_p": 4.944285453541691e-06,
-  "c6_ols_lymph_n": 4263
+  "lusc_til_mean": 11.7103,
+  "max_adj_diff": 0.0,
+  "n_adjusted_tsv": 4509,
+  "n_pattern_labels": 5202,
+  "n_studies": 13,
+  "n_table_s1": 4612,
+  "nl_area_bh_sig_count": 0,
+  "paper_reported_bh_sig_count": 5,
+  "pat_count_brisk_band_like": 1185,
+  "pat_count_brisk_diffuse": 1856,
+  "pat_count_indeterminate": 61,
+  "pat_count_non_brisk_focal": 874,
+  "pat_count_non_brisk_multifocal": 1083,
+  "pat_count_none": 143,
+  "read_til_mean": 13.0024,
+  "skcm_base_ci_hi": 0.895269,
+  "skcm_base_ci_lo": 0.658322,
+  "skcm_base_ev": 177,
+  "skcm_base_hr": 0.767708,
+  "skcm_base_n": 368,
+  "skcm_base_p": 0.0007501209986421952,
+  "skcm_base_p_bh": 0.039006,
+  "skcm_br_adj_area_n": 382,
+  "skcm_br_adj_area_p": 1.0480394489348246e-100,
+  "skcm_br_adj_area_rho": 0.8352,
+  "skcm_br_adj_til_p": 5.576142204568539e-19,
+  "skcm_br_adj_til_rho": 0.434,
+  "skcm_imm_strat_ci_hi": 1.425556,
+  "skcm_imm_strat_ci_lo": 0.688541,
+  "skcm_imm_strat_ev": 28,
+  "skcm_imm_strat_hr": 0.990734,
+  "skcm_imm_strat_n": 79,
+  "skcm_imm_strat_p": 0.9600074291164439,
+  "skcm_imm_unstrat_ci_hi": 1.387682,
+  "skcm_imm_unstrat_ci_lo": 0.729301,
+  "skcm_imm_unstrat_ev": 28,
+  "skcm_imm_unstrat_hr": 1.006001,
+  "skcm_imm_unstrat_n": 79,
+  "skcm_imm_unstrat_p": 0.9709178661074775,
+  "skcm_log_til_ci_hi": 0.843566,
+  "skcm_log_til_ci_lo": 0.645803,
+  "skcm_log_til_ev": 179,
+  "skcm_log_til_hr": 0.73809,
+  "skcm_log_til_n": 370,
+  "skcm_log_til_p": 8.343526995857817e-06,
+  "skcm_nl_ci_hi": 0.901237,
+  "skcm_nl_ci_lo": 0.637409,
+  "skcm_nl_ev": 177,
+  "skcm_nl_hr": 0.757929,
+  "skcm_nl_n": 368,
+  "skcm_nl_p": 0.0017077474414570872,
+  "skcm_nl_p_bh": 0.088803,
+  "skcm_til_mean": 8.0611,
+  "skcm_tss_ci_hi": 0.854098,
+  "skcm_tss_ci_lo": 0.570594,
+  "skcm_tss_ev": 177,
+  "skcm_tss_hr": 0.6981,
+  "skcm_tss_n": 357,
+  "skcm_tss_p": 0.00047836333909047145,
+  "skcm_winsor_ci_hi": 0.897744,
+  "skcm_winsor_ci_lo": 0.653045,
+  "skcm_winsor_ev": 177,
+  "skcm_winsor_hr": 0.765681,
+  "skcm_winsor_n": 368,
+  "skcm_winsor_p": 0.0010066709715285977,
+  "skcm_winsor_p_bh": 0.026173,
+  "stad_til_mean": 14.6656,
+  "uvm_mol_n": 63,
+  "uvm_mol_p": 0.42331963668150197,
+  "uvm_mol_rho": 0.1027,
+  "uvm_til_mean": 0.1571,
+  "winsor_bh_sig_count": 2
 }</script>
           <div class="table-wrap">
             <table class="metrics-table" id="metrics-table">
@@ -1131,38 +1085,38 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.9552</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_base.ci_hi 1.31139">
-                    <td><code>brca_base.ci_hi</code></td>
+                  <tr data-metric-haystack="brca_base_ci_hi 1.31139">
+                    <td><code>brca_base_ci_hi</code></td>
                     <td class="metric-val"><code>1.31139</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_base.ci_lo 1.0559">
-                    <td><code>brca_base.ci_lo</code></td>
+                  <tr data-metric-haystack="brca_base_ci_lo 1.0559">
+                    <td><code>brca_base_ci_lo</code></td>
                     <td class="metric-val"><code>1.0559</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_base.ev 130">
-                    <td><code>brca_base.ev</code></td>
+                  <tr data-metric-haystack="brca_base_ev 130">
+                    <td><code>brca_base_ev</code></td>
                     <td class="metric-val"><code>130</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_base.hr 1.17673">
-                    <td><code>brca_base.hr</code></td>
+                  <tr data-metric-haystack="brca_base_hr 1.17673">
+                    <td><code>brca_base_hr</code></td>
                     <td class="metric-val"><code>1.17673</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_base.n 919">
-                    <td><code>brca_base.n</code></td>
+                  <tr data-metric-haystack="brca_base_n 919">
+                    <td><code>brca_base_n</code></td>
                     <td class="metric-val"><code>919</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_base.p 0.003241">
-                    <td><code>brca_base.p</code></td>
+                  <tr data-metric-haystack="brca_base_p 0.003241">
+                    <td><code>brca_base_p</code></td>
                     <td class="metric-val"><code>0.003241</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_base.p_bh 0.084266">
-                    <td><code>brca_base.p_bh</code></td>
+                  <tr data-metric-haystack="brca_base_p_bh 0.084266">
+                    <td><code>brca_base_p_bh</code></td>
                     <td class="metric-val"><code>0.084266</code></td>
                   </tr>
                 
@@ -1191,99 +1145,94 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>-0.4558</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_log_til.ci_hi 0.924703">
-                    <td><code>brca_log_til.ci_hi</code></td>
+                  <tr data-metric-haystack="brca_log_til_ci_hi 0.924703">
+                    <td><code>brca_log_til_ci_hi</code></td>
                     <td class="metric-val"><code>0.924703</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_log_til.ci_lo 0.663801">
-                    <td><code>brca_log_til.ci_lo</code></td>
+                  <tr data-metric-haystack="brca_log_til_ci_lo 0.663801">
+                    <td><code>brca_log_til_ci_lo</code></td>
                     <td class="metric-val"><code>0.663801</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_log_til.ev 134">
-                    <td><code>brca_log_til.ev</code></td>
+                  <tr data-metric-haystack="brca_log_til_ev 134">
+                    <td><code>brca_log_til_ev</code></td>
                     <td class="metric-val"><code>134</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_log_til.hr 0.783466">
-                    <td><code>brca_log_til.hr</code></td>
+                  <tr data-metric-haystack="brca_log_til_hr 0.783466">
+                    <td><code>brca_log_til_hr</code></td>
                     <td class="metric-val"><code>0.783466</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_log_til.n 942">
-                    <td><code>brca_log_til.n</code></td>
+                  <tr data-metric-haystack="brca_log_til_n 942">
+                    <td><code>brca_log_til_n</code></td>
                     <td class="metric-val"><code>942</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_log_til.p 0.00390583">
-                    <td><code>brca_log_til.p</code></td>
+                  <tr data-metric-haystack="brca_log_til_p 0.00390583">
+                    <td><code>brca_log_til_p</code></td>
                     <td class="metric-val"><code>0.00390583</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_nl.ci_hi 1.24413">
-                    <td><code>brca_nl.ci_hi</code></td>
+                  <tr data-metric-haystack="brca_nl_ci_hi 1.24413">
+                    <td><code>brca_nl_ci_hi</code></td>
                     <td class="metric-val"><code>1.24413</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_nl.ci_lo 0.968251">
-                    <td><code>brca_nl.ci_lo</code></td>
+                  <tr data-metric-haystack="brca_nl_ci_lo 0.968251">
+                    <td><code>brca_nl_ci_lo</code></td>
                     <td class="metric-val"><code>0.968251</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_nl.ev 130">
-                    <td><code>brca_nl.ev</code></td>
+                  <tr data-metric-haystack="brca_nl_ev 130">
+                    <td><code>brca_nl_ev</code></td>
                     <td class="metric-val"><code>130</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_nl.hr 1.09756">
-                    <td><code>brca_nl.hr</code></td>
+                  <tr data-metric-haystack="brca_nl_hr 1.09756">
+                    <td><code>brca_nl_hr</code></td>
                     <td class="metric-val"><code>1.09756</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_nl.n 919">
-                    <td><code>brca_nl.n</code></td>
+                  <tr data-metric-haystack="brca_nl_n 919">
+                    <td><code>brca_nl_n</code></td>
                     <td class="metric-val"><code>919</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_nl.p 0.145536">
-                    <td><code>brca_nl.p</code></td>
+                  <tr data-metric-haystack="brca_nl_p 0.145536">
+                    <td><code>brca_nl_p</code></td>
                     <td class="metric-val"><code>0.145536</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_nl.p_bh 0.822593">
-                    <td><code>brca_nl.p_bh</code></td>
+                  <tr data-metric-haystack="brca_nl_p_bh 0.822593">
+                    <td><code>brca_nl_p_bh</code></td>
                     <td class="metric-val"><code>0.822593</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_tss.ci_hi 1.25786">
-                    <td><code>brca_tss.ci_hi</code></td>
+                  <tr data-metric-haystack="brca_til_mean 3.6604">
+                    <td><code>brca_til_mean</code></td>
+                    <td class="metric-val"><code>3.6604</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss_ci_hi 1.25786">
+                    <td><code>brca_tss_ci_hi</code></td>
                     <td class="metric-val"><code>1.25786</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_tss.ci_lo 0.95756">
-                    <td><code>brca_tss.ci_lo</code></td>
+                  <tr data-metric-haystack="brca_tss_ci_lo 0.95756">
+                    <td><code>brca_tss_ci_lo</code></td>
                     <td class="metric-val"><code>0.95756</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_tss.ev 130">
-                    <td><code>brca_tss.ev</code></td>
+                  <tr data-metric-haystack="brca_tss_ev 130">
+                    <td><code>brca_tss_ev</code></td>
                     <td class="metric-val"><code>130</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_tss.hr 1.09749">
-                    <td><code>brca_tss.hr</code></td>
+                  <tr data-metric-haystack="brca_tss_hr 1.09749">
+                    <td><code>brca_tss_hr</code></td>
                     <td class="metric-val"><code>1.09749</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="brca_tss.n 873">
-                    <td><code>brca_tss.n</code></td>
-                    <td class="metric-val"><code>873</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="brca_tss.p 0.181297">
-                    <td><code>brca_tss.p</code></td>
-                    <td class="metric-val"><code>0.181297</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="brca_tss_log_area_n 924">
@@ -1296,113 +1245,118 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.6868</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_winsor.ci_hi 1.40788">
-                    <td><code>brca_winsor.ci_hi</code></td>
+                  <tr data-metric-haystack="brca_tss_n 873">
+                    <td><code>brca_tss_n</code></td>
+                    <td class="metric-val"><code>873</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss_p 0.181297">
+                    <td><code>brca_tss_p</code></td>
+                    <td class="metric-val"><code>0.181297</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_winsor_ci_hi 1.40788">
+                    <td><code>brca_winsor_ci_hi</code></td>
                     <td class="metric-val"><code>1.40788</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_winsor.ci_lo 1.09411">
-                    <td><code>brca_winsor.ci_lo</code></td>
+                  <tr data-metric-haystack="brca_winsor_ci_lo 1.09411">
+                    <td><code>brca_winsor_ci_lo</code></td>
                     <td class="metric-val"><code>1.09411</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_winsor.ev 130">
-                    <td><code>brca_winsor.ev</code></td>
+                  <tr data-metric-haystack="brca_winsor_ev 130">
+                    <td><code>brca_winsor_ev</code></td>
                     <td class="metric-val"><code>130</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_winsor.hr 1.24112">
-                    <td><code>brca_winsor.hr</code></td>
+                  <tr data-metric-haystack="brca_winsor_hr 1.24112">
+                    <td><code>brca_winsor_hr</code></td>
                     <td class="metric-val"><code>1.24112</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_winsor.n 919">
-                    <td><code>brca_winsor.n</code></td>
+                  <tr data-metric-haystack="brca_winsor_n 919">
+                    <td><code>brca_winsor_n</code></td>
                     <td class="metric-val"><code>919</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_winsor.p 0.00078422">
-                    <td><code>brca_winsor.p</code></td>
+                  <tr data-metric-haystack="brca_winsor_p 0.00078422">
+                    <td><code>brca_winsor_p</code></td>
                     <td class="metric-val"><code>0.00078422</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="brca_winsor.p_bh 0.026173">
-                    <td><code>brca_winsor.p_bh</code></td>
+                  <tr data-metric-haystack="brca_winsor_p_bh 0.026173">
+                    <td><code>brca_winsor_p_bh</code></td>
                     <td class="metric-val"><code>0.026173</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_brca_non_brisk_focal.exp 167.16">
-                    <td><code>c5_brca_non_brisk_focal.exp</code></td>
+                  <tr data-metric-haystack="c5_brca_nbf_exp 167.16">
+                    <td><code>c5_brca_nbf_exp</code></td>
                     <td class="metric-val"><code>167.16</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_brca_non_brisk_focal.n 4580">
-                    <td><code>c5_brca_non_brisk_focal.n</code></td>
+                  <tr data-metric-haystack="c5_brca_nbf_n 4580">
+                    <td><code>c5_brca_nbf_n</code></td>
                     <td class="metric-val"><code>4580</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_brca_non_brisk_focal.obs 386">
-                    <td><code>c5_brca_non_brisk_focal.obs</code></td>
+                  <tr data-metric-haystack="c5_brca_nbf_obs 386">
+                    <td><code>c5_brca_nbf_obs</code></td>
                     <td class="metric-val"><code>386</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_brca_non_brisk_focal.p 6.44968e-84">
-                    <td><code>c5_brca_non_brisk_focal.p</code></td>
+                  <tr data-metric-haystack="c5_brca_nbf_p 6.44968e-84">
+                    <td><code>c5_brca_nbf_p</code></td>
                     <td class="metric-val"><code>6.44968e-84</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_brca_non_brisk_focal.p_bh 2.09615e-82">
-                    <td><code>c5_brca_non_brisk_focal.p_bh</code></td>
+                  <tr data-metric-haystack="c5_brca_nbf_p_bh 2.09615e-82">
+                    <td><code>c5_brca_nbf_p_bh</code></td>
                     <td class="metric-val"><code>2.09615e-82</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.exp 162.85">
-                    <td><code>c5_immune_c3_brisk_band_like.exp</code></td>
+                  <tr data-metric-haystack="c5_immune_c3_bbl_exp 162.85">
+                    <td><code>c5_immune_c3_bbl_exp</code></td>
                     <td class="metric-val"><code>162.85</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.n 4082">
-                    <td><code>c5_immune_c3_brisk_band_like.n</code></td>
+                  <tr data-metric-haystack="c5_immune_c3_bbl_n 4082">
+                    <td><code>c5_immune_c3_bbl_n</code></td>
                     <td class="metric-val"><code>4082</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.obs 59">
-                    <td><code>c5_immune_c3_brisk_band_like.obs</code></td>
+                  <tr data-metric-haystack="c5_immune_c3_bbl_obs 59">
+                    <td><code>c5_immune_c3_bbl_obs</code></td>
                     <td class="metric-val"><code>59</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.p 1.77601e-28">
-                    <td><code>c5_immune_c3_brisk_band_like.p</code></td>
+                  <tr data-metric-haystack="c5_immune_c3_bbl_p 1.77601e-28">
+                    <td><code>c5_immune_c3_bbl_p</code></td>
                     <td class="metric-val"><code>1.77601e-28</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.p_bh 5.32803e-27">
-                    <td><code>c5_immune_c3_brisk_band_like.p_bh</code></td>
+                  <tr data-metric-haystack="c5_immune_c3_bbl_p_bh 5.32803e-27">
+                    <td><code>c5_immune_c3_bbl_p_bh</code></td>
                     <td class="metric-val"><code>5.32803e-27</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_skcm_brisk_band_like.exp 84.64">
-                    <td><code>c5_skcm_brisk_band_like.exp</code></td>
+                  <tr data-metric-haystack="c5_skcm_bbl_exp 84.64">
+                    <td><code>c5_skcm_bbl_exp</code></td>
                     <td class="metric-val"><code>84.64</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_skcm_brisk_band_like.n 4580">
-                    <td><code>c5_skcm_brisk_band_like.n</code></td>
-                    <td class="metric-val"><code>4580</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="c5_skcm_brisk_band_like.obs 134">
-                    <td><code>c5_skcm_brisk_band_like.obs</code></td>
+                  <tr data-metric-haystack="c5_skcm_bbl_obs 134">
+                    <td><code>c5_skcm_bbl_obs</code></td>
                     <td class="metric-val"><code>134</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_skcm_brisk_band_like.p 1.44195e-09">
-                    <td><code>c5_skcm_brisk_band_like.p</code></td>
+                  <tr data-metric-haystack="c5_skcm_bbl_p 1.44195e-09">
+                    <td><code>c5_skcm_bbl_p</code></td>
                     <td class="metric-val"><code>1.44195e-09</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="c5_skcm_brisk_band_like.p_bh 7.20977e-09">
-                    <td><code>c5_skcm_brisk_band_like.p_bh</code></td>
+                  <tr data-metric-haystack="c5_skcm_bbl_p_bh 7.20977e-09">
+                    <td><code>c5_skcm_bbl_p_bh</code></td>
                     <td class="metric-val"><code>7.20977e-09</code></td>
                   </tr>
                 
@@ -1461,33 +1415,33 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>5</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pattern_counts_5202.brisk band-like 1185">
-                    <td><code>pattern_counts_5202.Brisk Band-like</code></td>
+                  <tr data-metric-haystack="pat_count_brisk_band_like 1185">
+                    <td><code>pat_count_brisk_band_like</code></td>
                     <td class="metric-val"><code>1185</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pattern_counts_5202.brisk diffuse 1856">
-                    <td><code>pattern_counts_5202.Brisk Diffuse</code></td>
+                  <tr data-metric-haystack="pat_count_brisk_diffuse 1856">
+                    <td><code>pat_count_brisk_diffuse</code></td>
                     <td class="metric-val"><code>1856</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pattern_counts_5202.indeterminate 61">
-                    <td><code>pattern_counts_5202.Indeterminate</code></td>
+                  <tr data-metric-haystack="pat_count_indeterminate 61">
+                    <td><code>pat_count_indeterminate</code></td>
                     <td class="metric-val"><code>61</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pattern_counts_5202.non-brisk focal 874">
-                    <td><code>pattern_counts_5202.Non-Brisk Focal</code></td>
+                  <tr data-metric-haystack="pat_count_non_brisk_focal 874">
+                    <td><code>pat_count_non_brisk_focal</code></td>
                     <td class="metric-val"><code>874</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pattern_counts_5202.non-brisk multifocal 1083">
-                    <td><code>pattern_counts_5202.Non-Brisk Multifocal</code></td>
+                  <tr data-metric-haystack="pat_count_non_brisk_multifocal 1083">
+                    <td><code>pat_count_non_brisk_multifocal</code></td>
                     <td class="metric-val"><code>1083</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="pattern_counts_5202.none 143">
-                    <td><code>pattern_counts_5202.None</code></td>
+                  <tr data-metric-haystack="pat_count_none 143">
+                    <td><code>pat_count_none</code></td>
                     <td class="metric-val"><code>143</code></td>
                   </tr>
                 
@@ -1496,38 +1450,38 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>13.0024</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_base.ci_hi 0.895269">
-                    <td><code>skcm_base.ci_hi</code></td>
+                  <tr data-metric-haystack="skcm_base_ci_hi 0.895269">
+                    <td><code>skcm_base_ci_hi</code></td>
                     <td class="metric-val"><code>0.895269</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_base.ci_lo 0.658322">
-                    <td><code>skcm_base.ci_lo</code></td>
+                  <tr data-metric-haystack="skcm_base_ci_lo 0.658322">
+                    <td><code>skcm_base_ci_lo</code></td>
                     <td class="metric-val"><code>0.658322</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_base.ev 177">
-                    <td><code>skcm_base.ev</code></td>
+                  <tr data-metric-haystack="skcm_base_ev 177">
+                    <td><code>skcm_base_ev</code></td>
                     <td class="metric-val"><code>177</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_base.hr 0.767708">
-                    <td><code>skcm_base.hr</code></td>
+                  <tr data-metric-haystack="skcm_base_hr 0.767708">
+                    <td><code>skcm_base_hr</code></td>
                     <td class="metric-val"><code>0.767708</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_base.n 368">
-                    <td><code>skcm_base.n</code></td>
+                  <tr data-metric-haystack="skcm_base_n 368">
+                    <td><code>skcm_base_n</code></td>
                     <td class="metric-val"><code>368</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_base.p 0.000750121">
-                    <td><code>skcm_base.p</code></td>
+                  <tr data-metric-haystack="skcm_base_p 0.000750121">
+                    <td><code>skcm_base_p</code></td>
                     <td class="metric-val"><code>0.000750121</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_base.p_bh 0.039006">
-                    <td><code>skcm_base.p_bh</code></td>
+                  <tr data-metric-haystack="skcm_base_p_bh 0.039006">
+                    <td><code>skcm_base_p_bh</code></td>
                     <td class="metric-val"><code>0.039006</code></td>
                   </tr>
                 
@@ -1556,264 +1510,204 @@ python3 make_figures.py</code></pre></div>
                     <td class="metric-val"><code>0.434</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_strat.ci_hi 1.42556">
-                    <td><code>skcm_imm_strat.ci_hi</code></td>
+                  <tr data-metric-haystack="skcm_imm_strat_ci_hi 1.42556">
+                    <td><code>skcm_imm_strat_ci_hi</code></td>
                     <td class="metric-val"><code>1.42556</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_strat.ci_lo 0.688541">
-                    <td><code>skcm_imm_strat.ci_lo</code></td>
+                  <tr data-metric-haystack="skcm_imm_strat_ci_lo 0.688541">
+                    <td><code>skcm_imm_strat_ci_lo</code></td>
                     <td class="metric-val"><code>0.688541</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_strat.ev 28">
-                    <td><code>skcm_imm_strat.ev</code></td>
+                  <tr data-metric-haystack="skcm_imm_strat_ev 28">
+                    <td><code>skcm_imm_strat_ev</code></td>
                     <td class="metric-val"><code>28</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_strat.hr 0.990734">
-                    <td><code>skcm_imm_strat.hr</code></td>
+                  <tr data-metric-haystack="skcm_imm_strat_hr 0.990734">
+                    <td><code>skcm_imm_strat_hr</code></td>
                     <td class="metric-val"><code>0.990734</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_strat.n 79">
-                    <td><code>skcm_imm_strat.n</code></td>
+                  <tr data-metric-haystack="skcm_imm_strat_n 79">
+                    <td><code>skcm_imm_strat_n</code></td>
                     <td class="metric-val"><code>79</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_strat.p 0.960007">
-                    <td><code>skcm_imm_strat.p</code></td>
+                  <tr data-metric-haystack="skcm_imm_strat_p 0.960007">
+                    <td><code>skcm_imm_strat_p</code></td>
                     <td class="metric-val"><code>0.960007</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_unstrat.ci_hi 1.38768">
-                    <td><code>skcm_imm_unstrat.ci_hi</code></td>
+                  <tr data-metric-haystack="skcm_imm_unstrat_ci_hi 1.38768">
+                    <td><code>skcm_imm_unstrat_ci_hi</code></td>
                     <td class="metric-val"><code>1.38768</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_unstrat.ci_lo 0.729301">
-                    <td><code>skcm_imm_unstrat.ci_lo</code></td>
+                  <tr data-metric-haystack="skcm_imm_unstrat_ci_lo 0.729301">
+                    <td><code>skcm_imm_unstrat_ci_lo</code></td>
                     <td class="metric-val"><code>0.729301</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_unstrat.ev 28">
-                    <td><code>skcm_imm_unstrat.ev</code></td>
+                  <tr data-metric-haystack="skcm_imm_unstrat_ev 28">
+                    <td><code>skcm_imm_unstrat_ev</code></td>
                     <td class="metric-val"><code>28</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_unstrat.hr 1.006">
-                    <td><code>skcm_imm_unstrat.hr</code></td>
+                  <tr data-metric-haystack="skcm_imm_unstrat_hr 1.006">
+                    <td><code>skcm_imm_unstrat_hr</code></td>
                     <td class="metric-val"><code>1.006</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_unstrat.n 79">
-                    <td><code>skcm_imm_unstrat.n</code></td>
+                  <tr data-metric-haystack="skcm_imm_unstrat_n 79">
+                    <td><code>skcm_imm_unstrat_n</code></td>
                     <td class="metric-val"><code>79</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_imm_unstrat.p 0.970918">
-                    <td><code>skcm_imm_unstrat.p</code></td>
+                  <tr data-metric-haystack="skcm_imm_unstrat_p 0.970918">
+                    <td><code>skcm_imm_unstrat_p</code></td>
                     <td class="metric-val"><code>0.970918</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_log_til.ci_hi 0.843566">
-                    <td><code>skcm_log_til.ci_hi</code></td>
+                  <tr data-metric-haystack="skcm_log_til_ci_hi 0.843566">
+                    <td><code>skcm_log_til_ci_hi</code></td>
                     <td class="metric-val"><code>0.843566</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_log_til.ci_lo 0.645803">
-                    <td><code>skcm_log_til.ci_lo</code></td>
+                  <tr data-metric-haystack="skcm_log_til_ci_lo 0.645803">
+                    <td><code>skcm_log_til_ci_lo</code></td>
                     <td class="metric-val"><code>0.645803</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_log_til.ev 179">
-                    <td><code>skcm_log_til.ev</code></td>
+                  <tr data-metric-haystack="skcm_log_til_ev 179">
+                    <td><code>skcm_log_til_ev</code></td>
                     <td class="metric-val"><code>179</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_log_til.hr 0.73809">
-                    <td><code>skcm_log_til.hr</code></td>
+                  <tr data-metric-haystack="skcm_log_til_hr 0.73809">
+                    <td><code>skcm_log_til_hr</code></td>
                     <td class="metric-val"><code>0.73809</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_log_til.n 370">
-                    <td><code>skcm_log_til.n</code></td>
+                  <tr data-metric-haystack="skcm_log_til_n 370">
+                    <td><code>skcm_log_til_n</code></td>
                     <td class="metric-val"><code>370</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_log_til.p 8.34353e-06">
-                    <td><code>skcm_log_til.p</code></td>
+                  <tr data-metric-haystack="skcm_log_til_p 8.34353e-06">
+                    <td><code>skcm_log_til_p</code></td>
                     <td class="metric-val"><code>8.34353e-06</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_nl.ci_hi 0.901237">
-                    <td><code>skcm_nl.ci_hi</code></td>
+                  <tr data-metric-haystack="skcm_nl_ci_hi 0.901237">
+                    <td><code>skcm_nl_ci_hi</code></td>
                     <td class="metric-val"><code>0.901237</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_nl.ci_lo 0.637409">
-                    <td><code>skcm_nl.ci_lo</code></td>
+                  <tr data-metric-haystack="skcm_nl_ci_lo 0.637409">
+                    <td><code>skcm_nl_ci_lo</code></td>
                     <td class="metric-val"><code>0.637409</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_nl.ev 177">
-                    <td><code>skcm_nl.ev</code></td>
+                  <tr data-metric-haystack="skcm_nl_ev 177">
+                    <td><code>skcm_nl_ev</code></td>
                     <td class="metric-val"><code>177</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_nl.hr 0.757929">
-                    <td><code>skcm_nl.hr</code></td>
+                  <tr data-metric-haystack="skcm_nl_hr 0.757929">
+                    <td><code>skcm_nl_hr</code></td>
                     <td class="metric-val"><code>0.757929</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_nl.n 368">
-                    <td><code>skcm_nl.n</code></td>
+                  <tr data-metric-haystack="skcm_nl_n 368">
+                    <td><code>skcm_nl_n</code></td>
                     <td class="metric-val"><code>368</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_nl.p 0.00170775">
-                    <td><code>skcm_nl.p</code></td>
+                  <tr data-metric-haystack="skcm_nl_p 0.00170775">
+                    <td><code>skcm_nl_p</code></td>
                     <td class="metric-val"><code>0.00170775</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_nl.p_bh 0.088803">
-                    <td><code>skcm_nl.p_bh</code></td>
+                  <tr data-metric-haystack="skcm_nl_p_bh 0.088803">
+                    <td><code>skcm_nl_p_bh</code></td>
                     <td class="metric-val"><code>0.088803</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_tss.ci_hi 0.854098">
-                    <td><code>skcm_tss.ci_hi</code></td>
+                  <tr data-metric-haystack="skcm_til_mean 8.0611">
+                    <td><code>skcm_til_mean</code></td>
+                    <td class="metric-val"><code>8.0611</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_tss_ci_hi 0.854098">
+                    <td><code>skcm_tss_ci_hi</code></td>
                     <td class="metric-val"><code>0.854098</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_tss.ci_lo 0.570594">
-                    <td><code>skcm_tss.ci_lo</code></td>
+                  <tr data-metric-haystack="skcm_tss_ci_lo 0.570594">
+                    <td><code>skcm_tss_ci_lo</code></td>
                     <td class="metric-val"><code>0.570594</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_tss.ev 177">
-                    <td><code>skcm_tss.ev</code></td>
+                  <tr data-metric-haystack="skcm_tss_ev 177">
+                    <td><code>skcm_tss_ev</code></td>
                     <td class="metric-val"><code>177</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_tss.hr 0.6981">
-                    <td><code>skcm_tss.hr</code></td>
+                  <tr data-metric-haystack="skcm_tss_hr 0.6981">
+                    <td><code>skcm_tss_hr</code></td>
                     <td class="metric-val"><code>0.6981</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_tss.n 357">
-                    <td><code>skcm_tss.n</code></td>
+                  <tr data-metric-haystack="skcm_tss_n 357">
+                    <td><code>skcm_tss_n</code></td>
                     <td class="metric-val"><code>357</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_tss.p 0.000478363">
-                    <td><code>skcm_tss.p</code></td>
+                  <tr data-metric-haystack="skcm_tss_p 0.000478363">
+                    <td><code>skcm_tss_p</code></td>
                     <td class="metric-val"><code>0.000478363</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_winsor.ci_hi 0.897744">
-                    <td><code>skcm_winsor.ci_hi</code></td>
+                  <tr data-metric-haystack="skcm_winsor_ci_hi 0.897744">
+                    <td><code>skcm_winsor_ci_hi</code></td>
                     <td class="metric-val"><code>0.897744</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_winsor.ci_lo 0.653045">
-                    <td><code>skcm_winsor.ci_lo</code></td>
+                  <tr data-metric-haystack="skcm_winsor_ci_lo 0.653045">
+                    <td><code>skcm_winsor_ci_lo</code></td>
                     <td class="metric-val"><code>0.653045</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_winsor.ev 177">
-                    <td><code>skcm_winsor.ev</code></td>
+                  <tr data-metric-haystack="skcm_winsor_ev 177">
+                    <td><code>skcm_winsor_ev</code></td>
                     <td class="metric-val"><code>177</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_winsor.hr 0.765681">
-                    <td><code>skcm_winsor.hr</code></td>
+                  <tr data-metric-haystack="skcm_winsor_hr 0.765681">
+                    <td><code>skcm_winsor_hr</code></td>
                     <td class="metric-val"><code>0.765681</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_winsor.n 368">
-                    <td><code>skcm_winsor.n</code></td>
+                  <tr data-metric-haystack="skcm_winsor_n 368">
+                    <td><code>skcm_winsor_n</code></td>
                     <td class="metric-val"><code>368</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_winsor.p 0.00100667">
-                    <td><code>skcm_winsor.p</code></td>
+                  <tr data-metric-haystack="skcm_winsor_p 0.00100667">
+                    <td><code>skcm_winsor_p</code></td>
                     <td class="metric-val"><code>0.00100667</code></td>
                   </tr>
                 
-                  <tr data-metric-haystack="skcm_winsor.p_bh 0.026173">
-                    <td><code>skcm_winsor.p_bh</code></td>
+                  <tr data-metric-haystack="skcm_winsor_p_bh 0.026173">
+                    <td><code>skcm_winsor_p_bh</code></td>
                     <td class="metric-val"><code>0.026173</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="stad_til_mean 14.6656">
                     <td><code>stad_til_mean</code></td>
                     <td class="metric-val"><code>14.6656</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.blca 7.0739">
-                    <td><code>study_til_means.BLCA</code></td>
-                    <td class="metric-val"><code>7.0739</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.brca 3.6604">
-                    <td><code>study_til_means.BRCA</code></td>
-                    <td class="metric-val"><code>3.6604</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.cesc 11.0767">
-                    <td><code>study_til_means.CESC</code></td>
-                    <td class="metric-val"><code>11.0767</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.coad 8.7677">
-                    <td><code>study_til_means.COAD</code></td>
-                    <td class="metric-val"><code>8.7677</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.luad 6.4335">
-                    <td><code>study_til_means.LUAD</code></td>
-                    <td class="metric-val"><code>6.4335</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.lusc 11.7103">
-                    <td><code>study_til_means.LUSC</code></td>
-                    <td class="metric-val"><code>11.7103</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.paad 7.7909">
-                    <td><code>study_til_means.PAAD</code></td>
-                    <td class="metric-val"><code>7.7909</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.prad 2.5255">
-                    <td><code>study_til_means.PRAD</code></td>
-                    <td class="metric-val"><code>2.5255</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.read 13.0024">
-                    <td><code>study_til_means.READ</code></td>
-                    <td class="metric-val"><code>13.0024</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.skcm 8.0611">
-                    <td><code>study_til_means.SKCM</code></td>
-                    <td class="metric-val"><code>8.0611</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.stad 14.6656">
-                    <td><code>study_til_means.STAD</code></td>
-                    <td class="metric-val"><code>14.6656</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.ucec 6.6961">
-                    <td><code>study_til_means.UCEC</code></td>
-                    <td class="metric-val"><code>6.6961</code></td>
-                  </tr>
-                
-                  <tr data-metric-haystack="study_til_means.uvm 0.1571">
-                    <td><code>study_til_means.UVM</code></td>
-                    <td class="metric-val"><code>0.1571</code></td>
                   </tr>
                 
                   <tr data-metric-haystack="uvm_mol_n 63">

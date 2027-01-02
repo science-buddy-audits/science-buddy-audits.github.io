@@ -1,0 +1,2674 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vanguri et al., Nature Cancer (2022) (case_28) — Science Buddy Audits</title>
+  <meta name="description" content="Same-data replication reproduces DyAM's 0.80 AUC across 247 lung-cancer patients and its gains over TMB and simple averaging, yet matched paired tests show no significant edge over PD-L1 TPS, bimodal Rad+Gen, or matched-fold tabular baselines, while the 'automated' IHC-G model re">
+  <meta property="og:title" content="Vanguri et al., Nature Cancer (2022) (case_28) — Science Buddy Audits">
+  <meta property="og:description" content="Same-data replication reproduces DyAM's 0.80 AUC across 247 lung-cancer patients and its gains over TMB and simple averaging, yet matched paired tests show no significant edge over PD-L1 TPS, bimodal Rad+Gen, or matched-fold tabular baselines, while the 'automated' IHC-G model re">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_28/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_28/figures/fig1_model_auc_comparison.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_28</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Multimodal integration of radiology, pathology and genomics for prediction of response to PD-(L)1 blockade in patients with non-small cell lung cancer</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Vanguri et al., Nature Cancer (2022)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s43018-022-00416-8" target="_blank" rel="noopener">doi:10.1038/s43018-022-00416-8 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9586871/" target="_blank" rel="noopener">PMC9586871 &#8599;</a>
+        
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_28/case_28_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_28" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_28 Audit Dossier in Negative Controls. https://science-buddy-audits.github.io/cases/negative_controls_v1/case_28/index.html. Auditing DOI: 10.1038/s43018-022-00416-8.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_28%5D%20Feedback%20/%20Right%20of%20Reply%20%28Vanguri%20et%20al.%2C%20Nature%20Cancer%20%282022%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Published accuracy scores reproduce closely from the released tables, but gains over the standard protein stain are not statistically clear and the 'automated' model encodes pathologist gating.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Published top score</div>
+                <div class="kpi-value">80% replicated</div>
+                
+                  <div class="kpi-sub">The main AI model's overall ranking score reproduced cleanly from the released tables and clearly beat mutation-count and simple averaging baselines.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Vs. standard stain</div>
+                <div class="kpi-value">No clear edge</div>
+                
+                  <div class="kpi-sub">On the same 201 patients, the full AI model did not clearly outperform the standard protein-stain score alone or simpler two-data and tabular models.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Automated model leak</div>
+                <div class="kpi-value">105/105 pre-gated</div>
+                
+                  <div class="kpi-sub">The 'fully automated' model only received tissue-texture scores when a pathologist had already marked the stain positive—and scored worse when missing.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The headline prediction scores in this lung-cancer immunotherapy study reproduced closely from the journal&#x27;s released patient-level tables across 247 patients, and the main AI model genuinely outperformed a mutation-count score, a scan-only score, and a simple average of all tests. However, when compared fairly on the same patients, the full AI model did not show a statistically clear advantage over the routine protein-stain test already used in clinics, a simpler two-test version without tissue slides, or basic statistical combinations. In addition, the version described as &#x27;fully automated&#x27; still depended on whether a pathologist had already judged the tissue stain positive, and several survival and confidence numbers in the article text differed from the released data tables.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (216)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the paired statistical checks, missingness tests, and table audits.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact tables, provenance, discrepancies, and commands to reproduce everything.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>Modern immunotherapy drugs help a patient&#x27;s own immune system recognize and attack lung cancer. These treatments can produce dramatic, long-lasting remissions, yet only about <strong>1 in 4 patients</strong> with advanced lung cancer actually respond. Right now, doctors rely mainly on two routine lab tests to guess who will benefit: a microscope stain that checks whether tumor cells display a specific immune-checkpoint protein, and a genetic test that counts how many DNA mutations the tumor carries. Neither test is accurate enough on its own.</p>
+<p>This study asked whether an artificial-intelligence model could predict immunotherapy response much more accurately by combining <strong>three routine sources of hospital data</strong> collected before treatment: chest CT scans, digitized microscope slides of the tumor stain, and DNA sequencing results from tumor biopsies.</p>
+<h4>What was measured and how</h4>
+<p>The authors assembled records for <strong>247 patients</strong> with advanced non-small cell lung cancer treated with immunotherapy at a single cancer center (Memorial Sloan Kettering). Across those 247 patients, <strong>62 patients (25%) responded</strong> (their tumors shrank or disappeared) and <strong>185 patients (75%) did not respond</strong> (their cancer stayed the same or grew).</p>
+<p>Not every patient had every test available:</p>
+<ul><li><strong>247 patients</strong> had tumor DNA sequencing,</li><li><strong>201 patients</strong> had a recorded routine protein-stain percentage from a pathologist (46 were missing in the released patient table),</li><li><strong>187 patients</strong> had chest CT scans with clearly measurable tumor spots outlined by radiologists, and</li><li><strong>105 patients</strong> had automated texture measurements extracted from digitized microscope slides—specifically those whose tumors had already been marked stain-positive by a pathologist.</li></ul>
+<p>Because the raw CT scan images, gigapixel microscope slides, and neural-network training code were not included in the public data release, our audit checked everything directly from the <strong>official patient-level prediction, feature, and survival tables</strong> published alongside the article.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday ideas make the results easy to follow:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Immunotherapy &amp; response</strong></td>
+                          
+                            <td>Drugs that release the brakes on immune cells so they can attack tumors. A &#x27;responder&#x27; is a patient whose tumor shrank substantially or disappeared after treatment.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Protein-stain score &amp; mutation count</strong></td>
+                          
+                            <td>The two standard clinic tests already approved to guide treatment: the percentage of tumor cells showing a target protein under the microscope, and the total number of DNA mutations in the tumor.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Ranking score (0% to 100%)</strong></td>
+                          
+                            <td>How often a model gives a higher risk score to a non-responder than to a responder. 50% is no better than a coin flip; 100% is perfect separation.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Matched-patient comparison</strong></td>
+                          
+                            <td>Comparing two prediction tools on the exact same set of patients. If one tool is tested on 247 people and another on 201 people, raw scores can look further apart than they really are.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Informative missingness</strong></td>
+                          
+                            <td>When the mere fact that a measurement is present or missing gives away the answer. Here, automated microscope texture was only computed for patients already judged stain-positive by a pathologist—so &#x27;having texture data&#x27; quietly signaled a much higher chance of responding.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Four-month progression ratio</strong></td>
+                          
+                            <td>Compares how many patients in the highest-risk quarter had their cancer worsen within 4 months versus patients in the lowest-risk quarter.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We independently recomputed every major comparison from the journal&#x27;s released tables and found a clear split between <strong>what replicated</strong> and <strong>what proved fragile</strong>:</p>
+<ol><li><strong>The headline scores reproduced cleanly.</strong> Recomputing the main multi-data AI model from the released out-of-sample predictions gave an <strong>80% ranking score</strong> across all 247 patients—matching the paper&#x27;s published headline. That model clearly beat the mutation-count test (<strong>61%</strong>), the scan-only average (<strong>65%</strong>), and a simple average of all tests (<strong>72%</strong>).</li><li><strong>On the same patients, the full AI model did not clearly beat the standard protein stain or simpler models.</strong> Among the 201 patients who had a routine protein-stain score, the full AI model scored <strong>80%</strong> versus <strong>73% to 74%</strong> for the protein stain alone—a gap small enough that it could easily occur by chance in a 201-patient sample. Likewise, removing the microscope slides altogether (keeping only CT scans plus DNA) scored <strong>76%</strong>, and simple standard statistical models built on the exact same cross-validation splits scored <strong>74% to 75%</strong>, with no statistically clear gap behind the full deep-learning model.</li><li><strong>The &#x27;fully automated&#x27; version still relied on a pathologist&#x27;s yes-or-no gate.</strong> The paper highlighted a <strong>78%</strong> three-data model that left out the pathologist&#x27;s numeric stain percentage. However, automated slide texture was only extracted for the <strong>105 patients</strong> whose slides a pathologist had already judged stain-positive—and <strong>40%</strong> of those patients responded, compared with only <strong>14%</strong> of the <strong>142 patients</strong> without slide texture. Just knowing whether a patient had slide-texture data or not scored <strong>67%</strong> all by itself. Even more telling, among the 142 patients without slide texture, adding that automated slide channel actually lowered accuracy (<strong>74% vs. 80%</strong> for scans plus DNA alone).</li><li><strong>Several numbers in the article text did not match the journal&#x27;s own data tables.</strong> The gene-mutation survival risk numbers in the text differed noticeably from the released survival table, two published confidence ranges were narrower or shifted relative to the tables, the 4-month cancer-progression ratio recomputed from the released survival curves was <strong>3.1</strong> (with a wide uncertainty range of <strong>2.0 to 4.8</strong>) rather than the text&#x27;s <strong>3.8</strong> (with an unusually tight <strong>3.7 to 4.0</strong>), and the released patient table had <strong>46 missing protein-stain values</strong> even though Table 1 listed zero missing.</li></ol></div>
+              
+
+              
+                <div class="callout callout-warn">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>Combining chest scans, pathology, and tumor DNA is a sensible direction, and the main published ranking scores replicate faithfully on the released tables. At the same time, the study&#x27;s sample of 247 patients from a single hospital is too small to establish a clear statistical edge over the routine protein-stain test or simpler models, the &#x27;fully automated&#x27; version implicitly reuses a pathologist&#x27;s positive-stain filter, and several reported text statistics conflict with the official data tables.</p>
+<p>Our verdict is <strong>Fragile</strong>. Prospective multi-hospital testing—where automated slide analysis runs without pathologist pre-screening and is tested head-to-head against routine clinical scores—is needed before clinical adoption.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently evaluates <em>Vanguri et al.</em> (<em>Nature Cancer</em>, 2022, PMC9586871), which integrates chest CT radiomics, digitized PD-L1 immunohistochemistry (IHC) texture, and MSK-IMPACT genomic features using a dynamic attention-based multiple-instance learning model with masking (DyAM) to predict objective response (CR/PR vs. SD/PD) to PD-(L)1 blockade in 247 patients with advanced non-small cell lung cancer (NSCLC). <em>Scope disclosure:</em> raw DICOM CT scans, gigapixel PD-L1 whole-slide images, and end-to-end DyAM neural training scripts are not included in the public release (the linked <code>luna</code> repository provides data-ingestion and tile-processing utilities only). Accordingly, this audit evaluates the complete patient-level 10-fold cross-validation predictions, feature tables, and survival/summary tables released as official Nature Cancer Source Data.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Pooled 10-Fold Cross-Validated ROC-AUC Comparison Against Clinical, Bimodal, and Tabular Baselines</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_28/figures/fig1_model_auc_comparison.png" data-zoom-title="Figure 1 · Pooled 10-Fold Cross-Validated ROC-AUC Comparison Against Clinical, Bimodal, and Tabular Baselines" data-zoom-caption="Pooled out-of-fold ROC-AUC with 95% DeLong confidence intervals recomputed from Nature Cancer Source Data (MOESM17 and MOESM3; N = 247 NSCLC patients total, N = 201 with recorded PD-L1 TPS, N = 187 with segmented CT lesions). Vertical dashed line = 0.50 chance; dotted line = 0.798 primary DyAM reference. Brackets report two-sided paired DeLong p-values versus DyAM Rad+IHC-A+Gen+PDL1 on matched patient denominators (ns = p >= 0.05), except the binary IHC missingness mask alone, which reports its two-sided Fisher exact p-value against response." aria-label="Enlarge figure: Figure 1 · Pooled 10-Fold Cross-Validated ROC-AUC Comparison Against Clinical, Bimodal, and Tabular Baselines">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_28/figures/fig1_model_auc_comparison.png" alt="Figure 1 · Pooled 10-Fold Cross-Validated ROC-AUC Comparison Against Clinical, Bimodal, and Tabular Baselines" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Pooled out-of-fold ROC-AUC with 95% DeLong confidence intervals recomputed from Nature Cancer Source Data (MOESM17 and MOESM3; N = 247 NSCLC patients total, N = 201 with recorded PD-L1 TPS, N = 187 with segmented CT lesions). Vertical dashed line = 0.50 chance; dotted line = 0.798 primary DyAM reference. Brackets report two-sided paired DeLong p-values versus DyAM Rad+IHC-A+Gen+PDL1 on matched patient denominators (ns = p >= 0.05), except the binary IHC missingness mask alone, which reports its two-sided Fisher exact p-value against response.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>FDA-approved single-modality biomarkers for PD-(L)1 blockade in advanced NSCLC—tumor PD-L1 tumor proportion score (TPS) and tumor mutational burden (TMB)—leave substantial response heterogeneity unexplained. Vanguri et al. asked whether an attention-weighted multimodal deep-learning model (DyAM) combining CT radiomics, PD-L1 IHC texture, and clinical sequencing improves response discrimination and early progression-free survival (PFS) stratification over unimodal clinical biomarkers and linear averaging, and whether an automated IHC texture variant (IHC-G) can replace manual pathologist TPS scoring.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Exact headline AUC replication with minimal fold-pooling inflation:</strong> Recomputing pooled 10-fold cross-validation ROC-AUCs and DeLong 95% confidence intervals from the released out-of-fold predictions closely reproduces Abstract and Figure 5c estimates: primary multimodal DyAM (<code>DyAM Rad+IHC-A+Gen+PDL1</code>) achieves AUC = 0.798 (95% CI 0.735–0.861, N = 247; reported 0.80), with per-fold mean AUC = 0.779, within-fold z-standardized pooled AUC = 0.782, and responder average precision = 0.560. Automated 3-mode DyAM (<code>DyAM Rad+IHC-G+Gen</code>) reproduces at AUC = 0.783 (reported 0.78), bimodal <code>DyAM Rad+Gen</code> at 0.759 (reported 0.76), <code>LR PDL1-TPS</code> at 0.729 (N = 201; reported 0.73), <code>LR Gen-Only-TMB</code> at 0.606 (N = 247; reported 0.61), and <code>LR Multimodal-Average</code> at 0.724 (N = 247; reported 0.72) (see Figure 1).</li><li><strong>Statistically significant superiority over TMB, radiology averaging, and multimodal LR averaging:</strong> On matched patient denominators, two-sided paired DeLong tests confirm that primary DyAM significantly outperforms <code>LR Gen-Only-TMB</code> (dAUC = +0.192, p = 8.54e-06, N = 247), <code>LR Rad-Average</code> (dAUC = +0.154, p = 0.00046, N = 187), and <code>LR Multimodal-Average</code> (dAUC = +0.074, p = 0.0127, N = 247).</li><li><strong>Stronger early PFS quartile separation than LR averaging:</strong> Recomputing 4-month Kaplan–Meier progression rates from Source Data confirms that DyAM separates extreme quartiles more sharply than linear multimodal averaging (Q4/Q1 progression ratio = 3.11 vs. 1.71 for LR averaging; N = 62 per quartile).</li></ul>
+<h4>3. What weakens the headline claims</h4>
+<ul><li><strong>No statistically significant gain over PD-L1 TPS, bimodal Rad+Gen, or matched-fold tabular baselines:</strong> On the matched PD-L1 cohort (N = 201), primary DyAM (AUC = 0.803) does not significantly outperform <code>LR PDL1-TPS</code> (AUC = 0.729; dAUC = +0.074, 95% CI -0.016 to +0.164, p = 0.105) or the raw continuous PD-L1 Score directly (AUC = 0.744; dAUC = +0.060, 95% CI -0.026 to +0.145, p = 0.172). Across all 247 patients, full 3-mode DyAM does not significantly beat bimodal <code>DyAM Rad+Gen</code> (AUC = 0.759; dAUC = +0.039, p = 0.131), a matched-fold 10-fold logistic stack of unimodal scores without missingness indicators (AUC = 0.751; dAUC = +0.047, p = 0.129), or a simple 10-fold logistic model on raw PD-L1 and TMB features alone (AUC = 0.738; dAUC = +0.060, p = 0.094) (see Figure 1).</li><li><strong>Pathologist-gated informative missingness in the &#x27;fully automated&#x27; IHC-G model:</strong> IHC texture features were extracted only for slides judged PD-L1-positive (TPS &gt;= 1%) by a thoracic pathologist: 105 of 105 IHC-present patients have PD-L1 &gt; 0 (40.0% responders, 42/105), whereas the remaining 142 IHC-missing patients have only a 14.1% responder rate (20/142). Consequently, the binary missingness mask alone achieves AUC = 0.668 (95% CI 0.601–0.736, Fisher p = 5.98e-06, N = 247). Inside the IHC-missing subgroup (N = 142), <code>DyAM Rad+IHC-G+Gen</code> actually underperforms bimodal <code>DyAM Rad+Gen</code> (AUC = 0.736 vs. 0.797; paired DeLong dAUC = -0.061, p = 0.0493), showing that the automated model&#x27;s apparent lift depends on the pathologist-defined presence mask rather than independent automated pathology gain.</li><li><strong>Prose-versus-Source-Data numerical discrepancies:</strong> Multiple published text figures diverge materially from the journal&#x27;s own Source Data tables, including Figure 4a multivariable genomic Cox hazard ratios (EGFR 2.14 vs. 3.47; STK11 2.53 vs. 1.61; TMB 0.14 vs. 0.08), Figure 4c and Figure 3e 95% CIs, Figure 6b 4-month PFS progression rates and ratio (reported 21% vs. 79%, ratio 3.8 [95% CI 3.7–4.0] vs. Source Data 25.8% vs. 80.3%, ratio 3.11 [binomial 95% CI 2.00–4.83]), and Table 1 PD-L1 missingness (0 missing reported vs. 46 missing in patient-level Source Data).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For clinical oncologists and editors, this audit underscores two actionable cautions. First, in single-center multimodal cohorts of modest size (N = 247, 62 responders), point-estimate AUC gains over an established single biomarker (PD-L1 TPS) require formal matched-denominator hypothesis testing and stronger statistical power before claiming clinical superiority. Second, masking architectures that treat absent modalities as an input channel can inadvertently absorb clinical triage or pathologist gating—so any &#x27;fully automated&#x27; pathology claim must extract features uniformly across PD-L1-negative and PD-L1-positive slides alike.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>A multi-institutional external validation cohort powered for paired DeLong comparisons against routine PD-L1 TPS and simple tabular baselines, end-to-end automated IHC extraction run identically on PD-L1-negative and PD-L1-positive slides (eliminating pathologist gating), release of the complete DyAM training code, and an editorial erratum reconciling the Figure 4a, 4c, 3e, 6b, and Table 1 discrepancies with the published Source Data would resolve the remaining uncertainties.</p></div>
+              
+
+              
+                <div class="callout callout-warn">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> (<code>reproduced_fragile</code>) because the headline out-of-fold AUCs replicate faithfully and confirm real gains over TMB, radiology averaging, and simple multimodal averaging, yet matched paired tests show no statistically significant advantage over PD-L1 TPS, bimodal Rad+Gen, or matched-fold tabular logistic baselines; the &#x27;fully automated&#x27; IHC-G model relies on a pathologist-gated missingness mask and degrades in IHC-missing patients; and multiple prose statistics diverge from the released Nature Cancer Source Data.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All computed statistics in this walkthrough are deterministically reproduced offline by <code>reproduce_audit.py</code> (<code>audit_metrics.json</code>) directly from the official Nature Cancer Source Data Excel workbooks (<code>MOESM3</code>, <code>MOESM5</code>, <code>MOESM6</code>, <code>MOESM8</code>, and <code>MOESM17</code>) across the N = 247 NSCLC multimodal cohort (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Audit Check / Claim</th>
+                        
+                          <th scope="col">Cohort &amp; Denominator</th>
+                        
+                          <th scope="col">Published / Replicated Result</th>
+                        
+                          <th scope="col">Audit Control / Comparison Result</th>
+                        
+                          <th scope="col">Audit Assessment</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>C1a · Headline DyAM Discrimination &amp; Weak Baselines</strong></td>
+                          
+                            <td>Full N = 247 (62 R / 185 NR); Rad N = 187</td>
+                          
+                            <td>DyAM pooled AUC = <strong>0.798</strong> (95% CI 0.735–0.861; text 0.80); foldMean = <strong>0.779</strong>, zPool = <strong>0.782</strong></td>
+                          
+                            <td>Paired DeLong vs. TMB (0.606): <strong>dAUC = +0.192</strong> (p = 8.54e-06); vs. Rad-Avg (0.647): <strong>+0.154</strong> (p = 0.00046); vs. LR Multimodal-Avg (0.724): <strong>+0.074</strong> (p = 0.0127)</td>
+                          
+                            <td>Replicated &amp; significant</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C1b · Matched Tests vs. PD-L1 TPS, Bimodal &amp; Tabular Baselines</strong></td>
+                          
+                            <td>PD-L1 N = 201; Full N = 247 (same 10 folds)</td>
+                          
+                            <td>DyAM = <strong>0.803</strong> (N = 201) / <strong>0.798</strong> (N = 247)</td>
+                          
+                            <td>vs. <code>LR PDL1-TPS</code> (0.729): <strong>p = 0.105</strong>; vs. raw PD-L1 Score (0.744): <strong>p = 0.172</strong>; vs. <code>DyAM Rad+Gen</code> (0.759): <strong>p = 0.131</strong>; vs. 10-fold LR Stack (0.751): <strong>p = 0.129</strong>; vs. Raw TPS+TMB LR (0.738): <strong>p = 0.094</strong></td>
+                          
+                            <td>Fragile (all p &gt;= 0.05)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C2 · Informative Missingness in &#x27;Automated&#x27; IHC-G Model</strong></td>
+                          
+                            <td>Full N = 247; IHC+ N = 105; IHC- N = 142</td>
+                          
+                            <td><code>DyAM Rad+IHC-G+Gen</code> pooled AUC = <strong>0.783</strong> (text 0.78)</td>
+                          
+                            <td><strong>105/105</strong> IHC+ patients have PD-L1 &gt; 0 (40.0% vs. 14.1% responders); binary mask alone AUC = <strong>0.668</strong> (Fisher p = 5.98e-06). Inside IHC- (N = 142): IHC-G <strong>0.736</strong> vs. Rad+Gen <strong>0.797</strong> (<strong>dAUC = -0.061</strong>, p = 0.0493)</td>
+                          
+                            <td>Fragile (pathologist-gated)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C3 · Fig. 6b/6c 4-Month PFS Quartile Progression Ratio</strong></td>
+                          
+                            <td>Q1 (N = 62) vs. Q4 (N = 62) in <code>MOESM8</code></td>
+                          
+                            <td>Prose: 21% vs. 79%, ratio <strong>3.8</strong> (95% CI <strong>3.7–4.0</strong>)</td>
+                          
+                            <td>KM Source Data (<code>6B-DyAM</code>): 25.8% (16/62) vs. 80.3% (49/62), ratio = <strong>3.110</strong> (binomial 95% CI <strong>2.00–4.83</strong>; Poisson <strong>1.77–5.47</strong>). Matches <code>6C</code> m = 1 (<strong>3.841 ± 0.130</strong>), not <code>6B</code>; still beats LR (<strong>1.705</strong>)</td>
+                          
+                            <td>Discrepant CI &amp; ratio</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C4 · Fig. 4a Cox aHRs, Fig. 4c/3e CIs &amp; Table 1 Missingness</strong></td>
+                          
+                            <td>Full N = 247 (<code>MOESM3</code>, <code>MOESM5</code>, <code>MOESM6</code>)</td>
+                          
+                            <td>Prose aHRs: EGFR <strong>2.14</strong>, STK11 <strong>2.53</strong>, TMB <strong>0.14</strong>; Table 1 PD-L1 missing = <strong>0</strong></td>
+                          
+                            <td>Source Data (<code>4A</code>): EGFR <strong>3.469</strong>, STK11 <strong>1.605</strong>, TMB <strong>0.079</strong>; <code>4C</code> Gen-Comb CI <strong>[0.577, 0.733]</strong> (text [0.60, 0.80]); <code>3E</code> IHC-G-Valid CI <strong>[0.601, 0.887]</strong> (text [0.67, 0.81]); <code>1A</code> PD-L1 NaN = <strong>46</strong></td>
+                          
+                            <td>Multiple text-table mismatches</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Informative IHC Missingness Confounding and Manuscript-Versus-Source-Data Discrepancies</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_28/figures/fig2_missingness_and_discrepancies.png" data-zoom-title="Figure 2 · Informative IHC Missingness Confounding and Manuscript-Versus-Source-Data Discrepancies" data-zoom-caption="Panel A: ROC-AUC (truthful 0 to 1 scale with 95% DeLong CIs) for the binary IHC presence mask alone (cross-hatched red; 40% vs. 14% responder rate across IHC-present vs. IHC-missing patients, N = 247) and subgroup comparisons of automated DyAM Rad+IHC-G+Gen (hatched orange) versus bimodal DyAM Rad+Gen (solid navy) inside IHC-missing (N = 142, paired DeLong p = 0.049) and IHC-present (N = 105, all 105/105 with PD-L1 > 0, p = 0.239) patients. Panel B: Direct comparison of manuscript prose values (solid blue) against released Nature Cancer Source Data (hatched red) for Fig. 4a multivariable Cox adjusted hazard ratios (MOESM6 4A, N = 247) and the Fig. 6b 4-month PFS progression risk ratio (Q4 vs. Q1, N = 62 per quartile; whiskers show reported 95% CI [3.7, 4.0] versus recomputed binomial 95% CI [2.00, 4.83] from MOESM8 6B-DyAM)." aria-label="Enlarge figure: Figure 2 · Informative IHC Missingness Confounding and Manuscript-Versus-Source-Data Discrepancies">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_28/figures/fig2_missingness_and_discrepancies.png" alt="Figure 2 · Informative IHC Missingness Confounding and Manuscript-Versus-Source-Data Discrepancies" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Panel A: ROC-AUC (truthful 0 to 1 scale with 95% DeLong CIs) for the binary IHC presence mask alone (cross-hatched red; 40% vs. 14% responder rate across IHC-present vs. IHC-missing patients, N = 247) and subgroup comparisons of automated DyAM Rad+IHC-G+Gen (hatched orange) versus bimodal DyAM Rad+Gen (solid navy) inside IHC-missing (N = 142, paired DeLong p = 0.049) and IHC-present (N = 105, all 105/105 with PD-L1 > 0, p = 0.239) patients. Panel B: Direct comparison of manuscript prose values (solid blue) against released Nature Cancer Source Data (hatched red) for Fig. 4a multivariable Cox adjusted hazard ratios (MOESM6 4A, N = 247) and the Fig. 6b 4-month PFS progression risk ratio (Q4 vs. Q1, N = 62 per quartile; whiskers show reported 95% CI [3.7, 4.0] versus recomputed binomial 95% CI [2.00, 4.83] from MOESM8 6B-DyAM).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Headline Discrimination Reproduction and Fold-Pooling Check</h4>
+<p><strong>Question:</strong> Do the published 10-fold cross-validation ROC-AUCs reproduce from the released out-of-fold predictions, and is the pooled AUC inflated by score-scale shifts across folds?</p>
+<p><strong>What we tested and found:</strong> Merging patient-level metadata (<code>MOESM3</code> sheet <code>1A</code>) with out-of-fold prediction scores (<code>MOESM17</code>) on <code>main_index</code> yields an exact 247-patient alignment where the binary non-responder label (<code>SD/PD</code> = 1; 185 non-responders, 62 responders) matches <code>MOESM17</code> in 247/247 rows. Recomputing pooled ROC-AUCs and exact DeLong 95% confidence intervals reproduces every headline point estimate: <code>DyAM Rad+IHC-A+Gen+PDL1</code> = 0.7982 (95% CI 0.7353–0.8610; reported 0.80), <code>DyAM Rad+IHC-G+Gen</code> = 0.7826 (0.7160–0.8492; reported 0.78), <code>DyAM Rad+Gen</code> = 0.7593 (0.6928–0.8258; reported 0.76), <code>LR PDL1-TPS</code> = 0.7289 (0.6467–0.8111, N = 201; reported 0.73), <code>LR Gen-Only-TMB</code> = 0.6064 (0.5206–0.6923, N = 247; reported 0.61), <code>LR Gen-Combined</code> = 0.6548 (0.5766–0.7330, N = 247), <code>LR Rad-Average</code> = 0.6472 (0.5628–0.7316, N = 187), and <code>LR Multimodal-Average</code> = 0.7239 (0.6534–0.7944, N = 247; reported 0.72). Checking for cross-fold calibration drift shows only modest attenuation between pooled AUC (0.7982), within-fold z-standardized pooled AUC (0.7823), and unweighted 10-fold mean AUC (0.7787), ruling out severe fold-pooling inflation.</p>
+<h4>2. Matched-Denominator Paired DeLong Tests and Tabular Logistic Baselines</h4>
+<p><strong>Question:</strong> When evaluated on identical patient denominators using formal paired hypothesis tests, does primary DyAM significantly outperform routine clinical biomarkers, bimodal DyAM, or simple matched-fold tabular baselines?</p>
+<p><strong>What we tested and found:</strong> Because <code>LR PDL1-TPS</code> is evaluated on N = 201 patients and <code>LR Rad-Average</code> on N = 187 patients whereas DyAM is evaluated on N = 247, fair statistical inference requires paired DeLong covariance tests restricted to each comparator&#x27;s non-missing subset. Primary DyAM significantly outperforms <code>LR Gen-Only-TMB</code> (dAUC = +0.1918, 95% CI +0.1073 to +0.2762, p = 8.54e-06, N = 247), <code>LR Rad-Average</code> (dAUC = +0.1544, 95% CI +0.0680 to +0.2408, p = 0.000463, N = 187), and <code>LR Multimodal-Average</code> (dAUC = +0.0743, 95% CI +0.0158 to +0.1327, p = 0.0127, N = 247). However, on the matched PD-L1 subset (N = 201), DyAM (AUC = 0.8032) does not significantly outperform <code>LR PDL1-TPS</code> (AUC = 0.7289; dAUC = +0.0743, 95% CI -0.0156 to +0.1641, p = 0.105) or the raw <code>PD-L1 Score</code> from <code>MOESM3</code> (AUC = 0.7436; dAUC = +0.0595, 95% CI -0.0259 to +0.1449, p = 0.172). Across all 247 patients, adding pathology to bimodal <code>DyAM Rad+Gen</code> (AUC = 0.7593) is likewise non-significant (dAUC = +0.0389, p = 0.131).</p>
+<p><strong>Matched-fold tabular proxy tests:</strong> Using the exact 10 cross-validation fold assignments from <code>MOESM17</code>, we fit two lightweight L2-regularized logistic regression baselines (median imputation, standardization, <code>C=0.5</code>, <code>class_weight=&#x27;balanced&#x27;</code>): (1) a stack of the four unimodal out-of-fold scores (<code>Rad</code>, <code>TPS</code>, <code>IHC</code>, <code>Gen</code>) with no missingness indicators (<code>Stack(Rad+TPS+IHC+Gen,nomiss)</code>), which achieves AUC = 0.7508 (95% CI 0.6849–0.8168; paired DeLong vs. DyAM dAUC = +0.0473, p = 0.129); and (2) a raw clinical-feature logistic model on <code>PD-L1 Score</code>, its missingness and positivity indicators, and <code>TMB</code> (<code>Raw(TPS+miss+pos+TMB,same10F)</code>), which achieves AUC = 0.7381 (95% CI 0.6685–0.8077; paired DeLong vs. DyAM dAUC = +0.0601, p = 0.0943). Thus, the public evidence cannot rule out that DyAM&#x27;s numerical edge over PD-L1 TPS or simple tabular baselines reflects sampling variability in N = 247 patients.</p>
+<h4>3. Informative Missingness Confounding in the &#x27;Fully Automated&#x27; IHC-G Model</h4>
+<p><strong>Question:</strong> Does <code>DyAM Rad+IHC-G+Gen</code> (AUC = 0.7826) genuinely achieve automated multimodal gains without manual pathologist PD-L1 assessment?</p>
+<p><strong>What we tested and found:</strong> In the study workflow, digitized IHC texture extraction was performed only on slides adjudicated by a thoracic pathologist as PD-L1-positive (TPS &gt;= 1%). Cross-tabulating <code>MOESM3 1A</code> against <code>MOESM17</code> confirms that <strong>105 of 105 (100%)</strong> patients with IHC scores have <code>PD-L1 Score &gt; 0</code>, whereas the remaining <strong>142 patients</strong> have missing IHC features. Because PD-L1 positivity strongly predicts immunotherapy response, responder prevalence is <strong>40.0% (42/105)</strong> in IHC-present patients versus <strong>14.1% (20/142)</strong> in IHC-missing patients. Consequently, the binary missingness indicator alone (<code>~has_ihc</code>, encoding only whether the IHC channel is masked) attains AUC = <strong>0.6684</strong> (95% CI 0.6005–0.7364, two-sided Fisher exact p = 5.98e-06, N = 247) (see Figure 2A).</p>
+<p>Evaluating <code>DyAM Rad+IHC-G+Gen</code> versus bimodal <code>DyAM Rad+Gen</code> within each stratum exposes the consequence of this gating: inside the IHC-missing subgroup (N = 142), <code>DyAM Rad+IHC-G+Gen</code> performs <strong>significantly worse</strong> than <code>DyAM Rad+Gen</code> (AUC = 0.7361 vs. 0.7971; paired DeLong dAUC = -0.0611, 95% CI -0.1219 to -0.0002, p = 0.0493). Inside the IHC-present subgroup (N = 105), the difference is non-significant (AUC = 0.7902 vs. 0.7430; dAUC = +0.0472, p = 0.239). Because DyAM&#x27;s masking mechanism explicitly receives the IHC presence indicator—which is itself a pathologist-adjudicated TPS &gt;= 1% flag—the model cannot be interpreted as independent of manual PD-L1 scoring.</p>
+<h4>4. Prose-Versus-Source-Data Reporting Discrepancies</h4>
+<p><strong>Question:</strong> Do the secondary survival, confidence-interval, and cohort-table numbers reported in the manuscript text agree with the official Nature Cancer Source Data?</p>
+<p><strong>What we tested and found:</strong> Four quantitative discrepancies emerge directly from comparing the manuscript prose against the released Source Data workbooks (see Figure 2B): (1) In <code>MOESM6</code> sheet <code>4A</code> (N = 247 multivariable genomic Cox model), adjusted hazard ratios are EGFR = 3.469 (p = 0.000143), STK11 = 1.605 (p = 0.0104), and TMB = 0.079 (p = 0.000846), whereas the manuscript prose reports EGFR = 2.14 (p = 0.03), STK11 = 2.53 (p &lt; 0.005), and TMB = 0.14 (p = 0.04); (2) confidence intervals in prose diverge from Source Data for <code>LR Gen-Combined</code> (<code>MOESM6 4C</code>: [0.5766, 0.7330] vs. prose [0.60, 0.80]) and <code>LR IHC-G-Valid</code> (<code>MOESM5 3E</code>: [0.6012, 0.8875] vs. prose [0.67, 0.81]); (3) recomputing 4-month Kaplan–Meier progression from <code>MOESM8 6B-DyAM</code> yields Q1 = 25.8% (16/62) and Q4 = 80.3% (49/62), giving ratio = 3.110 with binomial 95% CI [2.00, 4.83] and Poisson 95% CI [1.77, 5.47], whereas the prose reports 21% vs. 79% and ratio = 3.8 with an unusually narrow 95% CI [3.7, 4.0] that closely tracks the <code>MOESM8 6C-PFSR</code> reweighting table at multiplier m = 1 (3.841 ± 0.130) rather than the Figure 6b Kaplan–Meier curves; and (4) <code>MOESM3 1A</code> contains 91 patients at PD-L1 0%, 40 at 1–49%, 70 at &gt;= 50%, and 46 missing (<code>NaN</code>), whereas Table 1 reports 114, 51, and 82 with zero missing values.</p></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>Every metric in this dossier is deterministically generated offline by <code>reproduce_audit.py</code> and serialized to <code>audit_metrics.json</code>. Raw DICOM CT scans, gigapixel PD-L1 whole-slide images, and DyAM neural training scripts are outside the public release (<code>luna</code> contains data-ingestion and tile-processing utilities only); all downstream analyses operate directly on the official Nature Cancer Source Data Excel workbooks (<code>MOESM3</code>, <code>MOESM5</code>, <code>MOESM6</code>, <code>MOESM8</code>, and <code>MOESM17</code>).</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Artifact / Cohort Slice</th>
+                          
+                            <th scope="col">Observed in Source Data</th>
+                          
+                            <th scope="col">Manuscript Reported</th>
+                          
+                            <th scope="col">Audit Note</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>43018_2022_416_MOESM3_ESM.xlsx</code> (<code>1A</code>)</td>
+                            
+                              <td>N = 247 (62 CR/PR, 185 SD/PD); PD-L1 known = 201, NaN = 46</td>
+                            
+                              <td>N = 247 (62 CR/PR, 185 SD/PD); Table 1 lists 0 missing PD-L1</td>
+                            
+                              <td>Exact 1:1 join on <code>main_index</code> with <code>MOESM17</code>; 247/247 response labels agree</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>43018_2022_416_MOESM17_ESM.xlsx</code></td>
+                            
+                              <td>10-fold CV out-of-fold scores, labels, and fold IDs (N = 247)</td>
+                            
+                              <td>Pooled 10-fold CV ROC-AUCs (Abstract &amp; Fig. 5c)</td>
+                            
+                              <td>Primary source for exact DeLong CIs, fold-pooling checks, and paired tests</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Modality availability (<code>MOESM17</code> + <code>MOESM3</code>)</td>
+                            
+                              <td>Genomics = 247; PD-L1 TPS = 201; CT Rad = 187; IHC texture = 105</td>
+                            
+                              <td>Genomics = 247; PD-L1 TPS = 201; CT Rad = 187; IHC texture = 105</td>
+                            
+                              <td>105/105 IHC-present patients have <code>PD-L1 Score &gt; 0</code> (42/105 responders vs. 20/142 in IHC-missing)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>MOESM5</code> (<code>3E</code>), <code>MOESM6</code> (<code>4A</code>, <code>4C</code>), <code>MOESM8</code> (<code>6B</code>, <code>6C</code>)</td>
+                            
+                              <td>Summary tables for pathology validation, genomic Cox/AUC, and KM PFS</td>
+                            
+                              <td>Figs. 3e, 4a, 4c, 6b, 6c</td>
+                            
+                              <td>Source for prose-vs-table discrepancy audit</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>MSK-MIND <code>luna</code> repository</td>
+                            
+                              <td>Data-ingestion and pathology tile-processing utilities</td>
+                            
+                              <td>Referenced as open-source software</td>
+                            
+                              <td>Does not contain end-to-end DyAM multimodal training/inference pipeline</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Model / Comparator</th>
+                          
+                            <th scope="col">Matched N</th>
+                          
+                            <th scope="col">Pooled AUC (95% DeLong CI)</th>
+                          
+                            <th scope="col">dAUC vs. Primary DyAM (95% CI)</th>
+                          
+                            <th scope="col">Paired DeLong p</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>DyAM Rad+IHC-A+Gen+PDL1</code> (Primary)</td>
+                            
+                              <td>247</td>
+                            
+                              <td>0.7982 (0.7353–0.8610)</td>
+                            
+                              <td>Reference (foldMean = 0.7787, zPool = 0.7823, AP = 0.560)</td>
+                            
+                              <td>—</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>DyAM Rad+IHC-G+Gen</code> (Automated 3-mode)</td>
+                            
+                              <td>247</td>
+                            
+                              <td>0.7826 (0.7160–0.8492)</td>
+                            
+                              <td>foldMean = 0.7663, zPool = 0.7704, AP = 0.554</td>
+                            
+                              <td>—</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>DyAM Rad+Gen</code> (Bimodal)</td>
+                            
+                              <td>247</td>
+                            
+                              <td>0.7593 (0.6928–0.8258)</td>
+                            
+                              <td>+0.0389 (-0.0116 to +0.0894)</td>
+                            
+                              <td>0.1311 (ns)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>Stack(Rad+TPS+IHC+Gen,nomiss)</code> (10-fold LR)</td>
+                            
+                              <td>247</td>
+                            
+                              <td>0.7508 (0.6849–0.8168)</td>
+                            
+                              <td>+0.0473 (-0.0138 to +0.1085)</td>
+                            
+                              <td>0.1290 (ns)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Raw <code>PD-L1 Score</code> (<code>MOESM3 1A</code>)</td>
+                            
+                              <td>201</td>
+                            
+                              <td>0.7436 (0.6677–0.8195)</td>
+                            
+                              <td>+0.0595 (-0.0259 to +0.1449)</td>
+                            
+                              <td>0.1719 (ns)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>Raw(TPS+miss+pos+TMB,same10F)</code> (10-fold LR)</td>
+                            
+                              <td>247</td>
+                            
+                              <td>0.7381 (0.6685–0.8077)</td>
+                            
+                              <td>+0.0601 (-0.0103 to +0.1305)</td>
+                            
+                              <td>0.0943 (ns)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>LR PDL1-TPS</code></td>
+                            
+                              <td>201</td>
+                            
+                              <td>0.7289 (0.6467–0.8111)</td>
+                            
+                              <td>+0.0743 (-0.0156 to +0.1641)</td>
+                            
+                              <td>0.1051 (ns)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>LR Multimodal-Average</code></td>
+                            
+                              <td>247</td>
+                            
+                              <td>0.7239 (0.6534–0.7944)</td>
+                            
+                              <td>+0.0743 (+0.0158 to +0.1327)</td>
+                            
+                              <td>0.0127</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Binary IHC Mask (<code>~has_ihc</code> alone)</td>
+                            
+                              <td>247</td>
+                            
+                              <td>0.6684 (0.6005–0.7364)</td>
+                            
+                              <td>Informative missingness stress test (105/105 PD-L1 &gt; 0)</td>
+                            
+                              <td>Fisher 5.98e-06</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>LR Rad-Average</code></td>
+                            
+                              <td>187</td>
+                            
+                              <td>0.6472 (0.5628–0.7316)</td>
+                            
+                              <td>+0.1544 (+0.0680 to +0.2408)</td>
+                            
+                              <td>0.000463</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>LR Gen-Only-TMB</code></td>
+                            
+                              <td>247</td>
+                            
+                              <td>0.6064 (0.5206–0.6923)</td>
+                            
+                              <td>+0.1918 (+0.1073 to +0.2762)</td>
+                            
+                              <td>8.54e-06</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>IHC-Missing Subgroup: <code>DyAM Rad+IHC-G+Gen</code> vs. <code>Rad+Gen</code></td>
+                            
+                              <td>142</td>
+                            
+                              <td>0.7361 vs. 0.7971</td>
+                            
+                              <td>-0.0611 (-0.1219 to -0.0002)</td>
+                            
+                              <td>0.0493</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Figure / Table</th>
+                          
+                            <th scope="col">Quantity</th>
+                          
+                            <th scope="col">Manuscript Prose</th>
+                          
+                            <th scope="col">Official Nature Source Data</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4a (<code>MOESM6 4A</code>, N = 247)</td>
+                            
+                              <td>EGFR Mutation Cox aHR (p)</td>
+                            
+                              <td>2.14 (p = 0.03)</td>
+                            
+                              <td>3.469 (p = 0.000143)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4a (<code>MOESM6 4A</code>, N = 247)</td>
+                            
+                              <td>STK11 Mutation Cox aHR (p)</td>
+                            
+                              <td>2.53 (p &lt; 0.005)</td>
+                            
+                              <td>1.605 (p = 0.0104)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4a (<code>MOESM6 4A</code>, N = 247)</td>
+                            
+                              <td>TMB Cox aHR (p)</td>
+                            
+                              <td>0.14 (p = 0.04)</td>
+                            
+                              <td>0.079 (p = 0.000846)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 4c (<code>MOESM6 4C</code>, N = 247)</td>
+                            
+                              <td><code>LR Gen-Combined</code> 95% CI</td>
+                            
+                              <td>0.60–0.80</td>
+                            
+                              <td>0.5766–0.7330</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 3e (<code>MOESM5 3E</code>, N = 52)</td>
+                            
+                              <td><code>LR IHC-G-Valid</code> 95% CI</td>
+                            
+                              <td>0.67–0.81</td>
+                            
+                              <td>0.6012–0.8875</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Fig. 6b/6c (<code>MOESM8 6B-DyAM</code>)</td>
+                            
+                              <td>4-mo PFS progression Q1 vs. Q4 &amp; ratio (95% CI)</td>
+                            
+                              <td>21% vs. 79%; ratio 3.8 (3.7–4.0)</td>
+                            
+                              <td>25.8% (16/62) vs. 80.3% (49/62); ratio 3.110 (binom 2.00–4.83, Poiss 1.77–5.47); <code>6C</code> m = 1 is 3.841 ± 0.130</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table 1 (<code>MOESM3 1A</code>, N = 247)</td>
+                            
+                              <td>PD-L1 TPS distribution (0% / 1–49% / &gt;= 50% / NaN)</td>
+                            
+                              <td>114 / 51 / 82 / 0 missing</td>
+                            
+                              <td>91 / 40 / 70 / 46 missing</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>Modeling &amp; Statistical Specifications</h4>
+<ul><li><strong>ROC-AUC &amp; paired DeLong inference:</strong> Exact midrank structural-component DeLong covariance (<code>delong_roc_cov</code>, <code>delong_ci</code>, <code>paired_delong</code>) using two-sided normal approximation (<code>1.96 * SE</code>) on matched non-missing patient subsets. Responder average precision (<code>AP(R)</code>) is computed on <code>1 - y</code> against <code>-score</code> because <code>MOESM17</code> encodes non-responders (<code>SD/PD</code>) as 1.</li><li><strong>Matched-fold tabular baselines:</strong> Evaluated strictly on the exact <code>DyAM Rad+IHC-A+Gen+PDL1 fold</code> 10-fold partition using <code>Pipeline([SimpleImputer(strategy=&#x27;median&#x27;), StandardScaler(), LogisticRegression(C=0.5, class_weight=&#x27;balanced&#x27;, max_iter=500)])</code>.</li><li><strong>Kaplan–Meier 4-month progression ratio:</strong> Computed from <code>MOESM8</code> sheets <code>6B-DyAM</code> and <code>6B-LR</code> by multiplying <code>1 - observed / at_risk</code> over <code>event_at &lt;= 4.0</code> for <code>Q1</code> and <code>Q4</code> (N = 62 each), with log-scale binomial and Poisson 95% CIs.</li></ul>
+<h4>Reproducible Commands</h4>
+<pre><code>DATA_DIR=data/case_28 python3 reproduce_audit.py
+python3 make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_28/case_28_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_28/case_28_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_28/case_28_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Vanguri et al., Nature Cancer (2022)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_28/case_28_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">216 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "n_total": 247,
+  "n_responders": 62,
+  "n_nonresponders": 185,
+  "n_pdl1_known": 201,
+  "n_rad_known": 187,
+  "n_ihc_present": 105,
+  "n_ihc_missing": 142,
+  "n_ihc_present_pdl1_pos": 105,
+  "n_resp_ihc_present": 42,
+  "n_resp_ihc_missing": 20,
+  "resp_rate_ihc_present": 0.4,
+  "resp_rate_ihc_missing": 0.140845,
+  "dyam_auc": 0.798169,
+  "dyam_ci_lo": 0.735292,
+  "dyam_ci_hi": 0.861046,
+  "dyam_fold_mean_auc": 0.778684,
+  "dyam_zpool_auc": 0.782302,
+  "dyam_ap_r": 0.560114,
+  "dyam_ihcg_auc": 0.782563,
+  "dyam_radgen_auc": 0.759285,
+  "tps_auc": 0.728901,
+  "raw_tps_auc": 0.743626,
+  "tmb_auc": 0.606408,
+  "gen_comb_auc": 0.654795,
+  "rad_avg_auc": 0.647203,
+  "mavg_auc": 0.723888,
+  "stack_nomiss_auc": 0.750828,
+  "raw_tabular_auc": 0.738056,
+  "p_dyam_vs_tmb": 8.540046298290778e-06,
+  "p_dyam_vs_rad": 0.0004627359445100546,
+  "p_dyam_vs_mavg": 0.012735287396909913,
+  "p_dyam_vs_tps": 0.10510263751892022,
+  "p_dyam_vs_raw_tps": 0.1718623754643671,
+  "p_dyam_vs_radgen": 0.13105980891830907,
+  "p_dyam_vs_stack_nomiss": 0.12900349461204355,
+  "p_dyam_vs_raw_tabular": 0.0942721492313795,
+  "mask_ihc_auc": 0.668439,
+  "mask_ihc_ci_lo": 0.600523,
+  "mask_ihc_ci_hi": 0.736356,
+  "mask_ihc_fisher_p": 5.982043564681217e-06,
+  "ihc_neg_ihcg_auc": 0.736066,
+  "ihc_neg_ihcg_ci_lo": 0.612393,
+  "ihc_neg_ihcg_ci_hi": 0.859738,
+  "ihc_neg_radgen_auc": 0.797131,
+  "ihc_neg_radgen_ci_lo": 0.689469,
+  "ihc_neg_radgen_ci_hi": 0.904794,
+  "ihc_neg_dauc": -0.061066,
+  "ihc_neg_ci_lo": -0.12194,
+  "ihc_neg_ci_hi": -0.000192,
+  "ihc_neg_p": 0.049279154400763296,
+  "ihc_pos_ihcg_auc": 0.790249,
+  "ihc_pos_ihcg_ci_lo": 0.700896,
+  "ihc_pos_ihcg_ci_hi": 0.879603,
+  "ihc_pos_radgen_auc": 0.743008,
+  "ihc_pos_radgen_ci_lo": 0.645977,
+  "ihc_pos_radgen_ci_hi": 0.84004,
+  "ihc_pos_dauc": 0.047241,
+  "ihc_pos_p": 0.23914990919621304,
+  "cox_egfr_hr": 3.468629,
+  "cox_egfr_p": 0.0001431327656171779,
+  "cox_stk11_hr": 1.605174,
+  "cox_stk11_p": 0.01040002250203343,
+  "cox_tmb_hr": 0.078647,
+  "cox_tmb_p": 0.0008457739557471997,
+  "gen_comb_source_ci_lo": 0.576579,
+  "gen_comb_source_ci_hi": 0.733012,
+  "ihcg_valid_source_ci_lo": 0.60123,
+  "ihcg_valid_source_ci_hi": 0.887492,
+  "pfs_4mo_ratio_dyam": 3.110294,
+  "pfs_4mo_ratio_lr": 1.705098,
+  "pfs_6c_m1_ratio": 3.841346,
+  "pfs_6c_m1_err": 0.130063,
+  "pdl1_zero_n": 91,
+  "pdl1_1_49_n": 40,
+  "pdl1_ge50_n": 70,
+  "pdl1_missing_n": 46,
+  "headline_models": {
+    "DyAM Rad+IHC-A+Gen+PDL1": {
+      "n": 247,
+      "auc": 0.798169,
+      "ci_lo": 0.735292,
+      "ci_hi": 0.861046,
+      "fold_mean": 0.778684,
+      "zpool": 0.782302,
+      "ap_r": 0.560114
+    },
+    "DyAM Rad+IHC-G+Gen": {
+      "n": 247,
+      "auc": 0.782563,
+      "ci_lo": 0.715965,
+      "ci_hi": 0.849161,
+      "fold_mean": 0.766306,
+      "zpool": 0.770445,
+      "ap_r": 0.554223
+    },
+    "DyAM Rad+Gen": {
+      "n": 247,
+      "auc": 0.759285,
+      "ci_lo": 0.692793,
+      "ci_hi": 0.825777,
+      "fold_mean": 0.761713,
+      "zpool": 0.751351,
+      "ap_r": 0.502746
+    },
+    "LR PDL1-TPS": {
+      "n": 201,
+      "auc": 0.728901,
+      "ci_lo": 0.64674,
+      "ci_hi": 0.811062,
+      "fold_mean": 0.752996,
+      "zpool": 0.727116,
+      "ap_r": 0.493156
+    },
+    "LR Gen-Only-TMB": {
+      "n": 247,
+      "auc": 0.606408,
+      "ci_lo": 0.520564,
+      "ci_hi": 0.692252,
+      "fold_mean": 0.62055,
+      "zpool": 0.615388,
+      "ap_r": 0.354026
+    },
+    "LR Gen-Combined": {
+      "n": 247,
+      "auc": 0.654795,
+      "ci_lo": 0.576577,
+      "ci_hi": 0.733013,
+      "fold_mean": 0.668972,
+      "zpool": 0.654098,
+      "ap_r": 0.374312
+    },
+    "LR Rad-Average": {
+      "n": 187,
+      "auc": 0.647203,
+      "ci_lo": 0.56279,
+      "ci_hi": 0.731616,
+      "fold_mean": null,
+      "zpool": null,
+      "ap_r": 0.351937
+    },
+    "LR Multimodal-Average": {
+      "n": 247,
+      "auc": 0.723888,
+      "ci_lo": 0.653375,
+      "ci_hi": 0.794402,
+      "fold_mean": null,
+      "zpool": null,
+      "ap_r": 0.41283
+    }
+  },
+  "paired_comparisons": {
+    "LR Gen-Only-TMB": {
+      "n": 247,
+      "dyam_auc": 0.798169,
+      "comp_auc": 0.606408,
+      "delta_auc": 0.191761,
+      "ci_lo": 0.107322,
+      "ci_hi": 0.2762,
+      "p": 8.540046298290778e-06
+    },
+    "LR Rad-Average": {
+      "n": 187,
+      "dyam_auc": 0.801615,
+      "comp_auc": 0.647203,
+      "delta_auc": 0.154412,
+      "ci_lo": 0.067977,
+      "ci_hi": 0.240847,
+      "p": 0.0004627359445100546
+    },
+    "LR Multimodal-Average": {
+      "n": 247,
+      "dyam_auc": 0.798169,
+      "comp_auc": 0.723888,
+      "delta_auc": 0.074281,
+      "ci_lo": 0.015836,
+      "ci_hi": 0.132725,
+      "p": 0.012735287396909913
+    },
+    "LR PDL1-TPS": {
+      "n": 201,
+      "dyam_auc": 0.803162,
+      "comp_auc": 0.728901,
+      "delta_auc": 0.074261,
+      "ci_lo": -0.015552,
+      "ci_hi": 0.164073,
+      "p": 0.10510263751892022
+    },
+    "DyAM Rad+Gen": {
+      "n": 247,
+      "dyam_auc": 0.798169,
+      "comp_auc": 0.759285,
+      "delta_auc": 0.038884,
+      "ci_lo": -0.01159,
+      "ci_hi": 0.089358,
+      "p": 0.13105980891830907
+    },
+    "Raw PD-L1 Score": {
+      "n": 201,
+      "dyam_auc": 0.803162,
+      "comp_auc": 0.743626,
+      "comp_ci_lo": 0.667732,
+      "comp_ci_hi": 0.819519,
+      "delta_auc": 0.059536,
+      "ci_lo": -0.025874,
+      "ci_hi": 0.144946,
+      "p": 0.1718623754643671
+    }
+  },
+  "tabular_baselines": {
+    "Stack(Rad+TPS+IHC+Gen,nomiss)": {
+      "n": 247,
+      "auc": 0.750828,
+      "ci_lo": 0.684879,
+      "ci_hi": 0.816778,
+      "dyam_auc": 0.798169,
+      "delta_auc": 0.047341,
+      "delta_ci_lo": -0.013783,
+      "delta_ci_hi": 0.108464,
+      "p": 0.12900349461204355
+    },
+    "Raw(TPS+miss+pos+TMB,same10F)": {
+      "n": 247,
+      "auc": 0.738056,
+      "ci_lo": 0.668462,
+      "ci_hi": 0.80765,
+      "dyam_auc": 0.798169,
+      "delta_auc": 0.060113,
+      "delta_ci_lo": -0.010301,
+      "delta_ci_hi": 0.130527,
+      "p": 0.0942721492313795
+    }
+  },
+  "pfs_4mo_dyam": {
+    "q1_prog_rate": 0.258065,
+    "q1_events": 16,
+    "q1_n": 62,
+    "q4_prog_rate": 0.802657,
+    "q4_events": 49,
+    "q4_n": 62,
+    "ratio": 3.110294,
+    "binom_ci_lo": 2.003119,
+    "binom_ci_hi": 4.829433,
+    "poisson_ci_lo": 1.768902,
+    "poisson_ci_hi": 5.468888
+  },
+  "pfs_4mo_lr": {
+    "q1_prog_rate": 0.403226,
+    "q1_events": 25,
+    "q1_n": 62,
+    "q4_prog_rate": 0.68754,
+    "q4_events": 42,
+    "q4_n": 62,
+    "ratio": 1.705098,
+    "binom_ci_lo": 1.205392,
+    "binom_ci_hi": 2.411961,
+    "poisson_ci_lo": 1.039267,
+    "poisson_ci_hi": 2.797509
+  }
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="cox_egfr_hr 3.46863">
+                    <td><code>cox_egfr_hr</code></td>
+                    <td class="metric-val"><code>3.46863</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_egfr_p 0.000143133">
+                    <td><code>cox_egfr_p</code></td>
+                    <td class="metric-val"><code>0.000143133</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_stk11_hr 1.60517">
+                    <td><code>cox_stk11_hr</code></td>
+                    <td class="metric-val"><code>1.60517</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_stk11_p 0.0104">
+                    <td><code>cox_stk11_p</code></td>
+                    <td class="metric-val"><code>0.0104</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_tmb_hr 0.078647">
+                    <td><code>cox_tmb_hr</code></td>
+                    <td class="metric-val"><code>0.078647</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="cox_tmb_p 0.000845774">
+                    <td><code>cox_tmb_p</code></td>
+                    <td class="metric-val"><code>0.000845774</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_ap_r 0.560114">
+                    <td><code>dyam_ap_r</code></td>
+                    <td class="metric-val"><code>0.560114</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_auc 0.798169">
+                    <td><code>dyam_auc</code></td>
+                    <td class="metric-val"><code>0.798169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_ci_hi 0.861046">
+                    <td><code>dyam_ci_hi</code></td>
+                    <td class="metric-val"><code>0.861046</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_ci_lo 0.735292">
+                    <td><code>dyam_ci_lo</code></td>
+                    <td class="metric-val"><code>0.735292</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_fold_mean_auc 0.778684">
+                    <td><code>dyam_fold_mean_auc</code></td>
+                    <td class="metric-val"><code>0.778684</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_ihcg_auc 0.782563">
+                    <td><code>dyam_ihcg_auc</code></td>
+                    <td class="metric-val"><code>0.782563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_radgen_auc 0.759285">
+                    <td><code>dyam_radgen_auc</code></td>
+                    <td class="metric-val"><code>0.759285</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="dyam_zpool_auc 0.782302">
+                    <td><code>dyam_zpool_auc</code></td>
+                    <td class="metric-val"><code>0.782302</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gen_comb_auc 0.654795">
+                    <td><code>gen_comb_auc</code></td>
+                    <td class="metric-val"><code>0.654795</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gen_comb_source_ci_hi 0.733012">
+                    <td><code>gen_comb_source_ci_hi</code></td>
+                    <td class="metric-val"><code>0.733012</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="gen_comb_source_ci_lo 0.576579">
+                    <td><code>gen_comb_source_ci_lo</code></td>
+                    <td class="metric-val"><code>0.576579</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+gen.ap_r 0.502746">
+                    <td><code>headline_models.DyAM Rad+Gen.ap_r</code></td>
+                    <td class="metric-val"><code>0.502746</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+gen.auc 0.759285">
+                    <td><code>headline_models.DyAM Rad+Gen.auc</code></td>
+                    <td class="metric-val"><code>0.759285</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+gen.ci_hi 0.825777">
+                    <td><code>headline_models.DyAM Rad+Gen.ci_hi</code></td>
+                    <td class="metric-val"><code>0.825777</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+gen.ci_lo 0.692793">
+                    <td><code>headline_models.DyAM Rad+Gen.ci_lo</code></td>
+                    <td class="metric-val"><code>0.692793</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+gen.fold_mean 0.761713">
+                    <td><code>headline_models.DyAM Rad+Gen.fold_mean</code></td>
+                    <td class="metric-val"><code>0.761713</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+gen.n 247">
+                    <td><code>headline_models.DyAM Rad+Gen.n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+gen.zpool 0.751351">
+                    <td><code>headline_models.DyAM Rad+Gen.zpool</code></td>
+                    <td class="metric-val"><code>0.751351</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.ap_r 0.560114">
+                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.ap_r</code></td>
+                    <td class="metric-val"><code>0.560114</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.auc 0.798169">
+                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.auc</code></td>
+                    <td class="metric-val"><code>0.798169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.ci_hi 0.861046">
+                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.ci_hi</code></td>
+                    <td class="metric-val"><code>0.861046</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.ci_lo 0.735292">
+                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.ci_lo</code></td>
+                    <td class="metric-val"><code>0.735292</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.fold_mean 0.778684">
+                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.fold_mean</code></td>
+                    <td class="metric-val"><code>0.778684</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.n 247">
+                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-a+gen+pdl1.zpool 0.782302">
+                    <td><code>headline_models.DyAM Rad+IHC-A+Gen+PDL1.zpool</code></td>
+                    <td class="metric-val"><code>0.782302</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.ap_r 0.554223">
+                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.ap_r</code></td>
+                    <td class="metric-val"><code>0.554223</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.auc 0.782563">
+                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.auc</code></td>
+                    <td class="metric-val"><code>0.782563</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.ci_hi 0.849161">
+                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.ci_hi</code></td>
+                    <td class="metric-val"><code>0.849161</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.ci_lo 0.715965">
+                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.ci_lo</code></td>
+                    <td class="metric-val"><code>0.715965</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.fold_mean 0.766306">
+                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.fold_mean</code></td>
+                    <td class="metric-val"><code>0.766306</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.n 247">
+                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.dyam rad+ihc-g+gen.zpool 0.770445">
+                    <td><code>headline_models.DyAM Rad+IHC-G+Gen.zpool</code></td>
+                    <td class="metric-val"><code>0.770445</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-combined.ap_r 0.374312">
+                    <td><code>headline_models.LR Gen-Combined.ap_r</code></td>
+                    <td class="metric-val"><code>0.374312</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-combined.auc 0.654795">
+                    <td><code>headline_models.LR Gen-Combined.auc</code></td>
+                    <td class="metric-val"><code>0.654795</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-combined.ci_hi 0.733013">
+                    <td><code>headline_models.LR Gen-Combined.ci_hi</code></td>
+                    <td class="metric-val"><code>0.733013</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-combined.ci_lo 0.576577">
+                    <td><code>headline_models.LR Gen-Combined.ci_lo</code></td>
+                    <td class="metric-val"><code>0.576577</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-combined.fold_mean 0.668972">
+                    <td><code>headline_models.LR Gen-Combined.fold_mean</code></td>
+                    <td class="metric-val"><code>0.668972</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-combined.n 247">
+                    <td><code>headline_models.LR Gen-Combined.n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-combined.zpool 0.654098">
+                    <td><code>headline_models.LR Gen-Combined.zpool</code></td>
+                    <td class="metric-val"><code>0.654098</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.ap_r 0.354026">
+                    <td><code>headline_models.LR Gen-Only-TMB.ap_r</code></td>
+                    <td class="metric-val"><code>0.354026</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.auc 0.606408">
+                    <td><code>headline_models.LR Gen-Only-TMB.auc</code></td>
+                    <td class="metric-val"><code>0.606408</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.ci_hi 0.692252">
+                    <td><code>headline_models.LR Gen-Only-TMB.ci_hi</code></td>
+                    <td class="metric-val"><code>0.692252</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.ci_lo 0.520564">
+                    <td><code>headline_models.LR Gen-Only-TMB.ci_lo</code></td>
+                    <td class="metric-val"><code>0.520564</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.fold_mean 0.62055">
+                    <td><code>headline_models.LR Gen-Only-TMB.fold_mean</code></td>
+                    <td class="metric-val"><code>0.62055</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.n 247">
+                    <td><code>headline_models.LR Gen-Only-TMB.n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr gen-only-tmb.zpool 0.615388">
+                    <td><code>headline_models.LR Gen-Only-TMB.zpool</code></td>
+                    <td class="metric-val"><code>0.615388</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr multimodal-average.ap_r 0.41283">
+                    <td><code>headline_models.LR Multimodal-Average.ap_r</code></td>
+                    <td class="metric-val"><code>0.41283</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr multimodal-average.auc 0.723888">
+                    <td><code>headline_models.LR Multimodal-Average.auc</code></td>
+                    <td class="metric-val"><code>0.723888</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr multimodal-average.ci_hi 0.794402">
+                    <td><code>headline_models.LR Multimodal-Average.ci_hi</code></td>
+                    <td class="metric-val"><code>0.794402</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr multimodal-average.ci_lo 0.653375">
+                    <td><code>headline_models.LR Multimodal-Average.ci_lo</code></td>
+                    <td class="metric-val"><code>0.653375</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr multimodal-average.fold_mean null">
+                    <td><code>headline_models.LR Multimodal-Average.fold_mean</code></td>
+                    <td class="metric-val"><code>null</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr multimodal-average.n 247">
+                    <td><code>headline_models.LR Multimodal-Average.n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr multimodal-average.zpool null">
+                    <td><code>headline_models.LR Multimodal-Average.zpool</code></td>
+                    <td class="metric-val"><code>null</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr pdl1-tps.ap_r 0.493156">
+                    <td><code>headline_models.LR PDL1-TPS.ap_r</code></td>
+                    <td class="metric-val"><code>0.493156</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr pdl1-tps.auc 0.728901">
+                    <td><code>headline_models.LR PDL1-TPS.auc</code></td>
+                    <td class="metric-val"><code>0.728901</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr pdl1-tps.ci_hi 0.811062">
+                    <td><code>headline_models.LR PDL1-TPS.ci_hi</code></td>
+                    <td class="metric-val"><code>0.811062</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr pdl1-tps.ci_lo 0.64674">
+                    <td><code>headline_models.LR PDL1-TPS.ci_lo</code></td>
+                    <td class="metric-val"><code>0.64674</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr pdl1-tps.fold_mean 0.752996">
+                    <td><code>headline_models.LR PDL1-TPS.fold_mean</code></td>
+                    <td class="metric-val"><code>0.752996</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr pdl1-tps.n 201">
+                    <td><code>headline_models.LR PDL1-TPS.n</code></td>
+                    <td class="metric-val"><code>201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr pdl1-tps.zpool 0.727116">
+                    <td><code>headline_models.LR PDL1-TPS.zpool</code></td>
+                    <td class="metric-val"><code>0.727116</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr rad-average.ap_r 0.351937">
+                    <td><code>headline_models.LR Rad-Average.ap_r</code></td>
+                    <td class="metric-val"><code>0.351937</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr rad-average.auc 0.647203">
+                    <td><code>headline_models.LR Rad-Average.auc</code></td>
+                    <td class="metric-val"><code>0.647203</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr rad-average.ci_hi 0.731616">
+                    <td><code>headline_models.LR Rad-Average.ci_hi</code></td>
+                    <td class="metric-val"><code>0.731616</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr rad-average.ci_lo 0.56279">
+                    <td><code>headline_models.LR Rad-Average.ci_lo</code></td>
+                    <td class="metric-val"><code>0.56279</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr rad-average.fold_mean null">
+                    <td><code>headline_models.LR Rad-Average.fold_mean</code></td>
+                    <td class="metric-val"><code>null</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr rad-average.n 187">
+                    <td><code>headline_models.LR Rad-Average.n</code></td>
+                    <td class="metric-val"><code>187</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="headline_models.lr rad-average.zpool null">
+                    <td><code>headline_models.LR Rad-Average.zpool</code></td>
+                    <td class="metric-val"><code>null</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_ci_hi -0.000192">
+                    <td><code>ihc_neg_ci_hi</code></td>
+                    <td class="metric-val"><code>-0.000192</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_ci_lo -0.12194">
+                    <td><code>ihc_neg_ci_lo</code></td>
+                    <td class="metric-val"><code>-0.12194</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_dauc -0.061066">
+                    <td><code>ihc_neg_dauc</code></td>
+                    <td class="metric-val"><code>-0.061066</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_ihcg_auc 0.736066">
+                    <td><code>ihc_neg_ihcg_auc</code></td>
+                    <td class="metric-val"><code>0.736066</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_ihcg_ci_hi 0.859738">
+                    <td><code>ihc_neg_ihcg_ci_hi</code></td>
+                    <td class="metric-val"><code>0.859738</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_ihcg_ci_lo 0.612393">
+                    <td><code>ihc_neg_ihcg_ci_lo</code></td>
+                    <td class="metric-val"><code>0.612393</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_p 0.0492792">
+                    <td><code>ihc_neg_p</code></td>
+                    <td class="metric-val"><code>0.0492792</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_radgen_auc 0.797131">
+                    <td><code>ihc_neg_radgen_auc</code></td>
+                    <td class="metric-val"><code>0.797131</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_radgen_ci_hi 0.904794">
+                    <td><code>ihc_neg_radgen_ci_hi</code></td>
+                    <td class="metric-val"><code>0.904794</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_neg_radgen_ci_lo 0.689469">
+                    <td><code>ihc_neg_radgen_ci_lo</code></td>
+                    <td class="metric-val"><code>0.689469</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_pos_dauc 0.047241">
+                    <td><code>ihc_pos_dauc</code></td>
+                    <td class="metric-val"><code>0.047241</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_pos_ihcg_auc 0.790249">
+                    <td><code>ihc_pos_ihcg_auc</code></td>
+                    <td class="metric-val"><code>0.790249</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_pos_ihcg_ci_hi 0.879603">
+                    <td><code>ihc_pos_ihcg_ci_hi</code></td>
+                    <td class="metric-val"><code>0.879603</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_pos_ihcg_ci_lo 0.700896">
+                    <td><code>ihc_pos_ihcg_ci_lo</code></td>
+                    <td class="metric-val"><code>0.700896</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_pos_p 0.23915">
+                    <td><code>ihc_pos_p</code></td>
+                    <td class="metric-val"><code>0.23915</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_pos_radgen_auc 0.743008">
+                    <td><code>ihc_pos_radgen_auc</code></td>
+                    <td class="metric-val"><code>0.743008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_pos_radgen_ci_hi 0.84004">
+                    <td><code>ihc_pos_radgen_ci_hi</code></td>
+                    <td class="metric-val"><code>0.84004</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihc_pos_radgen_ci_lo 0.645977">
+                    <td><code>ihc_pos_radgen_ci_lo</code></td>
+                    <td class="metric-val"><code>0.645977</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihcg_valid_source_ci_hi 0.887492">
+                    <td><code>ihcg_valid_source_ci_hi</code></td>
+                    <td class="metric-val"><code>0.887492</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ihcg_valid_source_ci_lo 0.60123">
+                    <td><code>ihcg_valid_source_ci_lo</code></td>
+                    <td class="metric-val"><code>0.60123</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mask_ihc_auc 0.668439">
+                    <td><code>mask_ihc_auc</code></td>
+                    <td class="metric-val"><code>0.668439</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mask_ihc_ci_hi 0.736356">
+                    <td><code>mask_ihc_ci_hi</code></td>
+                    <td class="metric-val"><code>0.736356</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mask_ihc_ci_lo 0.600523">
+                    <td><code>mask_ihc_ci_lo</code></td>
+                    <td class="metric-val"><code>0.600523</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mask_ihc_fisher_p 5.98204e-06">
+                    <td><code>mask_ihc_fisher_p</code></td>
+                    <td class="metric-val"><code>5.98204e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="mavg_auc 0.723888">
+                    <td><code>mavg_auc</code></td>
+                    <td class="metric-val"><code>0.723888</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_ihc_missing 142">
+                    <td><code>n_ihc_missing</code></td>
+                    <td class="metric-val"><code>142</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_ihc_present 105">
+                    <td><code>n_ihc_present</code></td>
+                    <td class="metric-val"><code>105</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_ihc_present_pdl1_pos 105">
+                    <td><code>n_ihc_present_pdl1_pos</code></td>
+                    <td class="metric-val"><code>105</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_nonresponders 185">
+                    <td><code>n_nonresponders</code></td>
+                    <td class="metric-val"><code>185</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pdl1_known 201">
+                    <td><code>n_pdl1_known</code></td>
+                    <td class="metric-val"><code>201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_rad_known 187">
+                    <td><code>n_rad_known</code></td>
+                    <td class="metric-val"><code>187</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_resp_ihc_missing 20">
+                    <td><code>n_resp_ihc_missing</code></td>
+                    <td class="metric-val"><code>20</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_resp_ihc_present 42">
+                    <td><code>n_resp_ihc_present</code></td>
+                    <td class="metric-val"><code>42</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_responders 62">
+                    <td><code>n_responders</code></td>
+                    <td class="metric-val"><code>62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_total 247">
+                    <td><code>n_total</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_dyam_vs_mavg 0.0127353">
+                    <td><code>p_dyam_vs_mavg</code></td>
+                    <td class="metric-val"><code>0.0127353</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_dyam_vs_rad 0.000462736">
+                    <td><code>p_dyam_vs_rad</code></td>
+                    <td class="metric-val"><code>0.000462736</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_dyam_vs_radgen 0.13106">
+                    <td><code>p_dyam_vs_radgen</code></td>
+                    <td class="metric-val"><code>0.13106</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_dyam_vs_raw_tabular 0.0942721">
+                    <td><code>p_dyam_vs_raw_tabular</code></td>
+                    <td class="metric-val"><code>0.0942721</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_dyam_vs_raw_tps 0.171862">
+                    <td><code>p_dyam_vs_raw_tps</code></td>
+                    <td class="metric-val"><code>0.171862</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_dyam_vs_stack_nomiss 0.129003">
+                    <td><code>p_dyam_vs_stack_nomiss</code></td>
+                    <td class="metric-val"><code>0.129003</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_dyam_vs_tmb 8.54005e-06">
+                    <td><code>p_dyam_vs_tmb</code></td>
+                    <td class="metric-val"><code>8.54005e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="p_dyam_vs_tps 0.105103">
+                    <td><code>p_dyam_vs_tps</code></td>
+                    <td class="metric-val"><code>0.105103</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.ci_hi 0.089358">
+                    <td><code>paired_comparisons.DyAM Rad+Gen.ci_hi</code></td>
+                    <td class="metric-val"><code>0.089358</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.ci_lo -0.01159">
+                    <td><code>paired_comparisons.DyAM Rad+Gen.ci_lo</code></td>
+                    <td class="metric-val"><code>-0.01159</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.comp_auc 0.759285">
+                    <td><code>paired_comparisons.DyAM Rad+Gen.comp_auc</code></td>
+                    <td class="metric-val"><code>0.759285</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.delta_auc 0.038884">
+                    <td><code>paired_comparisons.DyAM Rad+Gen.delta_auc</code></td>
+                    <td class="metric-val"><code>0.038884</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.dyam_auc 0.798169">
+                    <td><code>paired_comparisons.DyAM Rad+Gen.dyam_auc</code></td>
+                    <td class="metric-val"><code>0.798169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.n 247">
+                    <td><code>paired_comparisons.DyAM Rad+Gen.n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.dyam rad+gen.p 0.13106">
+                    <td><code>paired_comparisons.DyAM Rad+Gen.p</code></td>
+                    <td class="metric-val"><code>0.13106</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.ci_hi 0.2762">
+                    <td><code>paired_comparisons.LR Gen-Only-TMB.ci_hi</code></td>
+                    <td class="metric-val"><code>0.2762</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.ci_lo 0.107322">
+                    <td><code>paired_comparisons.LR Gen-Only-TMB.ci_lo</code></td>
+                    <td class="metric-val"><code>0.107322</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.comp_auc 0.606408">
+                    <td><code>paired_comparisons.LR Gen-Only-TMB.comp_auc</code></td>
+                    <td class="metric-val"><code>0.606408</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.delta_auc 0.191761">
+                    <td><code>paired_comparisons.LR Gen-Only-TMB.delta_auc</code></td>
+                    <td class="metric-val"><code>0.191761</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.dyam_auc 0.798169">
+                    <td><code>paired_comparisons.LR Gen-Only-TMB.dyam_auc</code></td>
+                    <td class="metric-val"><code>0.798169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.n 247">
+                    <td><code>paired_comparisons.LR Gen-Only-TMB.n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr gen-only-tmb.p 8.54005e-06">
+                    <td><code>paired_comparisons.LR Gen-Only-TMB.p</code></td>
+                    <td class="metric-val"><code>8.54005e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.ci_hi 0.132725">
+                    <td><code>paired_comparisons.LR Multimodal-Average.ci_hi</code></td>
+                    <td class="metric-val"><code>0.132725</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.ci_lo 0.015836">
+                    <td><code>paired_comparisons.LR Multimodal-Average.ci_lo</code></td>
+                    <td class="metric-val"><code>0.015836</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.comp_auc 0.723888">
+                    <td><code>paired_comparisons.LR Multimodal-Average.comp_auc</code></td>
+                    <td class="metric-val"><code>0.723888</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.delta_auc 0.074281">
+                    <td><code>paired_comparisons.LR Multimodal-Average.delta_auc</code></td>
+                    <td class="metric-val"><code>0.074281</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.dyam_auc 0.798169">
+                    <td><code>paired_comparisons.LR Multimodal-Average.dyam_auc</code></td>
+                    <td class="metric-val"><code>0.798169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.n 247">
+                    <td><code>paired_comparisons.LR Multimodal-Average.n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr multimodal-average.p 0.0127353">
+                    <td><code>paired_comparisons.LR Multimodal-Average.p</code></td>
+                    <td class="metric-val"><code>0.0127353</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.ci_hi 0.164073">
+                    <td><code>paired_comparisons.LR PDL1-TPS.ci_hi</code></td>
+                    <td class="metric-val"><code>0.164073</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.ci_lo -0.015552">
+                    <td><code>paired_comparisons.LR PDL1-TPS.ci_lo</code></td>
+                    <td class="metric-val"><code>-0.015552</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.comp_auc 0.728901">
+                    <td><code>paired_comparisons.LR PDL1-TPS.comp_auc</code></td>
+                    <td class="metric-val"><code>0.728901</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.delta_auc 0.074261">
+                    <td><code>paired_comparisons.LR PDL1-TPS.delta_auc</code></td>
+                    <td class="metric-val"><code>0.074261</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.dyam_auc 0.803162">
+                    <td><code>paired_comparisons.LR PDL1-TPS.dyam_auc</code></td>
+                    <td class="metric-val"><code>0.803162</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.n 201">
+                    <td><code>paired_comparisons.LR PDL1-TPS.n</code></td>
+                    <td class="metric-val"><code>201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr pdl1-tps.p 0.105103">
+                    <td><code>paired_comparisons.LR PDL1-TPS.p</code></td>
+                    <td class="metric-val"><code>0.105103</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr rad-average.ci_hi 0.240847">
+                    <td><code>paired_comparisons.LR Rad-Average.ci_hi</code></td>
+                    <td class="metric-val"><code>0.240847</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr rad-average.ci_lo 0.067977">
+                    <td><code>paired_comparisons.LR Rad-Average.ci_lo</code></td>
+                    <td class="metric-val"><code>0.067977</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr rad-average.comp_auc 0.647203">
+                    <td><code>paired_comparisons.LR Rad-Average.comp_auc</code></td>
+                    <td class="metric-val"><code>0.647203</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr rad-average.delta_auc 0.154412">
+                    <td><code>paired_comparisons.LR Rad-Average.delta_auc</code></td>
+                    <td class="metric-val"><code>0.154412</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr rad-average.dyam_auc 0.801615">
+                    <td><code>paired_comparisons.LR Rad-Average.dyam_auc</code></td>
+                    <td class="metric-val"><code>0.801615</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr rad-average.n 187">
+                    <td><code>paired_comparisons.LR Rad-Average.n</code></td>
+                    <td class="metric-val"><code>187</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.lr rad-average.p 0.000462736">
+                    <td><code>paired_comparisons.LR Rad-Average.p</code></td>
+                    <td class="metric-val"><code>0.000462736</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.ci_hi 0.144946">
+                    <td><code>paired_comparisons.Raw PD-L1 Score.ci_hi</code></td>
+                    <td class="metric-val"><code>0.144946</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.ci_lo -0.025874">
+                    <td><code>paired_comparisons.Raw PD-L1 Score.ci_lo</code></td>
+                    <td class="metric-val"><code>-0.025874</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.comp_auc 0.743626">
+                    <td><code>paired_comparisons.Raw PD-L1 Score.comp_auc</code></td>
+                    <td class="metric-val"><code>0.743626</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.comp_ci_hi 0.819519">
+                    <td><code>paired_comparisons.Raw PD-L1 Score.comp_ci_hi</code></td>
+                    <td class="metric-val"><code>0.819519</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.comp_ci_lo 0.667732">
+                    <td><code>paired_comparisons.Raw PD-L1 Score.comp_ci_lo</code></td>
+                    <td class="metric-val"><code>0.667732</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.delta_auc 0.059536">
+                    <td><code>paired_comparisons.Raw PD-L1 Score.delta_auc</code></td>
+                    <td class="metric-val"><code>0.059536</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.dyam_auc 0.803162">
+                    <td><code>paired_comparisons.Raw PD-L1 Score.dyam_auc</code></td>
+                    <td class="metric-val"><code>0.803162</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.n 201">
+                    <td><code>paired_comparisons.Raw PD-L1 Score.n</code></td>
+                    <td class="metric-val"><code>201</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paired_comparisons.raw pd-l1 score.p 0.171862">
+                    <td><code>paired_comparisons.Raw PD-L1 Score.p</code></td>
+                    <td class="metric-val"><code>0.171862</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pdl1_1_49_n 40">
+                    <td><code>pdl1_1_49_n</code></td>
+                    <td class="metric-val"><code>40</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pdl1_ge50_n 70">
+                    <td><code>pdl1_ge50_n</code></td>
+                    <td class="metric-val"><code>70</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pdl1_missing_n 46">
+                    <td><code>pdl1_missing_n</code></td>
+                    <td class="metric-val"><code>46</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pdl1_zero_n 91">
+                    <td><code>pdl1_zero_n</code></td>
+                    <td class="metric-val"><code>91</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.binom_ci_hi 4.82943">
+                    <td><code>pfs_4mo_dyam.binom_ci_hi</code></td>
+                    <td class="metric-val"><code>4.82943</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.binom_ci_lo 2.00312">
+                    <td><code>pfs_4mo_dyam.binom_ci_lo</code></td>
+                    <td class="metric-val"><code>2.00312</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.poisson_ci_hi 5.46889">
+                    <td><code>pfs_4mo_dyam.poisson_ci_hi</code></td>
+                    <td class="metric-val"><code>5.46889</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.poisson_ci_lo 1.7689">
+                    <td><code>pfs_4mo_dyam.poisson_ci_lo</code></td>
+                    <td class="metric-val"><code>1.7689</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.q1_events 16">
+                    <td><code>pfs_4mo_dyam.q1_events</code></td>
+                    <td class="metric-val"><code>16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.q1_n 62">
+                    <td><code>pfs_4mo_dyam.q1_n</code></td>
+                    <td class="metric-val"><code>62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.q1_prog_rate 0.258065">
+                    <td><code>pfs_4mo_dyam.q1_prog_rate</code></td>
+                    <td class="metric-val"><code>0.258065</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.q4_events 49">
+                    <td><code>pfs_4mo_dyam.q4_events</code></td>
+                    <td class="metric-val"><code>49</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.q4_n 62">
+                    <td><code>pfs_4mo_dyam.q4_n</code></td>
+                    <td class="metric-val"><code>62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.q4_prog_rate 0.802657">
+                    <td><code>pfs_4mo_dyam.q4_prog_rate</code></td>
+                    <td class="metric-val"><code>0.802657</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_dyam.ratio 3.11029">
+                    <td><code>pfs_4mo_dyam.ratio</code></td>
+                    <td class="metric-val"><code>3.11029</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.binom_ci_hi 2.41196">
+                    <td><code>pfs_4mo_lr.binom_ci_hi</code></td>
+                    <td class="metric-val"><code>2.41196</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.binom_ci_lo 1.20539">
+                    <td><code>pfs_4mo_lr.binom_ci_lo</code></td>
+                    <td class="metric-val"><code>1.20539</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.poisson_ci_hi 2.79751">
+                    <td><code>pfs_4mo_lr.poisson_ci_hi</code></td>
+                    <td class="metric-val"><code>2.79751</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.poisson_ci_lo 1.03927">
+                    <td><code>pfs_4mo_lr.poisson_ci_lo</code></td>
+                    <td class="metric-val"><code>1.03927</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.q1_events 25">
+                    <td><code>pfs_4mo_lr.q1_events</code></td>
+                    <td class="metric-val"><code>25</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.q1_n 62">
+                    <td><code>pfs_4mo_lr.q1_n</code></td>
+                    <td class="metric-val"><code>62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.q1_prog_rate 0.403226">
+                    <td><code>pfs_4mo_lr.q1_prog_rate</code></td>
+                    <td class="metric-val"><code>0.403226</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.q4_events 42">
+                    <td><code>pfs_4mo_lr.q4_events</code></td>
+                    <td class="metric-val"><code>42</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.q4_n 62">
+                    <td><code>pfs_4mo_lr.q4_n</code></td>
+                    <td class="metric-val"><code>62</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.q4_prog_rate 0.68754">
+                    <td><code>pfs_4mo_lr.q4_prog_rate</code></td>
+                    <td class="metric-val"><code>0.68754</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_lr.ratio 1.7051">
+                    <td><code>pfs_4mo_lr.ratio</code></td>
+                    <td class="metric-val"><code>1.7051</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_ratio_dyam 3.11029">
+                    <td><code>pfs_4mo_ratio_dyam</code></td>
+                    <td class="metric-val"><code>3.11029</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_4mo_ratio_lr 1.7051">
+                    <td><code>pfs_4mo_ratio_lr</code></td>
+                    <td class="metric-val"><code>1.7051</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_6c_m1_err 0.130063">
+                    <td><code>pfs_6c_m1_err</code></td>
+                    <td class="metric-val"><code>0.130063</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pfs_6c_m1_ratio 3.84135">
+                    <td><code>pfs_6c_m1_ratio</code></td>
+                    <td class="metric-val"><code>3.84135</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rad_avg_auc 0.647203">
+                    <td><code>rad_avg_auc</code></td>
+                    <td class="metric-val"><code>0.647203</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_tabular_auc 0.738056">
+                    <td><code>raw_tabular_auc</code></td>
+                    <td class="metric-val"><code>0.738056</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="raw_tps_auc 0.743626">
+                    <td><code>raw_tps_auc</code></td>
+                    <td class="metric-val"><code>0.743626</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="resp_rate_ihc_missing 0.140845">
+                    <td><code>resp_rate_ihc_missing</code></td>
+                    <td class="metric-val"><code>0.140845</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="resp_rate_ihc_present 0.4">
+                    <td><code>resp_rate_ihc_present</code></td>
+                    <td class="metric-val"><code>0.4</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="stack_nomiss_auc 0.750828">
+                    <td><code>stack_nomiss_auc</code></td>
+                    <td class="metric-val"><code>0.750828</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).auc 0.738056">
+                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).auc</code></td>
+                    <td class="metric-val"><code>0.738056</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).ci_hi 0.80765">
+                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).ci_hi</code></td>
+                    <td class="metric-val"><code>0.80765</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).ci_lo 0.668462">
+                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).ci_lo</code></td>
+                    <td class="metric-val"><code>0.668462</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).delta_auc 0.060113">
+                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).delta_auc</code></td>
+                    <td class="metric-val"><code>0.060113</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).delta_ci_hi 0.130527">
+                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).delta_ci_hi</code></td>
+                    <td class="metric-val"><code>0.130527</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).delta_ci_lo -0.010301">
+                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).delta_ci_lo</code></td>
+                    <td class="metric-val"><code>-0.010301</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).dyam_auc 0.798169">
+                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).dyam_auc</code></td>
+                    <td class="metric-val"><code>0.798169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).n 247">
+                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.raw(tps+miss+pos+tmb,same10f).p 0.0942721">
+                    <td><code>tabular_baselines.Raw(TPS+miss+pos+TMB,same10F).p</code></td>
+                    <td class="metric-val"><code>0.0942721</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).auc 0.750828">
+                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).auc</code></td>
+                    <td class="metric-val"><code>0.750828</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).ci_hi 0.816778">
+                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).ci_hi</code></td>
+                    <td class="metric-val"><code>0.816778</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).ci_lo 0.684879">
+                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).ci_lo</code></td>
+                    <td class="metric-val"><code>0.684879</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).delta_auc 0.047341">
+                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).delta_auc</code></td>
+                    <td class="metric-val"><code>0.047341</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).delta_ci_hi 0.108464">
+                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).delta_ci_hi</code></td>
+                    <td class="metric-val"><code>0.108464</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).delta_ci_lo -0.013783">
+                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).delta_ci_lo</code></td>
+                    <td class="metric-val"><code>-0.013783</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).dyam_auc 0.798169">
+                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).dyam_auc</code></td>
+                    <td class="metric-val"><code>0.798169</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).n 247">
+                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).n</code></td>
+                    <td class="metric-val"><code>247</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tabular_baselines.stack(rad+tps+ihc+gen,nomiss).p 0.129003">
+                    <td><code>tabular_baselines.Stack(Rad+TPS+IHC+Gen,nomiss).p</code></td>
+                    <td class="metric-val"><code>0.129003</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tmb_auc 0.606408">
+                    <td><code>tmb_auc</code></td>
+                    <td class="metric-val"><code>0.606408</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tps_auc 0.728901">
+                    <td><code>tps_auc</code></td>
+                    <td class="metric-val"><code>0.728901</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_28 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_28 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_28/README.md" target="_blank" rel="noopener"><code>case_28/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_28/reproduce_audit.py" target="_blank" rel="noopener"><code>case_28/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_28/make_figures.py" target="_blank" rel="noopener"><code>case_28/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_28/audit_metrics.json" target="_blank" rel="noopener"><code>case_28/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_28/explore.ipynb" target="_blank" rel="noopener"><code>case_28/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_28/case_28_audit_brief.pdf" target="_blank" rel="noopener"><code>case_28/case_28_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM3_ESM.xlsx</code></td>
+                      <td class="nowrap">39.8 KB</td>
+                      <td><code title="37ed3563ac8fe2abc6e751f1b766f60443e6f3efce5041fda87462c07f0b89d9">37ed3563ac8f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM3_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM4_ESM.xlsx</code></td>
+                      <td class="nowrap">309.6 KB</td>
+                      <td><code title="e8a386dae33129ac336586bd978befe440a2c7e2c0edc9858476cb8b54473727">e8a386dae331&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM4_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM5_ESM.xlsx</code></td>
+                      <td class="nowrap">119.3 KB</td>
+                      <td><code title="525fda28e951d7d7099b5c64f88a755a225e7e06cab6f411ffe675b399d1ce03">525fda28e951&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM5_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM6_ESM.xlsx</code></td>
+                      <td class="nowrap">13.7 KB</td>
+                      <td><code title="df7d586fc92be7a445c33ded011065d1e7ef4889aa9e500efe21be5aeebe3f67">df7d586fc92b&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM6_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM7_ESM.xlsx</code></td>
+                      <td class="nowrap">29.0 KB</td>
+                      <td><code title="4faef11b8d67ea18dd918215e0c3351efb7de47c4457cafc154d769bf5e5fc9c">4faef11b8d67&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM7_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM8_ESM.xlsx</code></td>
+                      <td class="nowrap">44.6 KB</td>
+                      <td><code title="67043ce414fb533e5cc3145b8d908a717467d0982887d6c10fd6841feb706ae1">67043ce414fb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM8_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM9_ESM.xlsx</code></td>
+                      <td class="nowrap">6.7 KB</td>
+                      <td><code title="21781dd0fbe8faf4a5d1b966a8617a47350634d8e528045197009e25bfd9dffc">21781dd0fbe8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM9_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM10_ESM.xlsx</code></td>
+                      <td class="nowrap">5.8 KB</td>
+                      <td><code title="159ae29c245e626be633a6f61326a49508b44305dad29ec555633da9f360bccc">159ae29c245e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM10_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM11_ESM.xlsx</code></td>
+                      <td class="nowrap">7.6 KB</td>
+                      <td><code title="58ce3cc9023db17e24464ddcd38a27213d98ce1aceb1261164291003fd5d8a85">58ce3cc9023d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM11_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM12_ESM.xlsx</code></td>
+                      <td class="nowrap">5.5 KB</td>
+                      <td><code title="cf7e86eb3346a5d5c58b198df762022e6f12562264452b9a9a83a187ad289a0d">cf7e86eb3346&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM12_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM13_ESM.xlsx</code></td>
+                      <td class="nowrap">6.0 KB</td>
+                      <td><code title="681bc897e6612c9e7c4a2b07748fd8c02438833f5ee6b1da9432ce1753b02ce5">681bc897e661&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM13_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM14_ESM.xlsx</code></td>
+                      <td class="nowrap">6.4 KB</td>
+                      <td><code title="9cf6497b85afa8f7beba0c5a0515a3a6e57541c4436aa2081d49d864804fff81">9cf6497b85af&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM14_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM15_ESM.xlsx</code></td>
+                      <td class="nowrap">30.9 KB</td>
+                      <td><code title="ebb5e434801fc1c1c11a8187ccea073cf3b1371f56f416647b481fa3ff8d3b2e">ebb5e434801f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM15_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM16_ESM.xlsx</code></td>
+                      <td class="nowrap">16.7 KB</td>
+                      <td><code title="4dc6d89ece130ac25e45d9d747703d6d2d0f555d4c690e9f62b2e1ff7ca4cf74">4dc6d89ece13&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM16_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM17_ESM.xlsx</code></td>
+                      <td class="nowrap">219.1 KB</td>
+                      <td><code title="acd0211c6bcde5db27ecb367f0c2880f06a4c0fa4ce7b7e2e33db1fd7e58379c">acd0211c6bcd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM17_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>nature_source_data/43018_2022_416_MOESM18_ESM.xlsx</code></td>
+                      <td class="nowrap">526.2 KB</td>
+                      <td><code title="19124c0013d86aeca2e22c1efc557c6f1eea662465a106ba60f7f5d93850fefe">19124c0013d8&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM18_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>luna/.codecov.yml</code></td>
+                      <td class="nowrap">360 B</td>
+                      <td><code title="1d08cdfc00a64ca4c830d71be0a4555a48f51b8f9f3b9325d731d99d76ef2362">1d08cdfc00a6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/msk-mind/luna.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>luna/.flake8</code></td>
+                      <td class="nowrap">674 B</td>
+                      <td><code title="a453e39818a1c9c92531259cf3c17cb9fa6b3a868ce5903b97de2285c3088cd3">a453e39818a1&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/msk-mind/luna.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>luna/.github/workflows/build.yml</code></td>
+                      <td class="nowrap">4.4 KB</td>
+                      <td><code title="1ce774ae884e92dc96967f07557fbd0f8c67ce1e9a2dcc065b0bc45b5d02a072">1ce774ae884e&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/msk-mind/luna.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>luna/.gitignore</code></td>
+                      <td class="nowrap">763 B</td>
+                      <td><code title="9779f1edfef7ce9187ef16848d9b32ad9e54bf7d52dd757b8456a96a3f9ca7ec">9779f1edfef7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/msk-mind/luna.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>luna/.pre-commit-config.yaml</code></td>
+                      <td class="nowrap">623 B</td>
+                      <td><code title="70cc6b0d8abbf23a0bdec4423328013a2c41bf48d703e7ad0017379267165329">70cc6b0d8abb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/msk-mind/luna.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>luna/Dockerfile</code></td>
+                      <td class="nowrap">1.0 KB</td>
+                      <td><code title="8f641f27307703fd1602b721aed18a46b622992c902f51bb12b98e8acead8028">8f641f273077&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/msk-mind/luna.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>luna/LICENSE</code></td>
+                      <td class="nowrap">11.1 KB</td>
+                      <td><code title="6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a">6dc0e068dcf3&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/msk-mind/luna.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>luna/Makefile</code></td>
+                      <td class="nowrap">3.3 KB</td>
+                      <td><code title="6fe92bd038ffed76c1feb4378b201e3173d1de4ff9f287c16e9b8aebf21efe92">6fe92bd038ff&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/msk-mind/luna.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>luna/README.md</code></td>
+                      <td class="nowrap">1.1 KB</td>
+                      <td><code title="1800875cf23fad0ae9115ee87aa0525c07ec74b729d41c762a4478c9eb9b9418">1800875cf23f&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/msk-mind/luna.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 195 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_27/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_27 &middot; AbdulJabbar et al., Nature Medicine (2020)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_29/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_29 &middot; Saltz et al., Cell Reports (2018)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_28</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

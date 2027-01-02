@@ -1,0 +1,2402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AbdulJabbar et al., Nature Medicine (2020) (case_27) — Science Buddy Audits</title>
+  <meta name="description" content="Single-cell classification accuracy and unadjusted survival links replicate in both lung-cancer cohorts, yet in the 970-patient LATTICe-A validation cohort, clinical covariate adjustment reverses the headline superiority of immune-cold sample count over average lymphocyte percent">
+  <meta property="og:title" content="AbdulJabbar et al., Nature Medicine (2020) (case_27) — Science Buddy Audits">
+  <meta property="og:description" content="Single-cell classification accuracy and unadjusted survival links replicate in both lung-cancer cohorts, yet in the 970-patient LATTICe-A validation cohort, clinical covariate adjustment reverses the headline superiority of immune-cold sample count over average lymphocyte percent">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_27/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_27/figures/fig1_survival_hr_reversal.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_27</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Geospatial immune variability illuminates differential evolution of lung adenocarcinoma</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">AbdulJabbar et al., Nature Medicine (2020)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1038/s41591-020-0900-x" target="_blank" rel="noopener">doi:10.1038/s41591-020-0900-x &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7610840/" target="_blank" rel="noopener">PMC7610840 &#8599;</a>
+        
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_27/case_27_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_27" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_27 Audit Dossier in Negative Controls. https://science-buddy-audits.github.io/cases/negative_controls_v1/case_27/index.html. Auditing DOI: 10.1038/s41591-020-0900-x.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_27%5D%20Feedback%20/%20Right%20of%20Reply%20%28AbdulJabbar%20et%20al.%2C%20Nature%20Medicine%20%282020%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Published cell-counting accuracy and basic survival links replicate, but the headline claim that cold-zone counts beat average immune levels reverses after adjusting for patient factors.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Cell-type accuracy</div>
+                <div class="kpi-value">93.2% & 91.3%</div>
+                
+                  <div class="kpi-sub">Automated cell classification matched the paper's published accuracy across both lung-cancer studies.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Large-study check</div>
+                <div class="kpi-value">Signal reversed</div>
+                
+                  <div class="kpi-sub">In the 970-patient study, average immune level outperformed cold-zone count once clinical factors were included.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Missing records</div>
+                <div class="kpi-value">371 vs 779 days</div>
+                
+                  <div class="kpi-sub">Patients missing smoking records relapsed much sooner than those with complete records, biasing complete-case models.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>The paper&#x27;s automated cell-counting accuracy and basic survival associations replicated directly on the publicly released patient tables across both lung-cancer studies (85 patients in the smaller discovery study and 970 patients in the larger validation study). However, when we accounted for standard patient factors such as cancer stage, age, sex, and treatment in the larger 970-patient study, the headline claim that counting immune-cold tumor zones predicts relapse better than average immune-cell level reversed. Combined with strong differences in relapse timing among patients with missing clinical records and an unreleased core data file that blocks independent verification of the remaining genomic and spatial claims, the overall evidence is fragile.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (220)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the survival models, joint comparisons, and missingness diagnostics.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact tables, discrepancies, and commands to reproduce the results.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>When surgeons remove a lung tumor, different parts of the same tumor can look very different under a microscope. Some spots are packed with immune cells trying to attack the cancer—often called <strong>immune hot</strong> areas—while other spots have very few immune cells, called <strong>immune cold</strong> areas. Counting every cell across multiple tissue slices by hand is not practical.</p>
+<p>This study trained a computer vision system to automatically identify four cell types on routine pink-and-purple microscope slides: cancer cells, immune cells (lymphocytes), support tissue cells, and other cells. The authors asked whether patients whose tumors had more <strong>immune cold</strong> spots faced a higher risk of cancer returning after surgery, and whether counting those cold spots predicted relapse better than simply measuring a tumor&#x27;s overall average immune-cell percentage.</p>
+<h4>What was measured and how</h4>
+<p>The authors released summary patient tables and cell-validation confusion tables for two lung-cancer studies, along with their analysis script:</p>
+<ul><li><strong>Discovery study (TRACERx):</strong> 100 lung-cancer patients overall, of whom <strong>85 patients</strong> had multi-region tissue slides (39 experienced cancer relapse or death during follow-up) and <strong>78 patients</strong> had complete clinical records for the two main lung-cancer subtypes (34 events).</li><li><strong>Validation study (LATTICe-A):</strong> <strong>970 lung-cancer patients</strong> from a single UK surgical center with multiple tissue blocks per tumor (512 experienced relapse or death during follow-up). Of these 970 patients, <strong>827</strong> had recorded cancer stage, <strong>758</strong> had recorded smoking history, and <strong>651</strong> had both.</li><li><strong>Cell-counting accuracy checks:</strong> Pathologists manually labeled <strong>5,951 individual cells</strong> in the discovery study and <strong>5,082 individual cells</strong> in the validation study so the computer&#x27;s labels could be graded against expert eyes.</li></ul>
+<p>However, the authors&#x27; published script relies on a private local data file that was never released publicly. As a result, our audit could directly test the cell-counting accuracy and patient-level survival claims from the published tables, but could not independently verify the paper&#x27;s genetic-evolution, tumor-size, or tissue-geometry claims.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday ideas make the findings easy to follow:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Immune cold vs. immune hot spot</strong></td>
+                          
+                            <td>A tissue slice from a tumor is labeled immune cold if its percentage of immune cells sits well below the study average, and immune hot if it sits well above average.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Balanced accuracy</strong></td>
+                          
+                            <td>An average accuracy score that gives equal weight to rare and common cell types so a computer cannot get a high grade just by guessing the most common cell type.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Relapse risk ratio</strong></td>
+                          
+                            <td>Compares how quickly cancer returns over time for each extra cold spot (or each extra percentage point of immune cells). A value of 1.0 means no difference; values above 1.0 mean higher risk; values below 1.0 mean lower risk.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Adjusting for patient factors</strong></td>
+                          
+                            <td>Accounting for well-known risk factors like cancer stage, age, sex, and follow-up chemotherapy so we can see whether a new microscope score adds real information beyond what doctors already know.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Head-to-head (joint) model</strong></td>
+                          
+                            <td>Putting two competing measurements—cold-spot count and average immune-cell percentage—into the same statistical model at once to see which one actually drives the relapse prediction.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Informative missingness</strong></td>
+                          
+                            <td>When patients who are missing a medical record (like smoking history or cancer stage) have much worse outcomes than patients with complete records. Dropping them from an analysis can distort the remaining results.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We independently rebuilt the cell-accuracy checks and survival models from the publicly released tables and found a clear split between <strong>what held up</strong> and <strong>what broke down</strong>:</p>
+<ol><li><strong>Automated cell-counting accuracy replicated exactly.</strong> Recomputing balanced accuracy from the published cell-count tables yielded <strong>93.2%</strong> in the discovery study (5,951 cells) and <strong>91.3%</strong> in the validation study (5,082 cells), matching the paper to the last reported decimal.</li><li><strong>Basic survival links replicated in both studies, and held up in the smaller 85-patient study.</strong> Without adjusting for other patient factors, having more immune-cold spots was clearly linked to faster relapse in both the 85-patient discovery study and the 970-patient validation study. Inside the smaller discovery study (78 patients with complete clinical records), cold-spot count also stayed ahead of average immune percentage when clinical factors were included.</li><li><strong>In the much larger 970-patient validation study, the headline comparison reversed once clinical factors were included.</strong> The paper&#x27;s script compared immune features without adjusting for cancer stage, age, sex, or treatment. When we added those standard clinical factors on the 827 patients with recorded stage, average immune-cell percentage became the stronger predictor. When both measures were tested head-to-head in the same adjusted model, cold-spot count lost statistical support while average immune-cell percentage remained clearly linked to lower relapse risk—a reversal that repeated across multiple sensitivity checks.</li><li><strong>Patients with missing clinical records had dramatically shorter relapse-free survival.</strong> In the 970-patient study, the 212 patients missing smoking history had a median time before relapse of only <strong>370.5 days</strong>, compared with <strong>779 days</strong> for the 758 patients with recorded smoking history. Patients missing cancer stage also relapsed sooner (<strong>571 days</strong> vs. <strong>714 days</strong>). When we kept all 970 patients in the joint model using missing-data indicators, neither cold-spot count nor average immune level stood out independently.</li><li><strong>Key data files were never released, and minor table arithmetic errors remain.</strong> Because the authors&#x27; core workspace file is missing from the public archive, claims about tumor size, total tissue slices sampled, genetic evolution, and tissue geometry cannot be verified independently. We also confirmed small reporting and arithmetic errors in the supplementary tables, including a 3.58-million-cell addition mismatch in a summary cell-count table.</li></ol></div>
+              
+
+              
+                <div class="callout callout-warn">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>The computer vision tool accurately counts cells on lung-cancer slides, and low immune infiltration is genuinely linked to worse outcomes. However, the paper&#x27;s headline claim that counting immune-cold spots outperforms average immune-cell percentage does not survive basic clinical adjustment in the larger 970-patient validation cohort, and missing patient records strongly track with faster relapse.</p>
+<p>Our verdict is <strong>Fragile</strong>. Before cold-spot counting is used clinically over simpler average immune scores, it needs to be re-tested on complete, fully released datasets that properly account for clinical stage, total regions sampled, and missing data.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently evaluates <em>AbdulJabbar et al.</em> (<em>Nature Medicine</em>, 2020, PMC7610840), which applies a deep-learning digital pathology pipeline to multi-region H&amp;E slides from the prospective TRACERx 100 NSCLC cohort (N = 85 regional histology patients; 39 DFS events) and the retrospective LATTICe-A LUAD validation cohort (N = 970 patients; 512 RFS events). <em>Scope disclosure:</em> the authors&#x27; published R script loads an unreleased local R data workspace, preventing independent verification of models adjusting for total regions sampled, tumor size, and clonal neoantigen burden, as well as genomic distance, phylogenetic diversification, HLA LOH, cancer–stroma fractal dimension, and RNA-seq claims; this audit evaluates the complete publicly staged Supplementary Tables S2–S7 and published R code.</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · TRACERx vs. LATTICe-A Survival Hazard Ratios Across Unadjusted, Adjusted, and Joint Models</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_27/figures/fig1_survival_hr_reversal.png" data-zoom-title="Figure 1 · TRACERx vs. LATTICe-A Survival Hazard Ratios Across Unadjusted, Adjusted, and Joint Models" data-zoom-caption="Cox proportional hazards ratios (with 95% confidence intervals) for immune cold region/sample count (per cold region/sample) and mean lymphocyte percentage (per 1% increase). Panel A (TRACERx disease-free survival, Table S4; N = 85 regional patients [39 events] unadjusted, N = 78 LUAD+LUSC complete cases [34 events] adjusted): n_cold_regions remains statistically significant across unadjusted (TX-1), single-feature adjusted (TX-4), and joint adjusted (TX-6) models while mean lymphocyte percentage is non-significant. Panel B (LATTICe-A relapse-free survival, Table S5; N = 970 [512 events] unadjusted, N = 827 complete-stage [427 events] adjusted): while unadjusted (LA-1) and single-feature adjusted (LA-4) n_cold_samples are significant, single-feature adjusted mean lymphocyte percentage (LA-5) yields a smaller p-value, and in joint adjusted models (LA-6, LA-9) n_cold_samples attenuates to non-significance (red squares) whereas mean lymphocyte percentage remains significant in LA-6 (green diamond)." aria-label="Enlarge figure: Figure 1 · TRACERx vs. LATTICe-A Survival Hazard Ratios Across Unadjusted, Adjusted, and Joint Models">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_27/figures/fig1_survival_hr_reversal.png" alt="Figure 1 · TRACERx vs. LATTICe-A Survival Hazard Ratios Across Unadjusted, Adjusted, and Joint Models" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Cox proportional hazards ratios (with 95% confidence intervals) for immune cold region/sample count (per cold region/sample) and mean lymphocyte percentage (per 1% increase). Panel A (TRACERx disease-free survival, Table S4; N = 85 regional patients [39 events] unadjusted, N = 78 LUAD+LUSC complete cases [34 events] adjusted): n_cold_regions remains statistically significant across unadjusted (TX-1), single-feature adjusted (TX-4), and joint adjusted (TX-6) models while mean lymphocyte percentage is non-significant. Panel B (LATTICe-A relapse-free survival, Table S5; N = 970 [512 events] unadjusted, N = 827 complete-stage [427 events] adjusted): while unadjusted (LA-1) and single-feature adjusted (LA-4) n_cold_samples are significant, single-feature adjusted mean lymphocyte percentage (LA-5) yields a smaller p-value, and in joint adjusted models (LA-6, LA-9) n_cold_samples attenuates to non-significance (red squares) whereas mean lymphocyte percentage remains significant in LA-6 (green diamond).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Spatial heterogeneity in tumor immune infiltration may allow immune-cold subclones to evade immune surveillance and drive post-surgical relapse. AbdulJabbar et al. quantified four cell classes across multi-region H&amp;E slides and claimed that (1) the number of immune-cold tumor regions independently predicts shorter disease-free/relapse-free survival (DFS/RFS) in both TRACERx and LATTICe-A, and (2) immune-cold sample count correlates with relapse more significantly than any other deep-learning immune feature, including average lymphocyte percentage.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Exact single-cell classification validation:</strong> Recomputing 4-class confusion matrices directly from Supplementary Tables S2 and S3 reproduces the paper&#x27;s macro balanced accuracy in both TRACERx (0.9320 vs. reported 0.932; overall accuracy 0.9074, N = 5,951 cells) and LATTICe-A (0.9129 vs. reported 0.913; overall accuracy 0.8977, N = 5,082 cells).</li><li><strong>Exact unadjusted survival replication in both cohorts:</strong> Continuous immune-cold counts replicate directly in TRACERx (Model TX-1: HR = 1.39, 95% CI 1.13–1.71, p = 0.0020, N = 85) and LATTICe-A (Model LA-1: HR = 1.12, 95% CI 1.07–1.17, p = 4.83e-07, N = 970—matching the author R script&#x27;s hardcoded p = 4.83e-07), as do unadjusted binary (<code>&gt;1</code> cold region) thresholds (TX-2 HR = 2.68, p = 0.0025; LA-2 HR = 1.46, p = 2.18e-05).</li><li><strong>TRACERx available-covariate persistence:</strong> Within TRACERx LUAD+LUSC complete cases (N = 78; 34 DFS events) adjusted for available clinical covariates (age, sex, pack-years, adjuvant therapy, histology, pathological stage), <code>n_cold_regions</code> remains significant both alone (Model TX-4: HR = 1.40, p = 0.019) and jointly with mean regional lymphocyte percentage (Model TX-6: <code>n_cold</code> HR = 1.52, p = 0.029 vs. <code>mean_lym</code> HR = 1.02, p = 0.529) (see Figure 1A).</li></ul>
+<h4>3. What weakens the headline claims</h4>
+<ul><li><strong>Reversal of predictor superiority in LATTICe-A under clinical adjustment:</strong> Code inspection shows that the author R script compared LATTICe-A immune features using unadjusted Cox models and hardcoded summary statistics rather than covariate-adjusted joint models. Once available clinical covariates (age, sex, stage, adjuvant therapy) are included on the matched complete-stage LATTICe-A cohort (N = 827; 427 events), single-feature mean lymphocyte percentage (Model LA-5: HR = 0.964, p = 6.52e-06) achieves a smaller p-value than <code>n_cold_samples</code> (Model LA-4: HR = 1.113, p = 1.09e-05). Entered jointly (Spearman rho = -0.858, VIF = 2.24), <code>n_cold_samples</code> attenuates to non-significance (Model LA-6: HR = 1.047, p = 0.253; attenuation ratio 0.940 relative to LA-4) while mean lymphocyte percentage remains statistically significant (HR = 0.975, p = 0.0448) (see Figure 1B). The same reversal holds for binary <code>cold &gt; 1</code> in N = 827 (LA-7: p = 0.229 vs. <code>mean_lym</code> p = 0.029) and complete-case N = 651 including pack-years (LA-8: p = 0.453 vs. <code>mean_lym</code> p = 0.034).</li><li><strong>Informative covariate missingness in LATTICe-A:</strong> Missingness in clinical covariates is strongly associated with RFS: patients missing smoking pack-years (N = 212; 119 events) have a median RFS of 370.5 days versus 779.0 days for observed patients (N = 758; 393 events; log-rank p = 0.00012), and patients missing pathological stage (N = 143; 85 events) have median RFS of 571.0 versus 714.0 days (N = 827; log-rank p = 0.019). Retaining all N = 970 patients via missingness indicators in the joint model (LA-9) leaves neither predictor significant at alpha = 0.05 (<code>n_cold</code> p = 0.144; <code>mean_lym</code> p = 0.107).</li><li><strong>Unverifiable core workspace and minor reporting discrepancies:</strong> Because the authors&#x27; local analysis workspace is absent from the public repository, adjustments for total regions sampled, tumor size, and clonal neoantigen burden cannot be independently verified. Additionally, Table S7 contains a 3,580,428-cell sum discrepancy in TRACERx multi-region H&amp;E counts (sum 21,808,759 vs. reported 18,228,331) and a diagnostic median cell count (1,478,764) exceeding its reported upper range (329,544), while Methods lists 49 LUAD + 32 LUSC + 6 Other = 87 regional TRACERx patients versus 49 + 30 + 6 = 85 in Table S4.</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>For pathology AI teams and journal editors, the key lesson is that unadjusted feature rankings cannot support claims of incremental prognostic superiority over simpler tumor-wide biomarkers. While deep-learning cell classification is accurate and low immune infiltration is genuinely prognostic, the larger 970-patient LATTICe-A validation cohort does not confirm that immune-cold sample count adds independent prognostic value beyond average lymphocyte percentage once clinical covariates are controlled.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Public release of the unreleased analysis workspace (or a de-identified patient/region table containing total regions sampled, tumor size, and clonal neoantigen burden), pre-specified multiple imputation for LATTICe-A missing stage and pack-years, and covariate-adjusted head-to-head discrimination/calibration comparisons (e.g., C-index, likelihood-ratio tests) between cold-region counts and mean lymphocyte percentage would resolve the remaining uncertainty.</p></div>
+              
+
+              
+                <div class="callout callout-warn">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> (<code>reproduced_fragile</code>) because single-cell accuracy and unadjusted survival links reproduce directly, yet in the primary 970-patient validation cohort the headline superiority of immune-cold count over mean lymphocyte percentage reverses under clinical covariate adjustment, missing clinical covariates are strongly prognostic, and an unreleased local analysis workspace blocks verification of key tumor-size, sampling-count, and genomic claims.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are reproduced deterministically offline by <code>reproduce_audit.py</code> (<code>audit_metrics.json</code>) directly from Supplementary Tables S2–S7 (<code>41591_2020_900_MOESM3_ESM.xlsx</code>) and the author R script (<code>tx100Lung_compath_final.R</code>) (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Check</th>
+                        
+                          <th scope="col">Cohort &amp; Denominator</th>
+                        
+                          <th scope="col">Reproduced Original Result</th>
+                        
+                          <th scope="col">Adjusted / Sensitivity Result</th>
+                        
+                          <th scope="col">Audit Assessment</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>C3 · Single-Cell Classification</strong></td>
+                          
+                            <td>TRACERx S2 (N = 5,951 cells); LATTICe-A S3 (N = 5,082 cells)</td>
+                          
+                            <td>Macro balanced accuracy <strong>0.9320</strong> (S2) &amp; <strong>0.9129</strong> (S3); overall accuracy 0.9074 &amp; 0.8977</td>
+                          
+                            <td>Exact match to reported <strong>0.932</strong> and <strong>0.913</strong> across all 4 cell classes</td>
+                          
+                            <td>Verified</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C1a · TRACERx DFS (<code>n_cold_regions</code>)</strong></td>
+                          
+                            <td>All regional N = 85 (39 events); LUAD+LUSC MV N = 78 (34 events)</td>
+                          
+                            <td>Unadj. TX-1 HR = <strong>1.391</strong> (p = 0.0020); binary <code>&gt;1</code> TX-2 HR = <strong>2.678</strong> (p = 0.0025)</td>
+                          
+                            <td>Avail.-cov. MV TX-4 HR = <strong>1.402</strong> (p = 0.019); joint TX-6 <code>n_cold</code> HR = <strong>1.519</strong> (p = 0.029) vs. <code>mean_lym</code> p = 0.529</td>
+                          
+                            <td>Holds in avail. covariates (unreleased <code>nTotalRegions</code>/<code>ClonalNeoUQ</code> untested)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C1b · LATTICe-A RFS (<code>n_cold_samples</code>)</strong></td>
+                          
+                            <td>All N = 970 (512 events); stage-complete N = 827 (427 events)</td>
+                          
+                            <td>Unadj. LA-1 HR = <strong>1.122</strong> (p = 4.83e-07; PH p = 0.058); binary <code>&gt;1</code> LA-2 HR = <strong>1.459</strong> (p = 2.18e-05)</td>
+                          
+                            <td>Avail.-cov. single-feature LA-4 HR = <strong>1.113</strong> (p = 1.09e-05); single <code>mean_lym</code> LA-5 HR = <strong>0.964</strong> (p = 6.52e-06)</td>
+                          
+                            <td>Single-feature holds; weaker than <code>mean_lym</code> once adjusted</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C2 · LATTICe-A Joint Feature Comparison</strong></td>
+                          
+                            <td>N = 970 unadj.; N = 827 stage-complete; N = 651 CC; N = 970 MissInd</td>
+                          
+                            <td>Unadj. joint LA-3: <code>n_cold</code> HR = <strong>1.108</strong> (p = 0.0032) vs. <code>mean_lym</code> p = 0.648</td>
+                          
+                            <td>MV joint LA-6 (N = 827): <code>n_cold</code> HR = <strong>1.047</strong> (p = 0.253) vs. <code>mean_lym</code> HR = <strong>0.975</strong> (p = 0.0448). Binary LA-7/LA-8: <code>cold&gt;1</code> p = 0.229 / 0.453 vs. <code>mean_lym</code> p = 0.029 / 0.034. MissInd LA-9: both ns (p = 0.144 / 0.107)</td>
+                          
+                            <td>Fragile (reverses under adjustment)</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Missingness &amp; Reporting Audits</strong></td>
+                          
+                            <td>LATTICe-A S5 (N = 970); TRACERx S4 &amp; S7; author R script</td>
+                          
+                            <td>Missing <code>pack_years</code> (N = 212) med RFS <strong>370.5 d</strong> vs. obs <strong>779.0 d</strong> (LR p = 1.22e-04); missing stage (N = 143) <strong>571.0 d</strong> vs. <strong>714.0 d</strong> (LR p = 0.019)</td>
+                          
+                            <td>Table S7 multi-region sum off by <strong>3,580,428</strong> cells; diag median &gt; range max; S4 regional sum 85 vs. Methods 87; <code>data_10.RData</code> unreleased</td>
+                          
+                            <td>Informative missingness &amp; audit discrepancies</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Single-Cell Classification Replication and LATTICe-A Informative Covariate Missingness</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_27/figures/fig2_validation_and_missingness.png" data-zoom-title="Figure 2 · Single-Cell Classification Replication and LATTICe-A Informative Covariate Missingness" data-zoom-caption="Panel A: Recomputed overall accuracy and macro balanced accuracy (0 to 1 scale) from the published 4-class confusion matrices in TRACERx Table S2 (N = 5,951 annotated cells; solid blue) and LATTICe-A Table S3 (N = 5,082 annotated cells; hatched teal), confirming exact agreement with paper-reported balanced accuracy (0.932 and 0.913) while distinguishing overall accuracy (0.907 and 0.898). Panel B: Median relapse-free survival (days) in LATTICe-A (Table S5, N = 970; 512 events) comparing patients with observed (solid blue) versus missing (hatched red) smoking pack-years (N = 758 vs. 212; log-rank p = 1.2e-4) and pathological stage (N = 827 vs. 143; log-rank p = 0.019), demonstrating informative covariate missingness." aria-label="Enlarge figure: Figure 2 · Single-Cell Classification Replication and LATTICe-A Informative Covariate Missingness">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_27/figures/fig2_validation_and_missingness.png" alt="Figure 2 · Single-Cell Classification Replication and LATTICe-A Informative Covariate Missingness" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Panel A: Recomputed overall accuracy and macro balanced accuracy (0 to 1 scale) from the published 4-class confusion matrices in TRACERx Table S2 (N = 5,951 annotated cells; solid blue) and LATTICe-A Table S3 (N = 5,082 annotated cells; hatched teal), confirming exact agreement with paper-reported balanced accuracy (0.932 and 0.913) while distinguishing overall accuracy (0.907 and 0.898). Panel B: Median relapse-free survival (days) in LATTICe-A (Table S5, N = 970; 512 events) comparing patients with observed (solid blue) versus missing (hatched red) smoking pack-years (N = 758 vs. 212; log-rank p = 1.2e-4) and pathological stage (N = 827 vs. 143; log-rank p = 0.019), demonstrating informative covariate missingness.</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Single-Cell Validation (Tables S2 &amp; S3): Same-Data Replication</h4>
+<p><strong>Question:</strong> Do the published 4-class confusion matrices reproduce the manuscript&#x27;s reported balanced accuracy scores without conflating overall accuracy and balanced accuracy?</p>
+<p><strong>What we tested and found:</strong> Parsing the 4×4 confusion matrices directly from Supplementary Tables S2 (TRACERx, N = 5,951 pathologist-annotated cells) and S3 (LATTICe-A, N = 5,082 annotated cells) with column-reference orientation verified against the paper&#x27;s published class counts (1,997 stromal, 787 lymphocyte, 1,839 cancer, 459 other in S3) confirms exact agreement. Macro balanced accuracy (the unweighted mean of per-class <code>0.5 * (sensitivity + specificity)</code>) equals <strong>0.9320</strong> in TRACERx (vs. reported 0.932) and <strong>0.9129</strong> in LATTICe-A (vs. reported 0.913), whereas ordinary overall accuracy is slightly lower at <strong>0.9074</strong> and <strong>0.8977</strong>, respectively (see Figure 2A). This confirms that the paper&#x27;s single-cell validation metrics are accurately computed and transparently reported.</p>
+<h4>2. TRACERx Survival Replication and Available-Covariate Sensitivity (Table S4)</h4>
+<p><strong>Question:</strong> Does the association between immune-cold region count and disease-free survival in TRACERx replicate from Table S4, and does it persist after adjusting for the clinical covariates released in Table S4?</p>
+<p><strong>What we tested and found:</strong> On all N = 85 regional histology patients (39 DFS events), unadjusted Cox models reproduce strong associations for continuous <code>n_cold_regions</code> (Model TX-1: HR = 1.391, 95% CI 1.128–1.714, p = 0.00201) and binary <code>n_cold_regions &gt; 1</code> (Model TX-2: HR = 2.678, 95% CI 1.414–5.069, p = 0.00249; Kaplan–Meier log-rank p = 0.00170). Restricting to the N = 78 LUAD+LUSC patients (34 events) with complete clinical covariates in Table S4 (<code>age</code>, <code>sex</code>, <code>pack_years_calculated</code>, <code>adjuvant.therapy</code>, <code>histology</code>, and <code>pathology_TNM_3a3b</code>), both continuous <code>n_cold_regions</code> (Model TX-4: HR = 1.402, p = 0.0193) and binary <code>&gt;1</code> (Model TX-5: HR = 2.816, p = 0.00743) remain statistically significant. Entering <code>n_cold_regions</code> and <code>mean_regional_lymphocyte_per</code> jointly (Model TX-6) preserves <code>n_cold_regions</code> (HR = 1.519, p = 0.0292) while <code>mean_regional_lymphocyte_per</code> is null (HR = 1.015, p = 0.529). <em>Limitation:</em> because <code>data_10.RData</code> is unreleased, these are available-covariate proxy models that cannot adjust for <code>nTotalRegions</code>, tumor size, or <code>ClonalNeoUQ</code>.</p>
+<h4>3. LATTICe-A Survival Replication and Reversal Under Clinical Adjustment (Table S5)</h4>
+<p><strong>Question:</strong> In the 11-fold larger LATTICe-A validation cohort (N = 970; 512 RFS events), does immune-cold sample count outperform average lymphocyte percentage once standard clinical covariates are controlled?</p>
+<p><strong>What we tested and found:</strong> Direct inspection of <code>tx100Lung_compath_final.R</code> shows that the authors&#x27; LATTICe-A immune-feature comparison relied on unadjusted Cox regressions and hardcoded summary p-values. Re-running those unadjusted models reproduces the script&#x27;s numbers exactly: continuous <code>n_cold_samples</code> yields HR = 1.122 (95% CI 1.073–1.173, p = 4.831e-07 vs. script&#x27;s hardcoded <code>4.83e-07</code>; rank-time proportional hazards test p = 0.0579), binary <code>cold &gt; 1</code> yields HR = 1.459 (p = 2.184e-05; log-rank p = 1.957e-05), and an unadjusted joint model (Model LA-3) favors <code>n_cold_samples</code> (HR = 1.108, p = 0.00324) over <code>mean_lymphocyte_per</code> (HR = 0.995, p = 0.647).</p>
+<p>However, <code>n_cold_samples</code> and <code>mean_lymphocyte_per</code> are strongly inversely correlated across the 970 tumors (Spearman rho = -0.8581, Pearson r = -0.7440, VIF = 2.240). Once we adjust for available clinical covariates (<code>age</code>, <code>sex</code>, <code>adjuvant.therapy</code>, and <code>pathology_TNM_3a3b</code>) on the identical N = 827 stage-complete cohort (427 events), the ranking reverses: single-feature <code>mean_lymphocyte_per</code> (Model LA-5: HR = 0.9640 per 1% increase, p = 6.518e-06) achieves a smaller p-value than single-feature <code>n_cold_samples</code> (Model LA-4: HR = 1.1134, p = 1.093e-05). When both predictors are entered jointly (Model LA-6), <code>n_cold_samples</code> attenuates to HR = 1.0465 (attenuation ratio 0.940 relative to LA-4) and loses statistical significance (p = 0.2534), whereas <code>mean_lymphocyte_per</code> remains significant (HR = 0.9748, p = 0.0448). The same reversal persists when replacing continuous <code>n_cold_samples</code> with binary <code>cold &gt; 1</code> in both N = 827 (Model LA-7: <code>cold &gt; 1</code> HR = 1.192, p = 0.229 vs. <code>mean_lym</code> HR = 0.974, p = 0.0291) and complete-case N = 651 including <code>pack_years</code> (Model LA-8: <code>cold &gt; 1</code> HR = 1.134, p = 0.453 vs. <code>mean_lym</code> HR = 0.971, p = 0.0338). These results cannot establish whether <code>n_cold_samples</code> would recover if unreleased <code>nTotalRegions</code> and tumor size were added, but they directly falsify the claim that <code>n_cold_samples</code> robustly dominates <code>mean_lymphocyte_per</code> under standard clinical adjustment in LATTICe-A.</p>
+<h4>4. Informative Missingness and Arithmetic/Cohort Discrepancies</h4>
+<p><strong>Question:</strong> Are missing clinical covariates in LATTICe-A missing at random with respect to survival, and are the supplementary tables internally consistent?</p>
+<p><strong>What we tested and found:</strong> Log-rank tests comparing observed versus missing clinical covariates in LATTICe-A (N = 970) reveal strongly informative missingness (see Figure 2B). Patients missing <code>pack_years</code> (N = 212; 119 events) have less than half the median RFS of patients with observed smoking history (370.5 vs. 779.0 days; log-rank p = 0.000122). Patients missing <code>pathology_TNM_3a3b</code> (N = 143; 85 events) likewise show significantly shorter RFS (571.0 vs. 714.0 days; log-rank p = 0.0191). Retaining all N = 970 patients in the joint model via missingness indicators (Model LA-9) yields non-significant adjusted terms for both <code>n_cold_samples</code> (HR = 1.053, p = 0.144) and <code>mean_lymphocyte_per</code> (HR = 0.982, p = 0.107). Finally, Table S7 reports a TRACERx multi-region H&amp;E total of 18,228,331 cells even though its four constituent cell classes sum to 21,808,759 (difference = 3,580,428), and reports a TRACERx diagnostic median cell count (1,478,764) above its stated range maximum (329,544).</p></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>Every metric in this dossier is deterministically generated offline by <code>reproduce_audit.py</code> and serialized to <code>audit_metrics.json</code>. Publicly staged inputs comprise Nature Medicine Supplementary Tables S1–S7 (<code>nature_source_data/41591_2020_900_MOESM3_ESM.xlsx</code>) and the published R script (<code>tx100_compath/tx100Lung_compath_final.R</code>). The local R workspace <code>data_10.RData</code> loaded by <code>tx100Lung_compath_final.R</code> is absent from the public repository, bounding this audit to patient-level survival, single-cell confusion matrices, and supplementary table accounting.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Artifact / Audit Check</th>
+                          
+                            <th scope="col">Observed in Public Data</th>
+                          
+                            <th scope="col">Manuscript / Code Reported</th>
+                          
+                            <th scope="col">Audit Note</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>tx100Lung_compath_final.R</code> workspace</td>
+                            
+                              <td><code>data_10.RData</code> absent (<code>rdata_missing = true</code>)</td>
+                            
+                              <td>Loaded at top of R script (<code>r_loads_rdata = true</code>)</td>
+                            
+                              <td>Blocks exact check of <code>nTotalRegions</code>, tumor size, <code>ClonalNeoUQ</code>, genomics, fractal dimension, and RNA-seq</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table S2 (TRACERx 4-class CM)</td>
+                            
+                              <td>N = 5,951; overall acc = 0.9074; macro BA = 0.9320</td>
+                            
+                              <td>Balanced accuracy = 0.932</td>
+                            
+                              <td>Exact replication (Lymph 0.942, Cancer 0.933, Other 0.917, Stromal 0.936)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table S3 (LATTICe-A 4-class CM)</td>
+                            
+                              <td>N = 5,082; overall acc = 0.8977; macro BA = 0.9129</td>
+                            
+                              <td>Balanced accuracy = 0.913</td>
+                            
+                              <td>Exact replication (Lymph 0.891, Cancer 0.934, Other 0.878, Stromal 0.950)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table S4 TRACERx regional histology</td>
+                            
+                              <td>N = 85 (49 LUAD, 30 LUSC, 6 Other); 39 DFS events</td>
+                            
+                              <td>Methods: 49 LUAD, 32 LUSC, 6 Other (sum = 87)</td>
+                            
+                              <td>2-patient LUSC count discrepancy; reported med DFS 915.0 d matches reg85 (all100 = 923.0 d)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table S5 LATTICe-A clinical completeness</td>
+                            
+                              <td>N = 970 (512 events); stage non-NA = 827; <code>pack_years</code> non-NA = 758; both = 651</td>
+                            
+                              <td>Methods: stage = 827; smoking history = 651</td>
+                            
+                              <td>651 is complete-case overlap of stage and <code>pack_years</code> (not raw <code>pack_years</code> non-NA = 758)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Table S7 cell-count arithmetic</td>
+                            
+                              <td>Multi-region 4-class sum = 21,808,759; diag median = 1,478,764</td>
+                            
+                              <td>Multi-region total = 18,228,331; diag range upper = 329,544</td>
+                            
+                              <td>Sum mismatch = 3,580,428 cells; reported diagnostic median exceeds stated range maximum</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Model ID &amp; Specification</th>
+                          
+                            <th scope="col">Cohort N (Events)</th>
+                          
+                            <th scope="col">Predictor Term</th>
+                          
+                            <th scope="col">HR (95% CI)</th>
+                          
+                            <th scope="col">p-value</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>TX-1 · Unadj. cont. (all regional)</td>
+                            
+                              <td>85 (39)</td>
+                            
+                              <td><code>n_cold_regions</code></td>
+                            
+                              <td>1.391 (1.128–1.714)</td>
+                            
+                              <td>0.00201</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TX-2 · Unadj. binary <code>&gt;1</code> (all regional)</td>
+                            
+                              <td>85 (39)</td>
+                            
+                              <td><code>cold_gt1</code></td>
+                            
+                              <td>2.678 (1.414–5.069)</td>
+                            
+                              <td>0.00249 (KM 0.00170)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TX-4 · MV cont. (LUAD+LUSC avail. covs)</td>
+                            
+                              <td>78 (34)</td>
+                            
+                              <td><code>n_cold_regions</code></td>
+                            
+                              <td>1.402 (1.056–1.860)</td>
+                            
+                              <td>0.0193</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TX-5 · MV binary <code>&gt;1</code> (LUAD+LUSC avail. covs)</td>
+                            
+                              <td>78 (34)</td>
+                            
+                              <td><code>cold_gt1</code></td>
+                            
+                              <td>2.816 (1.319–6.010)</td>
+                            
+                              <td>0.00743</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>TX-6 · MV joint (LUAD+LUSC avail. covs)</td>
+                            
+                              <td>78 (34)</td>
+                            
+                              <td><code>n_cold</code> / <code>mean_lym</code></td>
+                            
+                              <td>1.519 (1.043–2.211) / 1.015 (0.968–1.064)</td>
+                            
+                              <td>0.0292 / 0.529</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LA-1 · Unadj. cont. (all LATTICe-A)</td>
+                            
+                              <td>970 (512)</td>
+                            
+                              <td><code>n_cold_samples</code></td>
+                            
+                              <td>1.122 (1.073–1.173)</td>
+                            
+                              <td>4.83e-07 (PH 0.0579)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LA-2 · Unadj. binary <code>&gt;1</code> (all LATTICe-A)</td>
+                            
+                              <td>970 (512)</td>
+                            
+                              <td><code>cold_gt1</code></td>
+                            
+                              <td>1.459 (1.226–1.738)</td>
+                            
+                              <td>2.18e-05 (KM 1.96e-05)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LA-3 · Unadj. joint (all LATTICe-A)</td>
+                            
+                              <td>970 (512)</td>
+                            
+                              <td><code>n_cold</code> / <code>mean_lym</code></td>
+                            
+                              <td>1.108 (1.035–1.187) / 0.995 (0.974–1.017)</td>
+                            
+                              <td>0.00324 / 0.647</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LA-4 · MV single <code>n_cold</code> (stage-complete)</td>
+                            
+                              <td>827 (427)</td>
+                            
+                              <td><code>n_cold_samples</code></td>
+                            
+                              <td>1.113 (1.061–1.168)</td>
+                            
+                              <td>1.09e-05</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LA-5 · MV single <code>mean_lym</code> (stage-complete)</td>
+                            
+                              <td>827 (427)</td>
+                            
+                              <td><code>mean_lymphocyte_per</code></td>
+                            
+                              <td>0.964 (0.949–0.979)</td>
+                            
+                              <td>6.52e-06</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LA-6 · MV joint cont. (stage-complete)</td>
+                            
+                              <td>827 (427)</td>
+                            
+                              <td><code>n_cold</code> / <code>mean_lym</code></td>
+                            
+                              <td>1.047 (0.968–1.131) / 0.975 (0.951–0.999)</td>
+                            
+                              <td>0.253 / 0.0448</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LA-7 · MV joint binary <code>&gt;1</code> (stage-complete)</td>
+                            
+                              <td>827 (427)</td>
+                            
+                              <td><code>cold_gt1</code> / <code>mean_lym</code></td>
+                            
+                              <td>1.192 (0.895–1.588) / 0.974 (0.952–0.997)</td>
+                            
+                              <td>0.229 / 0.0291</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LA-8 · MV joint binary <code>&gt;1</code> (complete-case + pk)</td>
+                            
+                              <td>651 (328)</td>
+                            
+                              <td><code>cold_gt1</code> / <code>mean_lym</code></td>
+                            
+                              <td>1.134 (0.817–1.573) / 0.971 (0.944–0.998)</td>
+                            
+                              <td>0.453 / 0.0338</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>LA-9 · MV joint cont. (all N, missingness ind.)</td>
+                            
+                              <td>970 (512)</td>
+                            
+                              <td><code>n_cold</code> / <code>mean_lym</code></td>
+                            
+                              <td>1.053 (0.982–1.129) / 0.982 (0.960–1.004)</td>
+                            
+                              <td>0.144 / 0.107</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>Modeling &amp; Statistical Specifications</h4>
+<ul><li><strong>Cox proportional hazards estimation:</strong> All survival models are fitted via <code>lifelines.CoxPHFitter</code> with fallback penalizer ladder <code>(0.0, 0.01, 0.1)</code> (all models converged at <code>penalizer=0.0</code>). Proportional hazards diagnostics use <code>lifelines.statistics.proportional_hazard_test(..., time_transform=&#x27;rank&#x27;)</code>; Kaplan–Meier and missingness survival comparisons use two-sided <code>lifelines.statistics.logrank_test</code>.</li><li><strong>Covariate encodings:</strong> TRACERx MV models (TX-4 to TX-6) adjust for <code>age</code>, <code>male</code> (<code>sex == &#x27;Male&#x27;</code>), <code>pack_years_calculated</code>, <code>adj</code> (<code>adjuvant.therapy == &#x27;Yes&#x27;</code>), <code>lusc</code> (<code>hist3 == &#x27;LUSC&#x27;</code>), and dummy-encoded <code>pathology_TNM_3a3b</code> (reference <code>IA</code>). LATTICe-A MV models adjust for <code>age</code>, <code>male</code>, <code>adj</code>, dummy-encoded <code>pathology_TNM_3a3b</code> (reference <code>IA</code>), plus <code>pack_years</code> in LA-8 and median-imputed <code>pk_imp</code> + missingness indicator <code>pk_na</code> + explicit <code>Missing</code> stage level in LA-9.</li><li><strong>Collinearity &amp; attenuation:</strong> In LATTICe-A (N = 970), <code>n_cold_samples</code> and <code>mean_lymphocyte_per</code> exhibit Spearman rho = -0.8581, Pearson r = -0.7440, and variance inflation factor VIF = 2.240; the adjusted HR attenuation ratio for <code>n_cold_samples</code> from LA-4 to LA-6 is 1.046508 / 1.113410 = 0.9399.</li></ul>
+<h4>Reproducible Commands</h4>
+<pre><code>DATA_DIR=data/case_27 python3 reproduce_audit.py
+python3 make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_27/case_27_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_27/case_27_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_27/case_27_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for AbdulJabbar et al., Nature Medicine (2020)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_27/case_27_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">220 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "s2_n": 5951,
+  "s2_overall_acc": 0.907411,
+  "s2_macro_ba": 0.932028,
+  "s2_reported_ba": 0.932,
+  "s2_per_class_ba": {
+    "Lymphocyte": 0.942026,
+    "Cancer": 0.933138,
+    "Other": 0.917072,
+    "Stromal": 0.935875
+  },
+  "s3_n": 5082,
+  "s3_overall_acc": 0.897678,
+  "s3_macro_ba": 0.912941,
+  "s3_reported_ba": 0.913,
+  "s3_per_class_ba": {
+    "Lymphocyte": 0.891008,
+    "Cancer": 0.93354,
+    "Other": 0.877641,
+    "Stromal": 0.949574
+  },
+  "s7_mr_computed_sum": 21808759,
+  "s7_mr_reported_total": 18228331,
+  "s7_mr_diff": 3580428,
+  "s7_diag_reported_median": 1478764,
+  "s7_diag_reported_range_hi": 329544,
+  "rdata_missing": true,
+  "r_loads_rdata": true,
+  "tx_n_all": 100,
+  "tx_events_all": 41,
+  "tx_n_regional": 85,
+  "tx_events_regional": 39,
+  "tx_n_luad_lusc_mv": 78,
+  "tx_events_luad_lusc_mv": 34,
+  "tx_reg_hist_counts": {
+    "LUAD": 49,
+    "LUSC": 30,
+    "Other": 6
+  },
+  "tx_med_dfs_all100": 923.0,
+  "tx_med_dfs_reg85": 915.0,
+  "la_n_all": 970,
+  "la_events_all": 512,
+  "la_med_rfs_all": 684.5,
+  "la_n_stage_complete": 827,
+  "la_events_stage_complete": 427,
+  "la_n_stage_missing": 143,
+  "la_events_stage_missing": 85,
+  "la_n_pack_years_nonna": 758,
+  "la_events_pack_years_nonna": 393,
+  "la_n_pack_years_missing": 212,
+  "la_events_pack_years_missing": 119,
+  "la_n_complete_case": 651,
+  "la_events_complete_case": 328,
+  "tx1_hr": 1.390658,
+  "tx1_p": 0.002012580581470208,
+  "tx2_hr": 2.67758,
+  "tx2_p": 0.0024905735275697165,
+  "tx2_km_p": 0.001704077869425861,
+  "tx4_hr": 1.401847,
+  "tx4_p": 0.01930259301079854,
+  "tx5_hr": 2.81592,
+  "tx5_p": 0.007434225040551185,
+  "tx6_cold_hr": 1.518629,
+  "tx6_cold_p": 0.02924451562055074,
+  "tx6_lym_hr": 1.015275,
+  "tx6_lym_p": 0.5289582910483622,
+  "tx_models": {
+    "tx1_unadj_cont": {
+      "hr": 1.390658,
+      "ci_lo": 1.128051,
+      "ci_hi": 1.714399,
+      "p": 0.002012580581470208,
+      "n": 85,
+      "events": 39
+    },
+    "tx2_unadj_bin": {
+      "hr": 2.67758,
+      "ci_lo": 1.414332,
+      "ci_hi": 5.06913,
+      "p": 0.0024905735275697165,
+      "n": 85,
+      "events": 39
+    },
+    "tx4_mv_cont": {
+      "hr": 1.401847,
+      "ci_lo": 1.056346,
+      "ci_hi": 1.860352,
+      "p": 0.01930259301079854,
+      "n": 78,
+      "events": 34
+    },
+    "tx5_mv_bin": {
+      "hr": 2.81592,
+      "ci_lo": 1.319469,
+      "ci_hi": 6.009543,
+      "p": 0.007434225040551185,
+      "n": 78,
+      "events": 34
+    },
+    "tx6_mv_joint_cold": {
+      "hr": 1.518629,
+      "ci_lo": 1.043104,
+      "ci_hi": 2.210935,
+      "p": 0.02924451562055074,
+      "n": 78,
+      "events": 34
+    },
+    "tx6_mv_joint_lym": {
+      "hr": 1.015275,
+      "ci_lo": 0.968476,
+      "ci_hi": 1.064335,
+      "p": 0.5289582910483622,
+      "n": 78,
+      "events": 34
+    }
+  },
+  "la1_hr": 1.121629,
+  "la1_p": 4.83085319697184e-07,
+  "la1_ph_p": 0.05794498803924272,
+  "la2_hr": 1.45939,
+  "la2_p": 2.1836949361564733e-05,
+  "la2_km_p": 1.9574352025047356e-05,
+  "la3_cold_hr": 1.108206,
+  "la3_cold_p": 0.0032445233777345776,
+  "la3_lym_hr": 0.994992,
+  "la3_lym_p": 0.6474779172428164,
+  "la4_hr": 1.11341,
+  "la4_p": 1.0928917186522824e-05,
+  "la5_hr": 0.963994,
+  "la5_p": 6.518106822959246e-06,
+  "la6_cold_hr": 1.046508,
+  "la6_cold_p": 0.25341970373266826,
+  "la6_lym_hr": 0.974822,
+  "la6_lym_p": 0.044804968080710404,
+  "la7_cold_hr": 1.192442,
+  "la7_cold_p": 0.22881643106137955,
+  "la7_lym_hr": 0.974285,
+  "la7_lym_p": 0.02913310727550309,
+  "la8_cold_hr": 1.133663,
+  "la8_cold_p": 0.4532066551007974,
+  "la8_lym_hr": 0.970593,
+  "la8_lym_p": 0.033782267060856644,
+  "la9_cold_hr": 1.053332,
+  "la9_cold_p": 0.14376117593063995,
+  "la9_lym_hr": 0.981935,
+  "la9_lym_p": 0.10698037465209284,
+  "la_ncold_hr_attenuation_ratio": 0.939913,
+  "la_models": {
+    "la1_unadj_cont": {
+      "hr": 1.121629,
+      "ci_lo": 1.072597,
+      "ci_hi": 1.172903,
+      "p": 4.83085319697184e-07,
+      "n": 970,
+      "events": 512
+    },
+    "la2_unadj_bin": {
+      "hr": 1.45939,
+      "ci_lo": 1.225676,
+      "ci_hi": 1.737669,
+      "p": 2.1836949361564733e-05,
+      "n": 970,
+      "events": 512
+    },
+    "la3_unadj_joint_cold": {
+      "hr": 1.108206,
+      "ci_lo": 1.034928,
+      "ci_hi": 1.186673,
+      "p": 0.0032445233777345776,
+      "n": 970,
+      "events": 512
+    },
+    "la3_unadj_joint_lym": {
+      "hr": 0.994992,
+      "ci_lo": 0.973808,
+      "ci_hi": 1.016637,
+      "p": 0.6474779172428164,
+      "n": 970,
+      "events": 512
+    },
+    "la4_mv_single_cold": {
+      "hr": 1.11341,
+      "ci_lo": 1.06136,
+      "ci_hi": 1.168011,
+      "p": 1.0928917186522824e-05,
+      "n": 827,
+      "events": 427
+    },
+    "la5_mv_single_lym": {
+      "hr": 0.963994,
+      "ci_lo": 0.948749,
+      "ci_hi": 0.979483,
+      "p": 6.518106822959246e-06,
+      "n": 827,
+      "events": 427
+    },
+    "la6_mv_joint_cold": {
+      "hr": 1.046508,
+      "ci_lo": 0.96797,
+      "ci_hi": 1.131417,
+      "p": 0.25341970373266826,
+      "n": 827,
+      "events": 427
+    },
+    "la6_mv_joint_lym": {
+      "hr": 0.974822,
+      "ci_lo": 0.950841,
+      "ci_hi": 0.999409,
+      "p": 0.044804968080710404,
+      "n": 827,
+      "events": 427
+    },
+    "la7_mv_joint_bin_cold": {
+      "hr": 1.192442,
+      "ci_lo": 0.895254,
+      "ci_hi": 1.588284,
+      "p": 0.22881643106137955,
+      "n": 827,
+      "events": 427
+    },
+    "la7_mv_joint_bin_lym": {
+      "hr": 0.974285,
+      "ci_lo": 0.951747,
+      "ci_hi": 0.997356,
+      "p": 0.02913310727550309,
+      "n": 827,
+      "events": 427
+    },
+    "la8_mv_joint_cc_cold": {
+      "hr": 1.133663,
+      "ci_lo": 0.816803,
+      "ci_hi": 1.573442,
+      "p": 0.4532066551007974,
+      "n": 651,
+      "events": 328
+    },
+    "la8_mv_joint_cc_lym": {
+      "hr": 0.970593,
+      "ci_lo": 0.944208,
+      "ci_hi": 0.997715,
+      "p": 0.033782267060856644,
+      "n": 651,
+      "events": 328
+    },
+    "la9_mv_joint_missind_cold": {
+      "hr": 1.053332,
+      "ci_lo": 0.982455,
+      "ci_hi": 1.129323,
+      "p": 0.14376117593063995,
+      "n": 970,
+      "events": 512
+    },
+    "la9_mv_joint_missind_lym": {
+      "hr": 0.981935,
+      "ci_lo": 0.960408,
+      "ci_hi": 1.003944,
+      "p": 0.10698037465209284,
+      "n": 970,
+      "events": 512
+    }
+  },
+  "la_spearman_rho": -0.8581,
+  "la_pearson_r": -0.744,
+  "la_vif": 2.24,
+  "missing_pack_years_lr_p": 0.00012160566727013586,
+  "missing_stage_lr_p": 0.01907109746523092,
+  "la_pk_obs_med_rfs": 779.0,
+  "la_pk_miss_med_rfs": 370.5,
+  "la_stage_obs_med_rfs": 714.0,
+  "la_stage_miss_med_rfs": 571.0
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="la1_hr 1.12163">
+                    <td><code>la1_hr</code></td>
+                    <td class="metric-val"><code>1.12163</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la1_p 4.83085e-07">
+                    <td><code>la1_p</code></td>
+                    <td class="metric-val"><code>4.83085e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la1_ph_p 0.057945">
+                    <td><code>la1_ph_p</code></td>
+                    <td class="metric-val"><code>0.057945</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la2_hr 1.45939">
+                    <td><code>la2_hr</code></td>
+                    <td class="metric-val"><code>1.45939</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la2_km_p 1.95744e-05">
+                    <td><code>la2_km_p</code></td>
+                    <td class="metric-val"><code>1.95744e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la2_p 2.18369e-05">
+                    <td><code>la2_p</code></td>
+                    <td class="metric-val"><code>2.18369e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la3_cold_hr 1.10821">
+                    <td><code>la3_cold_hr</code></td>
+                    <td class="metric-val"><code>1.10821</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la3_cold_p 0.00324452">
+                    <td><code>la3_cold_p</code></td>
+                    <td class="metric-val"><code>0.00324452</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la3_lym_hr 0.994992">
+                    <td><code>la3_lym_hr</code></td>
+                    <td class="metric-val"><code>0.994992</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la3_lym_p 0.647478">
+                    <td><code>la3_lym_p</code></td>
+                    <td class="metric-val"><code>0.647478</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la4_hr 1.11341">
+                    <td><code>la4_hr</code></td>
+                    <td class="metric-val"><code>1.11341</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la4_p 1.09289e-05">
+                    <td><code>la4_p</code></td>
+                    <td class="metric-val"><code>1.09289e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la5_hr 0.963994">
+                    <td><code>la5_hr</code></td>
+                    <td class="metric-val"><code>0.963994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la5_p 6.51811e-06">
+                    <td><code>la5_p</code></td>
+                    <td class="metric-val"><code>6.51811e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la6_cold_hr 1.04651">
+                    <td><code>la6_cold_hr</code></td>
+                    <td class="metric-val"><code>1.04651</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la6_cold_p 0.25342">
+                    <td><code>la6_cold_p</code></td>
+                    <td class="metric-val"><code>0.25342</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la6_lym_hr 0.974822">
+                    <td><code>la6_lym_hr</code></td>
+                    <td class="metric-val"><code>0.974822</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la6_lym_p 0.044805">
+                    <td><code>la6_lym_p</code></td>
+                    <td class="metric-val"><code>0.044805</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la7_cold_hr 1.19244">
+                    <td><code>la7_cold_hr</code></td>
+                    <td class="metric-val"><code>1.19244</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la7_cold_p 0.228816">
+                    <td><code>la7_cold_p</code></td>
+                    <td class="metric-val"><code>0.228816</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la7_lym_hr 0.974285">
+                    <td><code>la7_lym_hr</code></td>
+                    <td class="metric-val"><code>0.974285</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la7_lym_p 0.0291331">
+                    <td><code>la7_lym_p</code></td>
+                    <td class="metric-val"><code>0.0291331</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la8_cold_hr 1.13366">
+                    <td><code>la8_cold_hr</code></td>
+                    <td class="metric-val"><code>1.13366</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la8_cold_p 0.453207">
+                    <td><code>la8_cold_p</code></td>
+                    <td class="metric-val"><code>0.453207</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la8_lym_hr 0.970593">
+                    <td><code>la8_lym_hr</code></td>
+                    <td class="metric-val"><code>0.970593</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la8_lym_p 0.0337823">
+                    <td><code>la8_lym_p</code></td>
+                    <td class="metric-val"><code>0.0337823</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la9_cold_hr 1.05333">
+                    <td><code>la9_cold_hr</code></td>
+                    <td class="metric-val"><code>1.05333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la9_cold_p 0.143761">
+                    <td><code>la9_cold_p</code></td>
+                    <td class="metric-val"><code>0.143761</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la9_lym_hr 0.981935">
+                    <td><code>la9_lym_hr</code></td>
+                    <td class="metric-val"><code>0.981935</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la9_lym_p 0.10698">
+                    <td><code>la9_lym_p</code></td>
+                    <td class="metric-val"><code>0.10698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_events_all 512">
+                    <td><code>la_events_all</code></td>
+                    <td class="metric-val"><code>512</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_events_complete_case 328">
+                    <td><code>la_events_complete_case</code></td>
+                    <td class="metric-val"><code>328</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_events_pack_years_missing 119">
+                    <td><code>la_events_pack_years_missing</code></td>
+                    <td class="metric-val"><code>119</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_events_pack_years_nonna 393">
+                    <td><code>la_events_pack_years_nonna</code></td>
+                    <td class="metric-val"><code>393</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_events_stage_complete 427">
+                    <td><code>la_events_stage_complete</code></td>
+                    <td class="metric-val"><code>427</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_events_stage_missing 85">
+                    <td><code>la_events_stage_missing</code></td>
+                    <td class="metric-val"><code>85</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_med_rfs_all 684.5">
+                    <td><code>la_med_rfs_all</code></td>
+                    <td class="metric-val"><code>684.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la1_unadj_cont.ci_hi 1.1729">
+                    <td><code>la_models.la1_unadj_cont.ci_hi</code></td>
+                    <td class="metric-val"><code>1.1729</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la1_unadj_cont.ci_lo 1.0726">
+                    <td><code>la_models.la1_unadj_cont.ci_lo</code></td>
+                    <td class="metric-val"><code>1.0726</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la1_unadj_cont.events 512">
+                    <td><code>la_models.la1_unadj_cont.events</code></td>
+                    <td class="metric-val"><code>512</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la1_unadj_cont.hr 1.12163">
+                    <td><code>la_models.la1_unadj_cont.hr</code></td>
+                    <td class="metric-val"><code>1.12163</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la1_unadj_cont.n 970">
+                    <td><code>la_models.la1_unadj_cont.n</code></td>
+                    <td class="metric-val"><code>970</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la1_unadj_cont.p 4.83085e-07">
+                    <td><code>la_models.la1_unadj_cont.p</code></td>
+                    <td class="metric-val"><code>4.83085e-07</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la2_unadj_bin.ci_hi 1.73767">
+                    <td><code>la_models.la2_unadj_bin.ci_hi</code></td>
+                    <td class="metric-val"><code>1.73767</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la2_unadj_bin.ci_lo 1.22568">
+                    <td><code>la_models.la2_unadj_bin.ci_lo</code></td>
+                    <td class="metric-val"><code>1.22568</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la2_unadj_bin.events 512">
+                    <td><code>la_models.la2_unadj_bin.events</code></td>
+                    <td class="metric-val"><code>512</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la2_unadj_bin.hr 1.45939">
+                    <td><code>la_models.la2_unadj_bin.hr</code></td>
+                    <td class="metric-val"><code>1.45939</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la2_unadj_bin.n 970">
+                    <td><code>la_models.la2_unadj_bin.n</code></td>
+                    <td class="metric-val"><code>970</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la2_unadj_bin.p 2.18369e-05">
+                    <td><code>la_models.la2_unadj_bin.p</code></td>
+                    <td class="metric-val"><code>2.18369e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.ci_hi 1.18667">
+                    <td><code>la_models.la3_unadj_joint_cold.ci_hi</code></td>
+                    <td class="metric-val"><code>1.18667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.ci_lo 1.03493">
+                    <td><code>la_models.la3_unadj_joint_cold.ci_lo</code></td>
+                    <td class="metric-val"><code>1.03493</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.events 512">
+                    <td><code>la_models.la3_unadj_joint_cold.events</code></td>
+                    <td class="metric-val"><code>512</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.hr 1.10821">
+                    <td><code>la_models.la3_unadj_joint_cold.hr</code></td>
+                    <td class="metric-val"><code>1.10821</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.n 970">
+                    <td><code>la_models.la3_unadj_joint_cold.n</code></td>
+                    <td class="metric-val"><code>970</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_cold.p 0.00324452">
+                    <td><code>la_models.la3_unadj_joint_cold.p</code></td>
+                    <td class="metric-val"><code>0.00324452</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.ci_hi 1.01664">
+                    <td><code>la_models.la3_unadj_joint_lym.ci_hi</code></td>
+                    <td class="metric-val"><code>1.01664</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.ci_lo 0.973808">
+                    <td><code>la_models.la3_unadj_joint_lym.ci_lo</code></td>
+                    <td class="metric-val"><code>0.973808</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.events 512">
+                    <td><code>la_models.la3_unadj_joint_lym.events</code></td>
+                    <td class="metric-val"><code>512</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.hr 0.994992">
+                    <td><code>la_models.la3_unadj_joint_lym.hr</code></td>
+                    <td class="metric-val"><code>0.994992</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.n 970">
+                    <td><code>la_models.la3_unadj_joint_lym.n</code></td>
+                    <td class="metric-val"><code>970</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la3_unadj_joint_lym.p 0.647478">
+                    <td><code>la_models.la3_unadj_joint_lym.p</code></td>
+                    <td class="metric-val"><code>0.647478</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la4_mv_single_cold.ci_hi 1.16801">
+                    <td><code>la_models.la4_mv_single_cold.ci_hi</code></td>
+                    <td class="metric-val"><code>1.16801</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la4_mv_single_cold.ci_lo 1.06136">
+                    <td><code>la_models.la4_mv_single_cold.ci_lo</code></td>
+                    <td class="metric-val"><code>1.06136</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la4_mv_single_cold.events 427">
+                    <td><code>la_models.la4_mv_single_cold.events</code></td>
+                    <td class="metric-val"><code>427</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la4_mv_single_cold.hr 1.11341">
+                    <td><code>la_models.la4_mv_single_cold.hr</code></td>
+                    <td class="metric-val"><code>1.11341</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la4_mv_single_cold.n 827">
+                    <td><code>la_models.la4_mv_single_cold.n</code></td>
+                    <td class="metric-val"><code>827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la4_mv_single_cold.p 1.09289e-05">
+                    <td><code>la_models.la4_mv_single_cold.p</code></td>
+                    <td class="metric-val"><code>1.09289e-05</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la5_mv_single_lym.ci_hi 0.979483">
+                    <td><code>la_models.la5_mv_single_lym.ci_hi</code></td>
+                    <td class="metric-val"><code>0.979483</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la5_mv_single_lym.ci_lo 0.948749">
+                    <td><code>la_models.la5_mv_single_lym.ci_lo</code></td>
+                    <td class="metric-val"><code>0.948749</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la5_mv_single_lym.events 427">
+                    <td><code>la_models.la5_mv_single_lym.events</code></td>
+                    <td class="metric-val"><code>427</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la5_mv_single_lym.hr 0.963994">
+                    <td><code>la_models.la5_mv_single_lym.hr</code></td>
+                    <td class="metric-val"><code>0.963994</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la5_mv_single_lym.n 827">
+                    <td><code>la_models.la5_mv_single_lym.n</code></td>
+                    <td class="metric-val"><code>827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la5_mv_single_lym.p 6.51811e-06">
+                    <td><code>la_models.la5_mv_single_lym.p</code></td>
+                    <td class="metric-val"><code>6.51811e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.ci_hi 1.13142">
+                    <td><code>la_models.la6_mv_joint_cold.ci_hi</code></td>
+                    <td class="metric-val"><code>1.13142</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.ci_lo 0.96797">
+                    <td><code>la_models.la6_mv_joint_cold.ci_lo</code></td>
+                    <td class="metric-val"><code>0.96797</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.events 427">
+                    <td><code>la_models.la6_mv_joint_cold.events</code></td>
+                    <td class="metric-val"><code>427</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.hr 1.04651">
+                    <td><code>la_models.la6_mv_joint_cold.hr</code></td>
+                    <td class="metric-val"><code>1.04651</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.n 827">
+                    <td><code>la_models.la6_mv_joint_cold.n</code></td>
+                    <td class="metric-val"><code>827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_cold.p 0.25342">
+                    <td><code>la_models.la6_mv_joint_cold.p</code></td>
+                    <td class="metric-val"><code>0.25342</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.ci_hi 0.999409">
+                    <td><code>la_models.la6_mv_joint_lym.ci_hi</code></td>
+                    <td class="metric-val"><code>0.999409</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.ci_lo 0.950841">
+                    <td><code>la_models.la6_mv_joint_lym.ci_lo</code></td>
+                    <td class="metric-val"><code>0.950841</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.events 427">
+                    <td><code>la_models.la6_mv_joint_lym.events</code></td>
+                    <td class="metric-val"><code>427</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.hr 0.974822">
+                    <td><code>la_models.la6_mv_joint_lym.hr</code></td>
+                    <td class="metric-val"><code>0.974822</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.n 827">
+                    <td><code>la_models.la6_mv_joint_lym.n</code></td>
+                    <td class="metric-val"><code>827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la6_mv_joint_lym.p 0.044805">
+                    <td><code>la_models.la6_mv_joint_lym.p</code></td>
+                    <td class="metric-val"><code>0.044805</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.ci_hi 1.58828">
+                    <td><code>la_models.la7_mv_joint_bin_cold.ci_hi</code></td>
+                    <td class="metric-val"><code>1.58828</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.ci_lo 0.895254">
+                    <td><code>la_models.la7_mv_joint_bin_cold.ci_lo</code></td>
+                    <td class="metric-val"><code>0.895254</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.events 427">
+                    <td><code>la_models.la7_mv_joint_bin_cold.events</code></td>
+                    <td class="metric-val"><code>427</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.hr 1.19244">
+                    <td><code>la_models.la7_mv_joint_bin_cold.hr</code></td>
+                    <td class="metric-val"><code>1.19244</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.n 827">
+                    <td><code>la_models.la7_mv_joint_bin_cold.n</code></td>
+                    <td class="metric-val"><code>827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_cold.p 0.228816">
+                    <td><code>la_models.la7_mv_joint_bin_cold.p</code></td>
+                    <td class="metric-val"><code>0.228816</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.ci_hi 0.997356">
+                    <td><code>la_models.la7_mv_joint_bin_lym.ci_hi</code></td>
+                    <td class="metric-val"><code>0.997356</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.ci_lo 0.951747">
+                    <td><code>la_models.la7_mv_joint_bin_lym.ci_lo</code></td>
+                    <td class="metric-val"><code>0.951747</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.events 427">
+                    <td><code>la_models.la7_mv_joint_bin_lym.events</code></td>
+                    <td class="metric-val"><code>427</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.hr 0.974285">
+                    <td><code>la_models.la7_mv_joint_bin_lym.hr</code></td>
+                    <td class="metric-val"><code>0.974285</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.n 827">
+                    <td><code>la_models.la7_mv_joint_bin_lym.n</code></td>
+                    <td class="metric-val"><code>827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la7_mv_joint_bin_lym.p 0.0291331">
+                    <td><code>la_models.la7_mv_joint_bin_lym.p</code></td>
+                    <td class="metric-val"><code>0.0291331</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.ci_hi 1.57344">
+                    <td><code>la_models.la8_mv_joint_cc_cold.ci_hi</code></td>
+                    <td class="metric-val"><code>1.57344</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.ci_lo 0.816803">
+                    <td><code>la_models.la8_mv_joint_cc_cold.ci_lo</code></td>
+                    <td class="metric-val"><code>0.816803</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.events 328">
+                    <td><code>la_models.la8_mv_joint_cc_cold.events</code></td>
+                    <td class="metric-val"><code>328</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.hr 1.13366">
+                    <td><code>la_models.la8_mv_joint_cc_cold.hr</code></td>
+                    <td class="metric-val"><code>1.13366</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.n 651">
+                    <td><code>la_models.la8_mv_joint_cc_cold.n</code></td>
+                    <td class="metric-val"><code>651</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_cold.p 0.453207">
+                    <td><code>la_models.la8_mv_joint_cc_cold.p</code></td>
+                    <td class="metric-val"><code>0.453207</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.ci_hi 0.997715">
+                    <td><code>la_models.la8_mv_joint_cc_lym.ci_hi</code></td>
+                    <td class="metric-val"><code>0.997715</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.ci_lo 0.944208">
+                    <td><code>la_models.la8_mv_joint_cc_lym.ci_lo</code></td>
+                    <td class="metric-val"><code>0.944208</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.events 328">
+                    <td><code>la_models.la8_mv_joint_cc_lym.events</code></td>
+                    <td class="metric-val"><code>328</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.hr 0.970593">
+                    <td><code>la_models.la8_mv_joint_cc_lym.hr</code></td>
+                    <td class="metric-val"><code>0.970593</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.n 651">
+                    <td><code>la_models.la8_mv_joint_cc_lym.n</code></td>
+                    <td class="metric-val"><code>651</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la8_mv_joint_cc_lym.p 0.0337823">
+                    <td><code>la_models.la8_mv_joint_cc_lym.p</code></td>
+                    <td class="metric-val"><code>0.0337823</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.ci_hi 1.12932">
+                    <td><code>la_models.la9_mv_joint_missind_cold.ci_hi</code></td>
+                    <td class="metric-val"><code>1.12932</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.ci_lo 0.982455">
+                    <td><code>la_models.la9_mv_joint_missind_cold.ci_lo</code></td>
+                    <td class="metric-val"><code>0.982455</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.events 512">
+                    <td><code>la_models.la9_mv_joint_missind_cold.events</code></td>
+                    <td class="metric-val"><code>512</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.hr 1.05333">
+                    <td><code>la_models.la9_mv_joint_missind_cold.hr</code></td>
+                    <td class="metric-val"><code>1.05333</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.n 970">
+                    <td><code>la_models.la9_mv_joint_missind_cold.n</code></td>
+                    <td class="metric-val"><code>970</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_cold.p 0.143761">
+                    <td><code>la_models.la9_mv_joint_missind_cold.p</code></td>
+                    <td class="metric-val"><code>0.143761</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.ci_hi 1.00394">
+                    <td><code>la_models.la9_mv_joint_missind_lym.ci_hi</code></td>
+                    <td class="metric-val"><code>1.00394</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.ci_lo 0.960408">
+                    <td><code>la_models.la9_mv_joint_missind_lym.ci_lo</code></td>
+                    <td class="metric-val"><code>0.960408</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.events 512">
+                    <td><code>la_models.la9_mv_joint_missind_lym.events</code></td>
+                    <td class="metric-val"><code>512</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.hr 0.981935">
+                    <td><code>la_models.la9_mv_joint_missind_lym.hr</code></td>
+                    <td class="metric-val"><code>0.981935</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.n 970">
+                    <td><code>la_models.la9_mv_joint_missind_lym.n</code></td>
+                    <td class="metric-val"><code>970</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_models.la9_mv_joint_missind_lym.p 0.10698">
+                    <td><code>la_models.la9_mv_joint_missind_lym.p</code></td>
+                    <td class="metric-val"><code>0.10698</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_n_all 970">
+                    <td><code>la_n_all</code></td>
+                    <td class="metric-val"><code>970</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_n_complete_case 651">
+                    <td><code>la_n_complete_case</code></td>
+                    <td class="metric-val"><code>651</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_n_pack_years_missing 212">
+                    <td><code>la_n_pack_years_missing</code></td>
+                    <td class="metric-val"><code>212</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_n_pack_years_nonna 758">
+                    <td><code>la_n_pack_years_nonna</code></td>
+                    <td class="metric-val"><code>758</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_n_stage_complete 827">
+                    <td><code>la_n_stage_complete</code></td>
+                    <td class="metric-val"><code>827</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_n_stage_missing 143">
+                    <td><code>la_n_stage_missing</code></td>
+                    <td class="metric-val"><code>143</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_ncold_hr_attenuation_ratio 0.939913">
+                    <td><code>la_ncold_hr_attenuation_ratio</code></td>
+                    <td class="metric-val"><code>0.939913</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_pearson_r -0.744">
+                    <td><code>la_pearson_r</code></td>
+                    <td class="metric-val"><code>-0.744</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_pk_miss_med_rfs 370.5">
+                    <td><code>la_pk_miss_med_rfs</code></td>
+                    <td class="metric-val"><code>370.5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_pk_obs_med_rfs 779">
+                    <td><code>la_pk_obs_med_rfs</code></td>
+                    <td class="metric-val"><code>779</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_spearman_rho -0.8581">
+                    <td><code>la_spearman_rho</code></td>
+                    <td class="metric-val"><code>-0.8581</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_stage_miss_med_rfs 571">
+                    <td><code>la_stage_miss_med_rfs</code></td>
+                    <td class="metric-val"><code>571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_stage_obs_med_rfs 714">
+                    <td><code>la_stage_obs_med_rfs</code></td>
+                    <td class="metric-val"><code>714</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="la_vif 2.24">
+                    <td><code>la_vif</code></td>
+                    <td class="metric-val"><code>2.24</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="missing_pack_years_lr_p 0.000121606">
+                    <td><code>missing_pack_years_lr_p</code></td>
+                    <td class="metric-val"><code>0.000121606</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="missing_stage_lr_p 0.0190711">
+                    <td><code>missing_stage_lr_p</code></td>
+                    <td class="metric-val"><code>0.0190711</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="r_loads_rdata true">
+                    <td><code>r_loads_rdata</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="rdata_missing true">
+                    <td><code>rdata_missing</code></td>
+                    <td class="metric-val"><code>True</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_macro_ba 0.932028">
+                    <td><code>s2_macro_ba</code></td>
+                    <td class="metric-val"><code>0.932028</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_n 5951">
+                    <td><code>s2_n</code></td>
+                    <td class="metric-val"><code>5951</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_overall_acc 0.907411">
+                    <td><code>s2_overall_acc</code></td>
+                    <td class="metric-val"><code>0.907411</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_per_class_ba.cancer 0.933138">
+                    <td><code>s2_per_class_ba.Cancer</code></td>
+                    <td class="metric-val"><code>0.933138</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_per_class_ba.lymphocyte 0.942026">
+                    <td><code>s2_per_class_ba.Lymphocyte</code></td>
+                    <td class="metric-val"><code>0.942026</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_per_class_ba.other 0.917072">
+                    <td><code>s2_per_class_ba.Other</code></td>
+                    <td class="metric-val"><code>0.917072</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_per_class_ba.stromal 0.935875">
+                    <td><code>s2_per_class_ba.Stromal</code></td>
+                    <td class="metric-val"><code>0.935875</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s2_reported_ba 0.932">
+                    <td><code>s2_reported_ba</code></td>
+                    <td class="metric-val"><code>0.932</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_macro_ba 0.912941">
+                    <td><code>s3_macro_ba</code></td>
+                    <td class="metric-val"><code>0.912941</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_n 5082">
+                    <td><code>s3_n</code></td>
+                    <td class="metric-val"><code>5082</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_overall_acc 0.897678">
+                    <td><code>s3_overall_acc</code></td>
+                    <td class="metric-val"><code>0.897678</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_per_class_ba.cancer 0.93354">
+                    <td><code>s3_per_class_ba.Cancer</code></td>
+                    <td class="metric-val"><code>0.93354</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_per_class_ba.lymphocyte 0.891008">
+                    <td><code>s3_per_class_ba.Lymphocyte</code></td>
+                    <td class="metric-val"><code>0.891008</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_per_class_ba.other 0.877641">
+                    <td><code>s3_per_class_ba.Other</code></td>
+                    <td class="metric-val"><code>0.877641</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_per_class_ba.stromal 0.949574">
+                    <td><code>s3_per_class_ba.Stromal</code></td>
+                    <td class="metric-val"><code>0.949574</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s3_reported_ba 0.913">
+                    <td><code>s3_reported_ba</code></td>
+                    <td class="metric-val"><code>0.913</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s7_diag_reported_median 1478764">
+                    <td><code>s7_diag_reported_median</code></td>
+                    <td class="metric-val"><code>1478764</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s7_diag_reported_range_hi 329544">
+                    <td><code>s7_diag_reported_range_hi</code></td>
+                    <td class="metric-val"><code>329544</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s7_mr_computed_sum 21808759">
+                    <td><code>s7_mr_computed_sum</code></td>
+                    <td class="metric-val"><code>21808759</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s7_mr_diff 3580428">
+                    <td><code>s7_mr_diff</code></td>
+                    <td class="metric-val"><code>3580428</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="s7_mr_reported_total 18228331">
+                    <td><code>s7_mr_reported_total</code></td>
+                    <td class="metric-val"><code>18228331</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx1_hr 1.39066">
+                    <td><code>tx1_hr</code></td>
+                    <td class="metric-val"><code>1.39066</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx1_p 0.00201258">
+                    <td><code>tx1_p</code></td>
+                    <td class="metric-val"><code>0.00201258</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx2_hr 2.67758">
+                    <td><code>tx2_hr</code></td>
+                    <td class="metric-val"><code>2.67758</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx2_km_p 0.00170408">
+                    <td><code>tx2_km_p</code></td>
+                    <td class="metric-val"><code>0.00170408</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx2_p 0.00249057">
+                    <td><code>tx2_p</code></td>
+                    <td class="metric-val"><code>0.00249057</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx4_hr 1.40185">
+                    <td><code>tx4_hr</code></td>
+                    <td class="metric-val"><code>1.40185</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx4_p 0.0193026">
+                    <td><code>tx4_p</code></td>
+                    <td class="metric-val"><code>0.0193026</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx5_hr 2.81592">
+                    <td><code>tx5_hr</code></td>
+                    <td class="metric-val"><code>2.81592</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx5_p 0.00743423">
+                    <td><code>tx5_p</code></td>
+                    <td class="metric-val"><code>0.00743423</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx6_cold_hr 1.51863">
+                    <td><code>tx6_cold_hr</code></td>
+                    <td class="metric-val"><code>1.51863</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx6_cold_p 0.0292445">
+                    <td><code>tx6_cold_p</code></td>
+                    <td class="metric-val"><code>0.0292445</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx6_lym_hr 1.01527">
+                    <td><code>tx6_lym_hr</code></td>
+                    <td class="metric-val"><code>1.01527</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx6_lym_p 0.528958">
+                    <td><code>tx6_lym_p</code></td>
+                    <td class="metric-val"><code>0.528958</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_events_all 41">
+                    <td><code>tx_events_all</code></td>
+                    <td class="metric-val"><code>41</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_events_luad_lusc_mv 34">
+                    <td><code>tx_events_luad_lusc_mv</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_events_regional 39">
+                    <td><code>tx_events_regional</code></td>
+                    <td class="metric-val"><code>39</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_med_dfs_all100 923">
+                    <td><code>tx_med_dfs_all100</code></td>
+                    <td class="metric-val"><code>923</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_med_dfs_reg85 915">
+                    <td><code>tx_med_dfs_reg85</code></td>
+                    <td class="metric-val"><code>915</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.ci_hi 1.7144">
+                    <td><code>tx_models.tx1_unadj_cont.ci_hi</code></td>
+                    <td class="metric-val"><code>1.7144</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.ci_lo 1.12805">
+                    <td><code>tx_models.tx1_unadj_cont.ci_lo</code></td>
+                    <td class="metric-val"><code>1.12805</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.events 39">
+                    <td><code>tx_models.tx1_unadj_cont.events</code></td>
+                    <td class="metric-val"><code>39</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.hr 1.39066">
+                    <td><code>tx_models.tx1_unadj_cont.hr</code></td>
+                    <td class="metric-val"><code>1.39066</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.n 85">
+                    <td><code>tx_models.tx1_unadj_cont.n</code></td>
+                    <td class="metric-val"><code>85</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx1_unadj_cont.p 0.00201258">
+                    <td><code>tx_models.tx1_unadj_cont.p</code></td>
+                    <td class="metric-val"><code>0.00201258</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.ci_hi 5.06913">
+                    <td><code>tx_models.tx2_unadj_bin.ci_hi</code></td>
+                    <td class="metric-val"><code>5.06913</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.ci_lo 1.41433">
+                    <td><code>tx_models.tx2_unadj_bin.ci_lo</code></td>
+                    <td class="metric-val"><code>1.41433</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.events 39">
+                    <td><code>tx_models.tx2_unadj_bin.events</code></td>
+                    <td class="metric-val"><code>39</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.hr 2.67758">
+                    <td><code>tx_models.tx2_unadj_bin.hr</code></td>
+                    <td class="metric-val"><code>2.67758</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.n 85">
+                    <td><code>tx_models.tx2_unadj_bin.n</code></td>
+                    <td class="metric-val"><code>85</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx2_unadj_bin.p 0.00249057">
+                    <td><code>tx_models.tx2_unadj_bin.p</code></td>
+                    <td class="metric-val"><code>0.00249057</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx4_mv_cont.ci_hi 1.86035">
+                    <td><code>tx_models.tx4_mv_cont.ci_hi</code></td>
+                    <td class="metric-val"><code>1.86035</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx4_mv_cont.ci_lo 1.05635">
+                    <td><code>tx_models.tx4_mv_cont.ci_lo</code></td>
+                    <td class="metric-val"><code>1.05635</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx4_mv_cont.events 34">
+                    <td><code>tx_models.tx4_mv_cont.events</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx4_mv_cont.hr 1.40185">
+                    <td><code>tx_models.tx4_mv_cont.hr</code></td>
+                    <td class="metric-val"><code>1.40185</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx4_mv_cont.n 78">
+                    <td><code>tx_models.tx4_mv_cont.n</code></td>
+                    <td class="metric-val"><code>78</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx4_mv_cont.p 0.0193026">
+                    <td><code>tx_models.tx4_mv_cont.p</code></td>
+                    <td class="metric-val"><code>0.0193026</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx5_mv_bin.ci_hi 6.00954">
+                    <td><code>tx_models.tx5_mv_bin.ci_hi</code></td>
+                    <td class="metric-val"><code>6.00954</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx5_mv_bin.ci_lo 1.31947">
+                    <td><code>tx_models.tx5_mv_bin.ci_lo</code></td>
+                    <td class="metric-val"><code>1.31947</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx5_mv_bin.events 34">
+                    <td><code>tx_models.tx5_mv_bin.events</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx5_mv_bin.hr 2.81592">
+                    <td><code>tx_models.tx5_mv_bin.hr</code></td>
+                    <td class="metric-val"><code>2.81592</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx5_mv_bin.n 78">
+                    <td><code>tx_models.tx5_mv_bin.n</code></td>
+                    <td class="metric-val"><code>78</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx5_mv_bin.p 0.00743423">
+                    <td><code>tx_models.tx5_mv_bin.p</code></td>
+                    <td class="metric-val"><code>0.00743423</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.ci_hi 2.21094">
+                    <td><code>tx_models.tx6_mv_joint_cold.ci_hi</code></td>
+                    <td class="metric-val"><code>2.21094</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.ci_lo 1.0431">
+                    <td><code>tx_models.tx6_mv_joint_cold.ci_lo</code></td>
+                    <td class="metric-val"><code>1.0431</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.events 34">
+                    <td><code>tx_models.tx6_mv_joint_cold.events</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.hr 1.51863">
+                    <td><code>tx_models.tx6_mv_joint_cold.hr</code></td>
+                    <td class="metric-val"><code>1.51863</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.n 78">
+                    <td><code>tx_models.tx6_mv_joint_cold.n</code></td>
+                    <td class="metric-val"><code>78</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_cold.p 0.0292445">
+                    <td><code>tx_models.tx6_mv_joint_cold.p</code></td>
+                    <td class="metric-val"><code>0.0292445</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.ci_hi 1.06434">
+                    <td><code>tx_models.tx6_mv_joint_lym.ci_hi</code></td>
+                    <td class="metric-val"><code>1.06434</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.ci_lo 0.968476">
+                    <td><code>tx_models.tx6_mv_joint_lym.ci_lo</code></td>
+                    <td class="metric-val"><code>0.968476</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.events 34">
+                    <td><code>tx_models.tx6_mv_joint_lym.events</code></td>
+                    <td class="metric-val"><code>34</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.hr 1.01527">
+                    <td><code>tx_models.tx6_mv_joint_lym.hr</code></td>
+                    <td class="metric-val"><code>1.01527</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.n 78">
+                    <td><code>tx_models.tx6_mv_joint_lym.n</code></td>
+                    <td class="metric-val"><code>78</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_models.tx6_mv_joint_lym.p 0.528958">
+                    <td><code>tx_models.tx6_mv_joint_lym.p</code></td>
+                    <td class="metric-val"><code>0.528958</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_n_all 100">
+                    <td><code>tx_n_all</code></td>
+                    <td class="metric-val"><code>100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_n_luad_lusc_mv 78">
+                    <td><code>tx_n_luad_lusc_mv</code></td>
+                    <td class="metric-val"><code>78</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_n_regional 85">
+                    <td><code>tx_n_regional</code></td>
+                    <td class="metric-val"><code>85</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_reg_hist_counts.luad 49">
+                    <td><code>tx_reg_hist_counts.LUAD</code></td>
+                    <td class="metric-val"><code>49</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_reg_hist_counts.lusc 30">
+                    <td><code>tx_reg_hist_counts.LUSC</code></td>
+                    <td class="metric-val"><code>30</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="tx_reg_hist_counts.other 6">
+                    <td><code>tx_reg_hist_counts.Other</code></td>
+                    <td class="metric-val"><code>6</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_27 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_27 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_27/README.md" target="_blank" rel="noopener"><code>case_27/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_27/reproduce_audit.py" target="_blank" rel="noopener"><code>case_27/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_27/make_figures.py" target="_blank" rel="noopener"><code>case_27/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_27/audit_metrics.json" target="_blank" rel="noopener"><code>case_27/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_27/explore.ipynb" target="_blank" rel="noopener"><code>case_27/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_27/case_27_audit_brief.pdf" target="_blank" rel="noopener"><code>case_27/case_27_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>nature_source_data/41591_2020_900_MOESM3_ESM.xlsx</code></td>
+                      <td class="nowrap">92.9 KB</td>
+                      <td><code title="b24a8c8248bb23d9d2951bb58269a13c4e7c4a9713b6c799b0749de0a7fb03dc">b24a8c8248bb&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-020-0900-x/MediaObjects/41591_2020_900_MOESM3_ESM.xlsx" target="_blank" rel="noopener">static-content.springer.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>tx100_compath/LICENSE</code></td>
+                      <td class="nowrap">34.3 KB</td>
+                      <td><code title="3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986">3972dc9744f6&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/qalid7/tx100_compath.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>tx100_compath/README.md</code></td>
+                      <td class="nowrap">284 B</td>
+                      <td><code title="799f20587cbdf8e07edd375c49e929c758140c81195f63127fc8070ffe409186">799f20587cbd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/qalid7/tx100_compath.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>tx100_compath/tx100Lung_compath_final.R</code></td>
+                      <td class="nowrap">80.7 KB</td>
+                      <td><code title="d5173e1ef45d0d2f2523892a2bf0a78803254ce29d0e63ab719b2012ca3ccc4c">d5173e1ef45d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/qalid7/tx100_compath.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_26/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_26 &middot; Abel, Kirkup et al., npj Precision Oncology (2024)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_28/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_28 &middot; Vanguri et al., Nature Cancer (2022)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_27</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>

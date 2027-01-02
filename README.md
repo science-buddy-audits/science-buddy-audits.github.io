@@ -8,19 +8,19 @@ Independent, independently executable computational audits of published biomedic
 
 ## What We Do
 
-Across **49 listed studies** (**46 completed dossiers** and **3 documented abstentions**), each completed dossier evaluates whether selected headline quantitative claims hold up under basic computational and statistical hygiene using public manuscripts, public code, and SHA-256-verified public datasets. Each cluster ships with pinned dependencies (`pyproject.toml` + `uv.lock`), a deterministic data fetcher (`download_data.py`), standalone reproduction scripts (`reproduce_audit.py`), and 4-layer briefs.
+Across **54 listed studies** (**50 completed dossiers** and **4 documented abstentions**), each completed dossier evaluates whether selected headline quantitative claims hold up under basic computational and statistical hygiene using public manuscripts, public code, and SHA-256-verified public datasets. Each cluster ships with pinned dependencies (`pyproject.toml` + `uv.lock`), a deterministic data fetcher (`download_data.py`), standalone reproduction scripts (`reproduce_audit.py`), and 4-layer briefs.
 
 We also publish an expected-robust calibration cluster (of 10 studies: 5 held, 2 were fragile, 0 were invalidated, and 3 abstained; this documents calibration outcomes and does not estimate sensitivity, specificity, or a population false-positive rate). A finding of *Fragile* or *Invalidated* documents a verifiable computational or methodological issue in the publicly staged artifacts and is **not** an allegation of scientific misconduct.
 
 ## Published Audit Clusters
 
-Across **4 clusters** (**49 studies listed**: 10 Holds, 23 Fragile, 13 Invalidated [includes 1 mixed-evidence case], 3 Abstained):
+Across **4 clusters** (**54 studies listed**: 10 Holds, 27 Fragile, 13 Invalidated [includes 1 mixed-evidence case], 4 Abstained):
 
 | Cluster | Listed | Holds | Fragile | Invalidated | Abstained | Repository |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | **Clinical ML Biomarkers** | 10 | 2 | 7 | 1 | 0 | [`clinical-ml-biomarker-audits`](https://github.com/science-buddy-audits/clinical-ml-biomarker-audits) |
 | **Community Requests** | 5 | 0 | 3 | 2 | 0 | [`community-requested-audits`](https://github.com/science-buddy-audits/community-requested-audits) |
-| **Negative Controls** | 22 | 8 | 9 | 2 | 3 | [`calibration-negative-controls`](https://github.com/science-buddy-audits/calibration-negative-controls) |
+| **Negative Controls** | 27 | 8 | 13 | 2 | 4 | [`calibration-negative-controls`](https://github.com/science-buddy-audits/calibration-negative-controls) |
 | **Poore et al. (2020)** | 12 | 0 | 4 | 8 | 0 | [`poore-2020-tcga-microbiome-audits`](https://github.com/science-buddy-audits/poore-2020-tcga-microbiome-audits) |
 
 ## Runnable Verification Example

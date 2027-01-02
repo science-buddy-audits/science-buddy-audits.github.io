@@ -1,0 +1,2263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saltz et al., Cell Reports (2018) (case_29) — Science Buddy Audits</title>
+  <meta name="description" content="Independent reanalysis of 4,612 patients and 5,202 slides reproduces pan-cancer spatial immune-cell fractions, molecular correlations, and visual pattern enrichments verbatim, but shows that the published linear density adjustment leaves strong residual density and hospital-linke">
+  <meta property="og:title" content="Saltz et al., Cell Reports (2018) (case_29) — Science Buddy Audits">
+  <meta property="og:description" content="Independent reanalysis of 4,612 patients and 5,202 slides reproduces pan-cancer spatial immune-cell fractions, molecular correlations, and visual pattern enrichments verbatim, but shows that the published linear density adjustment leaves strong residual density and hospital-linke">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://science-buddy-audits.github.io/cases/negative_controls_v1/case_29/index.html">
+  <meta property="og:image" content="https://science-buddy-audits.github.io/calibration-negative-controls/case_29/figures/fig1_survival_fdr_and_hr_sensitivity.png">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="../../../index.html">Science Buddy Audits</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../index.html">Registry</a>
+        <a href="../../../methodology.html">Methodology</a>
+        <a href="../../../corrections.html">Verify &amp; Corrections</a>
+        <a href="https://github.com/science-buddy-audits" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Registry</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../../index.html?cluster=negative_controls_v1#registry">Negative Controls</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">case_29</span>
+    </nav>
+
+    <header class="case-header">
+      <div class="case-badges">
+        <span class="badge badge-fragile">Fragile</span>
+        
+        
+        
+      </div>
+
+      <h1 class="case-title">Spatial Organization and Molecular Correlation of Tumor-Infiltrating Lymphocytes Using Deep Learning on Pathology Images</h1>
+
+      <div class="case-meta">
+        <span class="case-citation">Saltz et al., Cell Reports (2018)</span>
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.1016/j.celrep.2018.03.086" target="_blank" rel="noopener">doi:10.1016/j.celrep.2018.03.086 &#8599;</a>
+        
+        
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5943714/" target="_blank" rel="noopener">PMC5943714 &#8599;</a>
+        
+        
+      </div>
+
+      <div class="case-actions">
+        
+          <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_29/case_29_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+        
+        
+          <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/tree/main/case_29" target="_blank" rel="noopener">GitHub Dossier &#8599;</a>
+        
+        <button type="button" class="btn-secondary" id="copy-citation-btn" data-copy-text="Science Buddy Audits. case_29 Audit Dossier in Negative Controls. https://science-buddy-audits.github.io/cases/negative_controls_v1/case_29/index.html. Auditing DOI: 10.1016/j.celrep.2018.03.086.">Copy Citation</button>
+        <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/issues/new?title=%5Bcase_29%5D%20Feedback%20/%20Right%20of%20Reply%20%28Saltz%20et%20al.%2C%20Cell%20Reports%20%282018%29%29" target="_blank" rel="noopener">Report Error / Right of Reply &#8599;</a>
+      </div>
+    </header>
+
+    
+      <section class="case-summary-panel" aria-label="Audit summary">
+        
+          <p class="case-verdict-subtitle">Pan-cancer immune maps and tissue-pattern counts reproduce closely, but the headline survival claim for spatial clustering scores breaks down under tissue-area and nonlinear density controls.</p>
+        
+
+        
+          <div class="kpi-grid">
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Survival links</div>
+                <div class="kpi-value">5 down to 0 of 52</div>
+                
+                  <div class="kpi-sub">Once slide tissue area and curved density effects are controlled within each cancer type, none of the 52 clustering survival tests hold up.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-warn">
+                <div class="kpi-label">Slide-size overlap</div>
+                <div class="kpi-value">69% hospital-driven</div>
+                
+                  <div class="kpi-sub">In breast cancer, more than two-thirds of the variation in scanned tissue area came simply from which hospital prepared the slide.</div>
+                
+              </div>
+            
+              <div class="kpi-card kpi-good">
+                <div class="kpi-label">Descriptive maps</div>
+                <div class="kpi-value">5,202 slides match</div>
+                
+                  <div class="kpi-sub">Pan-cancer immune-cell levels, molecular links, and visual tissue-pattern counts all reproduced closely on the public tables.</div>
+                
+              </div>
+            
+          </div>
+        
+
+        
+          <div class="exec-summary-box">
+            <h2>What did we find?</h2>
+            <div class="brief-prose"><p>Every descriptive pan-cancer immune map, molecular agreement check, and pathologist-scored tissue pattern count in this landmark digital-pathology study reproduced closely across 4,612 patients and 5,202 microscope slides. However, the headline prognostic claim—that automated local clustering scores predict patient survival beyond overall immune-cell density—proved fragile because the published adjustment left strong overlap with total tissue size and curved immune-density effects, and simpler density alone outperformed the complex clustering scores.</p></div>
+          </div>
+        
+      </section>
+
+      <div class="case-tabs" role="tablist" aria-label="Case dossier views">
+        <button type="button" class="case-tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="true" data-tab="brief">
+          Audit Brief (4 Layers)
+        </button>
+        
+          <button type="button" class="case-tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" data-tab="pdf">
+            PDF Brief
+          </button>
+        
+        
+          <button type="button" class="case-tab" role="tab" id="tab-metrics" aria-controls="panel-metrics" aria-selected="false" data-tab="metrics">
+            Verified Metrics (154)
+          </button>
+        
+        <button type="button" class="case-tab" role="tab" id="tab-reproduce" aria-controls="panel-reproduce" aria-selected="false" data-tab="reproduce">
+          Reproduce &amp; Data
+        </button>
+      </div>
+
+      <!-- Panel 1: Native 4-Layer Audit Brief -->
+      <section class="case-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+        
+          <div class="layer-bar" role="toolbar" aria-label="Filter brief by audience layer">
+            <span class="layer-bar-label">Depth:</span>
+            <button type="button" class="layer-pill is-active" data-layer="all" aria-pressed="true">All Layers</button>
+            
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="false" title="Understand the study and our findings in everyday language.">
+                Layer 0: Plain English
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false" title="Read the implications for clinicians, editors, and decision-makers.">
+                Layer 1: Executive
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false" title="Follow the residualization forensics, survival sensitivity checks, and descriptive replications.">
+                Layer 2: Methods
+              </button>
+            
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false" title="Examine the exact tables, data provenance, model specifications, and offline commands.">
+                Layer 3: Technical
+              </button>
+            
+          </div>
+        
+
+        <div class="brief-sections" id="brief-sections">
+          
+            <article class="brief-section brief-section-primer" id="layer-0" data-layer="0">
+              <h2 class="brief-section-title">Layer 0 · Plain-English Guide (No Science or Stats Background Needed)</h2>
+
+              
+                <div class="brief-prose"><h4>What the study is trying to do</h4>
+<p>When a tumor is removed or biopsied, the body&#x27;s immune system often sends white blood cells—especially <strong>lymphocytes</strong>—into and around the cancer to fight it. Pathologists have known for years that patients with more immune cells inside their tumors often live longer, and that <em>how</em> those immune cells are arranged (spread evenly across the tumor, clustered in pockets, or lined up around the border) might carry extra clues.</p>
+<p>Counting immune cells by eye across thousands of microscope slides is slow and subjective. This study trained an artificial-intelligence system to scan routine pink-and-purple cancer slides from a large public cancer archive and automatically map where immune cells sit. The authors then asked two big questions: first, do these automated immune maps match independent genetic measurements and expert visual categories across 13 cancer types? Second, do mathematical scores describing how tightly immune cells cluster together predict how long patients survive—even after accounting for how many immune cells are present overall?</p>
+<h4>What was measured and how</h4>
+<p>The authors released official summary tables covering <strong>4,612 cancer patients</strong> across <strong>13 tumor types</strong> (with <strong>5,202 individual microscope slides</strong> scored for overall visual patterns). For each slide, the software divided the tissue into tiny square patches and counted what percentage of tissue patches contained immune cells. It then grouped nearby immune patches into clusters and calculated four mathematical clustering scores.</p>
+<p>Because raw clustering scores naturally rise or fall whenever a slide simply has more immune cells, the authors created <strong>adjusted clustering scores</strong> meant to strip out overall immune-cell density. Separately, pathologists visually sorted all 5,202 immune maps into six broad categories (such as widespread &quot;brisk&quot; infiltration versus scattered &quot;non-brisk&quot; pockets). Because the raw microscope image files and neural-network training patches were not part of this tabular release, our audit tested every statistical claim from the official released tables onward.</p>
+<h4>Key concepts and numbers, explained</h4>
+<p>A few everyday ideas make the findings easy to follow:</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Concept or Term</th>
+                        
+                          <th scope="col">What It Means in Plain English</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>Tumor-infiltrating lymphocytes</strong></td>
+                          
+                            <td>Immune cells that have moved into or around a tumor. More of them generally signals a stronger immune response against the cancer.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Local clustering scores</strong></td>
+                          
+                            <td>Mathematical summaries of how immune-cell patches are grouped on a slide—for example, whether they form a few wide patches or many separate clusters.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Density and slide-size adjustment</strong></td>
+                          
+                            <td>A straight-line subtraction meant to remove overall immune-cell amount from a clustering score. If the true relationship is curved, or if bigger tissue pieces automatically produce higher scores, a simple straight-line adjustment leaves hidden overlap behind.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Hospital-site differences</strong></td>
+                          
+                            <td>Slides prepared at different hospitals vary dramatically in how large a piece of tissue is placed on the glass slide. That hospital-level geometry can leak into spatial scores.</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Survival risk ratio</strong></td>
+                          
+                            <td>Compares how quickly patients die over time as a score rises. A value of 1.0 means no difference; values above 1.0 mean higher risk (shorter survival) and values below 1.0 mean lower risk (longer survival).</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>Multiple-testing correction</strong></td>
+                          
+                            <td>When you run 52 separate survival tests across 13 cancers and 4 scores, some will look promising purely by chance. A stricter threshold filters out false alarms.</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>What our audit found</h4>
+<p>We independently rebuilt every calculation on the official released tables and found a sharp divide between the <strong>descriptive mapping resource</strong> (which held up very well) and the <strong>headline survival claim for local clustering scores</strong> (which proved fragile):</p>
+<ol><li><strong>All descriptive immune maps and visual pattern counts reproduced closely.</strong> Stomach cancer (<strong>14.7%</strong>) and rectal cancer (<strong>13.0%</strong>) had the highest average immune-cell coverage, while eye melanoma—included as an immune-poor negative control—sat near zero (<strong>0.16%</strong>). Automated slide measurements agreed moderately with independent genetic immune measurements across cancer types and showed no false signal in eye melanoma. All six pathologist visual pattern counts across <strong>5,202 slides</strong> matched the paper down to the exact slide.</li><li><strong>The published clustering adjustment left heavy overlap with immune density and total slide size.</strong> Reverse-engineering the authors&#x27; adjusted scores showed they behaved like a simple straight-line subtraction across all cancers combined. Inside breast cancer, the &quot;adjusted&quot; cluster-spread score still tracked overall immune density strongly in reverse. Inside skin melanoma, the &quot;adjusted&quot; cluster-count score still tracked total tissue area on the slide very strongly—and in breast cancer, <strong>69%</strong> of the variation in scanned tissue area came simply from which hospital contributed the slide.</li><li><strong>The 5-of-52 survival headline dropped to 1 of 52 on the released table, and to 0 of 52 after proper controls.</strong> The paper reported 5 survival links passing multiple-testing correction out of 52 tests while controlling for patient age and sex (two columns that were not included in the public summary table). On the public table alone, only <strong>1 of 52</strong> tests passed correction (skin melanoma cluster count). Once we removed both curved immune-density effects and total slide tissue area within each cancer type, <strong>0 of 52</strong> tests passed correction.</li><li><strong>Breast-cancer clustering survival faded under both tissue-area and hospital controls, while simple immune density beat both complex scores.</strong> In breast cancer (919 patients, 130 deaths), the cluster-spread survival link weakened to no clear difference after controlling for tissue area and curved density (risk ratio <strong>1.10</strong>) or when comparing patients only within the same hospital (risk ratio <strong>1.10</strong>). In skin melanoma (368 patients, 177 deaths), the cluster-count link stayed noticeable on its own, yet a simple measure of overall immune-cell density alone predicted survival even more strongly in both breast cancer and skin melanoma.</li></ol></div>
+              
+
+              
+                <div class="callout callout-warn">
+                  
+                    <div class="callout-title">What should I take away?</div>
+                  
+                  <div class="brief-prose"><p>This study&#x27;s pan-cancer immune-cell maps, molecular comparisons, and visual tissue-pattern classifications are solid, reproducible scientific resources. However, the claim that mathematically adjusted local clustering scores provide five independent survival biomarkers beyond overall immune-cell density does not hold up once curved density effects and hospital-linked slide tissue size are accounted for.</p>
+<p>Our verdict is <strong>Fragile</strong>. Future pathology studies testing spatial clustering as a survival biomarker should control for both total scanned tissue area and hospital-site differences, and benchmark against simple immune-cell density.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-1" data-layer="1">
+              <h2 class="brief-section-title">Layer 1 · Executive Summary (For Clinicians, Editors & Decision-Makers)</h2>
+
+              
+                <div class="brief-prose"><p>This audit independently evaluates <em>Saltz et al.</em> (<em>Cell Reports</em>, 2018, PMC5943714), which generated convolutional-neural-network (CNN) tumor-infiltrating lymphocyte (TIL) maps across 13 TCGA cancer types (N = 4,612 participants in Table S1; N = 5,202 slides in the global pattern-label table). <em>Scope disclosure:</em> raw TCGA whole-slide images and CNN training patches are not staged, so upstream patch classification accuracy (Figure 2) was not re-evaluated; additionally, Table S1 omits clinical age and sex covariates (used in the paper&#x27;s Figure 6B Cox models) and omits separate molecular CD8/CD4 T-cell columns (reporting aggregate lymphocytes instead).</p></div>
+              
+
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 1 · Pan-Cancer Survival FDR Counts and BRCA/SKCM Hazard Ratio Sensitivity</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_29/figures/fig1_survival_fdr_and_hr_sensitivity.png" data-zoom-title="Figure 1 · Pan-Cancer Survival FDR Counts and BRCA/SKCM Hazard Ratio Sensitivity" data-zoom-caption="Panel A: Count of Benjamini-Hochberg FDR < 0.05 overall-survival Cox associations out of 52 (4 clustering indices across 13 TCGA tumor types), comparing the published count with age/sex (5/52, dotted), Table S1 baseline without age/sex (1/52, solid), 1%-99% winsorized indices (2/52, hatched), and within-cancer log_til + log_area residualized indices (0/52, cross-hatched). Panel B: Overall survival hazard ratios per 1-SD (with 95% confidence intervals) for BRCA Ball_Hall (N = 919, 130 events; TSS-stratified N = 873) and SKCM Banfeld_Raftery (N = 368, 177 events; TSS-stratified N = 357) compared against a matched simple log_til density baseline (BRCA N = 942; SKCM N = 370)." aria-label="Enlarge figure: Figure 1 · Pan-Cancer Survival FDR Counts and BRCA/SKCM Hazard Ratio Sensitivity">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_29/figures/fig1_survival_fdr_and_hr_sensitivity.png" alt="Figure 1 · Pan-Cancer Survival FDR Counts and BRCA/SKCM Hazard Ratio Sensitivity" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Panel A: Count of Benjamini-Hochberg FDR < 0.05 overall-survival Cox associations out of 52 (4 clustering indices across 13 TCGA tumor types), comparing the published count with age/sex (5/52, dotted), Table S1 baseline without age/sex (1/52, solid), 1%-99% winsorized indices (2/52, hatched), and within-cancer log_til + log_area residualized indices (0/52, cross-hatched). Panel B: Overall survival hazard ratios per 1-SD (with 95% confidence intervals) for BRCA Ball_Hall (N = 919, 130 events; TSS-stratified N = 873) and SKCM Banfeld_Raftery (N = 368, 177 events; TSS-stratified N = 357) compared against a matched simple log_til density baseline (BRCA N = 942; SKCM N = 370).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Clinical and scientific question</h4>
+<p>Digital whole-slide H&amp;E pathology images offer a scalable way to quantify tumor-infiltrating lymphocytes (TILs) without expensive multiplex staining. Saltz et al. asked whether automated 50-micron TIL maps across 13 TCGA tumor types correlate with genomic immune estimates, reveal reproducible histopathological patterns, and—crucially—whether local spatial clustering indices derived from affinity propagation add independent overall-survival (OS) prognostic information beyond overall TIL density.</p>
+<h4>2. What held up</h4>
+<ul><li><strong>Pan-cancer spatial TIL distributions and negative control (same-data replication, N = 4,612):</strong> Spatial TIL fractions closely reproduce Figure 3A, with high mean infiltration in gastric (STAD 14.67% vs. reported 14.6%), rectal (READ 13.00% vs. 13.0%), and lung squamous (LUSC 11.71% vs. 11.6%) cancers, and near-zero infiltration in the uveal melanoma negative control (UVM 0.16% vs. ~1%).</li><li><strong>Spatial-molecular correlation and raw clustering geometry (same-data replication):</strong> Image-derived <code>til_percentage</code> correlates positively with molecular TIL estimates across tumors (e.g., BLCA Spearman rho = 0.454, p = 5.16e-16, N = 288) with null correlation in UVM (rho = 0.103, p = 0.423, N = 63). Raw clustering indices match published geometric correlations verbatim: <code>Ball_Hall</code> vs. <code>CE_mean</code> (rho = 0.946 vs. 0.95) and <code>Banfeld_Raftery</code> vs. <code>number_of_clusters</code> (rho = 0.955 vs. 0.95).</li><li><strong>Global structural patterns and aggregate molecular lymphocyte proxy (same-data replication &amp; proxy test):</strong> All six slide-level counts in the global pattern-label table (N = 5,202) match the manuscript verbatim (Brisk Diffuse 1,856; Brisk Band-like 1,185; Non-Brisk Multifocal 1,083; Non-Brisk Focal 874; None 143; Indeterminate 61), and Fisher enrichments replicate strongly (BRCA Non-Brisk Focal BH p = 2.10e-82; SKCM Brisk Band-like BH p = 7.21e-09; Immune Subtype C3 depletion BH p = 5.33e-27). Using aggregate molecular lymphocytes as a proxy (N = 4,263), Brisk patterns retain higher molecular lymphocyte proportion after adjusting for cancer type and spatial TIL percentage (OLS beta = +0.0244, p = 4.94e-06).</li></ul>
+<h4>3. What weakens the headline claim</h4>
+<ul><li><strong>Incomplete linear adjustment and strong tissue-area / hospital confounding:</strong> Reverse-engineering confirms the published adjusted indices match a pooled linear ANCOVA (<code>Ball_Hall ~ til_percentage + Study</code>, R² = 0.9934), leaving pronounced within-cancer confounding: BRCA <code>Ball_Hall_Adjusted</code> retains Spearman rho = -0.456 with <code>til_percentage</code> and rho = +0.515 with slide tissue area (<code>total_patches</code>), while SKCM <code>Banfeld_Raftery_Adjusted</code> retains rho = +0.835 with tissue area. Within BRCA, TCGA Tissue Source Site (TSS) accounts for R² = 0.687 of the variance in <code>log_area</code>, tying spatial cluster indices directly to institutional slide geometry.</li><li><strong>Collapse of the 5/52 FDR-significant survival claim under nonlinear density and area controls:</strong> On released Table S1 (without omitted <code>age</code>/<code>sex</code>), baseline 52-test Cox models yield only 1/52 tests at BH &lt; 0.05 (SKCM <code>Banfeld_Raftery_Adjusted</code> HR = 0.768, p = 7.50e-04, BH = 0.039; BRCA <code>Ball_Hall_Adjusted</code> HR = 1.177, p = 3.24e-03, BH = 0.084). After within-cancer residualization on <code>log_til + log_area</code>, <strong>0/52</strong> associations survive BH &lt; 0.05 (see Figure 1).</li><li><strong>BRCA attenuation and superior simple-density baseline:</strong> In BRCA (N = 919; 130 OS events), <code>Ball_Hall</code> attenuates to non-significance under both <code>log_til + log_area</code> residualization (HR = 1.098, p = 0.146, BH = 0.823) and TSS stratification (HR = 1.097, p = 0.181, N = 873). In SKCM (N = 368; 177 OS events), <code>Banfeld_Raftery</code> remains nominally significant under both controls (HR = 0.758, p = 0.0017, BH = 0.089; TSS-stratified HR = 0.698, p = 4.78e-04, N = 357), yet a matched simple <code>log_til</code> baseline outperforms both adjusted clustering indices in unadjusted prognostic signal strength in BRCA (HR = 0.783, p = 0.0039) and SKCM (HR = 0.738, p = 8.34e-06) (see Figure 1).</li></ul>
+<h4>4. Clinical and editorial implications</h4>
+<p>The TILMap dataset and global histopathological pattern labels remain a high-value descriptive resource for pan-cancer tumor-microenvironment research. However, editors and translational investigators should not treat the published density-adjusted local clustering indices—particularly BRCA <code>Ball_Hall_Adjusted</code>—as validated independent prognostic biomarkers without explicit control for scanned tissue area, nonlinear TIL density, institutional TSS batch structure, and clinical covariates.</p>
+<h4>5. What evidence would resolve uncertainty</h4>
+<p>Releasing the exact age/sex-linked survival analysis table and scripts for the 52 Cox tests, re-evaluating spatial clustering metrics normalized by scanned tissue area and stratified by contributing institution in external multi-center cohorts (especially BRCA and SKCM), and releasing separate molecular CD8/CD4 T-cell tables to directly verify Figure 7B would resolve remaining uncertainties.</p></div>
+              
+
+              
+                <div class="callout callout-warn">
+                  
+                    <div class="callout-title">Why the Verdict Is 'Fragile'</div>
+                  
+                  <div class="brief-prose"><p>We assign <strong>Fragile</strong> (<code>reproduced_fragile</code>) because the descriptive pan-cancer TIL maps, molecular correlations, and global pattern enrichments replicate cleanly on the official GDC tables, and SKCM retains nominal prognostic signal under sensitivity controls—yet the primary inferential survival claim (5/52 BH-significant local clustering associations beyond TIL density) drops to 1/52 on Table S1 and 0/52 after nonlinear density and tissue-area adjustment, with BRCA <code>Ball_Hall</code> attenuating to null under both tissue-area and hospital-site controls.</p></div>
+                </div>
+              
+            </article>
+          
+            <article class="brief-section" id="layer-2" data-layer="2">
+              <h2 class="brief-section-title">Layer 2 · Methodological Walkthrough (For Scientists in Any Field)</h2>
+
+              
+                <div class="brief-prose"><p>All computed metrics below are reproduced deterministically offline by <code>reproduce_audit.py</code> (<code>audit_metrics.json</code>) directly from the five official NCI GDC TILMap publication tables (see Figure 2).</p></div>
+              
+
+              
+                <div class="brief-table-wrap">
+                  
+                  <table class="brief-table">
+                    <thead>
+                      <tr>
+                        
+                          <th scope="col">Claim / Check</th>
+                        
+                          <th scope="col">Evidence Type &amp; Denominator</th>
+                        
+                          <th scope="col">Reproduced Original Result</th>
+                        
+                          <th scope="col">Sensitivity / Control Result</th>
+                        
+                          <th scope="col">Audit Assessment</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr>
+                          
+                            <td><strong>C1 · Pan-Cancer Spatial TIL %</strong></td>
+                          
+                            <td>Same-data replication (Table S1, N = 4,612; 13 cancers)</td>
+                          
+                            <td>STAD <strong>14.67%</strong>, READ <strong>13.00%</strong>, LUSC <strong>11.71%</strong>, UVM <strong>0.16%</strong></td>
+                          
+                            <td>Matches paper (14.6%, 13.0%, 11.6%, ~1% negative control)</td>
+                          
+                            <td>Replicated</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C2 · Spatial vs. Molecular TIL</strong></td>
+                          
+                            <td>Same-data replication (BLCA N = 288; UVM N = 63)</td>
+                          
+                            <td>BLCA rho = <strong>0.4535</strong> (p = 5.16e-16); UVM rho = <strong>0.1027</strong> (p = 0.423)</td>
+                          
+                            <td>Positive concordance in immunogenic tumors; null in UVM control</td>
+                          
+                            <td>Replicated</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C3 · Clustering &amp; ANCOVA Forensics</strong></td>
+                          
+                            <td>Same-data replication (N = 4,507; BRCA N = 921; SKCM N = 382)</td>
+                          
+                            <td>Raw <code>Ball_Hall</code>~<code>CE_mean</code> rho = <strong>0.9455</strong>; <code>Banfeld_R</code>~<code>N_cl</code> rho = <strong>0.9552</strong>; TSV-Table S1 diff = <strong>0.0</strong></td>
+                          
+                            <td>Pooled ANCOVA R² = <strong>0.9934</strong>; BRCA <code>Ball_Hall_Adj</code>~<code>til</code> rho = <strong>-0.456</strong>; SKCM <code>BR_Adj</code>~area rho = <strong>+0.835</strong>; BRCA TSS→<code>log_area</code> R² = <strong>0.687</strong></td>
+                          
+                            <td>Confounded adjustment</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C4 · 52-Test Cox Survival &amp; Baselines</strong></td>
+                          
+                            <td>Proxy / sensitivity (Table S1 without age/sex; BRCA N = 919, SKCM N = 368)</td>
+                          
+                            <td>Model A baseline: <strong>1/52</strong> BH &lt; 0.05 (SKCM HR = <strong>0.768</strong>, BH = 0.039; BRCA HR = <strong>1.177</strong>, BH = 0.084). Model B winsorized: <strong>2/52</strong></td>
+                          
+                            <td>Model C (<code>log_til + log_area</code> resid.): <strong>0/52</strong> BH &lt; 0.05 (BRCA HR = <strong>1.098</strong>, p = 0.146; SKCM HR = <strong>0.758</strong>, p = 0.0017, BH = 0.089). Model D TSS-strat: BRCA HR = <strong>1.097</strong> (p = 0.181), SKCM HR = <strong>0.698</strong> (p = 4.78e-04). Model F <code>log_til</code>: BRCA <strong>0.783</strong>, SKCM <strong>0.738</strong> (p = 8.34e-06)</td>
+                          
+                            <td>Fragile</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C5 · Global Structural Patterns</strong></td>
+                          
+                            <td>Same-data replication (<code>TIL-Pattern-Labels.csv</code> N = 5,202; Table S1 N = 4,580)</td>
+                          
+                            <td>All 6 slide counts match verbatim (e.g., Brisk Diffuse <strong>1,856</strong>, Indeterminate <strong>61</strong>)</td>
+                          
+                            <td>Fisher BH: BRCA Non-Brisk Focal <strong>2.10e-82</strong>; SKCM Band-like <strong>7.21e-09</strong>; C3 Band-like <strong>5.33e-27</strong></td>
+                          
+                            <td>Replicated</td>
+                          
+                        </tr>
+                      
+                        <tr>
+                          
+                            <td><strong>C6 · Molecular Lymphocytes in Brisk Patterns</strong></td>
+                          
+                            <td>Proxy test (Table S1 N = 4,263; aggregate <code>Lymphocytes</code>)</td>
+                          
+                            <td>OLS <code>Lymphocytes ~ Brisk + Study + til_percentage</code>: beta = <strong>+0.0244</strong> (p = 4.94e-06)</td>
+                          
+                            <td>Supports aggregate lymphocyte enrichment; cannot test CD8 vs. CD4 directly</td>
+                          
+                            <td>Proxy supported</td>
+                          
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              
+
+              
+
+              
+                
+                  <figure class="brief-figure">
+                    
+                      <div class="brief-figure-title">Figure 2 · Residualization Forensics and Replicated Pan-Cancer Descriptive Metrics</div>
+                    
+                    <button type="button" class="figure-zoom-btn" data-zoom-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_29/figures/fig2_forensics_and_descriptive_replication.png" data-zoom-title="Figure 2 · Residualization Forensics and Replicated Pan-Cancer Descriptive Metrics" data-zoom-caption="Panel A: Residualization and hospital-site forensics on Table S1 (N = 4,612 participants), showing Spearman correlations of published adjusted clustering indices with slide tissue area (total_patches) and nonlinear TIL density (til_percentage) in SKCM (N = 382) and BRCA (N = 921), alongside TCGA Tissue Source Site variance explained in BRCA log_area (R^2 = 0.687, N = 924) and pooled linear ANCOVA reverse-engineering fit for Ball_Hall adjustment (R^2 = 0.993, N = 4,507). Panel B: Exact replications of pan-cancer mean spatial TIL percentage across representative tumor types (top, including UVM negative control hatched at 0.16%) and global histopathological structural pattern counts across all N = 5,202 slides in TIL-Pattern-Labels.csv (bottom)." aria-label="Enlarge figure: Figure 2 · Residualization Forensics and Replicated Pan-Cancer Descriptive Metrics">
+                      <img src="https://science-buddy-audits.github.io/calibration-negative-controls/case_29/figures/fig2_forensics_and_descriptive_replication.png" alt="Figure 2 · Residualization Forensics and Replicated Pan-Cancer Descriptive Metrics" loading="lazy">
+                    </button>
+                    
+                      <figcaption>Panel A: Residualization and hospital-site forensics on Table S1 (N = 4,612 participants), showing Spearman correlations of published adjusted clustering indices with slide tissue area (total_patches) and nonlinear TIL density (til_percentage) in SKCM (N = 382) and BRCA (N = 921), alongside TCGA Tissue Source Site variance explained in BRCA log_area (R^2 = 0.687, N = 924) and pooled linear ANCOVA reverse-engineering fit for Ball_Hall adjustment (R^2 = 0.993, N = 4,507). Panel B: Exact replications of pan-cancer mean spatial TIL percentage across representative tumor types (top, including UVM negative control hatched at 0.16%) and global histopathological structural pattern counts across all N = 5,202 slides in TIL-Pattern-Labels.csv (bottom).</figcaption>
+                    
+                  </figure>
+                
+              
+
+              
+                <div class="brief-prose"><h4>1. Replicated Pan-Cancer Descriptive Resource (C1, C2, C5, C6)</h4>
+<p><strong>Question:</strong> Do the pan-cancer TIL densities, molecular concordance checks, and global histopathological structural patterns reproduce from the official GDC release?</p>
+<p><strong>What we tested and found:</strong> Using <code>TILMap_TableS1.xlsx</code> (N = 4,612 participants across 13 TCGA studies) and <code>TIL-Pattern-Labels.csv</code> (N = 5,202 slides), every descriptive pillar replicated closely (see Figure 2B). Mean spatial TIL fractions reproduced highest in STAD (14.67%), READ (13.00%), and LUSC (11.71%) and lowest in the UVM negative control (0.16%). Comparing spatial <code>til_percentage</code> against molecular TIL (<code>Leukocyte Fraction</code> × <code>Lymphocytes</code>) yielded Spearman rho = 0.4535 (p = 5.16e-16, N = 288) in BLCA and a null correlation in UVM (rho = 0.1027, p = 0.423, N = 63). All six global structural pattern slide counts matched the manuscript verbatim, and BH-adjusted Fisher exact tests confirmed strong tumor-type and immune-subtype enrichments (BRCA Non-Brisk Focal: 386 observed vs. 167.2 expected, BH p = 2.10e-82; SKCM Brisk Band-like: 134 vs. 84.6, BH p = 7.21e-09; Immune Subtype C3 depletion in Brisk Band-like: 59 vs. 162.9, BH p = 5.33e-27). Because separate <code>CD8</code> and <code>CD4</code> T-cell columns are absent from Table S1, we ran an aggregate proxy test regressing <code>Lymphocytes</code> on <code>Brisk_bin</code> controlling for <code>Study</code> and <code>til_percentage</code> (N = 4,263), finding beta = +0.0244 (p = 4.94e-06). This supports higher aggregate molecular lymphocyte content in Brisk patterns beyond spatial density, though it cannot directly verify the specific CD8 vs. CD4 subset contrast in Figure 7B.</p>
+<h4>2. Residualization Forensics and Institutional Tissue-Area Confounding (C3)</h4>
+<p><strong>Question:</strong> Did the authors&#x27; density adjustment successfully remove overall TIL density and slide-scale geometry from the affinity-propagation clustering indices?</p>
+<p><strong>What we tested and found:</strong> First, we verified exact identity between <code>Adjusted_indices_October_23_2017.tsv</code> and the adjusted columns in <code>TILMap_TableS1.xlsx</code> (<code>max_adj_diff = 0.0</code>). Raw clustering metrics matched published geometric correlations (<code>Ball_Hall</code> vs. <code>CE_mean</code> rho = 0.9455, N = 4,506; <code>Banfeld_Raftery</code> vs. <code>number_of_clusters</code> rho = 0.9552, N = 4,507). Next, we reverse-engineered the adjustment by comparing <code>Ball_Hall - Ball_Hall_Adjusted</code> against fitted values from a pooled linear ANCOVA (<code>Ball_Hall ~ til_percentage + Study</code>, N = 4,507), achieving R² = 0.9934 (see Figure 2A).</p>
+<p>Because clustering indices depend nonlinearly on TIL density and scale monotonically with total tissue foreground area (<code>total_patches = Number of TIL Patches / (til_percentage / 100)</code>), a pooled linear subtraction leaves severe within-cancer confounding: in BRCA (N = 921), <code>Ball_Hall_Adjusted</code> still correlates negatively with <code>til_percentage</code> (rho = -0.4558, p = 1.90e-48) and positively with <code>total_patches</code> (rho = +0.5151, p = 1.48e-63). In SKCM (N = 382), <code>Banfeld_Raftery_Adjusted</code> correlates at rho = +0.8352 (p = 1.05e-100) with <code>total_patches</code>. Furthermore, decomposing <code>log_area</code> across TCGA Tissue Source Sites (TSS with &gt;= 5 slides, N = 924) within BRCA shows that hospital site alone explains <strong>R² = 0.6868</strong> of slide tissue-area variance—linking the adjusted spatial indices directly to institutional pathology-processing differences.</p>
+<h4>3. Pan-Cancer Survival Sensitivity Multiverse and Matched Density Baselines (C4)</h4>
+<p><strong>Question:</strong> Do the 5/52 reported BH-significant survival associations hold on the released Table S1 cohort once nonlinear TIL density, slide tissue area, outliers, and hospital-site strata are controlled—and do they outperform simple TIL density?</p>
+<p><strong>What we tested and found:</strong> Because <code>age</code> and <code>sex</code> are absent from Table S1, Models A–F evaluate overall survival on the released Table S1 cohort without <code>age</code>/<code>sex</code> (an explicit covariate boundary rather than a discrepancy of calculation). Under <strong>Model A</strong> (baseline 52 unadjusted Cox models using the authors&#x27; adjusted indices), only <strong>1/52</strong> tests reaches BH &lt; 0.05: SKCM <code>Banfeld_Raftery_Adjusted</code> (HR = 0.768, 95% CI 0.658–0.895, p = 7.50e-04, BH = 0.039, N = 368, 177 events), while BRCA <code>Ball_Hall_Adjusted</code> retains the reported risk direction and nominal p-value (HR = 1.177, 95% CI 1.056–1.311, p = 3.24e-03, N = 919, 130 events) but misses FDR correction (BH = 0.084). Under <strong>Model B</strong> (1%–99% winsorization), <strong>2/52</strong> tests reach BH &lt; 0.05 (BRCA HR = 1.241, BH = 0.026; SKCM HR = 0.766, BH = 0.026), ruling out extreme tail outliers as the driver.</p>
+<p>However, under <strong>Model C</strong> (within-cancer OLS residualization of each raw index on <code>log_til + log_area</code> before fitting the 52 Cox models), <strong>0/52</strong> tests reach BH &lt; 0.05: BRCA <code>Ball_Hall</code> attenuates to null (HR = 1.098, 95% CI 0.968–1.244, p = 0.146, BH = 0.823), while SKCM <code>Banfeld_Raftery</code> retains nominal significance (HR = 0.758, 95% CI 0.637–0.901, p = 0.0017, BH = 0.089). Under <strong>Model D</strong> (stratifying baseline hazard by informative TCGA TSS strata), BRCA <code>Ball_Hall_Adjusted</code> again attenuates to null (HR = 1.097, p = 0.181, N = 873), whereas SKCM <code>Banfeld_Raftery_Adjusted</code> strengthens (HR = 0.698, p = 4.78e-04, N = 357). <strong>Model E</strong> (SKCM Immune Subtype missingness audit) shows that only 79/368 SKCM cases have non-missing <code>Immune Subtype</code>, and both unstratified (HR = 1.006, p = 0.971) and stratified (HR = 0.991, p = 0.960) estimates are identically null on that 79-patient subset—proving that a null result under Immune Subtype stratification in SKCM is a missing-data artifact rather than immune-subtype confounding. Finally, <strong>Model F</strong> (matched simple <code>log_til</code> baseline) shows that simple log TIL density alone yields HR = 0.783 (p = 0.0039, N = 942) in BRCA and HR = 0.738 (p = 8.34e-06, N = 370) in SKCM—stronger than the adjusted clustering indices in both highlighted cancer types.</p></div>
+              
+
+              
+            </article>
+          
+            <article class="brief-section" id="layer-3" data-layer="3">
+              <h2 class="brief-section-title">Layer 3 · Technical & Reproducibility Reference (For Domain Specialists)</h2>
+
+              
+                <div class="brief-prose"><p>Every metric in this dossier is deterministically generated offline by <code>reproduce_audit.py</code> and serialized to <code>audit_metrics.json</code>. Raw TCGA whole-slide images and CNN patch training sets are outside the tabular GDC release; all five official NCI GDC TILMap tables (<code>TILMap_TableS1.xlsx</code>, <code>TILMap_TableS2.xlsx</code>, <code>TILmap_Summary_20171013.tsv</code>, <code>Adjusted_indices_October_23_2017.tsv</code>, <code>TIL-Pattern-Labels.csv</code>) were verified directly.</p></div>
+              
+
+              
+
+              
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Artifact / Check</th>
+                          
+                            <th scope="col">Observed in Public Data</th>
+                          
+                            <th scope="col">Manuscript Reported</th>
+                          
+                            <th scope="col">Audit Note</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td><code>TILMap_TableS1.xlsx</code></td>
+                            
+                              <td>N = 4,612 participants across 13 TCGA studies</td>
+                            
+                              <td>N = 4,612 participants (STAR Methods)</td>
+                            
+                              <td>Exact row match; omits clinical <code>age</code>/<code>sex</code> and separate <code>CD8</code>/<code>CD4</code> columns</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>TIL-Pattern-Labels.csv</code></td>
+                            
+                              <td>N = 5,202 slides (6 pattern categories)</td>
+                            
+                              <td>N = 5,202 TIL maps (Results)</td>
+                            
+                              <td>Exact match across all 6 pattern counts (1,856 / 1,185 / 1,083 / 874 / 143 / 61)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td><code>Adjusted_indices_October_23_2017.tsv</code></td>
+                            
+                              <td>N = 4,509 rows; <code>max_adj_diff</code> = 0.0 vs. Table S1</td>
+                            
+                              <td>Density-adjusted clustering indices</td>
+                            
+                              <td>Byte-exact numerical agreement with <code>TILMap_TableS1.xlsx</code> adjusted columns</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>BRCA / SKCM survival subsets (Table S1)</td>
+                            
+                              <td>BRCA N = 919 (130 OS events); SKCM N = 368 (177 OS events)</td>
+                            
+                              <td>4 adjusted indices × 13 tumor types (52 Cox tests with age + sex)</td>
+                            
+                              <td>Omission of <code>age</code>/<code>sex</code> restricts Table S1 survival models to unadjusted / sensitivity baselines</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>SKCM <code>Immune Subtype</code> completeness</td>
+                            
+                              <td>79 / 368 non-missing (21.5%; 28 OS events)</td>
+                            
+                              <td>Not highlighted as missing in SKCM survival</td>
+                            
+                              <td>Null stratified HR (0.991) matches unstratified HR (1.006) on same N = 79 subset</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Model / Specification</th>
+                          
+                            <th scope="col">52-Test BH &lt; 0.05</th>
+                          
+                            <th scope="col">BRCA <code>Ball_Hall</code> HR (95% CI), p, BH</th>
+                          
+                            <th scope="col">SKCM <code>Banfeld_Raftery</code> HR (95% CI), p, BH</th>
+                          
+                            <th scope="col">Sample Size (Events)</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>Paper reported (Fig. 6B, with <code>age</code> + <code>sex</code>)</td>
+                            
+                              <td>5 / 52</td>
+                            
+                              <td>Reported inferior OS (BH &lt; 0.05)</td>
+                            
+                              <td>Reported superior OS (BH &lt; 0.05)</td>
+                            
+                              <td>Table S1 omits <code>age</code>/<code>sex</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Model A: Baseline <code>paper_adj</code> (no <code>age</code>/<code>sex</code>)</td>
+                            
+                              <td>1 / 52</td>
+                            
+                              <td>1.177 (1.056–1.311), p = 3.24e-03, BH = 0.084</td>
+                            
+                              <td>0.768 (0.658–0.895), p = 7.50e-04, BH = 0.039</td>
+                            
+                              <td>BRCA 919 (130); SKCM 368 (177)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Model B: 1%–99% winsorized <code>paper_adj</code></td>
+                            
+                              <td>2 / 52</td>
+                            
+                              <td>1.241 (1.094–1.408), p = 7.84e-04, BH = 0.026</td>
+                            
+                              <td>0.766 (0.653–0.898), p = 1.01e-03, BH = 0.026</td>
+                            
+                              <td>BRCA 919 (130); SKCM 368 (177)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Model C: Within-cancer <code>log_til + log_area</code> resid.</td>
+                            
+                              <td>0 / 52</td>
+                            
+                              <td>1.098 (0.968–1.244), p = 0.146, BH = 0.823</td>
+                            
+                              <td>0.758 (0.637–0.901), p = 1.71e-03, BH = 0.089</td>
+                            
+                              <td>BRCA 919 (130); SKCM 368 (177)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Model D: TSS-stratified <code>paper_adj</code></td>
+                            
+                              <td>— (targeted)</td>
+                            
+                              <td>1.097 (0.958–1.258), p = 0.181</td>
+                            
+                              <td>0.698 (0.571–0.854), p = 4.78e-04</td>
+                            
+                              <td>BRCA 873 (130); SKCM 357 (177)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Model E: SKCM <code>Immune Subtype</code> subset (unstrat / strat)</td>
+                            
+                              <td>— (audit)</td>
+                            
+                              <td>—</td>
+                            
+                              <td>1.006 (p = 0.971) / 0.991 (p = 0.960)</td>
+                            
+                              <td>SKCM 79 (28)</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Model F: Matched simple <code>log_til</code> baseline</td>
+                            
+                              <td>— (baseline)</td>
+                            
+                              <td>0.783 (0.664–0.925), p = 3.91e-03</td>
+                            
+                              <td>0.738 (0.646–0.844), p = 8.34e-06</td>
+                            
+                              <td>BRCA 942 (134); SKCM 370 (179)</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+                  <div class="brief-table-wrap">
+                    
+                    <table class="brief-table">
+                      <thead>
+                        <tr>
+                          
+                            <th scope="col">Check / Metric</th>
+                          
+                            <th scope="col">JSON Key</th>
+                          
+                            <th scope="col">Computed Value</th>
+                          
+                            <th scope="col">N</th>
+                          
+                            <th scope="col">Interpretation</th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+                          <tr>
+                            
+                              <td>STAD / READ / UVM mean spatial TIL %</td>
+                            
+                              <td><code>stad_til_mean</code></td>
+                            
+                              <td>14.67% / 13.00% / 0.16%</td>
+                            
+                              <td>4,612</td>
+                            
+                              <td>Matches reported 14.6%, 13.0%, and ~1% UVM negative control</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>BLCA / UVM spatial-molecular Spearman rho</td>
+                            
+                              <td><code>blca_mol_rho</code></td>
+                            
+                              <td>0.4535 (p = 5.16e-16) / 0.1027 (p = 0.423)</td>
+                            
+                              <td>288 / 63</td>
+                            
+                              <td>Replicates positive agreement and UVM null control</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Pooled ANCOVA reverse-engineering R²</td>
+                            
+                              <td><code>ancova_r2_bh</code></td>
+                            
+                              <td>0.9934</td>
+                            
+                              <td>4,507</td>
+                            
+                              <td><code>Ball_Hall - Ball_Hall_Adjusted</code> matches <code>Ball_Hall ~ til_percentage + Study</code></td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>BRCA <code>Ball_Hall_Adjusted</code> vs. <code>til_percentage</code></td>
+                            
+                              <td><code>brca_bh_adj_til_rho</code></td>
+                            
+                              <td>-0.4558 (p = 1.90e-48)</td>
+                            
+                              <td>921</td>
+                            
+                              <td>Strong residual nonlinear TIL density confounding</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>SKCM <code>Banfeld_Raftery_Adjusted</code> vs. <code>total_patches</code></td>
+                            
+                              <td><code>skcm_br_adj_area_rho</code></td>
+                            
+                              <td>+0.8352 (p = 1.05e-100)</td>
+                            
+                              <td>382</td>
+                            
+                              <td>Dominated by scanned slide tissue area</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>BRCA TSS variance explained in <code>log_area</code></td>
+                            
+                              <td><code>brca_tss_log_area_r2</code></td>
+                            
+                              <td>0.6868</td>
+                            
+                              <td>924</td>
+                            
+                              <td>Hospital site drives two-thirds of BRCA tissue-area variance</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>BRCA Non-Brisk Focal Fisher BH p-value</td>
+                            
+                              <td><code>c5_brca_non_brisk_focal.p_bh</code></td>
+                            
+                              <td>2.10e-82 (386 obs / 167.2 exp)</td>
+                            
+                              <td>4,580</td>
+                            
+                              <td>Strong replication of global pattern enrichment</td>
+                            
+                          </tr>
+                        
+                          <tr>
+                            
+                              <td>Brisk vs. Non-Brisk molecular <code>Lymphocytes</code> OLS</td>
+                            
+                              <td><code>c6_ols_lymph_beta</code></td>
+                            
+                              <td>+0.02443 (p = 4.94e-06)</td>
+                            
+                              <td>4,263</td>
+                            
+                              <td>Aggregate proxy supports higher lymphocyte fraction in Brisk patterns</td>
+                            
+                          </tr>
+                        
+                      </tbody>
+                    </table>
+                  </div>
+                
+              
+
+              
+
+              
+                <div class="brief-prose"><h4>Modeling &amp; Statistical Specifications</h4>
+<ul><li><strong>Derived slide geometry &amp; density terms:</strong> Total foreground patches are reconstructed from Table S1 as <code>total_patches = Number of TIL Patches / (til_percentage / 100)</code> for <code>til_percentage &gt; 0</code>, with <code>log_area = log10(total_patches)</code>, <code>log_til = log10(clip(til_percentage, lower=1e-4))</code>, and institutional site <code>TSS = ParticipantBarcode[5:7]</code>.</li><li><strong>Cox proportional hazards estimation:</strong> All survival predictors are standardized to 1-SD z-scores within each evaluated cohort (<code>OS_time &gt;= 0</code>) and fitted via <code>lifelines.CoxPHFitter</code> with fallback penalizer ladder <code>(0.0, 0.01, 0.1)</code>. Benjamini–Hochberg FDR (<code>statsmodels.stats.multitest.multipletests(..., method=&#x27;fdr_bh&#x27;)</code>) is applied across all 52 <code>(Study, Index)</code> tests.</li><li><strong>Within-cancer nonlinear density and area residualization (Model C):</strong> Within each cancer type separately, each raw clustering index (<code>Ball_Hall</code>, <code>Banfeld_Raftery</code>, <code>C_index</code>, <code>Det_Ratio</code>) is regressed on <code>[1, log_til, log_area]</code> via OLS, and the resulting residuals are standardized and entered into the 52 Cox models.</li><li><strong>TSS stratification (Model D):</strong> Restricted to informative TCGA Tissue Source Sites with at least 1 OS event (BRCA N = 873, SKCM N = 357), stratified via <code>strata=&#x27;TSS&#x27;</code>.</li></ul>
+<h4>Reproducible Commands</h4>
+<pre><code>DATA_DIR=data/case_29 python3 reproduce_audit.py
+python3 make_figures.py</code></pre></div>
+              
+
+              
+            </article>
+          
+        </div>
+      </section>
+
+      <!-- Panel 2: Embedded PDF Brief -->
+      
+        <section class="case-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-links">
+              <a class="btn-primary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_29/case_29_audit_brief.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+              <a class="btn-secondary" href="https://science-buddy-audits.github.io/calibration-negative-controls/case_29/case_29_audit_brief.pdf" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+              
+                <a class="btn-secondary" href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_29/case_29_audit_brief.pdf" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              
+            </div>
+            <span class="muted pdf-mobile-note">On mobile browsers, use &ldquo;Open in New Tab&rdquo; or &ldquo;Download PDF&rdquo; for multi-page scrolling.</span>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe
+              id="pdf-iframe"
+              class="pdf-frame"
+              title="Audit Brief PDF for Saltz et al., Cell Reports (2018)"
+              data-src="https://science-buddy-audits.github.io/calibration-negative-controls/case_29/case_29_audit_brief.pdf#view=FitH"
+            ></iframe>
+          </div>
+        </section>
+      
+
+      <!-- Panel 3: Verified Metrics -->
+      
+        <section class="case-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+          <div class="metrics-toolbar">
+            <label class="control control-search">
+              <span>Filter verified metrics (key or value)</span>
+              <input type="search" id="metrics-filter" placeholder="e.g. auc, p_val, hr, n_..." autocomplete="off">
+            </label>
+            <div class="metrics-actions">
+              <span class="muted" id="metrics-count">154 verified metrics</span>
+              <button type="button" class="btn-secondary" id="copy-metrics-btn">Copy JSON</button>
+            </div>
+          </div>
+          <script type="application/json" id="metrics-json-data">{
+  "n_table_s1": 4612,
+  "n_studies": 13,
+  "n_pattern_labels": 5202,
+  "n_adjusted_tsv": 4509,
+  "max_adj_diff": 0.0,
+  "stad_til_mean": 14.6656,
+  "read_til_mean": 13.0024,
+  "lusc_til_mean": 11.7103,
+  "uvm_til_mean": 0.1571,
+  "study_til_means": {
+    "STAD": 14.6656,
+    "READ": 13.0024,
+    "LUSC": 11.7103,
+    "CESC": 11.0767,
+    "COAD": 8.7677,
+    "SKCM": 8.0611,
+    "PAAD": 7.7909,
+    "BLCA": 7.0739,
+    "UCEC": 6.6961,
+    "LUAD": 6.4335,
+    "BRCA": 3.6604,
+    "PRAD": 2.5255,
+    "UVM": 0.1571
+  },
+  "blca_mol_rho": 0.4535,
+  "blca_mol_p": 5.161239323186016e-16,
+  "blca_mol_n": 288,
+  "uvm_mol_rho": 0.1027,
+  "uvm_mol_p": 0.42331963668150197,
+  "uvm_mol_n": 63,
+  "bh_ce_rho": 0.9455,
+  "bh_ce_p": 0.0,
+  "bh_ce_n": 4506,
+  "br_ncl_rho": 0.9552,
+  "br_ncl_p": 0.0,
+  "br_ncl_n": 4507,
+  "ancova_r2_bh": 0.993367,
+  "ancova_n": 4507,
+  "brca_bh_adj_til_rho": -0.4558,
+  "brca_bh_adj_til_p": 1.9010326374821296e-48,
+  "brca_bh_adj_til_n": 921,
+  "brca_bh_adj_area_rho": 0.5151,
+  "brca_bh_adj_area_p": 1.4750950306390547e-63,
+  "skcm_br_adj_area_rho": 0.8352,
+  "skcm_br_adj_area_p": 1.0480394489348246e-100,
+  "skcm_br_adj_area_n": 382,
+  "skcm_br_adj_til_rho": 0.434,
+  "skcm_br_adj_til_p": 5.576142204568539e-19,
+  "brca_tss_log_area_r2": 0.6868,
+  "brca_tss_log_area_n": 924,
+  "paper_reported_bh_sig_count": 5,
+  "base_bh_sig_count": 1,
+  "winsor_bh_sig_count": 2,
+  "nl_area_bh_sig_count": 0,
+  "brca_base": {
+    "hr": 1.17673,
+    "ci_lo": 1.055899,
+    "ci_hi": 1.311389,
+    "p": 0.0032410013132972318,
+    "p_bh": 0.084266,
+    "n": 919,
+    "ev": 130
+  },
+  "skcm_base": {
+    "hr": 0.767708,
+    "ci_lo": 0.658322,
+    "ci_hi": 0.895269,
+    "p": 0.0007501209986421952,
+    "p_bh": 0.039006,
+    "n": 368,
+    "ev": 177
+  },
+  "brca_winsor": {
+    "hr": 1.241119,
+    "ci_lo": 1.094113,
+    "ci_hi": 1.407876,
+    "p": 0.0007842200843303196,
+    "p_bh": 0.026173,
+    "n": 919,
+    "ev": 130
+  },
+  "skcm_winsor": {
+    "hr": 0.765681,
+    "ci_lo": 0.653045,
+    "ci_hi": 0.897744,
+    "p": 0.0010066709715285977,
+    "p_bh": 0.026173,
+    "n": 368,
+    "ev": 177
+  },
+  "brca_nl": {
+    "hr": 1.097555,
+    "ci_lo": 0.968251,
+    "ci_hi": 1.244128,
+    "p": 0.14553611131537683,
+    "p_bh": 0.822593,
+    "n": 919,
+    "ev": 130
+  },
+  "skcm_nl": {
+    "hr": 0.757929,
+    "ci_lo": 0.637409,
+    "ci_hi": 0.901237,
+    "p": 0.0017077474414570872,
+    "p_bh": 0.088803,
+    "n": 368,
+    "ev": 177
+  },
+  "brca_tss": {
+    "hr": 1.097488,
+    "ci_lo": 0.95756,
+    "ci_hi": 1.257863,
+    "p": 0.1812973406309643,
+    "n": 873,
+    "ev": 130
+  },
+  "skcm_tss": {
+    "hr": 0.6981,
+    "ci_lo": 0.570594,
+    "ci_hi": 0.854098,
+    "p": 0.00047836333909047145,
+    "n": 357,
+    "ev": 177
+  },
+  "skcm_imm_unstrat": {
+    "hr": 1.006001,
+    "ci_lo": 0.729301,
+    "ci_hi": 1.387682,
+    "p": 0.9709178661074775,
+    "n": 79,
+    "ev": 28
+  },
+  "skcm_imm_strat": {
+    "hr": 0.990734,
+    "ci_lo": 0.688541,
+    "ci_hi": 1.425556,
+    "p": 0.9600074291164439,
+    "n": 79,
+    "ev": 28
+  },
+  "brca_log_til": {
+    "hr": 0.783466,
+    "ci_lo": 0.663801,
+    "ci_hi": 0.924703,
+    "p": 0.0039058325006470647,
+    "n": 942,
+    "ev": 134
+  },
+  "skcm_log_til": {
+    "hr": 0.73809,
+    "ci_lo": 0.645803,
+    "ci_hi": 0.843566,
+    "p": 8.343526995857817e-06,
+    "n": 370,
+    "ev": 179
+  },
+  "pattern_counts_5202": {
+    "Brisk Diffuse": 1856,
+    "Brisk Band-like": 1185,
+    "Non-Brisk Multifocal": 1083,
+    "Non-Brisk Focal": 874,
+    "None": 143,
+    "Indeterminate": 61
+  },
+  "c5_brca_non_brisk_focal": {
+    "obs": 386,
+    "exp": 167.16,
+    "p": 6.449684905677563e-84,
+    "p_bh": 2.096147594345208e-82,
+    "n": 4580
+  },
+  "c5_skcm_brisk_band_like": {
+    "obs": 134,
+    "exp": 84.64,
+    "p": 1.4419549901397254e-09,
+    "p_bh": 7.209774950698627e-09,
+    "n": 4580
+  },
+  "c5_immune_c3_brisk_band_like": {
+    "obs": 59,
+    "exp": 162.85,
+    "p": 1.776009803065688e-28,
+    "p_bh": 5.328029409197064e-27,
+    "n": 4082
+  },
+  "c6_ols_lymph_beta": 0.02443,
+  "c6_ols_lymph_p": 4.944285453541691e-06,
+  "c6_ols_lymph_n": 4263
+}</script>
+          <div class="table-wrap">
+            <table class="metrics-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric Key</th>
+                  <th scope="col">Verified Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr data-metric-haystack="ancova_n 4507">
+                    <td><code>ancova_n</code></td>
+                    <td class="metric-val"><code>4507</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="ancova_r2_bh 0.993367">
+                    <td><code>ancova_r2_bh</code></td>
+                    <td class="metric-val"><code>0.993367</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="base_bh_sig_count 1">
+                    <td><code>base_bh_sig_count</code></td>
+                    <td class="metric-val"><code>1</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bh_ce_n 4506">
+                    <td><code>bh_ce_n</code></td>
+                    <td class="metric-val"><code>4506</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bh_ce_p 0">
+                    <td><code>bh_ce_p</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="bh_ce_rho 0.9455">
+                    <td><code>bh_ce_rho</code></td>
+                    <td class="metric-val"><code>0.9455</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="blca_mol_n 288">
+                    <td><code>blca_mol_n</code></td>
+                    <td class="metric-val"><code>288</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="blca_mol_p 5.16124e-16">
+                    <td><code>blca_mol_p</code></td>
+                    <td class="metric-val"><code>5.16124e-16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="blca_mol_rho 0.4535">
+                    <td><code>blca_mol_rho</code></td>
+                    <td class="metric-val"><code>0.4535</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="br_ncl_n 4507">
+                    <td><code>br_ncl_n</code></td>
+                    <td class="metric-val"><code>4507</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="br_ncl_p 0">
+                    <td><code>br_ncl_p</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="br_ncl_rho 0.9552">
+                    <td><code>br_ncl_rho</code></td>
+                    <td class="metric-val"><code>0.9552</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_base.ci_hi 1.31139">
+                    <td><code>brca_base.ci_hi</code></td>
+                    <td class="metric-val"><code>1.31139</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_base.ci_lo 1.0559">
+                    <td><code>brca_base.ci_lo</code></td>
+                    <td class="metric-val"><code>1.0559</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_base.ev 130">
+                    <td><code>brca_base.ev</code></td>
+                    <td class="metric-val"><code>130</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_base.hr 1.17673">
+                    <td><code>brca_base.hr</code></td>
+                    <td class="metric-val"><code>1.17673</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_base.n 919">
+                    <td><code>brca_base.n</code></td>
+                    <td class="metric-val"><code>919</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_base.p 0.003241">
+                    <td><code>brca_base.p</code></td>
+                    <td class="metric-val"><code>0.003241</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_base.p_bh 0.084266">
+                    <td><code>brca_base.p_bh</code></td>
+                    <td class="metric-val"><code>0.084266</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_bh_adj_area_p 1.4751e-63">
+                    <td><code>brca_bh_adj_area_p</code></td>
+                    <td class="metric-val"><code>1.4751e-63</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_bh_adj_area_rho 0.5151">
+                    <td><code>brca_bh_adj_area_rho</code></td>
+                    <td class="metric-val"><code>0.5151</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_bh_adj_til_n 921">
+                    <td><code>brca_bh_adj_til_n</code></td>
+                    <td class="metric-val"><code>921</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_bh_adj_til_p 1.90103e-48">
+                    <td><code>brca_bh_adj_til_p</code></td>
+                    <td class="metric-val"><code>1.90103e-48</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_bh_adj_til_rho -0.4558">
+                    <td><code>brca_bh_adj_til_rho</code></td>
+                    <td class="metric-val"><code>-0.4558</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_log_til.ci_hi 0.924703">
+                    <td><code>brca_log_til.ci_hi</code></td>
+                    <td class="metric-val"><code>0.924703</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_log_til.ci_lo 0.663801">
+                    <td><code>brca_log_til.ci_lo</code></td>
+                    <td class="metric-val"><code>0.663801</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_log_til.ev 134">
+                    <td><code>brca_log_til.ev</code></td>
+                    <td class="metric-val"><code>134</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_log_til.hr 0.783466">
+                    <td><code>brca_log_til.hr</code></td>
+                    <td class="metric-val"><code>0.783466</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_log_til.n 942">
+                    <td><code>brca_log_til.n</code></td>
+                    <td class="metric-val"><code>942</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_log_til.p 0.00390583">
+                    <td><code>brca_log_til.p</code></td>
+                    <td class="metric-val"><code>0.00390583</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_nl.ci_hi 1.24413">
+                    <td><code>brca_nl.ci_hi</code></td>
+                    <td class="metric-val"><code>1.24413</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_nl.ci_lo 0.968251">
+                    <td><code>brca_nl.ci_lo</code></td>
+                    <td class="metric-val"><code>0.968251</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_nl.ev 130">
+                    <td><code>brca_nl.ev</code></td>
+                    <td class="metric-val"><code>130</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_nl.hr 1.09756">
+                    <td><code>brca_nl.hr</code></td>
+                    <td class="metric-val"><code>1.09756</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_nl.n 919">
+                    <td><code>brca_nl.n</code></td>
+                    <td class="metric-val"><code>919</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_nl.p 0.145536">
+                    <td><code>brca_nl.p</code></td>
+                    <td class="metric-val"><code>0.145536</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_nl.p_bh 0.822593">
+                    <td><code>brca_nl.p_bh</code></td>
+                    <td class="metric-val"><code>0.822593</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss.ci_hi 1.25786">
+                    <td><code>brca_tss.ci_hi</code></td>
+                    <td class="metric-val"><code>1.25786</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss.ci_lo 0.95756">
+                    <td><code>brca_tss.ci_lo</code></td>
+                    <td class="metric-val"><code>0.95756</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss.ev 130">
+                    <td><code>brca_tss.ev</code></td>
+                    <td class="metric-val"><code>130</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss.hr 1.09749">
+                    <td><code>brca_tss.hr</code></td>
+                    <td class="metric-val"><code>1.09749</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss.n 873">
+                    <td><code>brca_tss.n</code></td>
+                    <td class="metric-val"><code>873</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss.p 0.181297">
+                    <td><code>brca_tss.p</code></td>
+                    <td class="metric-val"><code>0.181297</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss_log_area_n 924">
+                    <td><code>brca_tss_log_area_n</code></td>
+                    <td class="metric-val"><code>924</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_tss_log_area_r2 0.6868">
+                    <td><code>brca_tss_log_area_r2</code></td>
+                    <td class="metric-val"><code>0.6868</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_winsor.ci_hi 1.40788">
+                    <td><code>brca_winsor.ci_hi</code></td>
+                    <td class="metric-val"><code>1.40788</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_winsor.ci_lo 1.09411">
+                    <td><code>brca_winsor.ci_lo</code></td>
+                    <td class="metric-val"><code>1.09411</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_winsor.ev 130">
+                    <td><code>brca_winsor.ev</code></td>
+                    <td class="metric-val"><code>130</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_winsor.hr 1.24112">
+                    <td><code>brca_winsor.hr</code></td>
+                    <td class="metric-val"><code>1.24112</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_winsor.n 919">
+                    <td><code>brca_winsor.n</code></td>
+                    <td class="metric-val"><code>919</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_winsor.p 0.00078422">
+                    <td><code>brca_winsor.p</code></td>
+                    <td class="metric-val"><code>0.00078422</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="brca_winsor.p_bh 0.026173">
+                    <td><code>brca_winsor.p_bh</code></td>
+                    <td class="metric-val"><code>0.026173</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_brca_non_brisk_focal.exp 167.16">
+                    <td><code>c5_brca_non_brisk_focal.exp</code></td>
+                    <td class="metric-val"><code>167.16</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_brca_non_brisk_focal.n 4580">
+                    <td><code>c5_brca_non_brisk_focal.n</code></td>
+                    <td class="metric-val"><code>4580</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_brca_non_brisk_focal.obs 386">
+                    <td><code>c5_brca_non_brisk_focal.obs</code></td>
+                    <td class="metric-val"><code>386</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_brca_non_brisk_focal.p 6.44968e-84">
+                    <td><code>c5_brca_non_brisk_focal.p</code></td>
+                    <td class="metric-val"><code>6.44968e-84</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_brca_non_brisk_focal.p_bh 2.09615e-82">
+                    <td><code>c5_brca_non_brisk_focal.p_bh</code></td>
+                    <td class="metric-val"><code>2.09615e-82</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.exp 162.85">
+                    <td><code>c5_immune_c3_brisk_band_like.exp</code></td>
+                    <td class="metric-val"><code>162.85</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.n 4082">
+                    <td><code>c5_immune_c3_brisk_band_like.n</code></td>
+                    <td class="metric-val"><code>4082</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.obs 59">
+                    <td><code>c5_immune_c3_brisk_band_like.obs</code></td>
+                    <td class="metric-val"><code>59</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.p 1.77601e-28">
+                    <td><code>c5_immune_c3_brisk_band_like.p</code></td>
+                    <td class="metric-val"><code>1.77601e-28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_immune_c3_brisk_band_like.p_bh 5.32803e-27">
+                    <td><code>c5_immune_c3_brisk_band_like.p_bh</code></td>
+                    <td class="metric-val"><code>5.32803e-27</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_skcm_brisk_band_like.exp 84.64">
+                    <td><code>c5_skcm_brisk_band_like.exp</code></td>
+                    <td class="metric-val"><code>84.64</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_skcm_brisk_band_like.n 4580">
+                    <td><code>c5_skcm_brisk_band_like.n</code></td>
+                    <td class="metric-val"><code>4580</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_skcm_brisk_band_like.obs 134">
+                    <td><code>c5_skcm_brisk_band_like.obs</code></td>
+                    <td class="metric-val"><code>134</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_skcm_brisk_band_like.p 1.44195e-09">
+                    <td><code>c5_skcm_brisk_band_like.p</code></td>
+                    <td class="metric-val"><code>1.44195e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c5_skcm_brisk_band_like.p_bh 7.20977e-09">
+                    <td><code>c5_skcm_brisk_band_like.p_bh</code></td>
+                    <td class="metric-val"><code>7.20977e-09</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c6_ols_lymph_beta 0.02443">
+                    <td><code>c6_ols_lymph_beta</code></td>
+                    <td class="metric-val"><code>0.02443</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c6_ols_lymph_n 4263">
+                    <td><code>c6_ols_lymph_n</code></td>
+                    <td class="metric-val"><code>4263</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="c6_ols_lymph_p 4.94429e-06">
+                    <td><code>c6_ols_lymph_p</code></td>
+                    <td class="metric-val"><code>4.94429e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="lusc_til_mean 11.7103">
+                    <td><code>lusc_til_mean</code></td>
+                    <td class="metric-val"><code>11.7103</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="max_adj_diff 0">
+                    <td><code>max_adj_diff</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_adjusted_tsv 4509">
+                    <td><code>n_adjusted_tsv</code></td>
+                    <td class="metric-val"><code>4509</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_pattern_labels 5202">
+                    <td><code>n_pattern_labels</code></td>
+                    <td class="metric-val"><code>5202</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_studies 13">
+                    <td><code>n_studies</code></td>
+                    <td class="metric-val"><code>13</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="n_table_s1 4612">
+                    <td><code>n_table_s1</code></td>
+                    <td class="metric-val"><code>4612</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="nl_area_bh_sig_count 0">
+                    <td><code>nl_area_bh_sig_count</code></td>
+                    <td class="metric-val"><code>0</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="paper_reported_bh_sig_count 5">
+                    <td><code>paper_reported_bh_sig_count</code></td>
+                    <td class="metric-val"><code>5</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pattern_counts_5202.brisk band-like 1185">
+                    <td><code>pattern_counts_5202.Brisk Band-like</code></td>
+                    <td class="metric-val"><code>1185</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pattern_counts_5202.brisk diffuse 1856">
+                    <td><code>pattern_counts_5202.Brisk Diffuse</code></td>
+                    <td class="metric-val"><code>1856</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pattern_counts_5202.indeterminate 61">
+                    <td><code>pattern_counts_5202.Indeterminate</code></td>
+                    <td class="metric-val"><code>61</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pattern_counts_5202.non-brisk focal 874">
+                    <td><code>pattern_counts_5202.Non-Brisk Focal</code></td>
+                    <td class="metric-val"><code>874</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pattern_counts_5202.non-brisk multifocal 1083">
+                    <td><code>pattern_counts_5202.Non-Brisk Multifocal</code></td>
+                    <td class="metric-val"><code>1083</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="pattern_counts_5202.none 143">
+                    <td><code>pattern_counts_5202.None</code></td>
+                    <td class="metric-val"><code>143</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="read_til_mean 13.0024">
+                    <td><code>read_til_mean</code></td>
+                    <td class="metric-val"><code>13.0024</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_base.ci_hi 0.895269">
+                    <td><code>skcm_base.ci_hi</code></td>
+                    <td class="metric-val"><code>0.895269</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_base.ci_lo 0.658322">
+                    <td><code>skcm_base.ci_lo</code></td>
+                    <td class="metric-val"><code>0.658322</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_base.ev 177">
+                    <td><code>skcm_base.ev</code></td>
+                    <td class="metric-val"><code>177</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_base.hr 0.767708">
+                    <td><code>skcm_base.hr</code></td>
+                    <td class="metric-val"><code>0.767708</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_base.n 368">
+                    <td><code>skcm_base.n</code></td>
+                    <td class="metric-val"><code>368</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_base.p 0.000750121">
+                    <td><code>skcm_base.p</code></td>
+                    <td class="metric-val"><code>0.000750121</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_base.p_bh 0.039006">
+                    <td><code>skcm_base.p_bh</code></td>
+                    <td class="metric-val"><code>0.039006</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_br_adj_area_n 382">
+                    <td><code>skcm_br_adj_area_n</code></td>
+                    <td class="metric-val"><code>382</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_br_adj_area_p 1.04804e-100">
+                    <td><code>skcm_br_adj_area_p</code></td>
+                    <td class="metric-val"><code>1.04804e-100</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_br_adj_area_rho 0.8352">
+                    <td><code>skcm_br_adj_area_rho</code></td>
+                    <td class="metric-val"><code>0.8352</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_br_adj_til_p 5.57614e-19">
+                    <td><code>skcm_br_adj_til_p</code></td>
+                    <td class="metric-val"><code>5.57614e-19</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_br_adj_til_rho 0.434">
+                    <td><code>skcm_br_adj_til_rho</code></td>
+                    <td class="metric-val"><code>0.434</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_strat.ci_hi 1.42556">
+                    <td><code>skcm_imm_strat.ci_hi</code></td>
+                    <td class="metric-val"><code>1.42556</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_strat.ci_lo 0.688541">
+                    <td><code>skcm_imm_strat.ci_lo</code></td>
+                    <td class="metric-val"><code>0.688541</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_strat.ev 28">
+                    <td><code>skcm_imm_strat.ev</code></td>
+                    <td class="metric-val"><code>28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_strat.hr 0.990734">
+                    <td><code>skcm_imm_strat.hr</code></td>
+                    <td class="metric-val"><code>0.990734</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_strat.n 79">
+                    <td><code>skcm_imm_strat.n</code></td>
+                    <td class="metric-val"><code>79</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_strat.p 0.960007">
+                    <td><code>skcm_imm_strat.p</code></td>
+                    <td class="metric-val"><code>0.960007</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_unstrat.ci_hi 1.38768">
+                    <td><code>skcm_imm_unstrat.ci_hi</code></td>
+                    <td class="metric-val"><code>1.38768</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_unstrat.ci_lo 0.729301">
+                    <td><code>skcm_imm_unstrat.ci_lo</code></td>
+                    <td class="metric-val"><code>0.729301</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_unstrat.ev 28">
+                    <td><code>skcm_imm_unstrat.ev</code></td>
+                    <td class="metric-val"><code>28</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_unstrat.hr 1.006">
+                    <td><code>skcm_imm_unstrat.hr</code></td>
+                    <td class="metric-val"><code>1.006</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_unstrat.n 79">
+                    <td><code>skcm_imm_unstrat.n</code></td>
+                    <td class="metric-val"><code>79</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_imm_unstrat.p 0.970918">
+                    <td><code>skcm_imm_unstrat.p</code></td>
+                    <td class="metric-val"><code>0.970918</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_log_til.ci_hi 0.843566">
+                    <td><code>skcm_log_til.ci_hi</code></td>
+                    <td class="metric-val"><code>0.843566</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_log_til.ci_lo 0.645803">
+                    <td><code>skcm_log_til.ci_lo</code></td>
+                    <td class="metric-val"><code>0.645803</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_log_til.ev 179">
+                    <td><code>skcm_log_til.ev</code></td>
+                    <td class="metric-val"><code>179</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_log_til.hr 0.73809">
+                    <td><code>skcm_log_til.hr</code></td>
+                    <td class="metric-val"><code>0.73809</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_log_til.n 370">
+                    <td><code>skcm_log_til.n</code></td>
+                    <td class="metric-val"><code>370</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_log_til.p 8.34353e-06">
+                    <td><code>skcm_log_til.p</code></td>
+                    <td class="metric-val"><code>8.34353e-06</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_nl.ci_hi 0.901237">
+                    <td><code>skcm_nl.ci_hi</code></td>
+                    <td class="metric-val"><code>0.901237</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_nl.ci_lo 0.637409">
+                    <td><code>skcm_nl.ci_lo</code></td>
+                    <td class="metric-val"><code>0.637409</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_nl.ev 177">
+                    <td><code>skcm_nl.ev</code></td>
+                    <td class="metric-val"><code>177</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_nl.hr 0.757929">
+                    <td><code>skcm_nl.hr</code></td>
+                    <td class="metric-val"><code>0.757929</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_nl.n 368">
+                    <td><code>skcm_nl.n</code></td>
+                    <td class="metric-val"><code>368</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_nl.p 0.00170775">
+                    <td><code>skcm_nl.p</code></td>
+                    <td class="metric-val"><code>0.00170775</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_nl.p_bh 0.088803">
+                    <td><code>skcm_nl.p_bh</code></td>
+                    <td class="metric-val"><code>0.088803</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_tss.ci_hi 0.854098">
+                    <td><code>skcm_tss.ci_hi</code></td>
+                    <td class="metric-val"><code>0.854098</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_tss.ci_lo 0.570594">
+                    <td><code>skcm_tss.ci_lo</code></td>
+                    <td class="metric-val"><code>0.570594</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_tss.ev 177">
+                    <td><code>skcm_tss.ev</code></td>
+                    <td class="metric-val"><code>177</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_tss.hr 0.6981">
+                    <td><code>skcm_tss.hr</code></td>
+                    <td class="metric-val"><code>0.6981</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_tss.n 357">
+                    <td><code>skcm_tss.n</code></td>
+                    <td class="metric-val"><code>357</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_tss.p 0.000478363">
+                    <td><code>skcm_tss.p</code></td>
+                    <td class="metric-val"><code>0.000478363</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_winsor.ci_hi 0.897744">
+                    <td><code>skcm_winsor.ci_hi</code></td>
+                    <td class="metric-val"><code>0.897744</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_winsor.ci_lo 0.653045">
+                    <td><code>skcm_winsor.ci_lo</code></td>
+                    <td class="metric-val"><code>0.653045</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_winsor.ev 177">
+                    <td><code>skcm_winsor.ev</code></td>
+                    <td class="metric-val"><code>177</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_winsor.hr 0.765681">
+                    <td><code>skcm_winsor.hr</code></td>
+                    <td class="metric-val"><code>0.765681</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_winsor.n 368">
+                    <td><code>skcm_winsor.n</code></td>
+                    <td class="metric-val"><code>368</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_winsor.p 0.00100667">
+                    <td><code>skcm_winsor.p</code></td>
+                    <td class="metric-val"><code>0.00100667</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="skcm_winsor.p_bh 0.026173">
+                    <td><code>skcm_winsor.p_bh</code></td>
+                    <td class="metric-val"><code>0.026173</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="stad_til_mean 14.6656">
+                    <td><code>stad_til_mean</code></td>
+                    <td class="metric-val"><code>14.6656</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.blca 7.0739">
+                    <td><code>study_til_means.BLCA</code></td>
+                    <td class="metric-val"><code>7.0739</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.brca 3.6604">
+                    <td><code>study_til_means.BRCA</code></td>
+                    <td class="metric-val"><code>3.6604</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.cesc 11.0767">
+                    <td><code>study_til_means.CESC</code></td>
+                    <td class="metric-val"><code>11.0767</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.coad 8.7677">
+                    <td><code>study_til_means.COAD</code></td>
+                    <td class="metric-val"><code>8.7677</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.luad 6.4335">
+                    <td><code>study_til_means.LUAD</code></td>
+                    <td class="metric-val"><code>6.4335</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.lusc 11.7103">
+                    <td><code>study_til_means.LUSC</code></td>
+                    <td class="metric-val"><code>11.7103</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.paad 7.7909">
+                    <td><code>study_til_means.PAAD</code></td>
+                    <td class="metric-val"><code>7.7909</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.prad 2.5255">
+                    <td><code>study_til_means.PRAD</code></td>
+                    <td class="metric-val"><code>2.5255</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.read 13.0024">
+                    <td><code>study_til_means.READ</code></td>
+                    <td class="metric-val"><code>13.0024</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.skcm 8.0611">
+                    <td><code>study_til_means.SKCM</code></td>
+                    <td class="metric-val"><code>8.0611</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.stad 14.6656">
+                    <td><code>study_til_means.STAD</code></td>
+                    <td class="metric-val"><code>14.6656</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.ucec 6.6961">
+                    <td><code>study_til_means.UCEC</code></td>
+                    <td class="metric-val"><code>6.6961</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="study_til_means.uvm 0.1571">
+                    <td><code>study_til_means.UVM</code></td>
+                    <td class="metric-val"><code>0.1571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="uvm_mol_n 63">
+                    <td><code>uvm_mol_n</code></td>
+                    <td class="metric-val"><code>63</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="uvm_mol_p 0.42332">
+                    <td><code>uvm_mol_p</code></td>
+                    <td class="metric-val"><code>0.42332</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="uvm_mol_rho 0.1027">
+                    <td><code>uvm_mol_rho</code></td>
+                    <td class="metric-val"><code>0.1027</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="uvm_til_mean 0.1571">
+                    <td><code>uvm_til_mean</code></td>
+                    <td class="metric-val"><code>0.1571</code></td>
+                  </tr>
+                
+                  <tr data-metric-haystack="winsor_bh_sig_count 2">
+                    <td><code>winsor_bh_sig_count</code></td>
+                    <td class="metric-val"><code>2</code></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      
+
+      <!-- Panel 4: Reproduce & Data Provenance -->
+      <section class="case-panel" id="panel-reproduce" role="tabpanel" aria-labelledby="tab-reproduce" hidden>
+        <div class="repro-block">
+          <div class="repro-header">
+            <h2>Reproduce This Case Locally</h2>
+            <button type="button" class="btn-secondary" id="copy-repro-btn" data-copy-text="git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_29 --with-data">Copy Commands</button>
+          </div>
+          <p class="muted">
+            Prerequisites: <code>git</code>, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><code>uv</code></a>, and Python 3.11.
+            Environment setup and dataset retrieval require internet access; once cached, all checks run offline.
+          </p>
+          <pre><code>git clone https://github.com/science-buddy-audits/calibration-negative-controls.git
+cd calibration-negative-controls
+uv sync --frozen
+uv run --frozen python verify_publication.py
+uv run --frozen python verify_publication.py --case case_29 --with-data</code></pre>
+        </div>
+
+        <div class="repro-block">
+          <h2>Dossier Files on GitHub</h2>
+          <ul class="artifact-links">
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_29/README.md" target="_blank" rel="noopener"><code>case_29/README.md</code> &#8599;</a>
+                <span class="muted">&mdash; GitHub-rendered Markdown audit brief</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_29/reproduce_audit.py" target="_blank" rel="noopener"><code>case_29/reproduce_audit.py</code> &#8599;</a>
+                <span class="muted">&mdash; Deterministic offline audit verification script</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_29/make_figures.py" target="_blank" rel="noopener"><code>case_29/make_figures.py</code> &#8599;</a>
+                <span class="muted">&mdash; 300-DPI figure generator</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_29/audit_metrics.json" target="_blank" rel="noopener"><code>case_29/audit_metrics.json</code> &#8599;</a>
+                <span class="muted">&mdash; Expected verified numeric metrics</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_29/explore.ipynb" target="_blank" rel="noopener"><code>case_29/explore.ipynb</code> &#8599;</a>
+                <span class="muted">&mdash; Interactive exploration notebook</span>
+              </li>
+            
+              <li>
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/case_29/case_29_audit_brief.pdf" target="_blank" rel="noopener"><code>case_29/case_29_audit_brief.pdf</code> &#8599;</a>
+                <span class="muted">&mdash; Print-formatted 4-layer PDF brief</span>
+              </li>
+            
+          </ul>
+        </div>
+
+        
+          <div class="repro-block">
+            <h2>Verified Public Data Provenance (SHA-256)</h2>
+            <p class="muted">
+              Raw third-party datasets are never redistributed in Git. Each input below is downloaded from its upstream public URL and verified against its SHA-256 digest by <code>download_data.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table class="brief-table manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256</th>
+                    <th scope="col">Upstream Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td><code>gdc_tilmap/TILMap_TableS1.xlsx</code></td>
+                      <td class="nowrap">1.7 MB</td>
+                      <td><code title="c87d325c9cdcf6391728e36d1a830734b5e334f10d3f85eba28c8ad0bd8e713a">c87d325c9cdc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/data/08096f8f-7b56-495a-be45-62d5a56f2ee8" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gdc_tilmap/TIL-Pattern-Labels.csv</code></td>
+                      <td class="nowrap">213.4 KB</td>
+                      <td><code title="046c715375a09b35f19b8cf5e324e8e8a87f6074cfaeb46ec2df84de3e4a6e03">046c715375a0&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/data/9f533e19-86c1-4501-a049-22d183cb013c" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gdc_tilmap/TILmap_Summary_20171013.tsv</code></td>
+                      <td class="nowrap">5.5 MB</td>
+                      <td><code title="9b1eef349658b82174294543f0906022e5c930d17a639ad1822b271b35358c04">9b1eef349658&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/data/bb07f3ec-da93-4f31-825a-263505b161de" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gdc_tilmap/TILMap_TableS2.xlsx</code></td>
+                      <td class="nowrap">1.3 MB</td>
+                      <td><code title="5b70e7814167ba1033c10f9c1832a6d924c042e0032f5bb36d7bd3a7b9e99a02">5b70e7814167&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/data/db70665f-868d-46cf-bf90-173484b64ed9" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>gdc_tilmap/Adjusted_indices_October_23_2017.tsv</code></td>
+                      <td class="nowrap">378.3 KB</td>
+                      <td><code title="10c6c6fbf6ae5fda831e39f5679e9ec01288ca28bfb40a0579d554dae5bb6a7b">10c6c6fbf6ae&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://api.gdc.cancer.gov/data/f07f31d2-33c9-4b2e-b4a4-b2425b3f2615" target="_blank" rel="noopener">api.gdc.cancer.gov &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/Instructions.md</code></td>
+                      <td class="nowrap">2.1 KB</td>
+                      <td><code title="23e1f14826c7288571c39b9683912dbee11d139cb4f9b6f305d638f97188581a">23e1f14826c7&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/LICENSE</code></td>
+                      <td class="nowrap">1.5 KB</td>
+                      <td><code title="3bb80db8ccf93b80681ef1a1c38a9479fda6cfe5cbd2a49a9e4e9602132fb9fe">3bb80db8ccf9&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/README.md</code></td>
+                      <td class="nowrap">1.4 KB</td>
+                      <td><code title="c30d07c1fefd641dc301f6f31d3c5255cd2428c24cc044381ab9a4e93d274227">c30d07c1fefd&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/camic_setup/copy_svs_to_camic.sh</code></td>
+                      <td class="nowrap">310 B</td>
+                      <td><code title="4456d77c673abcdcfdc0f0b62f1e5e6de715d17a1934e9988b89c629003f372c">4456d77c673a&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/camic_setup/gen_humanmark_list.txt</code></td>
+                      <td class="nowrap">0 B</td>
+                      <td><code title="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">e3b0c44298fc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/camic_setup/gen_humanmark_list_done.txt</code></td>
+                      <td class="nowrap">0 B</td>
+                      <td><code title="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">e3b0c44298fc&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/camic_setup/gen_humanmark_meta.py</code></td>
+                      <td class="nowrap">901 B</td>
+                      <td><code title="3ba026165caf7107c43415f796ef28af13c02dc75073349144979edf8014a893">3ba026165caf&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/camic_setup/meta_file.csv</code></td>
+                      <td class="nowrap">723 B</td>
+                      <td><code title="23242404ce47893337c108455ef40828f999ea8d796147d3834e2d955c12597d">23242404ce47&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/camic_setup/put_meta_data_in.sh</code></td>
+                      <td class="nowrap">589 B</td>
+                      <td><code title="fc67427ce989ea0fff3cb8a752875f391644364d59dea5588282eee083f6b0f9">fc67427ce989&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/camic_setup/start.sh</code></td>
+                      <td class="nowrap">96 B</td>
+                      <td><code title="eead175162a57e2f0bef8c06056f0f93fe8df5629dab45f6c5d08210137585b8">eead175162a5&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/camic_setup/tcga_svs_image_csv.sh</code></td>
+                      <td class="nowrap">1.2 KB</td>
+                      <td><code title="dc16d6b1aa956ddcb568860ec7938538dc80aa19a0c94256175ed9d09de978ee">dc16d6b1aa95&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/camic_setup/touch_humanmark.sh</code></td>
+                      <td class="nowrap">887 B</td>
+                      <td><code title="3096e51543db3382409dbe8a8c39d026da5de9ddfc9e4f6a01bbe2e1cda325ae">3096e51543db&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/get_ground_truth/draw_patches.py</code></td>
+                      <td class="nowrap">1.6 KB</td>
+                      <td><code title="04dc28cd6fae14dcdb408f9b0df35f055a603e9e9fc3c7aba74273a91c288d03">04dc28cd6fae&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/get_ground_truth/draw_patches.sh</code></td>
+                      <td class="nowrap">655 B</td>
+                      <td><code title="a89add39b270803839a24a76cdf218e00fd2ae82eeb569670dd37373c3548365">a89add39b270&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/get_ground_truth/extract_patches_from_annotation_maps.sh</code></td>
+                      <td class="nowrap">72 B</td>
+                      <td><code title="b8be184e787c0a76f2d24ee8a9cf6df61623aa86161e71898a0d1de2acb8b900">b8be184e787c&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/get_ground_truth/format_response.sh</code></td>
+                      <td class="nowrap">210 B</td>
+                      <td><code title="eddd5f226e18c8249538e9e92c5163a3c41ce7714c53fd4dbf9adaec32b831d0">eddd5f226e18&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/get_ground_truth/get_annotation_map.m</code></td>
+                      <td class="nowrap">373 B</td>
+                      <td><code title="1270ec8dbc19f6ab310ce9605eb7000bf7b3564897e86bb0192edda0463a7a7e">1270ec8dbc19&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/get_ground_truth/get_annotation_map.sh</code></td>
+                      <td class="nowrap">1.8 KB</td>
+                      <td><code title="c2b3c7dbd16d1ee9b508cc6a77e8bca79cdf8cae96d4cfec0412bb644043df6e">c2b3c7dbd16d&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/get_ground_truth/get_modified_prediction.m</code></td>
+                      <td class="nowrap">7.0 KB</td>
+                      <td><code title="d5c6a0a9542529d289d4819855c78033b98cf639284d01f1a43d64526aa5330d">d5c6a0a95425&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td><code>u24_lymphocyte/additional_code/get_ground_truth/get_patch_coordinates.m</code></td>
+                      <td class="nowrap">668 B</td>
+                      <td><code title="1d30ed1220ceb1ff55e2944fd711c6576d64fba17f694f8bf723baf8eaa7692a">1d30ed1220ce&hellip;</code></td>
+                      <td>
+                        
+                          <a href="https://github.com/SBU-BMI/u24_lymphocyte.git" target="_blank" rel="noopener">github.com &#8599;</a>
+                        
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            
+              <p class="muted" style="margin-top: 0.6rem;">
+                Showing 25 of 403 verified input files &mdash;
+                <a href="https://github.com/science-buddy-audits/calibration-negative-controls/blob/main/data_manifest.json" target="_blank" rel="noopener">view complete <code>data_manifest.json</code> on GitHub &#8599;</a>.
+              </p>
+            
+          </div>
+        
+      </section>
+    
+
+    <nav class="case-pager" aria-label="Cluster case navigation">
+      <div class="pager-slot pager-prev">
+        
+          <a href="../../../cases/negative_controls_v1/case_28/index.html">
+            <span class="pager-dir">&larr; Previous in Negative Controls</span>
+            <span class="pager-title">case_28 &middot; Vanguri et al., Nature Cancer (2022)</span>
+          </a>
+        
+      </div>
+      <div class="pager-slot pager-center">
+        <a href="../../../index.html?cluster=negative_controls_v1#registry">All Negative Controls</a>
+      </div>
+      <div class="pager-slot pager-next">
+        
+          <a href="../../../cases/negative_controls_v1/case_30/index.html">
+            <span class="pager-dir">Next in Negative Controls &rarr;</span>
+            <span class="pager-title">case_30 &middot; Howard et al., Nature Communications (2021)</span>
+          </a>
+        
+      </div>
+    </nav>
+  </main>
+
+  <div class="lightbox" id="figure-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure">&times;</button>
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Science Buddy Audits &middot; Negative Controls &middot; case_29</span>
+      <span>
+        <a href="../../../index.html">Registry</a> &middot;
+        <a href="../../../methodology.html">Methodology</a> &middot;
+        <a href="../../../corrections.html">Corrections &amp; Citation</a> &middot;
+        <a href="https://github.com/science-buddy-audits/calibration-negative-controls" target="_blank" rel="noopener">Cluster Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../../../case.js" defer></script>
+</body>
+</html>
